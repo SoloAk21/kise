@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/calendar/calendar.dart';
+
 /// Design tokens. One accent colour, neutral greys, colour only where it carries meaning
 /// (money in, over budget, destructive actions).
 class Kc {
@@ -148,14 +150,62 @@ ThemeData buildTheme(Brightness b) {
   );
 }
 
+/// When true every amount is masked (the eye toggle on Home). Set by AppState.
+bool amountsHidden = false;
+
 String money(double v, String lang, {bool signed = false}) {
+  if (amountsHidden) return lang == 'am' ? '•••• ብር' : '•••• ETB';
   final s = NumberFormat('#,##0.00', 'en').format(v.abs());
   final sign = signed ? (v < 0 ? '−' : '+') : (v < 0 ? '−' : '');
   return lang == 'am' ? '$sign$s ብር' : '$sign$s ETB';
 }
 
+/// Short amount for tight spaces: 1.2K, 3.4M. Respects [amountsHidden].
+String compact(double v, String lang) {
+  if (amountsHidden) return '••••';
+  final a = v.abs();
+  final sign = v < 0 ? '−' : '';
+  String n;
+  if (a >= 1e6) {
+    n = '${(a / 1e6).toStringAsFixed(a >= 1e7 ? 0 : 1)}M';
+  } else if (a >= 1e3) {
+    n = '${(a / 1e3).toStringAsFixed(a >= 1e5 ? 0 : 1)}K';
+  } else {
+    n = a.toStringAsFixed(0);
+  }
+  return '$sign$n';
+}
+
 String _loc(String lang) => lang == 'am' ? 'am' : 'en';
-String shortDate(DateTime d, String lang) => DateFormat.MMMd(_loc(lang)).format(d);
-String longDate(DateTime d, String lang) => DateFormat.yMMMd(_loc(lang)).add_jm().format(d);
-String monthName(DateTime d, String lang) => DateFormat.yMMMM(_loc(lang)).format(d);
+bool get _eth => activeCalendar == CalendarKind.ethiopian;
+
+String shortDate(DateTime d, String lang) {
+  if (!_eth) return DateFormat.MMMd(_loc(lang)).format(d);
+  final e = EthDate.fromGregorian(d);
+  return '${ethMonthName(e.month, lang, short: true)} ${e.day}';
+}
+
+String longDate(DateTime d, String lang) {
+  if (!_eth) return DateFormat.yMMMd(_loc(lang)).add_jm().format(d);
+  final e = EthDate.fromGregorian(d);
+  return '${ethMonthName(e.month, lang)} ${e.day}, ${e.year} · ${DateFormat.jm(_loc(lang)).format(d)}';
+}
+
+String monthName(DateTime d, String lang) {
+  if (!_eth) return DateFormat.yMMMM(_loc(lang)).format(d);
+  final e = EthDate.fromGregorian(d);
+  return '${ethMonthName(e.month, lang)} ${e.year}';
+}
+
+/// Short month label for chart axes.
+String monthShort(DateTime d, String lang) {
+  if (!_eth) return DateFormat.MMM(_loc(lang)).format(d);
+  return ethMonthName(EthDate.fromGregorian(d).month, lang, short: true);
+}
+
+String dateOnly(DateTime d, String lang) {
+  if (!_eth) return DateFormat.yMMMd(_loc(lang)).format(d);
+  final e = EthDate.fromGregorian(d);
+  return '${ethMonthName(e.month, lang)} ${e.day}, ${e.year}';
+}
 String timeOnly(DateTime d, String lang) => DateFormat.jm(_loc(lang)).format(d);

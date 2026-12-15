@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/backup/backup_codec.dart';
+import '../core/calendar/calendar.dart';
 import '../core/csv/csv_export.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
@@ -86,6 +87,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
               showSelectedIcon: false,
               onSelectionChanged: (v) => s.setLanguage(v.first),
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(l.calendar),
+            trailing: SegmentedButton<CalendarKind>(
+              segments: [
+                ButtonSegment(value: CalendarKind.gregorian, label: Text(l.gregorian)),
+                ButtonSegment(value: CalendarKind.ethiopian, label: Text(l.ethiopian)),
+              ],
+              selected: {s.calendar},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) => s.setCalendar(v.first),
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.visibility_outlined),
+            title: Text(l.hideAmounts),
+            subtitle: Text(l.hideAmountsBody),
+            value: s.hideAmounts,
+            onChanged: (_) => s.toggleHideAmounts(),
           ),
           SectionTitle(l.security),
           if (!passMode)
@@ -190,6 +211,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               );
               if (await s.exportCsv(csv)) _snack(l.backupSaved);
             }),
+          ),
+          ListTile(
+            leading: const Icon(Icons.data_object),
+            title: Text(l.exportJson),
+            subtitle: Text(l.exportJsonBody),
+            onTap: () async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(l.exportJson),
+                  content: Text(l.exportJsonWarning),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
+                  ],
+                ),
+              );
+              if (ok != true) return;
+              await _run(() async {
+                if (await s.exportJson()) _snack(l.backupSaved);
+              });
+            },
           ),
           SectionTitle(l.manageAccounts),
           ListTile(

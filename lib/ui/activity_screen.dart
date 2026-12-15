@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/analytics/analytics.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
@@ -18,6 +19,7 @@ class ActivityScreen extends StatefulWidget {
 class _ActivityScreenState extends State<ActivityScreen> {
   String _q = '';
   _Filter _filter = _Filter.all;
+  bool _people = false;
 
   bool _matches(Tx t, AppScopeLookup cat) {
     switch (_filter) {
@@ -77,6 +79,21 @@ class _ActivityScreenState extends State<ActivityScreen> {
       ),
       body: Column(children: [
         Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: false, label: Text(l.transactions)),
+                ButtonSegment(value: true, label: Text(l.people)),
+              ],
+              selected: {_people},
+              onSelectionChanged: (v) => setState(() => _people = v.first),
+            ),
+          ),
+        ),
+        Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: TextField(
             decoration: InputDecoration(
@@ -87,6 +104,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
             onChanged: (v) => setState(() => _q = v.trim()),
           ),
         ),
+        if (_people)
+          Expanded(child: _PeopleList(query: _q))
+        else ...[
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -108,9 +128,113 @@ class _ActivityScreenState extends State<ActivityScreen> {
               ? ListView(children: [EmptyState(title: l.noTransactions, body: l.noTransactionsBody)])
               : ListView(padding: const EdgeInsets.only(bottom: 96), children: children),
         ),
+        ],
       ]),
     );
   }
 }
 
 typedef AppScopeLookup = String? Function(int? id);
+
+class _PeopleList extends StatelessWidget {
+  const _PeopleList({required this.query});
+  final String query;
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final theme = Theme.of(context);
+    final q = query.toLowerCase();
+    final list = people(s.txs).where((p) => q.isEmpty || p.name.toLowerCase().contains(q)).toList();
+    if (list.isEmpty) {
+      return ListView(children: [EmptyState(icon: Icons.people_outline, title: l.noPeople, body: l.noPeopleBody)]);
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 96),
+      itemCount: list.length,
+      itemBuilder: (context, i) {
+        final p = list[i];
+        final parts = [
+          if (p.sent > 0) l.sentAmount(money(p.sent, lang)),
+          if (p.received > 0) l.receivedAmount(money(p.received, lang)),
+        ];
+        return ListTile(
+          minVerticalPadding: 10,
+          leading: Avatar(text: _initials(p.name)),
+          title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text('${parts.join(' · ')}\n${l.txnCount(p.count)} · ${shortDate(p.last, lang)}'),
+          isThreeLine: true,
+          trailing: Text(money(p.net, lang, signed: true),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: p.net >= 0 ? positiveOf(context) : null,
+                  fontFeatures: const [FontFeature.tabularFigures()])),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PersonScreen(name: p.name))),
+        );
+      },
+    );
+  }
+
+  static String _initials(String name) {
+    final w = name.trim().split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+    if (w.isEmpty) return '?';
+    if (w.length == 1) return w.first.characters.first.toUpperCase();
+    return (w[0].characters.first + w[1].characters.first).toUpperCase();
+  }
+}
+
+/// Every transaction with one person.
+class PersonScreen extends StatelessWidget {
+  const PersonScreen({super.key, required this.name});
+  final String name;
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final theme = Theme.of(context);
+    final k = name.toLowerCase();
+    final list = s.txs.where((t) => (t.counterparty ?? '').trim().toLowerCase() == k).toList();
+    final sum = people(list);
+    final p = sum.isEmpty ? null : sum.first;
+    return Scaffold(
+      appBar: AppBar(title: Text(name)),
+      body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
+        if (p != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: Row(children: [
+              Expanded(child: _Fig(label: l.sent, value: money(p.sent, lang))),
+              Expanded(child: _Fig(label: l.received, value: money(p.received, lang), color: positiveOf(context))),
+            ]),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+          child: Text(l.txnCount(list.length), style: theme.textTheme.titleSmall),
+        ),
+        for (final t in list)
+          TxTile(tx: t, category: s.category(t.categoryId), lang: lang, showDate: true, onTap: () => openTx(context, t.id)),
+      ]),
+    );
+  }
+}
+
+class _Fig extends StatelessWidget {
+  const _Fig({required this.label, required this.value, this.color});
+  final String label;
+  final String value;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: theme.textTheme.labelMedium),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(value, style: theme.textTheme.titleLarge?.copyWith(color: color)),
+      ),
+    ]);
+  }
+}

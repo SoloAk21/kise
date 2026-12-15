@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:sqlite3/sqlite3.dart';
 
-const schemaVersion = 1;
+const schemaVersion = 2;
 
 /// Columns of every table. Backups are restored through this whitelist only.
 const tableColumns = <String, List<String>>{
@@ -18,10 +18,14 @@ const tableColumns = <String, List<String>>{
   ],
   'rules': ['id', 'pattern', 'category_id', 'priority'],
   'budgets': ['id', 'category_id', 'monthly_limit'],
-  'goals': ['id', 'name', 'target', 'saved', 'deadline'],
+  'goals': ['id', 'name', 'target', 'saved', 'deadline', 'kind', 'account_ids'],
+  'recurring': ['id', 'name', 'amount', 'interval_days', 'anchor', 'status', 'is_manual'],
   'unparsed': ['sms_id', 'provider', 'body', 'received_at'],
   'settings': ['key', 'value'],
 };
+
+/// Values for columns added after schema 1, used when restoring an older backup.
+const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': ''};
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS accounts(
@@ -48,7 +52,10 @@ CREATE TABLE IF NOT EXISTS budgets(
   monthly_limit REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS goals(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, target REAL NOT NULL, saved REAL NOT NULL DEFAULT 0,
-  deadline INTEGER);
+  deadline INTEGER, kind TEXT NOT NULL DEFAULT 'manual', account_ids TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS recurring(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, amount REAL NOT NULL, interval_days INTEGER NOT NULL,
+  anchor INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', is_manual INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS unparsed(
   sms_id INTEGER PRIMARY KEY, provider TEXT NOT NULL, body TEXT NOT NULL, received_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -85,9 +92,30 @@ Database openDatabase(String path, Uint8List? key) {
   final v = db.select('PRAGMA user_version;').first.values.first as int;
   if (v < schemaVersion) {
     db.execute('BEGIN;');
-    db.execute(_schema);
-    db.execute('PRAGMA user_version = $schemaVersion;');
-    db.execute('COMMIT;');
+    try {
+      if (v == 0) {
+        db.execute(_schema);
+      } else {
+        _migrate(db, v);
+      }
+      db.execute('PRAGMA user_version = $schemaVersion;');
+      db.execute('COMMIT;');
+    } catch (_) {
+      db.execute('ROLLBACK;');
+      rethrow;
+    }
   }
   return db;
+}
+
+/// Upgrades an existing database step by step. Each step runs inside the caller's transaction.
+void _migrate(Database db, int from) {
+  if (from < 2) {
+    db.execute("ALTER TABLE goals ADD COLUMN kind TEXT NOT NULL DEFAULT 'manual';");
+    db.execute("ALTER TABLE goals ADD COLUMN account_ids TEXT NOT NULL DEFAULT '';");
+    db.execute('''
+CREATE TABLE IF NOT EXISTS recurring(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, amount REAL NOT NULL, interval_days INTEGER NOT NULL,
+  anchor INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', is_manual INTEGER NOT NULL DEFAULT 0);''');
+  }
 }

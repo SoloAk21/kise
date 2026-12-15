@@ -294,21 +294,62 @@ class Repository {
   List<Goal> goals() => db
       .select('SELECT * FROM goals ORDER BY id')
       .map((r) => Goal(
-          id: r['id'] as int, name: r['name'] as String, target: (r['target'] as num).toDouble(),
-          saved: (r['saved'] as num).toDouble(), deadline: _date(r['deadline'])))
+            id: r['id'] as int,
+            name: r['name'] as String,
+            target: (r['target'] as num).toDouble(),
+            saved: (r['saved'] as num).toDouble(),
+            deadline: _date(r['deadline']),
+            kind: r['kind'] == 'balance' ? GoalKind.balance : GoalKind.manual,
+            accountIds: [
+              for (final p in (r['account_ids'] as String).split(','))
+                if (int.tryParse(p) != null) int.parse(p),
+            ],
+          ))
       .toList();
 
-  void saveGoal({int? id, required String name, required double target, double saved = 0, DateTime? deadline}) {
+  void saveGoal({int? id, required String name, required double target, double saved = 0, DateTime? deadline,
+      GoalKind kind = GoalKind.manual, List<int> accountIds = const []}) {
+    final args = [name, target, saved, deadline?.millisecondsSinceEpoch, kind.name, accountIds.join(',')];
     if (id == null) {
-      db.execute('INSERT INTO goals(name, target, saved, deadline) VALUES (?, ?, ?, ?)',
-          [name, target, saved, deadline?.millisecondsSinceEpoch]);
+      db.execute('INSERT INTO goals(name, target, saved, deadline, kind, account_ids) VALUES (?, ?, ?, ?, ?, ?)', args);
     } else {
-      db.execute('UPDATE goals SET name = ?, target = ?, saved = ?, deadline = ? WHERE id = ?',
-          [name, target, saved, deadline?.millisecondsSinceEpoch, id]);
+      db.execute('UPDATE goals SET name = ?, target = ?, saved = ?, deadline = ?, kind = ?, account_ids = ? WHERE id = ?',
+          [...args, id]);
     }
   }
 
   void deleteGoal(int id) => db.execute('DELETE FROM goals WHERE id = ?', [id]);
+
+  // ---------------------------------------------------------------- recurring
+  List<RecurringItem> recurring() => db
+      .select('SELECT * FROM recurring ORDER BY id')
+      .map((r) => RecurringItem(
+            id: r['id'] as int,
+            name: r['name'] as String,
+            amount: (r['amount'] as num).toDouble(),
+            intervalDays: r['interval_days'] as int,
+            anchor: _date(r['anchor'])!,
+            status: r['status'] == 'dismissed' ? RecurringStatus.dismissed : RecurringStatus.active,
+            manual: r['is_manual'] == 1,
+          ))
+      .toList();
+
+  /// Adds or updates (matched by [id], else by name for detected items) a recurring payment.
+  void saveRecurring({int? id, required String name, required double amount, required int intervalDays,
+      required DateTime anchor, RecurringStatus status = RecurringStatus.active, bool manual = false}) {
+    final args = [name.trim(), amount, intervalDays, anchor.millisecondsSinceEpoch, status.name, manual ? 1 : 0];
+    if (id == null && !manual) {
+      db.execute('DELETE FROM recurring WHERE lower(name) = lower(?) AND is_manual = 0', [name.trim()]);
+    }
+    if (id == null) {
+      db.execute('INSERT INTO recurring(name, amount, interval_days, anchor, status, is_manual) VALUES (?,?,?,?,?,?)', args);
+    } else {
+      db.execute('UPDATE recurring SET name = ?, amount = ?, interval_days = ?, anchor = ?, status = ?, is_manual = ? '
+          'WHERE id = ?', [...args, id]);
+    }
+  }
+
+  void deleteRecurring(int id) => db.execute('DELETE FROM recurring WHERE id = ?', [id]);
 
   // ---------------------------------------------------------------- snapshot (backup)
   /// Settings that must never travel in a backup (security material).
@@ -348,7 +389,8 @@ class Repository {
         }
       }
       // Insert parents before children.
-      for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'unparsed', 'settings']) {
+      for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'recurring', 'unparsed',
+        'settings']) {
         final rows = tables[name];
         if (rows == null) continue;
         if (rows is! List) throw const FormatException('Bad table');
@@ -359,7 +401,10 @@ class Repository {
           for (final row in rows) {
             if (row is! Map) throw const FormatException('Bad row');
             if (name == 'settings' && _localOnlySettings.contains(row['key'])) continue;
-            st.execute([for (final c in cols) _sqlValue(row[c])]);
+            // Backups from an older schema lack newer columns: use their defaults.
+            st.execute([
+              for (final c in cols) row.containsKey(c) ? _sqlValue(row[c]) : columnDefaults[c],
+            ]);
           }
         } finally {
           st.close();

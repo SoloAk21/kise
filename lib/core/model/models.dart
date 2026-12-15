@@ -177,15 +177,96 @@ class Budget {
   final double monthlyLimit;
 }
 
+enum GoalKind {
+  /// Money the person moves aside by hand ("saved so far").
+  manual,
+
+  /// Progress is the live balance of the chosen accounts, e.g. an emergency fund.
+  balance,
+}
+
 class Goal {
-  const Goal({required this.id, required this.name, required this.target, this.saved = 0, this.deadline});
+  const Goal({
+    required this.id,
+    required this.name,
+    required this.target,
+    this.saved = 0,
+    this.deadline,
+    this.kind = GoalKind.manual,
+    this.accountIds = const [],
+  });
   final int id;
   final String name;
   final double target;
   final double saved;
   final DateTime? deadline;
+  final GoalKind kind;
+  final List<int> accountIds;
+
+  /// Current amount: [saved] for manual goals, the sum of [balances] for balance goals.
+  double current(Map<int, double> balances) =>
+      kind == GoalKind.manual ? saved : accountIds.fold(0.0, (s, id) => s + (balances[id] ?? 0));
+
+  double progressWith(Map<int, double> balances) =>
+      target <= 0 ? 0 : (current(balances) / target).clamp(0, 1).toDouble();
 
   double get progress => target <= 0 ? 0 : (saved / target).clamp(0, 1).toDouble();
+}
+
+enum RecurringStatus { active, dismissed }
+
+/// A repeating payment the person confirmed or added.
+class RecurringItem {
+  const RecurringItem({
+    required this.id,
+    required this.name,
+    required this.amount,
+    required this.intervalDays,
+    required this.anchor,
+    this.status = RecurringStatus.active,
+    this.manual = false,
+  });
+  final int id;
+  final String name;
+  final double amount;
+
+  /// 7 (weekly), 30 (monthly) or 365 (yearly).
+  final int intervalDays;
+
+  /// A date on which it was or will be paid; later dates repeat from here.
+  final DateTime anchor;
+  final RecurringStatus status;
+  final bool manual;
+
+  String get key => name.trim().toLowerCase();
+
+  /// The first due date on or after [from] (day precision).
+  DateTime nextDueFrom(DateTime from) {
+    final day = DateTime(from.year, from.month, from.day);
+    var d = DateTime(anchor.year, anchor.month, anchor.day);
+    if (intervalDays == 30 || intervalDays == 365) {
+      // Calendar months/years keep the same day of month instead of drifting.
+      final step = intervalDays == 30 ? 1 : 12;
+      var i = 0;
+      while (d.isBefore(day) && i < 2400) {
+        i++;
+        d = _addMonthsClamped(anchor, step * i);
+      }
+      return d;
+    }
+    if (d.isBefore(day)) {
+      final n = (day.difference(d).inDays / intervalDays).ceil();
+      d = d.add(Duration(days: n * intervalDays));
+    }
+    return d;
+  }
+
+  static DateTime _addMonthsClamped(DateTime a, int months) {
+    final y = a.year + (a.month - 1 + months) ~/ 12;
+    final m = (a.month - 1 + months) % 12 + 1;
+    final last = DateTime(y, m + 1, 0).day;
+    return DateTime(y, m, a.day > last ? last : a.day);
+  }
 }
 
 /// A raw message from the phone's inbox.

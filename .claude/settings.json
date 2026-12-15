@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./android/key.properties)",
+      "Read(./android/*.jks)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Edit(./android/key.properties)",
+      "Bash(cat:*key.properties*)",
+      "Bash(type:*key.properties*)"
+    ]
+  }
+}

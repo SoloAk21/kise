@@ -570,4 +570,325 @@ class LAm extends L {
 
   @override
   String get appLockNeedsScreenLock => 'መጀመሪያ በስልክዎ ቅንብሮች ውስጥ የስክሪን መቆለፊያ ያብሩ።';
+
+  @override
+  String accountsCount(int count) {
+    return '$count ሂሳቦች';
+  }
+
+  @override
+  String achievedCount(int count) {
+    return '$count ተሳክተዋል';
+  }
+
+  @override
+  String get active => 'ንቁ';
+
+  @override
+  String get addRecurring => 'ተደጋጋሚ ክፍያ ጨምር';
+
+  @override
+  String get balanceOf => 'የሂሳብ ቀሪ፦';
+
+  @override
+  String get calendar => 'የቀን አቆጣጠር';
+
+  @override
+  String get capExplain =>
+      'በወር ለምታወጡት ሁሉ ጣሪያ። ከዚያ መነሻ ገጹ ዛሬ ምን ያህል ማውጣት እንደምትችሉ ያሳያል።';
+
+  @override
+  String capSuggestionBody(String amount) {
+    return 'በወር ወደ $amount ያህል ታወጣላችሁ። ጣሪያ አስቀምጡለት።';
+  }
+
+  @override
+  String get capSuggestionNoData => 'ለወር ወጪ ጣሪያ አስቀምጡ።';
+
+  @override
+  String get capSuggestionTitle => 'የወር ወጪ ገደብ';
+
+  @override
+  String cashSaved(String amount) {
+    return 'የጥሬ ገንዘብ ቀሪ $amount ሆኗል';
+  }
+
+  @override
+  String get checkMessages => 'አዲስ መልዕክቶችን ፈልግ';
+
+  @override
+  String get coinsAndOther => 'ሳንቲሞች እና ሌሎች';
+
+  @override
+  String get confirm => 'አረጋግጥ';
+
+  @override
+  String get confirmDetected => 'ኪሴ የሚደጋገሙ ክፍያዎችን አግኝቷል። ትክክለኞቹን ከታች አረጋግጡ።';
+
+  @override
+  String get countCash => 'ጥሬ ገንዘብ ቁጠር';
+
+  @override
+  String get countCashBody => 'በኪሳችሁ ያሉትን ብሮች ቁጠሩ፤ ኪሴ የጥሬ ገንዘብ ቀሪውን ይይዛል።';
+
+  @override
+  String get createGoal => 'ግብ ፍጠር';
+
+  @override
+  String get currentPeriods => 'የአሁኑ ጊዜያት';
+
+  @override
+  String get day => 'ቀን';
+
+  @override
+  String detectedForYou(int count) {
+    return 'የተገኙ ($count)';
+  }
+
+  @override
+  String get dismissed => 'የተተዉ';
+
+  @override
+  String get dueToday => 'ዛሬ የሚከፈል';
+
+  @override
+  String get dueTomorrow => 'ነገ የሚከፈል';
+
+  @override
+  String get editGoal => 'ግብ አስተካክል';
+
+  @override
+  String get emergencyFund => 'የአደጋ ጊዜ ገንዘብ';
+
+  @override
+  String emergencySuggestion(String amount) {
+    return 'የሶስት ወር ወጪ፣ ወደ $amount ያህል፣ በሂሳቦቻችሁ ውስጥ።';
+  }
+
+  @override
+  String get ethiopian => 'ኢትዮጵያ';
+
+  @override
+  String get everyYear => 'በየዓመቱ';
+
+  @override
+  String get exportAction => 'ላክ';
+
+  @override
+  String get exportJson => 'JSON ላክ';
+
+  @override
+  String get exportJsonBody => 'ሁሉንም እንደሚነበብ ፋይል፣ ለሌሎች መተግበሪያዎች';
+
+  @override
+  String get exportJsonWarning =>
+      'ይህ ፋይል አልተመሰጠረም። ያገኘው ሁሉ እያንዳንዱን ግብይት እና መልዕክት ማንበብ ይችላል። ቅጂ ለማስቀመጥ የተመሰጠረ መጠባበቂያ ተጠቀሙ።';
+
+  @override
+  String get goalBalance => 'የሂሳብ ቀሪ';
+
+  @override
+  String get goalBalanceBody =>
+      'እድገቱ የመረጣችሁትን ሂሳቦች ቀሪ ይከተላል፣ ለምሳሌ የአደጋ ጊዜ ገንዘብ።';
+
+  @override
+  String get goalManual => 'በእጅ የሚቆጠብ';
+
+  @override
+  String get goalManualBody => 'ገንዘብ ራሳችሁ ትጨምራላችሁ።';
+
+  @override
+  String get goalReached => 'ግቡ ተሳክቷል';
+
+  @override
+  String get gregorian => 'ግሪጎሪያን';
+
+  @override
+  String get hideAmounts => 'መጠኖችን ደብቅ';
+
+  @override
+  String get hideAmountsBody => 'በመነሻ ገጹ ዓይኑን እስክትነኩ ድረስ መጠኖች ይደበቃሉ';
+
+  @override
+  String leftThisMonth(String amount) {
+    return 'በዚህ ወር $amount ቀርቷል';
+  }
+
+  @override
+  String matchPercent(int percent) {
+    return '$percent% ተመሳሳይ';
+  }
+
+  @override
+  String get monthLabel => 'ወር';
+
+  @override
+  String get monthly => 'ወርሃዊ';
+
+  @override
+  String get monthlyCap => 'የወር ገደብ';
+
+  @override
+  String monthsOfExpenses(String months) {
+    return 'ወደ $months ወር ወጪ ያህል';
+  }
+
+  @override
+  String get mtd => 'በዚህ ወር';
+
+  @override
+  String nDays(int count) {
+    return '$count ቀን';
+  }
+
+  @override
+  String nMonths(int count) {
+    return '$count ወር';
+  }
+
+  @override
+  String nWeeks(int count) {
+    return '$count ሳምንት';
+  }
+
+  @override
+  String nearLimitCount(int count) {
+    return '$count ገደብ ተቃርበዋል';
+  }
+
+  @override
+  String get net => 'የተጣራ';
+
+  @override
+  String get netWorth => 'ጠቅላላ ሀብት';
+
+  @override
+  String get nextPayment => 'ቀጣይ ክፍያ';
+
+  @override
+  String get noPeople => 'እስካሁን ሰው የለም';
+
+  @override
+  String get noPeopleBody => 'ገንዘብ የላካችሁላቸው ወይም የላኩላችሁ ሰዎች እዚህ ይታያሉ።';
+
+  @override
+  String get nothingRecurring => 'እስካሁን ተደጋጋሚ የለም';
+
+  @override
+  String get nothingRecurringBody =>
+      'ኪራይ፣ ምዝገባዎች እና ሌሎች መደበኛ ክፍያዎች ሲደጋገሙ እዚህ ይታያሉ፣ ወይም ራሳችሁ ጨምሩ።';
+
+  @override
+  String onTrackCount(int count) {
+    return '$count በመስመር ላይ';
+  }
+
+  @override
+  String otherAccounts(int count) {
+    return 'ሌሎች ($count ሂሳቦች)';
+  }
+
+  @override
+  String get people => 'ሰዎች';
+
+  @override
+  String get perMonth => 'ተደጋጋሚ በወር';
+
+  @override
+  String receivedAmount(String amount) {
+    return '$amount ተቀብላችኋል';
+  }
+
+  @override
+  String get recurringTab => 'ተደጋጋሚ';
+
+  @override
+  String resetsIn(String date, int count) {
+    return '$date ይጀምራል · በ$count ቀን';
+  }
+
+  @override
+  String get restoreItem => 'መልስ';
+
+  @override
+  String runway(String span, String perDay) {
+    return 'በቀን $perDay ከሆነ ገንዘቡ $span ይበቃል';
+  }
+
+  @override
+  String get saveCashBalance => 'እንደ ጥሬ ገንዘብ ቀሪ አስቀምጥ';
+
+  @override
+  String get savingsWallets => 'የቁጠባ ሂሳቦች';
+
+  @override
+  String seenTimes(int count) {
+    return '$count ጊዜ ታይቷል';
+  }
+
+  @override
+  String get sent => 'የተላከ';
+
+  @override
+  String sentAmount(String amount) {
+    return '$amount ልካችኋል';
+  }
+
+  @override
+  String get showAmounts => 'መጠኖችን አሳይ';
+
+  @override
+  String showMore(int count) {
+    return 'ሁሉንም አሳይ ($count ተጨማሪ)';
+  }
+
+  @override
+  String get spendingCap => 'የወር ወጪ ገደብ';
+
+  @override
+  String get spentWithoutBudget => 'በዚህ ወር ያለ በጀት የወጣ';
+
+  @override
+  String get stopTracking => 'መከታተል አቁም';
+
+  @override
+  String toGo(String amount) {
+    return '$amount ይቀራል';
+  }
+
+  @override
+  String get todayYouCanSpend => 'ዛሬ ማውጣት የምትችሉት';
+
+  @override
+  String get total => 'ድምር';
+
+  @override
+  String get transactions => 'ግብይቶች';
+
+  @override
+  String txnCount(int count) {
+    return '$count ግብይት';
+  }
+
+  @override
+  String updated(String date) {
+    return '$date ተዘምኗል';
+  }
+
+  @override
+  String get wallets => 'ሂሳቦች';
+
+  @override
+  String get week => 'ሳምንት';
+
+  @override
+  String get yearly => 'ዓመታዊ';
+
+  @override
+  String yourAverage(String amount) {
+    return 'የወር አማካይችሁ፦ $amount';
+  }
+
+  @override
+  String get yourRecurring => 'የእናንተ ተደጋጋሚ ክፍያዎች';
 }

@@ -1149,6 +1149,540 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Set a screen lock in your phone\'s settings first.'**
   String get appLockNeedsScreenLock;
+
+  /// No description provided for @accountsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 account} other{{count} accounts}}'**
+  String accountsCount(int count);
+
+  /// No description provided for @achievedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} achieved'**
+  String achievedCount(int count);
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a recurring payment'**
+  String get addRecurring;
+
+  /// No description provided for @balanceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance of'**
+  String get balanceOf;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @capExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'A ceiling for everything you spend in a month. Home then shows what you can spend today.'**
+  String get capExplain;
+
+  /// No description provided for @capSuggestionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You spend about {amount} a month. Set a ceiling on it.'**
+  String capSuggestionBody(String amount);
+
+  /// No description provided for @capSuggestionNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a ceiling for a month of spending.'**
+  String get capSuggestionNoData;
+
+  /// No description provided for @capSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cap monthly spending'**
+  String get capSuggestionTitle;
+
+  /// No description provided for @cashSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash balance set to {amount}'**
+  String cashSaved(String amount);
+
+  /// No description provided for @checkMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for new messages'**
+  String get checkMessages;
+
+  /// No description provided for @coinsAndOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins and other'**
+  String get coinsAndOther;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @confirmDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise found payments that repeat. Confirm the real ones below.'**
+  String get confirmDetected;
+
+  /// No description provided for @countCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Count cash'**
+  String get countCash;
+
+  /// No description provided for @countCashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the notes in your pocket and Kise keeps the cash balance.'**
+  String get countCashBody;
+
+  /// No description provided for @createGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create goal'**
+  String get createGoal;
+
+  /// No description provided for @currentPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Current periods'**
+  String get currentPeriods;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// No description provided for @detectedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected for you ({count})'**
+  String detectedForYou(int count);
+
+  /// No description provided for @dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get dismissed;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// No description provided for @dueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get dueTomorrow;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @emergencyFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get emergencyFund;
+
+  /// No description provided for @emergencySuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Three months of expenses, about {amount}, kept across your wallets.'**
+  String emergencySuggestion(String amount);
+
+  /// No description provided for @ethiopian.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopian'**
+  String get ethiopian;
+
+  /// No description provided for @everyYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get everyYear;
+
+  /// No description provided for @exportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportAction;
+
+  /// No description provided for @exportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get exportJson;
+
+  /// No description provided for @exportJsonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything as a readable file, for other apps'**
+  String get exportJsonBody;
+
+  /// No description provided for @exportJsonWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not encrypted. Anyone who gets it can read every transaction and message. Use an encrypted backup to keep a copy.'**
+  String get exportJsonWarning;
+
+  /// No description provided for @goalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance'**
+  String get goalBalance;
+
+  /// No description provided for @goalBalanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress follows the balance of the wallets you pick, for example an emergency fund.'**
+  String get goalBalanceBody;
+
+  /// No description provided for @goalManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved by hand'**
+  String get goalManual;
+
+  /// No description provided for @goalManualBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You add money to it yourself.'**
+  String get goalManualBody;
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @gregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get gregorian;
+
+  /// No description provided for @hideAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get hideAmounts;
+
+  /// No description provided for @hideAmountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask every amount until you tap the eye on Home'**
+  String get hideAmountsBody;
+
+  /// No description provided for @leftThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left this month'**
+  String leftThisMonth(String amount);
+
+  /// No description provided for @matchPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String matchPercent(int percent);
+
+  /// No description provided for @monthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get monthLabel;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @monthlyCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly cap'**
+  String get monthlyCap;
+
+  /// No description provided for @monthsOfExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'About {months} months of expenses'**
+  String monthsOfExpenses(String months);
+
+  /// No description provided for @mtd.
+  ///
+  /// In en, this message translates to:
+  /// **'this month'**
+  String get mtd;
+
+  /// No description provided for @nDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String nDays(int count);
+
+  /// No description provided for @nMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String nMonths(int count);
+
+  /// No description provided for @nWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
+  String nWeeks(int count);
+
+  /// No description provided for @nearLimitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} near limit'**
+  String nearLimitCount(int count);
+
+  /// No description provided for @net.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get net;
+
+  /// No description provided for @netWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get netWorth;
+
+  /// No description provided for @nextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment'**
+  String get nextPayment;
+
+  /// No description provided for @noPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No people yet'**
+  String get noPeople;
+
+  /// No description provided for @noPeopleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People you send money to or get money from show up here.'**
+  String get noPeopleBody;
+
+  /// No description provided for @nothingRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recurring yet'**
+  String get nothingRecurring;
+
+  /// No description provided for @nothingRecurringBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, subscriptions and other regular payments appear here once they repeat, or add one yourself.'**
+  String get nothingRecurringBody;
+
+  /// No description provided for @onTrackCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} on track'**
+  String onTrackCount(int count);
+
+  /// No description provided for @otherAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Other (1 account)} other{Other ({count} accounts)}}'**
+  String otherAccounts(int count);
+
+  /// No description provided for @people.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get people;
+
+  /// No description provided for @perMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring per month'**
+  String get perMonth;
+
+  /// No description provided for @receivedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'received {amount}'**
+  String receivedAmount(String amount);
+
+  /// No description provided for @recurringTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurringTab;
+
+  /// No description provided for @resetsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{resets {date} · in 1 day} other{resets {date} · in {count} days}}'**
+  String resetsIn(String date, int count);
+
+  /// No description provided for @restoreItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreItem;
+
+  /// No description provided for @runway.
+  ///
+  /// In en, this message translates to:
+  /// **'{span} until broke at {perDay}/day'**
+  String runway(String span, String perDay);
+
+  /// No description provided for @saveCashBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as cash balance'**
+  String get saveCashBalance;
+
+  /// No description provided for @savingsWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings wallets'**
+  String get savingsWallets;
+
+  /// No description provided for @seenTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'seen {count}×'**
+  String seenTimes(int count);
+
+  /// No description provided for @sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get sent;
+
+  /// No description provided for @sentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'sent {amount}'**
+  String sentAmount(String amount);
+
+  /// No description provided for @showAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get showAmounts;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count} more)'**
+  String showMore(int count);
+
+  /// No description provided for @spendingCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending cap'**
+  String get spendingCap;
+
+  /// No description provided for @spentWithoutBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent without a budget this month'**
+  String get spentWithoutBudget;
+
+  /// No description provided for @stopTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get stopTracking;
+
+  /// No description provided for @toGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String toGo(String amount);
+
+  /// No description provided for @todayYouCanSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Today you can spend'**
+  String get todayYouCanSpend;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get transactions;
+
+  /// No description provided for @txnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 txn} other{{count} txns}}'**
+  String txnCount(int count);
+
+  /// No description provided for @updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String updated(String date);
+
+  /// No description provided for @wallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get wallets;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
+  /// No description provided for @yourAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly average: {amount}'**
+  String yourAverage(String amount);
+
+  /// No description provided for @yourRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recurring payments'**
+  String get yourRecurring;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

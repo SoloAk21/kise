@@ -581,4 +581,371 @@ class LEn extends L {
   @override
   String get appLockNeedsScreenLock =>
       'Set a screen lock in your phone\'s settings first.';
+
+  @override
+  String accountsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievedCount(int count) {
+    return '$count achieved';
+  }
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get addRecurring => 'Add a recurring payment';
+
+  @override
+  String get balanceOf => 'Balance of';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get capExplain =>
+      'A ceiling for everything you spend in a month. Home then shows what you can spend today.';
+
+  @override
+  String capSuggestionBody(String amount) {
+    return 'You spend about $amount a month. Set a ceiling on it.';
+  }
+
+  @override
+  String get capSuggestionNoData => 'Set a ceiling for a month of spending.';
+
+  @override
+  String get capSuggestionTitle => 'Cap monthly spending';
+
+  @override
+  String cashSaved(String amount) {
+    return 'Cash balance set to $amount';
+  }
+
+  @override
+  String get checkMessages => 'Check for new messages';
+
+  @override
+  String get coinsAndOther => 'Coins and other';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmDetected =>
+      'Kise found payments that repeat. Confirm the real ones below.';
+
+  @override
+  String get countCash => 'Count cash';
+
+  @override
+  String get countCashBody =>
+      'Count the notes in your pocket and Kise keeps the cash balance.';
+
+  @override
+  String get createGoal => 'Create goal';
+
+  @override
+  String get currentPeriods => 'Current periods';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String detectedForYou(int count) {
+    return 'Detected for you ($count)';
+  }
+
+  @override
+  String get dismissed => 'Dismissed';
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get dueTomorrow => 'Due tomorrow';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get emergencyFund => 'Emergency fund';
+
+  @override
+  String emergencySuggestion(String amount) {
+    return 'Three months of expenses, about $amount, kept across your wallets.';
+  }
+
+  @override
+  String get ethiopian => 'Ethiopian';
+
+  @override
+  String get everyYear => 'Every year';
+
+  @override
+  String get exportAction => 'Export';
+
+  @override
+  String get exportJson => 'Export JSON';
+
+  @override
+  String get exportJsonBody => 'Everything as a readable file, for other apps';
+
+  @override
+  String get exportJsonWarning =>
+      'This file is not encrypted. Anyone who gets it can read every transaction and message. Use an encrypted backup to keep a copy.';
+
+  @override
+  String get goalBalance => 'Wallet balance';
+
+  @override
+  String get goalBalanceBody =>
+      'Progress follows the balance of the wallets you pick, for example an emergency fund.';
+
+  @override
+  String get goalManual => 'Saved by hand';
+
+  @override
+  String get goalManualBody => 'You add money to it yourself.';
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String get gregorian => 'Gregorian';
+
+  @override
+  String get hideAmounts => 'Hide amounts';
+
+  @override
+  String get hideAmountsBody =>
+      'Mask every amount until you tap the eye on Home';
+
+  @override
+  String leftThisMonth(String amount) {
+    return '$amount left this month';
+  }
+
+  @override
+  String matchPercent(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String get monthLabel => 'Month';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get monthlyCap => 'Monthly cap';
+
+  @override
+  String monthsOfExpenses(String months) {
+    return 'About $months months of expenses';
+  }
+
+  @override
+  String get mtd => 'this month';
+
+  @override
+  String nDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nearLimitCount(int count) {
+    return '$count near limit';
+  }
+
+  @override
+  String get net => 'Net';
+
+  @override
+  String get netWorth => 'Net worth';
+
+  @override
+  String get nextPayment => 'Next payment';
+
+  @override
+  String get noPeople => 'No people yet';
+
+  @override
+  String get noPeopleBody =>
+      'People you send money to or get money from show up here.';
+
+  @override
+  String get nothingRecurring => 'Nothing recurring yet';
+
+  @override
+  String get nothingRecurringBody =>
+      'Rent, subscriptions and other regular payments appear here once they repeat, or add one yourself.';
+
+  @override
+  String onTrackCount(int count) {
+    return '$count on track';
+  }
+
+  @override
+  String otherAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Other ($count accounts)',
+      one: 'Other (1 account)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get people => 'People';
+
+  @override
+  String get perMonth => 'Recurring per month';
+
+  @override
+  String receivedAmount(String amount) {
+    return 'received $amount';
+  }
+
+  @override
+  String get recurringTab => 'Recurring';
+
+  @override
+  String resetsIn(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'resets $date · in $count days',
+      one: 'resets $date · in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreItem => 'Restore';
+
+  @override
+  String runway(String span, String perDay) {
+    return '$span until broke at $perDay/day';
+  }
+
+  @override
+  String get saveCashBalance => 'Save as cash balance';
+
+  @override
+  String get savingsWallets => 'Savings wallets';
+
+  @override
+  String seenTimes(int count) {
+    return 'seen $count×';
+  }
+
+  @override
+  String get sent => 'Sent';
+
+  @override
+  String sentAmount(String amount) {
+    return 'sent $amount';
+  }
+
+  @override
+  String get showAmounts => 'Show amounts';
+
+  @override
+  String showMore(int count) {
+    return 'Show all ($count more)';
+  }
+
+  @override
+  String get spendingCap => 'Monthly spending cap';
+
+  @override
+  String get spentWithoutBudget => 'Spent without a budget this month';
+
+  @override
+  String get stopTracking => 'Stop tracking';
+
+  @override
+  String toGo(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get todayYouCanSpend => 'Today you can spend';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count txns',
+      one: '1 txn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get wallets => 'Wallets';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String yourAverage(String amount) {
+    return 'Your monthly average: $amount';
+  }
+
+  @override
+  String get yourRecurring => 'Your recurring payments';
 }

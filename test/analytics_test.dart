@@ -87,4 +87,71 @@ void main() {
     expect(csv, contains('"Food, ""fresh"""'));
     expect(csv.startsWith('﻿'), isTrue);
   });
+
+  test('periods, burn rate and safe-to-spend', () {
+    final now = DateTime(2026, 12, 15, 18);
+    final list = [
+      tx(10, Direction.credit, 5000, DateTime(2026, 12, 15, 9)),
+      tx(11, Direction.debit, 300, DateTime(2026, 12, 15, 10)),
+      tx(12, Direction.debit, 700, DateTime(2026, 12, 14, 10)),
+      tx(13, Direction.debit, 1000, DateTime(2026, 12, 1, 10)),
+      tx(14, Direction.debit, 900, DateTime(2026, 11, 20, 10)),
+    ];
+    final d = today(list, now);
+    expect(d.income, 5000);
+    expect(d.expense, 300);
+    expect(d.count, 2);
+    expect(thisWeek(list, now).expense, 1000); // Mon 14th and Tue 15th
+    expect(thisMonth(list, now).expense, 2000);
+    // Data starts Nov 20, inside the 30-day window: 2900 over the 26 days covered.
+    expect(burnRate(list, now), closeTo(2900 / 26, 1e-9));
+    expect(runwayDays(3000, 100), 30);
+    expect(runwayDays(3000, 0), isNull);
+    // Cap 10 000: 1700 spent before today, 17 days left (15..31), 300 spent today.
+    expect(safeToSpendToday(list, 10000, now), closeTo((10000 - 1700) / 17 - 300, 1e-9));
+  });
+
+  test('spent without a budget and people', () {
+    final list = [
+      tx(20, Direction.debit, 100, DateTime(2026, 12, 2), cat: 1, cp: 'Abebe Kebede'),
+      tx(21, Direction.debit, 50, DateTime(2026, 12, 3), cat: 2, cp: 'abebe kebede'),
+      tx(22, Direction.credit, 400, DateTime(2026, 12, 4), cp: 'Sara'),
+      tx(23, Direction.debit, 30, DateTime(2026, 12, 5)),
+    ];
+    expect(spentWithoutBudget(list, const [Budget(id: 1, categoryId: 1, monthlyLimit: 500)], dec), 80);
+    final p = people(list);
+    expect(p.length, 2);
+    expect(p.first.name, 'Sara');
+    expect(p.first.received, 400);
+    expect(p[1].sent, 150);
+    expect(p[1].count, 2);
+  });
+
+  test('recurring detection reports confidence', () {
+    final list = [
+      for (var i = 0; i < 5; i++) tx(30 + i, Direction.debit, 17000, DateTime(2026, 7 + i, 29), cp: 'Landlord'),
+      for (var i = 0; i < 3; i++) tx(40 + i, Direction.debit, 150 + i * 5, DateTime(2026, 11, 5 + i * 7), cp: 'Gym'),
+      tx(50, Direction.debit, 100, DateTime(2026, 11, 1), cp: 'Once'),
+    ];
+    final r = detectRecurring(list);
+    expect(r.map((x) => x.key), containsAll(['landlord', 'gym']));
+    final rent = r.firstWhere((x) => x.key == 'landlord');
+    expect(rent.intervalDays, 30);
+    expect(rent.confidence, greaterThan(0.8));
+    expect(r.first.key, 'landlord');
+  });
+
+  test('recurring item next due keeps the day of month', () {
+    final rent = RecurringItem(id: 1, name: 'Rent', amount: 1, intervalDays: 30, anchor: DateTime(2026, 1, 31));
+    expect(rent.nextDueFrom(DateTime(2026, 2, 10)), DateTime(2026, 2, 28));
+    expect(rent.nextDueFrom(DateTime(2026, 3, 1)), DateTime(2026, 3, 31));
+    final weekly = RecurringItem(id: 2, name: 'x', amount: 1, intervalDays: 7, anchor: DateTime(2026, 12, 3));
+    expect(weekly.nextDueFrom(DateTime(2026, 12, 15)), DateTime(2026, 12, 17));
+  });
+
+  test('balance goals follow account balances', () {
+    const g = Goal(id: 1, name: 'EF', target: 1000, kind: GoalKind.balance, accountIds: [1, 2]);
+    expect(g.current({1: 300, 2: 200, 3: 9999}), 500);
+    expect(g.progressWith({1: 300, 2: 200}), 0.5);
+  });
 }

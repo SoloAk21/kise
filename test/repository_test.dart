@@ -177,4 +177,53 @@ void main() {
     expect(r.categories(), isNotEmpty); // built-ins come back
     r.close();
   });
+
+  group('schema 2', () {
+    test('a version 1 database is upgraded in place', () {
+      final r = openRepo();
+      r.saveGoal(name: 'Phone', target: 100, saved: 10);
+      r.db.execute('DROP TABLE recurring;');
+      r.db.execute('ALTER TABLE goals DROP COLUMN kind;');
+      r.db.execute('ALTER TABLE goals DROP COLUMN account_ids;');
+      r.db.execute('PRAGMA user_version = 1;');
+      r.close();
+      final again = openRepo();
+      expect(again.goals().single.kind, GoalKind.manual);
+      expect(again.recurring(), isEmpty);
+      again.close();
+    });
+
+    test('balance goals and recurring items round trip, including older backups', () {
+      final a = openRepo();
+      a.saveGoal(name: 'Emergency', target: 7000, kind: GoalKind.balance, accountIds: [1, 3]);
+      a.saveRecurring(name: 'Rent', amount: 17000, intervalDays: 30, anchor: DateTime(2026, 11, 29));
+      a.saveRecurring(name: 'rent', amount: 17500, intervalDays: 30, anchor: DateTime(2026, 12, 29));
+      a.saveRecurring(name: 'Gym', amount: 150, intervalDays: 7, anchor: DateTime(2026, 12, 3),
+          status: RecurringStatus.dismissed);
+      expect(a.recurring().length, 2, reason: 'detected items are unique by name');
+      final g = a.goals().single;
+      expect(g.kind, GoalKind.balance);
+      expect(g.accountIds, [1, 3]);
+
+      final snap = a.snapshot();
+      final b = Repository(openDatabase('${dir.path}/b.db', randomBytes(32)))..seedIfEmpty();
+      b.restore(snap);
+      expect(b.recurring().map((x) => x.status), containsAll(RecurringStatus.values));
+      expect(b.goals().single.accountIds, [1, 3]);
+
+      // A schema-1 backup has no kind/account_ids columns and no recurring table.
+      final old = a.snapshot();
+      old['schema'] = 1;
+      final tables = old['tables'] as Map<String, dynamic>;
+      tables.remove('recurring');
+      for (final row in tables['goals'] as List) {
+        (row as Map).remove('kind');
+        row.remove('account_ids');
+      }
+      b.restore(old);
+      expect(b.goals().single.kind, GoalKind.manual);
+      a.close();
+      b.close();
+    });
+  });
 }

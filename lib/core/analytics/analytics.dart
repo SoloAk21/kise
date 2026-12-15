@@ -2,10 +2,12 @@
 /// budget progress, fees and recurring payment detection.
 library;
 
+import '../calendar/calendar.dart';
 import '../model/models.dart';
 
-DateTime monthStart(DateTime d) => DateTime(d.year, d.month);
-DateTime nextMonth(DateTime d) => DateTime(d.year, d.month + 1);
+/// Month boundaries follow [activeCalendar] (Gregorian or Ethiopian).
+DateTime monthStart(DateTime d) => monthStartIn(d);
+DateTime nextMonth(DateTime d) => monthEndIn(d);
 
 bool _counts(Tx t) => !t.excluded;
 
@@ -39,7 +41,7 @@ MonthSummary summarize(Iterable<Tx> txs, DateTime month) {
 
 /// Summaries for the [count] months ending with [last], oldest first.
 List<MonthSummary> lastMonths(Iterable<Tx> txs, DateTime last, int count) => [
-      for (var i = count - 1; i >= 0; i--) summarize(txs, DateTime(last.year, last.month - i)),
+      for (var i = count - 1; i >= 0; i--) summarize(txs, addMonths(last, -i)),
     ];
 
 /// Spending per category id (null = uncategorised) in [month], largest first.
@@ -81,17 +83,24 @@ Map<String, double> feesByProvider(Iterable<Tx> txs, {DateTime? month}) {
 }
 
 class Recurring {
-  const Recurring(this.counterparty, this.amount, this.intervalDays, this.lastDate, this.count);
+  const Recurring(this.counterparty, this.amount, this.intervalDays, this.lastDate, this.count,
+      {this.confidence = 1});
   final String counterparty;
   final double amount;
   final int intervalDays;
   final DateTime lastDate;
   final int count;
+
+  /// 0–1: how steady the amounts and gaps are, and how often it was seen.
+  final double confidence;
   DateTime get nextDue => lastDate.add(Duration(days: intervalDays));
+
+  /// Lower-case counterparty, used to match confirmed or dismissed entries.
+  String get key => counterparty.trim().toLowerCase();
 }
 
-/// Finds payments to the same counterparty with similar amounts (±10 %) at a
-/// steady interval (weekly or monthly, ±4 days), seen at least 3 times.
+/// Finds payments to the same counterparty with similar amounts (±15 %) at a
+/// steady interval (weekly, ±2 days, or monthly, ±4 days), seen at least 3 times.
 List<Recurring> detectRecurring(Iterable<Tx> txs) {
   final groups = <String, List<Tx>>{};
   for (final t in txs) {
@@ -107,17 +116,168 @@ List<Recurring> detectRecurring(Iterable<Tx> txs) {
     final recent = g.length > 6 ? g.sublist(g.length - 6) : g;
     final amounts = recent.map((t) => t.amount).toList();
     final avg = amounts.reduce((a, b) => a + b) / amounts.length;
-    if (amounts.any((a) => (a - avg).abs() > avg * 0.10)) continue;
+    if (avg <= 0) continue;
+    final amountDev = amounts.map((a) => (a - avg).abs() / avg).reduce((a, b) => a > b ? a : b);
+    if (amountDev > 0.15) continue;
     final gaps = <int>[
       for (var i = 1; i < recent.length; i++) recent[i].occurredAt.difference(recent[i - 1].occurredAt).inDays,
     ];
-    final avgGap = gaps.reduce((a, b) => a + b) / gaps.length;
     int? interval;
-    if ((avgGap - 7).abs() <= 2 && gaps.every((x) => (x - 7).abs() <= 2)) interval = 7;
-    if ((avgGap - 30).abs() <= 4 && gaps.every((x) => (x - 30).abs() <= 4)) interval = 30;
+    var gapDev = 0.0;
+    for (final (target, tol) in [(7, 2), (30, 4)]) {
+      final worst = gaps.map((x) => (x - target).abs()).reduce((a, b) => a > b ? a : b);
+      if (worst <= tol) {
+        interval = target;
+        gapDev = worst / tol;
+        break;
+      }
+    }
     if (interval == null) continue;
-    out.add(Recurring(recent.last.counterparty!, avg, interval, recent.last.occurredAt, g.length));
+    final seen = ((recent.length - 2) / 4).clamp(0.0, 1.0);
+    final conf = 0.55 + 0.2 * (1 - amountDev / 0.15) + 0.15 * (1 - gapDev) + 0.1 * seen;
+    out.add(Recurring(recent.last.counterparty!, avg, interval, recent.last.occurredAt, g.length,
+        confidence: conf.clamp(0.0, 1.0)));
   }
-  out.sort((a, b) => a.nextDue.compareTo(b.nextDue));
+  out.sort((a, b) => b.confidence.compareTo(a.confidence));
+  return out;
+}
+
+// ---------------------------------------------------------------- periods
+
+class PeriodSummary {
+  const PeriodSummary(this.from, this.to, this.income, this.expense, this.count);
+  final DateTime from;
+
+  /// Exclusive end.
+  final DateTime to;
+  final double income;
+  final double expense;
+  final int count;
+  double get net => income - expense;
+}
+
+PeriodSummary summarizeRange(Iterable<Tx> txs, DateTime from, DateTime to) {
+  var inc = 0.0, exp = 0.0, n = 0;
+  for (final t in txs) {
+    if (!_counts(t) || t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
+    n++;
+    if (t.direction == Direction.credit) {
+      inc += t.amount;
+    } else {
+      exp += t.amount + t.fee + t.vat;
+    }
+  }
+  return PeriodSummary(from, to, inc, exp, n);
+}
+
+PeriodSummary today(Iterable<Tx> txs, DateTime now) {
+  final d = dayStart(now);
+  return summarizeRange(txs, d, d.add(const Duration(days: 1)));
+}
+
+PeriodSummary thisWeek(Iterable<Tx> txs, DateTime now) {
+  final w = weekStart(now);
+  return summarizeRange(txs, w, w.add(const Duration(days: 7)));
+}
+
+PeriodSummary thisMonth(Iterable<Tx> txs, DateTime now) =>
+    summarizeRange(txs, monthStart(now), nextMonth(now));
+
+// ---------------------------------------------------------------- spending pace
+
+/// Average money out per day over the last [days] days (charges included).
+double burnRate(Iterable<Tx> txs, DateTime now, {int days = 30}) {
+  final from = dayStart(now).subtract(Duration(days: days - 1));
+  final s = summarizeRange(txs, from, dayStart(now).add(const Duration(days: 1)));
+  // Use the span actually covered by data so a new install is not diluted by empty days.
+  DateTime? first;
+  for (final t in txs) {
+    if (!_counts(t)) continue;
+    if (first == null || t.occurredAt.isBefore(first)) first = t.occurredAt;
+  }
+  if (first == null) return 0;
+  final covered = dayStart(now).difference(dayStart(first.isAfter(from) ? first : from)).inDays + 1;
+  return s.expense / covered.clamp(1, days);
+}
+
+/// Days the [balance] lasts at [perDay]; null when nothing is being spent.
+int? runwayDays(double balance, double perDay) {
+  if (perDay <= 0 || balance <= 0) return balance <= 0 && perDay > 0 ? 0 : null;
+  return (balance / perDay).floor();
+}
+
+/// Average money out per month over the last [months] full months; falls back to the
+/// current month projected when there is no full month yet.
+double averageMonthlySpend(Iterable<Tx> txs, DateTime now, {int months = 3}) {
+  final cur = monthStart(now);
+  var total = 0.0, n = 0;
+  for (var i = 1; i <= months; i++) {
+    final m = summarize(txs, addMonths(cur, -i));
+    if (m.expense > 0 || m.income > 0) {
+      total += m.expense;
+      n++;
+    }
+  }
+  if (n > 0) return total / n;
+  final m = summarize(txs, now);
+  final elapsed = dayStart(now).difference(cur).inDays + 1;
+  final length = nextMonth(now).difference(cur).inDays;
+  return elapsed <= 0 ? 0 : m.expense / elapsed * length;
+}
+
+/// What can still be spent today so the month ends within [cap]: the remaining cap
+/// (before today) spread over the days left, minus what was already spent today.
+double safeToSpendToday(Iterable<Tx> txs, double cap, DateTime now) {
+  final start = monthStart(now);
+  final todayStart = dayStart(now);
+  final before = summarizeRange(txs, start, todayStart).expense;
+  final spentToday = today(txs, now).expense;
+  final daysLeft = daysLeftInMonth(now);
+  if (daysLeft <= 0) return 0;
+  return (cap - before) / daysLeft - spentToday;
+}
+
+/// Money out this month in categories that have no budget (uncategorised included).
+double spentWithoutBudget(Iterable<Tx> txs, List<Budget> budgets, DateTime month) {
+  final budgeted = {for (final b in budgets) b.categoryId};
+  var sum = 0.0;
+  for (final e in spendByCategory(txs, month)) {
+    if (!budgeted.contains(e.key)) sum += e.value;
+  }
+  return sum;
+}
+
+// ---------------------------------------------------------------- people
+
+class PersonSummary {
+  const PersonSummary(this.name, this.sent, this.received, this.count, this.last);
+  final String name;
+  final double sent;
+  final double received;
+  final int count;
+  final DateTime last;
+  double get net => received - sent;
+}
+
+/// Totals per counterparty, most recent first. Names are grouped case-insensitively.
+List<PersonSummary> people(Iterable<Tx> txs) {
+  final map = <String, (String, double, double, int, DateTime)>{};
+  for (final t in txs) {
+    if (!_counts(t)) continue;
+    final name = t.counterparty?.trim();
+    if (name == null || name.isEmpty) continue;
+    final k = name.toLowerCase();
+    final cur = map[k] ?? (name, 0.0, 0.0, 0, t.occurredAt);
+    final credit = t.direction == Direction.credit;
+    map[k] = (
+      cur.$1,
+      cur.$2 + (credit ? 0 : t.amount),
+      cur.$3 + (credit ? t.amount : 0),
+      cur.$4 + 1,
+      t.occurredAt.isAfter(cur.$5) ? t.occurredAt : cur.$5,
+    );
+  }
+  final out = [for (final v in map.values) PersonSummary(v.$1, v.$2, v.$3, v.$4, v.$5)];
+  out.sort((a, b) => b.last.compareTo(a.last));
   return out;
 }

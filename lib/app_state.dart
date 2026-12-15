@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 
 import 'core/backup/backup_codec.dart';
+import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
 import 'core/model/models.dart';
 import 'core/sms/providers.dart';
@@ -16,6 +17,7 @@ import 'data/database.dart';
 import 'data/repository.dart';
 import 'platform/native.dart';
 import 'security/key_manager.dart';
+import 'ui/theme.dart' show amountsHidden;
 
 // Top-level so the isolate closures capture nothing but their arguments.
 Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
@@ -53,7 +55,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<Budget> budgets = const [];
   List<Goal> goals = const [];
   List<Rule> rules = const [];
+  List<RecurringItem> recurring = const [];
   int unparsedCount = 0;
+
+  /// Overall monthly spending cap (all categories), or null.
+  double? spendingCap;
 
   Repository get repo => _repo!;
 
@@ -125,7 +131,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     budgets = const [];
     goals = const [];
     rules = const [];
+    recurring = const [];
     unparsedCount = 0;
+    spendingCap = null;
     phase = Phase.locked;
     notifyListeners();
   }
@@ -173,7 +181,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     budgets = r.budgets();
     goals = r.goals();
     rules = r.rules();
+    recurring = r.recurring();
     unparsedCount = r.unparsed().length;
+    spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
+    amountsHidden = r.getSetting('hide_amounts') == '1';
+    activeCalendar = r.getSetting('calendar') == 'ethiopian' ? CalendarKind.ethiopian : CalendarKind.gregorian;
     notifyListeners();
   }
 
@@ -183,6 +195,45 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       if (c.id == id) return c;
     }
     return null;
+  }
+
+  /// Latest known balance per visible account.
+  Map<int, double> get balances => {for (final a in accounts) if (a.balance != null) a.id: a.balance!};
+
+  bool get hideAmounts => amountsHidden;
+
+  void toggleHideAmounts() {
+    amountsHidden = !amountsHidden;
+    _repo?.setSetting('hide_amounts', amountsHidden ? '1' : '0');
+    notifyListeners();
+  }
+
+  CalendarKind get calendar => activeCalendar;
+
+  void setCalendar(CalendarKind c) {
+    activeCalendar = c;
+    _repo?.setSetting('calendar', c.name);
+    notifyListeners();
+  }
+
+  void setSpendingCap(double? cap) {
+    final r = _repo;
+    if (r == null) return;
+    if (cap == null || cap <= 0) {
+      r.db.execute("DELETE FROM settings WHERE key = 'spending_cap'");
+    } else {
+      r.setSetting('spending_cap', cap.toStringAsFixed(2));
+    }
+    reload();
+  }
+
+  /// Sets the cash account's balance after the person counted their notes.
+  void setCashBalance(double amount) {
+    final r = _repo;
+    if (r == null) return;
+    final id = r.accountFor('cash', null);
+    r.updateAccount(id, balance: amount, hidden: false);
+    reload();
   }
 
   Account? account(int? id) {
@@ -308,6 +359,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {
       // Folder removed or permission revoked: the settings screen shows the stale date.
     }
+  }
+
+  /// Plain, unencrypted JSON of everything except security settings. The UI warns first.
+  Future<bool> exportJson() {
+    final json = const JsonEncoder.withIndent('  ').convert(repo.snapshot());
+    return Native.saveFile('kise-export-${_stamp(DateTime.now())}.json', 'application/json',
+        Uint8List.fromList(utf8.encode(json)));
   }
 
   Future<bool> exportCsv(String csv) =>

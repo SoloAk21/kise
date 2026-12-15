@@ -1,0 +1,41 @@
+# Kise — notes for Claude
+
+Kise (ኪሴ, "my pocket") is a private, offline money tracker for Ethiopian bank and wallet SMS.
+Flutter, Android only. GPL-3.0-or-later.
+
+## Hard rules
+- **Everything stays on the device.** No backend, no developer server, no third-party services:
+  no Firebase, analytics, crash reporting, ads, cloud SDKs or HTTP clients. The manifest has no
+  `INTERNET` permission and `tool/check_manifest.ps1` fails the build if one appears.
+- Never read, print or commit `android/key.properties`, `*.jks` or `*.keystore` (denied in
+  `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
+- New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
+  not third-party plugins that touch SMS, keys or files.
+- UI: neutral greys, one green accent (`Kc.accent`), grouped settings-style lists, no decoration.
+  Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
+- Publishing (Play Store, F-Droid, public GitHub) needs the owner's explicit go-ahead.
+
+## Facts
+- Package / applicationId: `io.github.soloak21.kise`; minSdk 24, target/compile from Flutter.
+- Flutter 3.50.3 at `C:\Users\Hp\fvm\versions\3.50.3\flutter\bin` (add to PATH; `flutter --version` can hang).
+- Flutter 3.47+ deprecates `package:flutter/material.dart`: import `package:material_ui/material_ui.dart`.
+- Database: SQLite3MultipleCiphers (ChaCha20), key wrapped by Android Keystore (optionally a passphrase).
+  Schema version in `lib/data/database.dart`; add a step to `_migrate` and to `columnDefaults` for every change.
+- Calendar: `activeCalendar` (Gregorian/Ethiopian) drives month boundaries in `core/analytics` and
+  date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
+
+## Layout
+`lib/core` pure Dart (sms parsers, analytics, calendar, backup crypto, csv) · `lib/data` schema + repository ·
+`lib/platform` MethodChannel wrappers · `lib/security` key manager · `lib/ui` screens · `test/` unit tests.
+
+## Commands (PowerShell)
+```
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release                      # R8 + resource shrinking are on
+powershell -File tool/check_manifest.ps1         # fails on any network permission
+powershell -File tool/build_release.ps1          # all of the above, writes dist/<version>/ + SHA256SUMS
+```
+Emulator testing: build with `--dart-define=KISE_SCREENSHOTS=true` (release builds set FLAG_SECURE),
+seed SMS with `bash tool/emu_seed_sms.sh`. See README "Testing on an emulator".

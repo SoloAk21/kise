@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
 import '../core/analytics/analytics.dart';
+import '../core/calendar/calendar.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
@@ -15,7 +15,8 @@ class ReportsScreen extends StatefulWidget {
 }
 
 class _ReportsScreenState extends State<ReportsScreen> {
-  DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+  /// Months back from the current one (0 = this month). Kept as an offset so a calendar switch just works.
+  int _offset = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +24,13 @@ class _ReportsScreenState extends State<ReportsScreen> {
     final l = L.of(context);
     final lang = langOf(context);
     final theme = Theme.of(context);
-    final months = lastMonths(s.txs, _month, 6);
-    final byCat = spendByCategory(s.txs, _month);
+    final month = addMonths(DateTime.now(), _offset);
+    final months = lastMonths(s.txs, month, 6);
+    final byCat = spendByCategory(s.txs, month);
     final totalSpent = byCat.fold<double>(0, (a, e) => a + e.value);
-    final fees = feesByProvider(s.txs, month: _month).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final fees = feesByProvider(s.txs, month: month).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final recurring = detectRecurring(s.txs);
-    final now = DateTime.now();
-    final isCurrent = _month.year == now.year && _month.month == now.month;
+    final isCurrent = _offset == 0;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.reports)),
@@ -37,19 +38,19 @@ class _ReportsScreenState extends State<ReportsScreen> {
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           IconButton(
             icon: const Icon(Icons.chevron_left),
-            onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1)),
+            onPressed: () => setState(() => _offset--),
           ),
-          Text(monthName(_month, lang), style: theme.textTheme.titleMedium),
+          Text(monthName(month, lang), style: theme.textTheme.titleMedium),
           IconButton(
             icon: const Icon(Icons.chevron_right),
-            onPressed: isCurrent ? null : () => setState(() => _month = DateTime(_month.year, _month.month + 1)),
+            onPressed: isCurrent ? null : () => setState(() => _offset++),
           ),
         ]),
         SectionTitle(l.lastSixMonths),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: InOutBars(
-            labels: [for (final m in months) DateFormat.MMM(lang == 'am' ? 'am' : 'en').format(m.month)],
+            labels: [for (final m in months) monthShort(m.month, lang)],
             income: [for (final m in months) m.income],
             expense: [for (final m in months) m.expense],
           ),
