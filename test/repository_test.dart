@@ -255,11 +255,13 @@ void main() {
       r.db.execute('DROP TABLE recurring;');
       r.db.execute('ALTER TABLE goals DROP COLUMN kind;');
       r.db.execute('ALTER TABLE goals DROP COLUMN account_ids;');
+      r.db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover;');
       r.db.execute('PRAGMA user_version = 1;');
       r.close();
       final again = openRepo();
       expect(again.goals().single.kind, GoalKind.manual);
       expect(again.recurring(), isEmpty);
+      expect(again.loans(), isEmpty);
       again.close();
     });
 
@@ -295,5 +297,55 @@ void main() {
       a.close();
       b.close();
     });
+  });
+
+  test('loans, groups and rollover budgets survive backup and restore', () {
+    final r = openRepo();
+    r.saveLoan(person: 'Kebede', side: LoanSide.lent, amount: 1000, repaid: 200, started: DateTime(2026, 11, 1),
+        due: DateTime(2026, 12, 20), note: 'school fees');
+    r.saveCircle(name: 'Office equb', kind: CircleKind.equb, amount: 500, intervalDays: 30,
+        anchor: DateTime(2026, 10, 5), members: 12, myTurn: DateTime(2027, 3, 5), paid: 3);
+    final food = r.categories().firstWhere((c) => !c.isIncome).id;
+    r.setBudget(food, 2000, rollover: true);
+    final snap = r.snapshot();
+    r.eraseAll();
+    expect(r.loans(), isEmpty);
+    r.restore(snap);
+    final l = r.loans().single;
+    expect((l.person, l.left, l.note), ('Kebede', 800.0, 'school fees'));
+    final c = r.circles().single;
+    expect((c.name, c.members, c.paid, c.myTurn), ('Office equb', 12, 3, DateTime(2027, 3, 5)));
+    expect(r.budgets().single.rollover, isTrue);
+    r.close();
+  });
+
+  test('a schema 2 backup restores into schema 3', () {
+    final r = openRepo();
+    final snap = r.snapshot();
+    final tables = snap['tables'] as Map<String, dynamic>;
+    tables.remove('loans');
+    tables.remove('circles');
+    final food = r.categories().firstWhere((c) => !c.isIncome).id;
+    tables['budgets'] = [
+      {'id': 1, 'category_id': food, 'monthly_limit': 900.0},
+    ];
+    r.restore({...snap, 'schema': 2});
+    expect(r.budgets().single.rollover, isFalse);
+    expect(r.loans(), isEmpty);
+    r.close();
+  });
+
+  test('a schema 2 database is upgraded in place', () {
+    final key = Uint8List(32)..fillRange(0, 32, 7);
+    var db = openDatabase('${dir.path}/t.db', key);
+    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; PRAGMA user_version = 2;');
+    db.close();
+    final r = Repository(openDatabase('${dir.path}/t.db', key));
+    r.seedIfEmpty();
+    r.saveLoan(person: 'Almaz', side: LoanSide.borrowed, amount: 300, started: DateTime(2026, 12, 1));
+    expect(r.loans().single.side, LoanSide.borrowed);
+    r.setBudget(r.categories().first.id, 100, rollover: true);
+    expect(r.budgets().single.rollover, isTrue);
+    r.close();
   });
 }

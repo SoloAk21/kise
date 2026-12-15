@@ -21,6 +21,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
   String _q = '';
   _Filter _filter = _Filter.all;
   bool _people = false;
+  int? _account;
+  double? _min, _max;
+
+  bool get _extraFilters => _account != null || _min != null || _max != null;
 
   bool _matches(Tx t, AppScopeLookup cat) {
     switch (_filter) {
@@ -32,12 +36,79 @@ class _ActivityScreenState extends State<ActivityScreen> {
         if (t.categoryId != null) return false;
       case _Filter.all:
     }
+    if (_account != null && t.accountId != _account) return false;
+    if (_min != null && t.amount < _min!) return false;
+    if (_max != null && t.amount > _max!) return false;
     if (_q.isEmpty) return true;
     final q = _q.toLowerCase();
     return (t.counterparty ?? '').toLowerCase().contains(q) ||
         (t.note ?? '').toLowerCase().contains(q) ||
         (cat(t.categoryId) ?? '').toLowerCase().contains(q) ||
         t.amount.toStringAsFixed(2).contains(q);
+  }
+
+  Future<void> _openFilters(BuildContext context) async {
+    final s = AppScope.read(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    int? account = _account;
+    final min = TextEditingController(text: _min?.toStringAsFixed(0) ?? '');
+    final max = TextEditingController(text: _max?.toStringAsFixed(0) ?? '');
+    final apply = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => Padding(
+          padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.filters, style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<int?>(
+              initialValue: account,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.account),
+              items: [
+                DropdownMenuItem(value: null, child: Text(l.allAccounts)),
+                for (final a in s.accounts) DropdownMenuItem(value: a.id, child: Text(accountLabel(a, lang))),
+              ],
+              onChanged: (v) => set(() => account = v),
+            ),
+            const SizedBox(height: 12),
+            Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: min,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(labelText: l.minAmount),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  controller: max,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(labelText: l.maxAmount),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 16),
+            Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.clearFilters)),
+              const SizedBox(width: 8),
+              FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.save)),
+            ]),
+          ]),
+        ),
+      ),
+    );
+    if (apply == null || !mounted) return;
+    double? p(String v) => double.tryParse(v.replaceAll(',', ''));
+    setState(() {
+      _account = apply ? account : null;
+      _min = apply ? p(min.text) : null;
+      _max = apply ? p(max.text) : null;
+    });
   }
 
   @override
@@ -111,6 +182,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                avatar: const Icon(Icons.tune, size: 18),
+                label: Text(l.filters),
+                selected: _extraFilters,
+                showCheckmark: false,
+                onSelected: (_) => _openFilters(context),
+              ),
+            ),
             for (final (f, label) in [
               (_Filter.all, l.filterAll),
               (_Filter.income, l.filterIn),

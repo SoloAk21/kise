@@ -6,6 +6,7 @@ import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import 'loans_groups.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
@@ -84,9 +85,12 @@ class PlanScreen extends StatelessWidget {
                     Text(
                       b.over
                           ? l.overBy(money(-b.left, lang))
-                          : l.leftOf(money(b.left, lang), money(b.budget.monthlyLimit, lang)),
+                          : l.leftOf(money(b.left, lang), money(b.limit, lang)),
                       style: TextStyle(color: b.over ? Kc.negative : null),
                     ),
+                    if (b.carried > 0)
+                      Text(l.carriedOver(money(b.carried, lang)),
+                          style: theme.textTheme.bodySmall?.copyWith(color: positiveOf(context))),
                   ]),
                 ),
               );
@@ -170,6 +174,7 @@ class PlanScreen extends StatelessWidget {
                 ),
               ),
             ),
+        ...loansAndGroupsSections(context),
       ]),
     );
   }
@@ -217,6 +222,7 @@ class PlanScreen extends StatelessWidget {
     final l = L.of(context);
     final lang = langOf(context);
     int? cat = existing?.categoryId;
+    var rollover = existing?.rollover ?? false;
     final limit = TextEditingController(text: existing?.monthlyLimit.toStringAsFixed(0) ?? '');
     await showDialog<void>(
       context: context,
@@ -241,6 +247,12 @@ class PlanScreen extends StatelessWidget {
               inputFormatters: [_amountFormatter],
               decoration: InputDecoration(labelText: l.limit),
             ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: rollover,
+              onChanged: (v) => set(() => rollover = v),
+              title: Text(l.rollover),
+            ),
           ]),
           actions: [
             if (existing != null)
@@ -256,7 +268,7 @@ class PlanScreen extends StatelessWidget {
               onPressed: () {
                 final v = _parse(limit.text);
                 if (cat == null || v == null || v <= 0) return;
-                s.mutate((r) => r.setBudget(cat!, v));
+                s.mutate((r) => r.setBudget(cat!, v, rollover: rollover));
                 Navigator.pop(ctx);
               },
               child: Text(l.save),

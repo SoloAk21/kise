@@ -307,13 +307,13 @@ class Repository {
       .select('SELECT * FROM budgets ORDER BY id')
       .map((r) => Budget(
           id: r['id'] as int, categoryId: r['category_id'] as int,
-          monthlyLimit: (r['monthly_limit'] as num).toDouble()))
+          monthlyLimit: (r['monthly_limit'] as num).toDouble(), rollover: r['rollover'] == 1))
       .toList();
 
-  void setBudget(int categoryId, double limit) => db.execute(
-      'INSERT INTO budgets(category_id, monthly_limit) VALUES (?, ?) '
-      'ON CONFLICT(category_id) DO UPDATE SET monthly_limit = excluded.monthly_limit',
-      [categoryId, limit]);
+  void setBudget(int categoryId, double limit, {bool rollover = false}) => db.execute(
+      'INSERT INTO budgets(category_id, monthly_limit, rollover) VALUES (?, ?, ?) '
+      'ON CONFLICT(category_id) DO UPDATE SET monthly_limit = excluded.monthly_limit, rollover = excluded.rollover',
+      [categoryId, limit, rollover ? 1 : 0]);
 
   void deleteBudget(int id) => db.execute('DELETE FROM budgets WHERE id = ?', [id]);
 
@@ -345,6 +345,67 @@ class Repository {
   }
 
   void deleteGoal(int id) => db.execute('DELETE FROM goals WHERE id = ?', [id]);
+
+  // ---------------------------------------------------------------- loans & groups
+  List<Loan> loans() => db
+      .select('SELECT * FROM loans ORDER BY (amount - repaid <= 0.005), coalesce(due, started)')
+      .map((r) => Loan(
+            id: r['id'] as int,
+            person: r['person'] as String,
+            side: r['side'] == 'borrowed' ? LoanSide.borrowed : LoanSide.lent,
+            amount: (r['amount'] as num).toDouble(),
+            repaid: (r['repaid'] as num).toDouble(),
+            started: _date(r['started'])!,
+            due: _date(r['due']),
+            note: r['note'] as String?,
+          ))
+      .toList();
+
+  void saveLoan({int? id, required String person, required LoanSide side, required double amount,
+      double repaid = 0, required DateTime started, DateTime? due, String? note}) {
+    final args = [person.trim(), side.name, amount, repaid, started.millisecondsSinceEpoch,
+      due?.millisecondsSinceEpoch, (note ?? '').trim().isEmpty ? null : note!.trim()];
+    if (id == null) {
+      db.execute('INSERT INTO loans(person, side, amount, repaid, started, due, note) VALUES (?,?,?,?,?,?,?)', args);
+    } else {
+      db.execute('UPDATE loans SET person = ?, side = ?, amount = ?, repaid = ?, started = ?, due = ?, note = ? '
+          'WHERE id = ?', [...args, id]);
+    }
+  }
+
+  void deleteLoan(int id) => db.execute('DELETE FROM loans WHERE id = ?', [id]);
+
+  List<Circle> circles() => db
+      .select('SELECT * FROM circles ORDER BY kind, id')
+      .map((r) => Circle(
+            id: r['id'] as int,
+            name: r['name'] as String,
+            kind: r['kind'] == 'idir' ? CircleKind.idir : CircleKind.equb,
+            amount: (r['amount'] as num).toDouble(),
+            intervalDays: r['interval_days'] as int,
+            anchor: _date(r['anchor'])!,
+            members: r['members'] as int,
+            myTurn: _date(r['my_turn']),
+            paid: r['paid'] as int,
+            received: r['received'] == 1,
+          ))
+      .toList();
+
+  void saveCircle({int? id, required String name, required CircleKind kind, required double amount,
+      required int intervalDays, required DateTime anchor, int members = 1, DateTime? myTurn, int paid = 0,
+      bool received = false}) {
+    final args = [name.trim(), kind.name, amount, intervalDays, anchor.millisecondsSinceEpoch, members,
+      myTurn?.millisecondsSinceEpoch, paid, received ? 1 : 0];
+    if (id == null) {
+      db.execute('INSERT INTO circles(name, kind, amount, interval_days, anchor, members, my_turn, paid, received) '
+          'VALUES (?,?,?,?,?,?,?,?,?)', args);
+    } else {
+      db.execute('UPDATE circles SET name = ?, kind = ?, amount = ?, interval_days = ?, anchor = ?, members = ?, '
+          'my_turn = ?, paid = ?, received = ? WHERE id = ?', [...args, id]);
+    }
+  }
+
+  void deleteCircle(int id) => db.execute('DELETE FROM circles WHERE id = ?', [id]);
 
   // ---------------------------------------------------------------- recurring
   List<RecurringItem> recurring() => db
@@ -416,7 +477,7 @@ class Repository {
         }
         // Insert parents before children.
         for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'recurring', 'unparsed',
-          'settings']) {
+          'loans', 'circles', 'settings']) {
           final rows = tables[name];
           if (rows == null) continue;
           if (rows is! List) throw const FormatException('Bad table');

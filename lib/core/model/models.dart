@@ -171,10 +171,88 @@ class Rule {
 }
 
 class Budget {
-  const Budget({required this.id, required this.categoryId, required this.monthlyLimit});
+  const Budget({required this.id, required this.categoryId, required this.monthlyLimit, this.rollover = false});
   final int id;
   final int categoryId;
   final double monthlyLimit;
+
+  /// Unspent money from last month is added to this month's limit.
+  final bool rollover;
+}
+
+enum LoanSide { lent, borrowed }
+
+/// Money lent to or borrowed from a person, and how much of it has come back.
+class Loan {
+  const Loan({
+    required this.id,
+    required this.person,
+    required this.side,
+    required this.amount,
+    this.repaid = 0,
+    required this.started,
+    this.due,
+    this.note,
+  });
+  final int id;
+  final String person;
+  final LoanSide side;
+  final double amount;
+  final double repaid;
+  final DateTime started;
+  final DateTime? due;
+  final String? note;
+
+  double get left => (amount - repaid).clamp(0, double.infinity).toDouble();
+  bool get settled => left < 0.005;
+  bool overdue(DateTime now) => !settled && due != null && due!.isBefore(DateTime(now.year, now.month, now.day));
+}
+
+/// Equb: everyone pays in each round and one member takes the whole pot. Idir: a burial and
+/// support society with a regular fee.
+enum CircleKind { equb, idir }
+
+class Circle {
+  const Circle({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.amount,
+    required this.intervalDays,
+    required this.anchor,
+    this.members = 1,
+    this.myTurn,
+    this.paid = 0,
+    this.received = false,
+  });
+  final int id;
+  final String name;
+  final CircleKind kind;
+
+  /// What one member pays each round.
+  final double amount;
+  final int intervalDays;
+  final DateTime anchor;
+  final int members;
+
+  /// Equb: the round when this person takes the pot.
+  final DateTime? myTurn;
+
+  /// Rounds paid so far.
+  final int paid;
+  final bool received;
+
+  double get pot => amount * members;
+  double get contributed => amount * paid;
+
+  /// The date of the first round not yet paid.
+  DateTime get nextDue {
+    if (intervalDays == 7) return anchor.add(Duration(days: 7 * paid));
+    final y = anchor.year + (anchor.month - 1 + paid) ~/ 12;
+    final m = (anchor.month - 1 + paid) % 12 + 1;
+    final last = DateTime(y, m + 1, 0).day;
+    return DateTime(y, m, anchor.day > last ? last : anchor.day);
+  }
 }
 
 enum GoalKind {

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kise/core/sms/redact.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/core/sms/parser.dart';
 import 'package:kise/core/sms/providers.dart';
@@ -255,5 +256,18 @@ void main() {
       final s = 'debited with ETB 1 ' * 500;
       expect(parseSms('CBE', s), isNull);
     });
+  });
+
+  test('redacted samples keep amounts and wording but drop private details', () {
+    const body = 'Dear Abebe Kebede You have received ETB 1,250.00 from Almaz Tesfaye (2519****1234) to account '
+        '1000123456789 on 02/11/2026 18:20:10. Your transaction number is DK11AB22CD. '
+        'Your balance is ETB 3,400.50. https://cbe.et/r?id=55';
+    final r = redactSms(body);
+    for (final gone in ['Abebe', 'Almaz', '2519****1234', '1000123456789', 'DK11AB22CD', 'https']) {
+      expect(r.contains(gone), isFalse, reason: gone);
+    }
+    for (final kept in ['ETB 1,250.00', 'ETB 3,400.50', '02/11/2026 18:20:10', 'Dear NAME', 'from NAME']) {
+      expect(r.contains(kept), isTrue, reason: kept);
+    }
   });
 }

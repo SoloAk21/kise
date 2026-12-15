@@ -45,9 +45,20 @@ Priorities: P0 = MVP (in this release), P1 = next, P2 = later.
 - [x] Only the user's own accounts are created (never the sender's account on money in)
 - [x] Categories learned per person; whole-word keyword hints (more Ethiopian merchants)
 
+## Milestone 1.5 — done
+- [x] Equb and Idir groups: rounds paid, next payment, pot and my turn
+- [x] Loans: lent / borrowed, due dates, repayments, overdue
+- [x] Category budgets can carry unspent money into the next month
+- [x] Reports: month summary (share of income kept, change from last month), month-end forecast,
+      bank fees this year
+- [x] Activity filters: account and amount range
+- [x] Home warns when there has been no backup for 7 days
+- [x] Unrecognised messages can be copied with names, numbers and references removed
+- [x] Schema v3 with in-place migration; older backups still restore
+
 ## Milestone 2 — P1
 - Reminders for recurring payments (local notifications only)
-- More providers: Zemen, Wegagen, Coop Bank of Oromia, Hibret, Abay, Enat, Nib, Bunna, Apollo, Ebirr (needs real sample messages from users; add a "share an unrecognised message as a redacted template" helper that copies to clipboard, never uploads)
+- More providers: Zemen, Wegagen, Coop Bank of Oromia, Hibret, Abay, Enat, Nib, Bunna, Apollo, Ebirr (needs real sample messages from users, via the redacted copy on Unrecognised messages)
 - Parser definitions as data (JSON) so new formats can ship without code changes
 - Home-screen widget for balance (opt-in, hides amounts by default)
 - Reproducible build + F-Droid metadata (`fastlane/metadata/android`)

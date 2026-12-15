@@ -154,4 +154,42 @@ void main() {
     expect(g.current({1: 300, 2: 200, 3: 9999}), 500);
     expect(g.progressWith({1: 300, 2: 200}), 0.5);
   });
+
+  test('rollover budget carries last month\'s unspent money', () {
+    // Category 1: Nov spent 300 of 1000 -> 700 carried; Dec spent 400.61 + 600.
+    final st = budgetStatus(txs, [const Budget(id: 1, categoryId: 1, monthlyLimit: 1000, rollover: true)], dec).first;
+    expect(st.carried, 700);
+    expect(st.limit, 1700);
+    expect(st.left, closeTo(1700 - 1000.61, 1e-9));
+    final plain = budgetStatus(txs, [const Budget(id: 1, categoryId: 1, monthlyLimit: 1000)], dec).first;
+    expect(plain.carried, 0);
+    expect(plain.over, isTrue);
+  });
+
+  test('fees between dates, savings rate and month-end forecast', () {
+    final (sum, n) = feesBetween(txs, DateTime(2026), DateTime(2027));
+    expect(sum, closeTo(0.61 + 1.15, 1e-9));
+    expect(n, 2);
+    expect(savingsRate(summarize(txs, dec)), closeTo((10000 - 1051.76) / 10000, 1e-9));
+    expect(savingsRate(MonthSummary(DateTime(2026), 0, 10, 0)), isNull);
+    // Forecast never exceeds today's balance plus usual income still to come.
+    expect(monthEndForecast(txs, 5000, DateTime(2026, 11, 25)), isNull, reason: 'under two weeks of history');
+    final f = monthEndForecast(txs, 5000, dec)!;
+    expect(f, lessThanOrEqualTo(5000));
+  });
+
+  test('loans and Equb groups', () {
+    final now = DateTime(2026, 12, 10);
+    final loan = Loan(id: 1, person: 'Kebede', side: LoanSide.lent, amount: 1000, repaid: 400,
+        started: DateTime(2026, 11, 1), due: DateTime(2026, 12, 1));
+    expect(loan.left, 600);
+    expect(loan.overdue(now), isTrue);
+    expect(Loan(id: 2, person: 'A', side: LoanSide.borrowed, amount: 50, repaid: 50, started: now).settled, isTrue);
+    final equb = Circle(id: 1, name: 'Office', kind: CircleKind.equb, amount: 500, intervalDays: 30,
+        anchor: DateTime(2026, 10, 5), members: 12, paid: 2);
+    expect(equb.pot, 6000);
+    expect(equb.contributed, 1000);
+    expect(equb.nextDue, DateTime(2026, 12, 5), reason: 'third round');
+    expect(now.isAfter(equb.nextDue), isTrue);
+  });
 }

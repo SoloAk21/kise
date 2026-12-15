@@ -67,6 +67,19 @@ class HomeScreen extends StatelessWidget {
         onRefresh: () => _rescan(context),
         child: ListView(padding: const EdgeInsets.only(bottom: 104), children: [
           if (runway != null && perDay > 0) _RunwayLine(days: runway, perDay: perDay),
+          if (s.backupStale)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Group(children: [
+                ListTile(
+                  leading: const Icon(Icons.cloud_off_outlined, color: Kc.warning),
+                  title: Text(l.backupStale),
+                  subtitle: Text(l.googleBackup),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => openPage(context, const SettingsScreen()),
+                ),
+              ]),
+            ),
           _NetWorth(accounts: withBalance, total: total, monthNet: month.net),
           const SizedBox(height: 12),
           _AllowanceCard(cap: s.spendingCap, onTap: () => shell?.go(2)),

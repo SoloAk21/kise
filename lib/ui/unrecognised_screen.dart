@@ -1,6 +1,8 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/sms/providers.dart';
+import '../core/sms/redact.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
@@ -40,6 +42,15 @@ class UnrecognisedScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         SelectableText(body),
                         Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                          IconButton(
+                            tooltip: l.copyRedacted,
+                            icon: const Icon(Icons.content_copy_outlined),
+                            onPressed: () {
+                              Clipboard.setData(ClipboardData(text: redactSms(body)));
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.copied)));
+                            },
+                          ),
+                          const Spacer(),
                           TextButton(onPressed: () => s.mutate((r) => r.dismissUnparsed(id)), child: Text(l.dismiss)),
                           FilledButton.tonal(
                             onPressed: () {

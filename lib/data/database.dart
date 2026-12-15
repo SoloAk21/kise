@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:sqlite3/sqlite3.dart';
 
-const schemaVersion = 2;
+const schemaVersion = 3;
 
 /// Columns of every table. Backups are restored through this whitelist only.
 const tableColumns = <String, List<String>>{
@@ -17,15 +17,17 @@ const tableColumns = <String, List<String>>{
     'is_manual', 'is_excluded',
   ],
   'rules': ['id', 'pattern', 'category_id', 'priority'],
-  'budgets': ['id', 'category_id', 'monthly_limit'],
+  'budgets': ['id', 'category_id', 'monthly_limit', 'rollover'],
   'goals': ['id', 'name', 'target', 'saved', 'deadline', 'kind', 'account_ids'],
   'recurring': ['id', 'name', 'amount', 'interval_days', 'anchor', 'status', 'is_manual'],
   'unparsed': ['sms_id', 'provider', 'body', 'received_at'],
+  'loans': ['id', 'person', 'side', 'amount', 'repaid', 'started', 'due', 'note'],
+  'circles': ['id', 'name', 'kind', 'amount', 'interval_days', 'anchor', 'members', 'my_turn', 'paid', 'received'],
   'settings': ['key', 'value'],
 };
 
 /// Values for columns added after schema 1, used when restoring an older backup.
-const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': ''};
+const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0};
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS accounts(
@@ -49,7 +51,7 @@ CREATE TABLE IF NOT EXISTS rules(
   category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE, priority INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS budgets(
   id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL UNIQUE REFERENCES categories(id) ON DELETE CASCADE,
-  monthly_limit REAL NOT NULL);
+  monthly_limit REAL NOT NULL, rollover INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS goals(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, target REAL NOT NULL, saved REAL NOT NULL DEFAULT 0,
   deadline INTEGER, kind TEXT NOT NULL DEFAULT 'manual', account_ids TEXT NOT NULL DEFAULT '');
@@ -59,6 +61,17 @@ CREATE TABLE IF NOT EXISTS recurring(
 CREATE TABLE IF NOT EXISTS unparsed(
   sms_id INTEGER PRIMARY KEY, provider TEXT NOT NULL, body TEXT NOT NULL, received_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+$_v3Tables''';
+
+/// Tables added in schema 3: money lent or borrowed, and Equb / Idir groups.
+const _v3Tables = '''
+CREATE TABLE IF NOT EXISTS loans(
+  id INTEGER PRIMARY KEY, person TEXT NOT NULL, side TEXT NOT NULL, amount REAL NOT NULL,
+  repaid REAL NOT NULL DEFAULT 0, started INTEGER NOT NULL, due INTEGER, note TEXT);
+CREATE TABLE IF NOT EXISTS circles(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, amount REAL NOT NULL,
+  interval_days INTEGER NOT NULL, anchor INTEGER NOT NULL, members INTEGER NOT NULL DEFAULT 1,
+  my_turn INTEGER, paid INTEGER NOT NULL DEFAULT 0, received INTEGER NOT NULL DEFAULT 0);
 ''';
 
 String toHex(List<int> b) => b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
@@ -141,5 +154,9 @@ void _migrate(Database db, int from) {
 CREATE TABLE IF NOT EXISTS recurring(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, amount REAL NOT NULL, interval_days INTEGER NOT NULL,
   anchor INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', is_manual INTEGER NOT NULL DEFAULT 0);''');
+  }
+  if (from < 3) {
+    db.execute('ALTER TABLE budgets ADD COLUMN rollover INTEGER NOT NULL DEFAULT 0;');
+    db.execute(_v3Tables);
   }
 }

@@ -31,6 +31,13 @@ class _ReportsScreenState extends State<ReportsScreen> {
     final fees = feesByProvider(s.txs, month: month).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final recurring = s.detectedRecurring;
     final isCurrent = _offset == 0;
+    final cur = summarize(s.txs, month);
+    final prev = summarize(s.txs, addMonths(month, -1));
+    final rate = savingsRate(cur);
+    final change = prev.expense > 0 ? (cur.expense - prev.expense) / prev.expense : null;
+    final yearStart = DateTime(DateTime.now().year);
+    final forecast = isCurrent && s.fundedAccounts.isNotEmpty ? monthEndForecast(s.txs, s.netWorth, DateTime.now()) : null;
+    final (yearFees, feeCount) = feesBetween(s.txs, yearStart, DateTime.now().add(const Duration(days: 1)));
 
     return Scaffold(
       appBar: AppBar(title: Text(l.reports)),
@@ -45,6 +52,50 @@ class _ReportsScreenState extends State<ReportsScreen> {
             icon: const Icon(Icons.chevron_right),
             onPressed: isCurrent ? null : () => setState(() => _offset++),
           ),
+        ]),
+        SectionTitle(l.summary),
+        Group(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(child: _Figure(label: l.moneyIn, value: compact(cur.income, lang), color: positiveOf(context))),
+                Expanded(child: _Figure(label: l.moneyOut, value: compact(cur.expense, lang))),
+                Expanded(child: _Figure(label: l.net, value: compact(cur.net, lang))),
+              ]),
+              if (rate != null) ...[
+                const SizedBox(height: 14),
+                Meter(rate.clamp(0, 1).toDouble()),
+                const SizedBox(height: 6),
+                Text(l.savedOfIncome('${(rate * 100).round()}'), style: theme.textTheme.bodyMedium),
+              ],
+              if (change != null && change.abs() >= 0.01) ...[
+                const SizedBox(height: 4),
+                Text(
+                  change > 0
+                      ? l.spendingUp('${(change * 100).round()}')
+                      : l.spendingDown('${(-change * 100).round()}'),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: change > 0 ? Kc.warning : positiveOf(context)),
+                ),
+              ],
+            ]),
+          ),
+          if (forecast != null)
+            ListTile(
+              leading: const Icon(Icons.trending_flat),
+              title: Text(l.monthEnd),
+              subtitle: Text(l.monthEndBody),
+              trailing: Text(money(forecast, lang),
+                  style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+            ),
+          if (yearFees > 0)
+            ListTile(
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(l.feesThisYear),
+              subtitle: Text(l.feesYearBody('$feeCount')),
+              trailing: Text(money(yearFees, lang),
+                  style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, color: Kc.negative)),
+            ),
         ]),
         SectionTitle(l.lastSixMonths),
         Padding(
@@ -107,5 +158,21 @@ class _ReportsScreenState extends State<ReportsScreen> {
             ),
       ]),
     );
+  }
+}
+
+class _Figure extends StatelessWidget {
+  const _Figure({required this.label, required this.value, this.color});
+  final String label;
+  final String value;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: theme.textTheme.labelMedium?.copyWith(color: mutedOf(context))),
+      const SizedBox(height: 2),
+      Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: color)),
+    ]);
   }
 }

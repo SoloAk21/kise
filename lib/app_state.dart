@@ -60,6 +60,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<Category> categories = const [];
   List<Budget> budgets = const [];
   List<Goal> goals = const [];
+  List<Loan> loans = const [];
+  List<Circle> circles = const [];
   List<Rule> rules = const [];
   List<RecurringItem> recurring = const [];
   int unparsedCount = 0;
@@ -140,6 +142,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     accounts = const [];
     budgets = const [];
     goals = const [];
+    loans = const [];
+    circles = const [];
     rules = const [];
     recurring = const [];
     unparsedCount = 0;
@@ -197,6 +201,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     categories = r.categories();
     budgets = r.budgets();
     goals = r.goals();
+    loans = r.loans();
+    circles = r.circles();
     rules = r.rules();
     recurring = r.recurring();
     unparsedCount = r.unparsed().length;
@@ -437,6 +443,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     for (final k in ['auto_backup_key', 'auto_backup_salt', 'auto_backup_kdf']) {
       repo.deleteSetting(k);
     }
+  }
+
+  /// True when no backup is turned on, or the newest one is over a week old (shown on Home once
+  /// there is something worth keeping).
+  bool get backupStale {
+    if (_repo == null || txs.length < 5) return false;
+    final dates = [if (cloudBackupOn) lastCloudBackup, if (autoBackupFolder != null) lastAutoBackup]
+        .whereType<DateTime>();
+    if (dates.isEmpty) return true;
+    final newest = dates.reduce((a, b) => a.isAfter(b) ? a : b);
+    return DateTime.now().difference(newest).inDays >= 7;
   }
 
   String? get autoBackupFolder => _repo?.getSetting('auto_backup_uri');

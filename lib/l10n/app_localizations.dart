@@ -1689,6 +1689,288 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Transactions'**
   String get alertChannel;
+
+  /// No description provided for @equbIdir.
+  ///
+  /// In en, this message translates to:
+  /// **'Equb & Idir'**
+  String get equbIdir;
+
+  /// No description provided for @addGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group'**
+  String get addGroup;
+
+  /// No description provided for @editGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit group'**
+  String get editGroup;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your Equb rounds and Idir fees here.'**
+  String get groupsEmpty;
+
+  /// No description provided for @equb.
+  ///
+  /// In en, this message translates to:
+  /// **'Equb'**
+  String get equb;
+
+  /// No description provided for @idir.
+  ///
+  /// In en, this message translates to:
+  /// **'Idir'**
+  String get idir;
+
+  /// No description provided for @eachPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Each payment'**
+  String get eachPayment;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @firstPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get firstPayment;
+
+  /// No description provided for @myTurnOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'My turn to collect (optional)'**
+  String get myTurnOptional;
+
+  /// No description provided for @roundsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds paid'**
+  String get roundsPaid;
+
+  /// No description provided for @paidThisRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid this round'**
+  String get paidThisRound;
+
+  /// No description provided for @potReceivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I received the pot'**
+  String get potReceivedLabel;
+
+  /// No description provided for @paidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid so far'**
+  String paidSoFar(String amount);
+
+  /// No description provided for @potOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pot {amount} on {date}'**
+  String potOn(String amount, String date);
+
+  /// No description provided for @nextPaymentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment {date}'**
+  String nextPaymentOn(String date);
+
+  /// No description provided for @loans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get loans;
+
+  /// No description provided for @addLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loan'**
+  String get addLoan;
+
+  /// No description provided for @editLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit loan'**
+  String get editLoan;
+
+  /// No description provided for @loansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you lent or borrowed, with due dates.'**
+  String get loansEmpty;
+
+  /// No description provided for @iLent.
+  ///
+  /// In en, this message translates to:
+  /// **'I lent'**
+  String get iLent;
+
+  /// No description provided for @iBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'I borrowed'**
+  String get iBorrowed;
+
+  /// No description provided for @personName.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get personName;
+
+  /// No description provided for @owedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you {amount}'**
+  String owedToYou(String amount);
+
+  /// No description provided for @youOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String youOwe(String amount);
+
+  /// No description provided for @repaidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaid so far'**
+  String get repaidSoFar;
+
+  /// No description provided for @addRepayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add repayment'**
+  String get addRepayment;
+
+  /// No description provided for @dueDateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date (optional)'**
+  String get dueDateOptional;
+
+  /// No description provided for @overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdue;
+
+  /// No description provided for @settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get settled;
+
+  /// No description provided for @rollover.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry unspent money to next month'**
+  String get rollover;
+
+  /// No description provided for @carriedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} from last month'**
+  String carriedOver(String amount);
+
+  /// No description provided for @savedOfIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept {pct}% of what came in'**
+  String savedOfIncome(String pct);
+
+  /// No description provided for @spendingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending up {pct}% from last month'**
+  String spendingUp(String pct);
+
+  /// No description provided for @spendingDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending down {pct}% from last month'**
+  String spendingDown(String pct);
+
+  /// No description provided for @monthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected at month end'**
+  String get monthEnd;
+
+  /// No description provided for @monthEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s balance, less your usual spending, plus usual income still to come'**
+  String get monthEndBody;
+
+  /// No description provided for @feesThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fees this year'**
+  String get feesThisYear;
+
+  /// No description provided for @feesYearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} transactions had a service charge, VAT or levy'**
+  String feesYearBody(String count);
+
+  /// No description provided for @backupStale.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup in the last 7 days'**
+  String get backupStale;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @allAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts'**
+  String get allAccounts;
+
+  /// No description provided for @minAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'From amount'**
+  String get minAmount;
+
+  /// No description provided for @maxAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'To amount'**
+  String get maxAmount;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearFilters;
+
+  /// No description provided for @summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summary;
+
+  /// No description provided for @copyRedacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy without private details'**
+  String get copyRedacted;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -947,4 +947,166 @@ class LEn extends L {
 
   @override
   String get alertChannel => 'Transactions';
+
+  @override
+  String get equbIdir => 'Equb & Idir';
+
+  @override
+  String get addGroup => 'Add group';
+
+  @override
+  String get editGroup => 'Edit group';
+
+  @override
+  String get groupsEmpty => 'Track your Equb rounds and Idir fees here.';
+
+  @override
+  String get equb => 'Equb';
+
+  @override
+  String get idir => 'Idir';
+
+  @override
+  String get eachPayment => 'Each payment';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String get firstPayment => 'First payment';
+
+  @override
+  String get myTurnOptional => 'My turn to collect (optional)';
+
+  @override
+  String get roundsPaid => 'Rounds paid';
+
+  @override
+  String get paidThisRound => 'Paid this round';
+
+  @override
+  String get potReceivedLabel => 'I received the pot';
+
+  @override
+  String paidSoFar(String amount) {
+    return '$amount paid so far';
+  }
+
+  @override
+  String potOn(String amount, String date) {
+    return 'Pot $amount on $date';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Next payment $date';
+  }
+
+  @override
+  String get loans => 'Loans';
+
+  @override
+  String get addLoan => 'Add loan';
+
+  @override
+  String get editLoan => 'Edit loan';
+
+  @override
+  String get loansEmpty => 'Money you lent or borrowed, with due dates.';
+
+  @override
+  String get iLent => 'I lent';
+
+  @override
+  String get iBorrowed => 'I borrowed';
+
+  @override
+  String get personName => 'Person';
+
+  @override
+  String owedToYou(String amount) {
+    return 'Owed to you $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get repaidSoFar => 'Repaid so far';
+
+  @override
+  String get addRepayment => 'Add repayment';
+
+  @override
+  String get dueDateOptional => 'Due date (optional)';
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get settled => 'Settled';
+
+  @override
+  String get rollover => 'Carry unspent money to next month';
+
+  @override
+  String carriedOver(String amount) {
+    return '+$amount from last month';
+  }
+
+  @override
+  String savedOfIncome(String pct) {
+    return 'Kept $pct% of what came in';
+  }
+
+  @override
+  String spendingUp(String pct) {
+    return 'Spending up $pct% from last month';
+  }
+
+  @override
+  String spendingDown(String pct) {
+    return 'Spending down $pct% from last month';
+  }
+
+  @override
+  String get monthEnd => 'Expected at month end';
+
+  @override
+  String get monthEndBody =>
+      'Today\'s balance, less your usual spending, plus usual income still to come';
+
+  @override
+  String get feesThisYear => 'Bank fees this year';
+
+  @override
+  String feesYearBody(String count) {
+    return '$count transactions had a service charge, VAT or levy';
+  }
+
+  @override
+  String get backupStale => 'No backup in the last 7 days';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get allAccounts => 'All accounts';
+
+  @override
+  String get minAmount => 'From amount';
+
+  @override
+  String get maxAmount => 'To amount';
+
+  @override
+  String get clearFilters => 'Clear';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get copyRedacted => 'Copy without private details';
 }

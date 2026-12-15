@@ -889,4 +889,165 @@ class LAm extends L {
 
   @override
   String get alertChannel => 'ግብይቶች';
+
+  @override
+  String get equbIdir => 'እቁብ እና እድር';
+
+  @override
+  String get addGroup => 'ቡድን ጨምር';
+
+  @override
+  String get editGroup => 'ቡድን አስተካክል';
+
+  @override
+  String get groupsEmpty => 'የእቁብ ዙሮችንና የእድር መዋጮዎችን እዚህ ይከታተሉ።';
+
+  @override
+  String get equb => 'እቁብ';
+
+  @override
+  String get idir => 'እድር';
+
+  @override
+  String get eachPayment => 'የእያንዳንዱ ክፍያ መጠን';
+
+  @override
+  String get members => 'አባላት';
+
+  @override
+  String get firstPayment => 'የመጀመሪያ ክፍያ';
+
+  @override
+  String get myTurnOptional => 'የእኔ የመውሰጃ ተራ (አማራጭ)';
+
+  @override
+  String get roundsPaid => 'የተከፈሉ ዙሮች';
+
+  @override
+  String get paidThisRound => 'የዚህን ዙር ከፍያለሁ';
+
+  @override
+  String get potReceivedLabel => 'ድርሻዬን ተቀብያለሁ';
+
+  @override
+  String paidSoFar(String amount) {
+    return 'እስካሁን $amount ተከፍሏል';
+  }
+
+  @override
+  String potOn(String amount, String date) {
+    return 'ድርሻ $amount በ$date';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'ቀጣይ ክፍያ $date';
+  }
+
+  @override
+  String get loans => 'ብድሮች';
+
+  @override
+  String get addLoan => 'ብድር ጨምር';
+
+  @override
+  String get editLoan => 'ብድር አስተካክል';
+
+  @override
+  String get loansEmpty => 'ያበደሩት ወይም የተበደሩት ገንዘብ ከመመለሻ ቀኑ ጋር።';
+
+  @override
+  String get iLent => 'አበደርኩ';
+
+  @override
+  String get iBorrowed => 'ተበደርኩ';
+
+  @override
+  String get personName => 'ሰው';
+
+  @override
+  String owedToYou(String amount) {
+    return 'ሊመለስልዎ $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'ያለብዎ $amount';
+  }
+
+  @override
+  String get repaidSoFar => 'እስካሁን የተመለሰ';
+
+  @override
+  String get addRepayment => 'ተመላሽ ጨምር';
+
+  @override
+  String get dueDateOptional => 'የመመለሻ ቀን (አማራጭ)';
+
+  @override
+  String get overdue => 'ጊዜው አልፏል';
+
+  @override
+  String get settled => 'ተጠናቋል';
+
+  @override
+  String get rollover => 'ያልተጠቀሙበትን ወደ ቀጣዩ ወር አሸጋግር';
+
+  @override
+  String carriedOver(String amount) {
+    return '+$amount ከባለፈው ወር';
+  }
+
+  @override
+  String savedOfIncome(String pct) {
+    return 'ከገቢው $pct% ቀርቷል';
+  }
+
+  @override
+  String spendingUp(String pct) {
+    return 'ወጪ ካለፈው ወር $pct% ጨምሯል';
+  }
+
+  @override
+  String spendingDown(String pct) {
+    return 'ወጪ ካለፈው ወር $pct% ቀንሷል';
+  }
+
+  @override
+  String get monthEnd => 'በወሩ መጨረሻ የሚጠበቅ';
+
+  @override
+  String get monthEndBody => 'የዛሬ ቀሪ፣ የተለመደ ወጪ ተቀንሶ፣ ገና የሚመጣ የተለመደ ገቢ ተደምሮ';
+
+  @override
+  String get feesThisYear => 'የዘንድሮ የባንክ ክፍያዎች';
+
+  @override
+  String feesYearBody(String count) {
+    return '$count ግብይቶች የአገልግሎት ክፍያ፣ ቫት ወይም ቀረጥ ነበራቸው';
+  }
+
+  @override
+  String get backupStale => 'ባለፉት 7 ቀናት ምትኬ የለም';
+
+  @override
+  String get filters => 'ማጣሪያዎች';
+
+  @override
+  String get allAccounts => 'ሁሉም ሂሳቦች';
+
+  @override
+  String get minAmount => 'ከመጠን';
+
+  @override
+  String get maxAmount => 'እስከ መጠን';
+
+  @override
+  String get clearFilters => 'አጽዳ';
+
+  @override
+  String get summary => 'ማጠቃለያ';
+
+  @override
+  String get copyRedacted => 'የግል መረጃ ሳይኖር ቅዳ';
 }

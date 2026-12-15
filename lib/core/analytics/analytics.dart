@@ -57,17 +57,31 @@ List<MapEntry<int?, double>> spendByCategory(Iterable<Tx> txs, DateTime month) {
 }
 
 class BudgetStatus {
-  const BudgetStatus(this.budget, this.spent);
+  const BudgetStatus(this.budget, this.spent, {this.carried = 0});
   final Budget budget;
   final double spent;
-  double get ratio => budget.monthlyLimit <= 0 ? 0 : spent / budget.monthlyLimit;
-  double get left => budget.monthlyLimit - spent;
-  bool get over => spent > budget.monthlyLimit;
+
+  /// Unspent money brought from last month (rollover budgets only).
+  final double carried;
+  double get limit => budget.monthlyLimit + carried;
+  double get ratio => limit <= 0 ? 0 : spent / limit;
+  double get left => limit - spent;
+  bool get over => spent > limit;
 }
 
 List<BudgetStatus> budgetStatus(Iterable<Tx> txs, List<Budget> budgets, DateTime month) {
   final spend = {for (final e in spendByCategory(txs, month)) e.key: e.value};
-  return [for (final b in budgets) BudgetStatus(b, spend[b.categoryId] ?? 0)];
+  final hasRollover = budgets.any((b) => b.rollover);
+  final before = hasRollover ? {for (final e in spendByCategory(txs, addMonths(month, -1))) e.key: e.value} : const {};
+  // Only carry over when there was activity last month, so a new install does not get a free month.
+  final active = hasRollover && summarize(txs, addMonths(month, -1)).expense > 0;
+  return [
+    for (final b in budgets)
+      BudgetStatus(b, spend[b.categoryId] ?? 0,
+          carried: b.rollover && active
+              ? (b.monthlyLimit - (before[b.categoryId] ?? 0)).clamp(0, b.monthlyLimit).toDouble()
+              : 0),
+  ];
 }
 
 /// Fees grouped by provider over all time and for [month].
@@ -245,6 +259,49 @@ double spentWithoutBudget(Iterable<Tx> txs, List<Budget> budgets, DateTime month
     if (!budgeted.contains(e.key)) sum += e.value;
   }
   return sum;
+}
+
+/// Service charges, VAT and levies paid from [from] (inclusive) to [to] (exclusive), and how many
+/// transactions carried one.
+(double, int) feesBetween(Iterable<Tx> txs, DateTime from, DateTime to) {
+  var sum = 0.0, n = 0;
+  for (final t in txs) {
+    if (!_counts(t) || t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
+    final f = t.fee + t.vat;
+    if (f > 0) {
+      sum += f;
+      n++;
+    }
+  }
+  return (sum, n);
+}
+
+/// Share of income kept in [m]: (in - out) / in, or null when nothing came in.
+double? savingsRate(MonthSummary m) => m.income <= 0 ? null : m.net / m.income;
+
+/// Expected total balance at the end of the current month: today's [balance], minus the usual daily
+/// spending for the days left, plus income that normally arrives each month and has not come yet.
+/// Null with less than two weeks of history, when the usual spending is not known yet.
+double? monthEndForecast(Iterable<Tx> txs, double balance, DateTime now) {
+  DateTime? first;
+  for (final t in txs) {
+    if (_counts(t) && (first == null || t.occurredAt.isBefore(first))) first = t.occurredAt;
+  }
+  if (first == null || daysBetween(first, now) < 14) return null;
+  final daysLeft = daysLeftInMonth(now) - 1;
+  final cur = monthStart(now);
+  var income = 0.0, n = 0;
+  for (var i = 1; i <= 3; i++) {
+    final m = summarize(txs, addMonths(cur, -i));
+    if (m.expense > 0 || m.income > 0) {
+      income += m.income;
+      n++;
+    }
+  }
+  final usualIncome = n == 0 ? 0.0 : income / n;
+  final incomeSoFar = summarize(txs, now).income;
+  final stillToCome = (usualIncome - incomeSoFar).clamp(0, double.infinity);
+  return balance - burnRate(txs, now) * (daysLeft < 0 ? 0 : daysLeft) + stillToCome;
 }
 
 // ---------------------------------------------------------------- people
