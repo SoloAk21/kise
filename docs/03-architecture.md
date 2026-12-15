@@ -107,9 +107,14 @@ offset  size  field
 | Phone storage / SD card / USB | Android "Create document" dialog | none |
 | User's Google Drive, Nextcloud, Dropbox, OneDrive, Proton Drive… | Same dialog: the user's storage app appears as a location; that app uploads the ciphertext | none (the storage app does it) |
 | Automatic backup | User picks a folder once (persisted SAF tree permission); on app open, if the last backup is older than the chosen interval (daily/weekly), a new file is written there and old ones beyond the last 5 are removed | none |
+| Google backup (Android's own) | When turned on, every few hours the app writes one encrypted `.kise` file to `files/cloud/`. Android's backup service (already set up with the user's Google account) copies only that file, as `res/xml/data_extraction_rules.xml` and `backup_rules.xml` say, and puts it back when Kise is installed on a new or reset phone. After setup Kise offers to restore it; the passphrase opens it | none (Android does it) |
 | WebDAV direct | Roadmap, as a separate opt-in build flavour that adds `INTERNET` | flavour only |
 
 This keeps the default build fully offline while still giving "my own cloud" backups.
+
+After any restore the SMS ids from the old phone are dropped and this phone's inbox is read
+again from the start. Messages are matched by text and time (or bank reference), so nothing is
+doubled and nothing received after the backup is lost.
 
 ## 3.6 Database schema (v1)
 

@@ -78,4 +78,24 @@ class Native {
       _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
 
   static Future<void> deleteDatabaseFiles() => _ch.invokeMethod('sys.deleteDb');
+
+  /// The one file Android's backup copies to the user's Google account (already encrypted by us).
+  static Future<String> cloudBackupPath() async => (await _ch.invokeMethod<String>('sys.cloudPath'))!;
+  static Future<void> cloudBackupChanged() => _ch.invokeMethod('sys.cloudChanged');
+
+  // ---------------------------------------------------------------- live updates
+  /// Calls [onChange] while the app is open whenever the SMS inbox changes.
+  static void onSmsChanged(void Function() onChange) => _ch.setMethodCallHandler((call) async {
+        if (call.method == 'sms.changed') onChange();
+      });
+
+  /// Asks for RECEIVE_SMS and, on Android 13+, POST_NOTIFICATIONS.
+  static Future<bool> requestAlertPermissions() async => await _ch.invokeMethod<bool>('alerts.request') ?? false;
+  static Future<bool> alertsAllowed() async => await _ch.invokeMethod<bool>('alerts.allowed') ?? false;
+
+  /// What the SMS receiver needs while the app is closed: no financial data.
+  static Future<void> configureAlerts({required bool on, required bool hide, required Map<String, String> senders,
+          required String publicText, required String channel}) =>
+      _ch.invokeMethod('alerts.configure',
+          {'on': on, 'hide': hide, 'senders': senders, 'public': publicText, 'channel': channel});
 }

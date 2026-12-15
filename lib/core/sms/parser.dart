@@ -31,7 +31,10 @@ ParsedSms? parseBody(String providerId, String rawBody) {
   final direction = _direction(body);
   if (direction == null) return null;
 
-  final kind = _kind(body, direction);
+  final counterparty = _counterparty(body, direction);
+  var kind = _kind(body, direction);
+  // "Credited by Selam Bekele with ETB …": money from a named person is a transfer.
+  if (kind == TxKind.other && counterparty != null) kind = TxKind.transfer;
 
   var fee = _sumAll(body, _feeRes);
   final vat = _first(body, _vatRes) ?? 0;
@@ -48,9 +51,9 @@ ParsedSms? parseBody(String providerId, String rawBody) {
     fee: _round(fee),
     vat: _round(vat),
     balance: _first(body, _balanceRes),
-    counterparty: _counterparty(body, direction),
+    counterparty: counterparty,
     reference: _reference(body),
-    accountHint: _accountHint(body),
+    accountHint: _accountHint(body, direction),
   );
 }
 
@@ -120,18 +123,20 @@ final _amountRes = <RegExp>[
 double? _amount(String body) {
   final v = _first(body, _amountRes);
   if (v != null) return v;
-  // Fallback: first currency figure that is not a balance or a charge.
-  for (final m in _re('$_cur\\s*$_num').allMatches(body)) {
+  // Fallback: first currency figure ("ETB 500" or "500 Birr") that is not a balance or a charge.
+  for (final m in _currencyFigure.allMatches(body)) {
     final before = body.substring(0, m.start).toLowerCase();
     final tail = before.length > 30 ? before.substring(before.length - 30) : before;
     if (tail.contains('balance') || tail.contains('charge') || tail.contains('vat') ||
         tail.contains('fee') || tail.contains('total')) {
       continue;
     }
-    return toAmount(m.group(1)!);
+    return toAmount((m.group(1) ?? m.group(2))!);
   }
   return null;
 }
+
+final _currencyFigure = _re('$_cur\\s*$_num|$_num\\s*$_cur');
 
 final _debitWords = _re(
   r'(debited|have transferred|successfully transferred|transferred|have sent|you sent|have paid|you paid|'
@@ -143,10 +148,21 @@ final _creditWords = _re(
   r'reversed|refund|ተቀብለዋል|ገቢ ተደርጓል)',
 );
 
+// Weaker words, used only when no verb above is present. Cover the shorter formats of
+// smaller banks ("Amt ETB 500.00 Cr", "ETB 300 has been deposited to your account").
+final _weakDebitWords = _re(
+  r'(\bdr\.?\b|\bdebit\b|withdrew|cash ?out|purchased|bought|spent|deducted|charged|'
+  r'ወጪ|ተከፍሏል|ተላልፏል|ተቀናሽ)',
+);
+final _weakCreditWords = _re(
+  r'(\bcr\.?\b|\bcredit\b|deposited (?:in)?to your|has been deposited|cash deposit|deposit of|'
+  r'salary|loaded|added to your|ገቢ|ተቀማጭ)',
+);
+
 /// The verb that appears first in the message decides the direction.
 Direction? _direction(String body) {
-  final d = _debitWords.firstMatch(body);
-  final c = _creditWords.firstMatch(body);
+  final d = _debitWords.firstMatch(body) ?? (_creditWords.hasMatch(body) ? null : _weakDebitWords.firstMatch(body));
+  final c = _creditWords.firstMatch(body) ?? (_debitWords.hasMatch(body) ? null : _weakCreditWords.firstMatch(body));
   if (d == null && c == null) return null;
   if (d == null) return Direction.credit;
   if (c == null) return Direction.debit;
@@ -240,16 +256,21 @@ String? _reference(String body) {
   return null;
 }
 
-final _acctRes = <RegExp>[
-  _re(r"(?:from|your) (?:telebirr )?(?:account|acc\.?|a/c)(?: no\.?)?\s*'?([0-9][0-9*xX]{3,})"),
-  _re(r"\b(?:account|acc\.?|a/c)(?: no\.?)?\s*'?([0-9][0-9*xX]{3,})'?\s*(?:has|is|was)"),
+// The user's own account number. "to account X (Name)" and, on money coming in,
+// "from account X" belong to the other person and must never become an account here.
+const _acctWord = r"(?:account|acc\.?|a/c)(?: no\.?)?\s*'?";
+final _ownAcctRes = <RegExp>[
+  _re('your (?:telebirr )?$_acctWord([0-9][0-9*xX]{3,})'),
+  _re("\\b$_acctWord([0-9][0-9*xX]{3,})'?\\s*(?:has|is|was)\\b"),
   _re(r'A/C No\.?\s*([0-9*xX]{4,})'),
 ];
+final _fromAcctRe = _re('from $_acctWord([0-9][0-9*xX]{3,})');
 
-String? _accountHint(String body) {
-  for (final r in _acctRes) {
+String? _accountHint(String body, Direction direction) {
+  for (final r in _ownAcctRes) {
     final m = r.firstMatch(body);
     if (m != null) return m.group(1)!;
   }
+  if (direction == Direction.debit) return _fromAcctRe.firstMatch(body)?.group(1);
   return null;
 }

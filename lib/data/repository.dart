@@ -130,31 +130,49 @@ class Repository {
           }
           continue;
         }
-        final exists = db.select('SELECT 1 FROM transactions WHERE sms_id = ? OR (provider = ? AND reference = ?)',
-            [m.id, p.providerId, p.reference]);
-        if (exists.isNotEmpty) {
-          dup++;
-          continue;
-        }
-        final acct = accountFor(p.providerId, p.accountHint);
-        final cat = cz.categorize(counterparty: p.counterparty, text: m.body, direction: p.direction, kind: p.kind);
-        db.execute(
-          'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
-          'counterparty, reference, occurred_at, category_id, raw) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-          [acct, m.id, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
-            p.counterparty, p.reference, m.date.millisecondsSinceEpoch, cat, m.body],
-        );
-        added++;
-        if (p.balance != null) {
-          db.execute(
-            'UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ? AND (balance_at IS NULL OR balance_at <= ?)',
-            [p.balance, m.date.millisecondsSinceEpoch, acct, m.date.millisecondsSinceEpoch],
-          );
-        }
+        _store(m.id, m.body, m.date, p, cz) ? added++ : dup++;
       }
+      added += _retryUnparsed(cz);
       lastSmsId = maxId;
     });
     return ImportResult(added, dup, unrec);
+  }
+
+  /// Saves one parsed message. False when it is already stored.
+  bool _store(int smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
+    final ms = at.millisecondsSinceEpoch;
+    final exists = db.select(
+        'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) OR (provider = ? AND reference = ?)',
+        [smsId, ms, body, p.providerId, p.reference]);
+    if (exists.isNotEmpty) return false;
+    final acct = accountFor(p.providerId, p.accountHint);
+    final cat = cz.categorize(counterparty: p.counterparty, text: body, direction: p.direction, kind: p.kind);
+    db.execute(
+      'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
+      'counterparty, reference, occurred_at, category_id, raw) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [acct, smsId, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
+        p.counterparty, p.reference, ms, cat, body],
+    );
+    if (p.balance != null) {
+      db.execute(
+        'UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ? AND (balance_at IS NULL OR balance_at <= ?)',
+        [p.balance, ms, acct, ms],
+      );
+    }
+    return true;
+  }
+
+  /// Reads the unrecognised messages again: each app update teaches the parser new formats,
+  /// so messages that failed before are turned into transactions without any action.
+  int _retryUnparsed(Categorizer cz) {
+    var n = 0;
+    for (final (id, provider, body, at) in unparsed()) {
+      final p = parseBody(provider, body);
+      if (p == null) continue;
+      if (_store(id, body, at, p, cz)) n++;
+      dismissUnparsed(id);
+    }
+    return n;
   }
 
   static bool _looksFinancial(String body) =>
@@ -271,7 +289,18 @@ class Repository {
 
   void deleteRule(int id) => db.execute('DELETE FROM rules WHERE id = ?', [id]);
 
-  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories());
+  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories(), learned: _learnedCategories());
+
+  /// The category each counterparty was filed under most often.
+  Map<String, int> _learnedCategories() {
+    final out = <String, int>{};
+    for (final r in db.select(
+        'SELECT lower(trim(counterparty)) AS cp, category_id, count(*) AS n FROM transactions '
+        'WHERE counterparty IS NOT NULL AND category_id IS NOT NULL GROUP BY cp, category_id ORDER BY n DESC')) {
+      out.putIfAbsent(r['cp'] as String, () => r['category_id'] as int);
+    }
+    return out;
+  }
 
   // ---------------------------------------------------------------- budgets & goals
   List<Budget> budgets() => db
@@ -352,7 +381,7 @@ class Repository {
   /// Settings that must never travel in a backup (security material).
   static const _localOnlySettings = {
     'last_sms_id', 'auto_backup_uri', 'last_auto_backup', 'auto_backup_key', 'auto_backup_salt',
-    'auto_backup_kdf', 'auto_backup_days',
+    'auto_backup_kdf', 'auto_backup_days', 'cloud_backup', 'last_cloud_backup', 'alerts',
   };
 
   Map<String, dynamic> snapshot() {
@@ -409,6 +438,12 @@ class Repository {
         }
         final bad = db.select('PRAGMA foreign_key_check;');
         if (bad.isNotEmpty) throw const FormatException('Broken references');
+        // SMS ids belong to the phone that made the backup. Forget them and read this phone's
+        // inbox from the start: messages are matched by text and time, so nothing is doubled
+        // and nothing received after the backup is missed.
+        db.execute('UPDATE transactions SET sms_id = NULL');
+        db.execute('DELETE FROM unparsed');
+        db.execute("DELETE FROM settings WHERE key = 'last_sms_id'");
       });
     } finally {
       db.execute('PRAGMA foreign_keys = ON;');

@@ -907,4 +907,44 @@ class LEn extends L {
 
   @override
   String get yourRecurring => 'Your recurring payments';
+
+  @override
+  String get googleBackup => 'Google backup';
+
+  @override
+  String get googleBackupBody =>
+      'Encrypted, in your own Google account. Comes back on a new phone.';
+
+  @override
+  String get googleBackupHelp =>
+      'Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.';
+
+  @override
+  String get backupFound => 'Backup found';
+
+  @override
+  String backupFoundBody(String date) {
+    return 'Your Google backup from $date is on this phone. Bring back all your history?';
+  }
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get chooseFile => 'Choose a file';
+
+  @override
+  String get alerts => 'Transaction alerts';
+
+  @override
+  String get alertsBody => 'Notify me when a bank message arrives';
+
+  @override
+  String get alertsDenied => 'Allow notifications for Kise in Android settings';
+
+  @override
+  String get alertPublic => 'New transaction';
+
+  @override
+  String get alertChannel => 'Transactions';
 }

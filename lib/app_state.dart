@@ -16,6 +16,7 @@ import 'core/model/models.dart';
 import 'core/sms/providers.dart';
 import 'data/database.dart';
 import 'data/repository.dart';
+import 'l10n/app_localizations.dart';
 import 'platform/native.dart';
 import 'security/key_manager.dart';
 import 'ui/theme.dart' show amountsHidden;
@@ -85,6 +86,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> start() async {
     WidgetsBinding.instance.addObserver(this);
+    // A bank SMS arrived while the app is open: show it at once.
+    Native.onSmsChanged(() {
+      if (phase == Phase.ready) importNew().then((_) => runAutoBackupIfDue());
+    });
     _dbPath = await Native.databasePath();
     keys = KeyManager(AndroidKeyWrapper(), File('${File(_dbPath).parent.path}/kise_keys.json'));
     if (!keys.exists) {
@@ -150,6 +155,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // ---------------------------------------------------------------- setup / unlock
   Future<void> finishOnboarding({String? passphrase, required bool appLock}) async {
     final key = await keys.create(passphrase: passphrase, appLock: appLock, lang: _onboardingLocale?.languageCode);
+    _justSetUp = true;
     _open(key);
   }
 
@@ -179,6 +185,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     phase = Phase.ready;
     reload();
     importNew().then((_) => runAutoBackupIfDue());
+    _firstRunAlerts().then((_) => syncAlerts());
   }
 
   // ---------------------------------------------------------------- data
@@ -229,7 +236,45 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void toggleHideAmounts() {
     amountsHidden = !amountsHidden;
     _repo?.setSetting('hide_amounts', amountsHidden ? '1' : '0');
+    syncAlerts();
     notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- SMS alerts
+  bool get alertsOn => _repo?.getSetting('alerts') == '1';
+
+  /// Alerts are on from the start: ask for the notification permission once, after setup.
+  Future<void> _firstRunAlerts() async {
+    final r = _repo;
+    if (r == null || r.getSetting('alerts') != null) return;
+    r.setSetting('alerts', '1');
+    if (await Native.hasSmsPermission()) await Native.requestAlertPermissions();
+  }
+
+  /// False when Android refused the permissions.
+  Future<bool> setAlerts(bool on) async {
+    if (on && !await Native.requestAlertPermissions()) return false;
+    _repo?.setSetting('alerts', on ? '1' : '0');
+    await syncAlerts();
+    notifyListeners();
+    return true;
+  }
+
+  /// Hands the SMS receiver what it needs while the app is closed: bank sender names in the
+  /// app language and the on/off and hide-amounts flags. Never balances or transactions.
+  Future<void> syncAlerts() async {
+    final lang = (locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode == 'am' ? 'am' : 'en';
+    final l = lookupL(Locale(lang));
+    await Native.configureAlerts(
+      on: alertsOn,
+      hide: amountsHidden,
+      senders: {
+        for (final p in providers)
+          for (final alias in p.senders) alias: providerName(p.id, lang),
+      },
+      publicText: l.alertPublic,
+      channel: l.alertChannel,
+    );
   }
 
   CalendarKind get calendar => activeCalendar;
@@ -321,10 +366,77 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return (bytes, BackupCodec.inspect(bytes));
   }
 
-  Future<void> restore(Uint8List bytes, String passphrase) async {
+  /// Restores [bytes]. A backup from Google keeps going to Google with the same passphrase.
+  Future<void> restore(Uint8List bytes, String passphrase, {bool fromCloud = false}) async {
     final snap = await _decodeInBackground(bytes, passphrase);
     repo.restore(snap);
     reload();
+    if (fromCloud) await enableCloudBackup(passphrase);
+    await importNew(); // Messages newer than the backup, or on this phone's inbox.
+  }
+
+  // ---------------------------------------------------------------- Google backup
+  // Android's own backup service copies files/cloud/kise-latest.kise to the user's Google
+  // account (see res/xml/data_extraction_rules.xml) and puts it back when the app is installed
+  // on a new or reset phone. Kise never talks to Google itself and has no INTERNET permission.
+  bool get cloudBackupOn => _repo?.getSetting('cloud_backup') == '1';
+  DateTime? get lastCloudBackup => DateTime.tryParse(_repo?.getSetting('last_cloud_backup') ?? '');
+
+  Future<void> enableCloudBackup(String passphrase) async {
+    await _setBackupKey(passphrase);
+    repo
+      ..setSetting('cloud_backup', '1')
+      ..setSetting('last_cloud_backup', '');
+    await runAutoBackupIfDue(force: true);
+    notifyListeners();
+  }
+
+  Future<void> disableCloudBackup() async {
+    repo.deleteSetting('cloud_backup');
+    final f = File(await Native.cloudBackupPath());
+    if (f.existsSync()) f.deleteSync();
+    await Native.cloudBackupChanged();
+    if (autoBackupFolder == null) _dropBackupKey();
+    notifyListeners();
+  }
+
+  /// A Google backup put back by Android on this phone, if any.
+  Future<(Uint8List, BackupInfo)?> findCloudBackup() async {
+    final f = File(await Native.cloudBackupPath());
+    if (!f.existsSync()) return null;
+    try {
+      final bytes = await f.readAsBytes();
+      return (bytes, BackupCodec.inspect(bytes));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool _justSetUp = false;
+
+  /// Right after setup on a new or reset phone: the Google backup to offer, once. The inbox
+  /// may already have filled the new database, but the backup holds everything older too.
+  Future<(Uint8List, BackupInfo)?> cloudBackupToOffer() async {
+    if (!_justSetUp || _repo == null || cloudBackupOn) return null;
+    _justSetUp = false;
+    return findCloudBackup();
+  }
+
+  Future<void> _setBackupKey(String passphrase) async {
+    final salt = randomBytes(16);
+    const kdf = KdfParams.standard;
+    final key = await deriveKeyBytes(passphrase, salt, kdf);
+    repo
+      ..setSetting('auto_backup_key', base64Encode(key))
+      ..setSetting('auto_backup_salt', base64Encode(salt))
+      ..setSetting('auto_backup_kdf', jsonEncode(kdf.toJson()));
+    wipe(key);
+  }
+
+  void _dropBackupKey() {
+    for (final k in ['auto_backup_key', 'auto_backup_salt', 'auto_backup_kdf']) {
+      repo.deleteSetting(k);
+    }
   }
 
   String? get autoBackupFolder => _repo?.getSetting('auto_backup_uri');
@@ -334,37 +446,35 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<bool> enableAutoBackup(String passphrase, int days) async {
     final uri = await Native.pickFolder();
     if (uri == null) return false;
-    final salt = randomBytes(16);
-    const kdf = KdfParams.standard;
-    final key = await deriveKeyBytes(passphrase, salt, kdf);
+    await _setBackupKey(passphrase); // Shared with the Google backup: the newest passphrase opens both.
     repo
       ..setSetting('auto_backup_uri', uri)
       ..setSetting('auto_backup_days', '$days')
-      ..setSetting('auto_backup_key', base64Encode(key))
-      ..setSetting('auto_backup_salt', base64Encode(salt))
-      ..setSetting('auto_backup_kdf', jsonEncode(kdf.toJson()))
       ..setSetting('last_auto_backup', '');
-    wipe(key);
     await runAutoBackupIfDue(force: true);
     notifyListeners();
     return true;
   }
 
   void disableAutoBackup() {
-    for (final k in ['auto_backup_uri', 'auto_backup_key', 'auto_backup_salt', 'auto_backup_kdf']) {
-      repo.deleteSetting(k);
-    }
+    repo.deleteSetting('auto_backup_uri');
+    if (!cloudBackupOn) _dropBackupKey();
     notifyListeners();
   }
 
   Future<void> runAutoBackupIfDue({bool force = false}) async {
     final r = _repo;
     if (r == null) return;
-    final uri = r.getSetting('auto_backup_uri');
     final keyB64 = r.getSetting('auto_backup_key');
-    if (uri == null || keyB64 == null) return;
+    if (keyB64 == null) return;
+    final now = DateTime.now();
+    final uri = r.getSetting('auto_backup_uri');
     final last = DateTime.tryParse(r.getSetting('last_auto_backup') ?? '');
-    if (!force && last != null && DateTime.now().difference(last).inDays < autoBackupDays) return;
+    final folderDue = uri != null && (force || last == null || now.difference(last).inDays >= autoBackupDays);
+    // Android uploads at most once a day, so a fresh copy every few hours is always ready.
+    final lastCloud = lastCloudBackup;
+    final cloudDue = cloudBackupOn && (force || lastCloud == null || now.difference(lastCloud).inHours >= 6);
+    if (!folderDue && !cloudDue) return;
     try {
       final bytes = await _encodeWithKeyInBackground(
         r.snapshot(),
@@ -372,8 +482,18 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         base64Decode(r.getSetting('auto_backup_salt')!),
         KdfParams.fromJson(jsonDecode(r.getSetting('auto_backup_kdf')!) as Map<String, dynamic>),
       );
-      await Native.writeToFolder(uri, 'kise-auto-${_stamp(DateTime.now())}.kise', bytes);
-      r.setSetting('last_auto_backup', DateTime.now().toIso8601String());
+      if (cloudDue) {
+        final path = await Native.cloudBackupPath();
+        final tmp = File('$path.tmp');
+        await tmp.writeAsBytes(bytes, flush: true);
+        await tmp.rename(path); // Never leave a half-written backup for Android to copy.
+        await Native.cloudBackupChanged();
+        r.setSetting('last_cloud_backup', now.toIso8601String());
+      }
+      if (folderDue) {
+        await Native.writeToFolder(uri, 'kise-auto-${_stamp(now)}.kise', bytes);
+        r.setSetting('last_auto_backup', now.toIso8601String());
+      }
       notifyListeners();
     } catch (_) {
       // Folder removed or permission revoked: the settings screen shows the stale date.
@@ -391,6 +511,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       Native.saveFile('kise-transactions-${_stamp(DateTime.now())}.csv', 'text/csv', Uint8List.fromList(utf8.encode(csv)));
 
   Future<void> eraseEverything() async {
+    final cloud = File(await Native.cloudBackupPath());
+    if (cloud.existsSync()) cloud.deleteSync();
+    await Native.cloudBackupChanged();
+    await Native.configureAlerts(on: false, hide: true, senders: const {}, publicText: '', channel: '');
     _repo?.close();
     _repo = null;
     await Native.deleteDatabaseFiles();

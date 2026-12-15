@@ -3,8 +3,11 @@
 
     <!-- The ONLY permissions Kise asks for. There is deliberately no INTERNET permission:
          the app cannot open a network connection. tool/check_manifest.ps1 fails the
-         release build if any library tries to add one. -->
+         release build if any library tries to add one. RECEIVE_SMS and POST_NOTIFICATIONS
+         show an alert when a bank message arrives; the alert never leaves the phone. -->
     <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
     <!-- Strip anything a dependency might merge in. -->
@@ -18,8 +21,8 @@
         android:label="Kise"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:allowBackup="false"
-        android:fullBackupContent="false"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false"
         tools:targetApi="31">
@@ -41,6 +44,15 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Only Android itself (holding BROADCAST_SMS) can deliver to this receiver. -->
+        <receiver
+            android:name=".SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

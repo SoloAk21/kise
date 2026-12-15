@@ -1617,6 +1617,78 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Your recurring payments'**
   String get yourRecurring;
+
+  /// No description provided for @googleBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Google backup'**
+  String get googleBackup;
+
+  /// No description provided for @googleBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted, in your own Google account. Comes back on a new phone.'**
+  String get googleBackupBody;
+
+  /// No description provided for @googleBackupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.'**
+  String get googleBackupHelp;
+
+  /// No description provided for @backupFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup found'**
+  String get backupFound;
+
+  /// No description provided for @backupFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google backup from {date} is on this phone. Bring back all your history?'**
+  String backupFoundBody(String date);
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get chooseFile;
+
+  /// No description provided for @alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction alerts'**
+  String get alerts;
+
+  /// No description provided for @alertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when a bank message arrives'**
+  String get alertsBody;
+
+  /// No description provided for @alertsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications for Kise in Android settings'**
+  String get alertsDenied;
+
+  /// No description provided for @alertPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get alertPublic;
+
+  /// No description provided for @alertChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get alertChannel;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

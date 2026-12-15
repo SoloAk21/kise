@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/backup/backup_codec.dart';
@@ -166,7 +168,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: Text(l.allowSms),
                   ),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(l.alerts),
+            subtitle: Text(l.alertsBody),
+            value: s.alertsOn,
+            onChanged: (on) async {
+              if (!await s.setAlerts(on)) _snack(l.alertsDenied);
+            },
+          ),
           SectionTitle(l.backup),
+          SwitchListTile(
+            secondary: const Icon(Icons.cloud_done_outlined),
+            title: Text(l.googleBackup),
+            subtitle: Text([
+              l.googleBackupBody,
+              if (s.cloudBackupOn && s.lastCloudBackup != null) l.lastBackup(shortDate(s.lastCloudBackup!, lang)),
+            ].join('\n')),
+            isThreeLine: true,
+            value: s.cloudBackupOn,
+            onChanged: (on) async {
+              if (!on) return _run(s.disableCloudBackup);
+              final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
+              if (p != null) await _run(() => s.enableCloudBackup(p));
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.backup_outlined),
             title: Text(l.backupNow),
@@ -320,14 +346,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     final lang = langOf(context);
     await _run(() async {
-      final picked = await s.pickBackup();
+      final cloud = await s.findCloudBackup();
+      if (!context.mounted) return;
+      var fromCloud = false;
+      if (cloud != null) {
+        final choice = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => SimpleDialog(title: Text(l.restore), children: [
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: ListTile(
+                leading: const Icon(Icons.cloud_done_outlined),
+                title: Text(l.googleBackup),
+                subtitle: Text(_backupDate(cloud.$2, lang)),
+              ),
+            ),
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: ListTile(leading: const Icon(Icons.folder_open_outlined), title: Text(l.chooseFile)),
+            ),
+          ]),
+        );
+        if (choice == null || !context.mounted) return;
+        fromCloud = choice;
+      }
+      final picked = fromCloud ? cloud : await s.pickBackup();
       if (picked == null || !context.mounted) return;
-      final (bytes, info) = picked;
-      final date = info.created == null ? '?' : longDate(info.created!.toLocal(), lang);
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          content: Text(l.restoreConfirm(date)),
+          content: Text(l.restoreConfirm(_backupDate(picked.$2, lang))),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
             TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.restoreAction)),
@@ -335,17 +383,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       );
       if (ok != true || !context.mounted) return;
-      final p = await askPassphrase(context, title: l.backupPassphraseTitle, action: l.restoreAction,
-          check: (p) async {
-        try {
-          await s.restore(bytes, p);
-          return null;
-        } on BackupException catch (e) {
-          if (e.error == BackupError.wrongPassphraseOrDamaged) return l.backupDamaged;
-          rethrow;
-        }
-      });
-      if (p != null) _snack(l.restored);
+      if (await restoreWithPassphrase(context, picked.$1, fromCloud: fromCloud)) _snack(l.restored);
     });
+  }
+}
+
+String _backupDate(BackupInfo info, String lang) => info.created == null ? '?' : longDate(info.created!.toLocal(), lang);
+
+/// Asks for the backup passphrase until it opens [bytes], then restores. False if cancelled.
+Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool fromCloud = false}) async {
+  final s = AppScope.read(context);
+  final l = L.of(context);
+  final p = await askPassphrase(context, title: l.backupPassphraseTitle, action: l.restoreAction, check: (p) async {
+    try {
+      await s.restore(bytes, p, fromCloud: fromCloud);
+      return null;
+    } on BackupException catch (e) {
+      if (e.error == BackupError.wrongPassphraseOrDamaged) return l.backupDamaged;
+      rethrow;
+    }
+  });
+  return p != null;
+}
+
+/// After setup on a new or reset phone: offers the Google backup Android put back, once.
+Future<void> offerCloudRestore(BuildContext context) async {
+  final s = AppScope.read(context);
+  final found = await s.cloudBackupToOffer();
+  if (found == null || !context.mounted) return;
+  final l = L.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      icon: const Icon(Icons.cloud_download_outlined),
+      title: Text(l.backupFound),
+      content: Text(l.backupFoundBody(_backupDate(found.$2, langOf(ctx)))),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.notNow)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.restoreAction)),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return;
+  try {
+    if (await restoreWithPassphrase(context, found.$1, fromCloud: true) && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.restored)));
+    }
+  } catch (_) {
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.backupDamaged)));
   }
 }

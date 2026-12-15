@@ -124,6 +124,58 @@ void main() {
       r.close();
     });
 
+    test('messages unrecognised earlier are read again on the next import', () {
+      final r = openRepo();
+      const body = 'Acc 01*****1234 Amt 2,500.00 Birr Cr on 12-Dec-2026.';
+      r.db.execute("INSERT INTO unparsed(sms_id, provider, body, received_at) VALUES (9, 'dashen', ?, 0)", [body]);
+      final res = r.importSms([]);
+      expect(res.added, 1);
+      expect(r.unparsed(), isEmpty);
+      expect(r.transactions().single.amount, 2500);
+      r.close();
+    });
+
+    test('only our own accounts are created, never the other side of a transfer', () {
+      final r = openRepo();
+      r.importSms([
+        sms(1, 'CBE', cbeOut),
+        sms(2, 'CBE', 'Dear Abebe, You have received ETB 1,200.00 from account 1**9911 (Hana Girma). '
+            'Your current balance is ETB 3,400.00.'),
+      ]);
+      expect(r.accounts().map((a) => a.numberHint), ['4449']);
+      r.close();
+    });
+
+    test('a person filed by hand keeps that category next time; "rent" does not match "current"', () {
+      final r = openRepo();
+      r.importSms([sms(1, 'CBE', cbeOut)]);
+      final out = r.categories().firstWhere((c) => c.name == 'Transfers out');
+      expect(r.transactions().single.categoryId, out.id);
+      final family = r.categories().firstWhere((c) => c.name == 'Family & gifts');
+      r.updateTx(r.transactions().single.copyWith(categoryId: family.id));
+      r.importSms([sms(2, 'CBE', cbeOut.replaceAll('400.00', '500.00').replaceAll('ETB400.61', 'ETB500.61'))]);
+      expect(r.transactions().every((t) => t.categoryId == family.id), isTrue);
+      r.close();
+    });
+
+    test('after a restore on a new phone, its inbox is read again without doubles or losses', () {
+      final old = openRepo();
+      old.importSms([sms(1, 'CBE', cbeOut), sms(2, '127', teleIn)]);
+      final snap = old.snapshot();
+      old.close();
+      File('${dir.path}/t.db').deleteSync();
+
+      final r = openRepo()..restore(snap);
+      expect(r.lastSmsId, 0);
+      // The new phone has the same two messages under other ids, plus a newer one whose id
+      // was used by a different message on the old phone.
+      final res = r.importSms([sms(7, 'CBE', cbeOut, DateTime(2026, 12, 1, 11)), sms(8, '127', teleIn,
+          DateTime(2026, 12, 1, 12)), sms(1, '127', airtime, DateTime(2026, 12, 2))]);
+      expect((res.added, res.duplicates), (1, 2));
+      expect(r.transactions().length, 3);
+      r.close();
+    });
+
     test('a user rule beats built-in hints and recategorises history', () {
       final r = openRepo();
       r.importSms([sms(1, 'CBE', cbeOut)]);

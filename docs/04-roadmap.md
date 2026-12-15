@@ -36,11 +36,19 @@ Priorities: P0 = MVP (in this release), P1 = next, P2 = later.
 - [x] Ethiopian calendar option (labels and month boundaries), JSON export with a plain-text warning
 - [x] Schema v2 with in-place migration; older backups still restore
 
+## Milestone 1.4 — done
+- [x] Official logos for all 27 banks and wallets (`assets/providers/`, sources in its README)
+- [x] Live: alert when a bank SMS arrives (app closed), live import while open
+- [x] Google backup through Android's own backup service (one encrypted file), restore offer on a new phone
+- [x] Restore on a new phone reads that phone's inbox again: no doubles, nothing lost
+- [x] Parser: amount before currency, Dr/Cr, deposits; unrecognised messages re-read on every import
+- [x] Only the user's own accounts are created (never the sender's account on money in)
+- [x] Categories learned per person; whole-word keyword hints (more Ethiopian merchants)
+
 ## Milestone 2 — P1
 - Reminders for recurring payments (local notifications only)
 - More providers: Zemen, Wegagen, Coop Bank of Oromia, Hibret, Abay, Enat, Nib, Bunna, Apollo, Ebirr (needs real sample messages from users; add a "share an unrecognised message as a redacted template" helper that copies to clipboard, never uploads)
 - Parser definitions as data (JSON) so new formats can ship without code changes
-- Re-parse all stored raw SMS after a parser update
 - Home-screen widget for balance (opt-in, hides amounts by default)
 - Reproducible build + F-Droid metadata (`fastlane/metadata/android`)
 

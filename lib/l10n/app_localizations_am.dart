@@ -850,4 +850,43 @@ class LAm extends L {
 
   @override
   String get yourRecurring => 'የእናንተ ተደጋጋሚ ክፍያዎች';
+
+  @override
+  String get googleBackup => 'Google ምትኬ';
+
+  @override
+  String get googleBackupBody => 'የተመሰጠረ፣ በራስዎ Google መለያ። በአዲስ ስልክ ይመለሳል።';
+
+  @override
+  String get googleBackupHelp =>
+      'ኪሴ ቅጂውን በዚህ የይለፍ ሐረግ ያመሰጥራል። Android ከስልክዎ ምትኬ ጋር በGoogle መለያዎ ያስቀምጠዋል፣ ኪሴን በአዲስ ወይም በዳግም በተጀመረ ስልክ ሲጭኑም ይመልሰዋል። የሚከፍተው ይህ የይለፍ ሐረግ ብቻ ነው።';
+
+  @override
+  String get backupFound => 'ምትኬ ተገኝቷል';
+
+  @override
+  String backupFoundBody(String date) {
+    return 'የ$date የGoogle ምትኬዎ በዚህ ስልክ አለ። ሙሉ ታሪክዎ ይመለስ?';
+  }
+
+  @override
+  String get notNow => 'አሁን አይደለም';
+
+  @override
+  String get chooseFile => 'ፋይል ይምረጡ';
+
+  @override
+  String get alerts => 'የግብይት ማሳወቂያ';
+
+  @override
+  String get alertsBody => 'የባንክ መልዕክት ሲመጣ አሳውቀኝ';
+
+  @override
+  String get alertsDenied => 'በAndroid ቅንብሮች ለኪሴ ማሳወቂያን ይፍቀዱ';
+
+  @override
+  String get alertPublic => 'አዲስ ግብይት';
+
+  @override
+  String get alertChannel => 'ግብይቶች';
 }

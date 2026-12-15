@@ -6,6 +6,7 @@ import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'recurring_screen.dart';
 import 'reports_screen.dart';
+import 'settings_screen.dart' show offerCloudRestore;
 
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -15,6 +16,12 @@ class Shell extends StatefulWidget {
 
 class ShellState extends State<Shell> {
   int index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => offerCloudRestore(context));
+  }
 
   void go(int i) => setState(() => index = i);
 

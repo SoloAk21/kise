@@ -1,6 +1,7 @@
 package io.github.soloak21.kise
 
 import android.Manifest
+import android.app.backup.BackupManager
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -8,6 +9,7 @@ import android.content.Context
 import android.os.PersistableBundle
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -34,8 +36,9 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * All native code of the app lives here and in nothing else: SMS reading, the
- * Keystore key wrapper, the biometric prompt and Storage Access Framework files.
+ * All native code of the app lives here and in SmsAlerts.kt: SMS reading, the
+ * Keystore key wrapper, the biometric prompt, Storage Access Framework files, SMS alerts
+ * and the file that Android's own backup copies to the user's Google account.
  * The app has no INTERNET permission, so none of this can send anything anywhere.
  */
 class MainActivity : FlutterFragmentActivity() {
@@ -45,8 +48,23 @@ class MainActivity : FlutterFragmentActivity() {
     private var pending: MethodChannel.Result? = null
     private var pendingBytes: ByteArray? = null
 
+    private var channel: MethodChannel? = null
+
+    // READ_SMS and RECEIVE_SMS are one permission group: the user sees a single dialog.
     private val smsPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> finish(granted) }
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { finish(hasSms()) }
+
+    private val alertPermission =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { finish(alertsAllowed()) }
+
+    // Live import while the app is open: the inbox changed, tell Dart (debounced).
+    private val smsObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            main.removeCallbacks(notifySmsChanged)
+            main.postDelayed(notifySmsChanged, 1200)
+        }
+    }
+    private val notifySmsChanged = Runnable { channel?.invokeMethod("sms.changed", null) }
 
     private val createDoc =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -81,10 +99,23 @@ class MainActivity : FlutterFragmentActivity() {
         window.decorView.filterTouchesWhenObscured = true
     }
 
+    override fun onResume() {
+        super.onResume()
+        inForeground = true
+        if (hasSms()) contentResolver.registerContentObserver(Telephony.Sms.CONTENT_URI, true, smsObserver)
+    }
+
+    override fun onPause() {
+        inForeground = false
+        contentResolver.unregisterContentObserver(smsObserver)
+        main.removeCallbacks(notifySmsChanged)
+        super.onPause()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kise/native")
-            .setMethodCallHandler { call, result -> handle(call, result) }
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kise/native")
+            .apply { setMethodCallHandler { call, result -> handle(call, result) } }
     }
 
     private fun handle(call: MethodCall, result: MethodChannel.Result) {
@@ -92,7 +123,24 @@ class MainActivity : FlutterFragmentActivity() {
             when (call.method) {
                 "sms.hasPermission" -> result.success(hasSms())
                 "sms.requestPermission" ->
-                    if (hasSms()) result.success(true) else start(result) { smsPermission.launch(Manifest.permission.READ_SMS) }
+                    if (hasSms() && hasReceive()) result.success(true)
+                    else start(result) { smsPermission.launch(arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS)) }
+                "alerts.request" ->
+                    if (alertsAllowed()) result.success(true) else start(result) {
+                        val perms = mutableListOf(Manifest.permission.RECEIVE_SMS)
+                        if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
+                        alertPermission.launch(perms.toTypedArray())
+                    }
+                "alerts.allowed" -> result.success(alertsAllowed())
+                "alerts.configure" -> {
+                    val senders = call.argument<Map<String, String>>("senders") ?: emptyMap()
+                    Alerts.save(
+                        this, call.argument<Boolean>("on") == true, call.argument<Boolean>("hide") == true,
+                        senders.mapKeys { BankSenders.normalize(it.key) },
+                        call.argument<String>("public") ?: "", call.argument<String>("channel") ?: ""
+                    )
+                    result.success(null)
+                }
                 "sms.read" -> {
                     val since = (call.argument<Number>("sinceId") ?: 0).toLong()
                     val senders = call.argument<List<String>>("senders") ?: emptyList()
@@ -131,6 +179,14 @@ class MainActivity : FlutterFragmentActivity() {
 
                 "sys.dbPath" -> {
                     val f = getDatabasePath("kise.db"); f.parentFile?.mkdirs(); result.success(f.absolutePath)
+                }
+                // Android's own backup (to the user's Google account) copies only this one file,
+                // which Dart writes already encrypted with the backup passphrase. See backup_rules.xml.
+                "sys.cloudPath" -> {
+                    val dir = File(filesDir, "cloud"); dir.mkdirs(); result.success(File(dir, "kise-latest.kise").absolutePath)
+                }
+                "sys.cloudChanged" -> {
+                    BackupManager(this).dataChanged(); result.success(null)
                 }
                 "sys.deleteDb" -> {
                     for (s in listOf("", "-wal", "-shm", "-journal")) File(getDatabasePath("kise.db").path + s).delete()
@@ -188,18 +244,10 @@ class MainActivity : FlutterFragmentActivity() {
     private fun hasSms() =
         ContextCompat.checkSelfPermission(this, Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
 
-    private val separators = Regex("[\\s\\-_.]")
-    private val phoneNumber = Regex("^\\+?\\d{9,}$")
+    private fun hasReceive() =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
 
-    private fun normalize(s: String) = s.lowercase().replace(separators, "")
-
-    /** Mirrors providerForSender() in lib/core/sms/providers.dart. */
-    private fun isBankSender(address: String, aliases: Set<String>): Boolean {
-        val s = normalize(address)
-        if (s.isEmpty() || phoneNumber.matches(s)) return false
-        if (s in aliases) return true
-        return aliases.any { it.length >= 4 && !it.all(Char::isDigit) && s.startsWith(it) }
-    }
+    private fun alertsAllowed() = hasReceive() && androidx.core.app.NotificationManagerCompat.from(this).areNotificationsEnabled()
 
     private fun readSms(sinceId: Long, aliases: Set<String>): List<Map<String, Any>> {
         val out = ArrayList<Map<String, Any>>()
@@ -211,7 +259,7 @@ class MainActivity : FlutterFragmentActivity() {
         )?.use { c ->
             while (c.moveToNext()) {
                 val address = c.getString(1) ?: continue
-                if (!isBankSender(address, aliases)) continue
+                if (BankSenders.match(address, aliases) == null) continue
                 out.add(mapOf("id" to c.getLong(0), "address" to address, "body" to (c.getString(2) ?: ""), "date" to c.getLong(3)))
             }
         }
@@ -318,6 +366,8 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     companion object {
+        @Volatile
+        var inForeground = false
         private const val KEY_ALIAS = "kise_db_key_wrap"
         private const val MAX_IMPORT_BYTES = 64 * 1024 * 1024
         private const val AUTHENTICATORS =

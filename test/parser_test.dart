@@ -76,6 +76,22 @@ void main() {
       expect(p.direction, Direction.credit);
       expect(p.amount, 1200);
       expect(p.counterparty, 'Hana Girma');
+      expect(p.accountHint, '1**4449', reason: "the sender's account is not one of ours");
+    });
+
+    test('money in from another account never names that account as ours', () {
+      const sms = 'Dear Abebe, You have received ETB 700.00 from account 1**9911 (Hana Girma). '
+          'Your current balance is ETB 3,400.00.';
+      expect(parseSms('CBE', sms)!.accountHint, isNull);
+    });
+
+    test('short formats: amount before the currency, Dr/Cr and deposits', () {
+      final a = parseBody('dashen', 'Acc 01*****1234 Amt 2,500.00 Birr Cr on 12-Dec-2026. Bal: ETB 9,000.00')!;
+      expect((a.direction, a.amount), (Direction.credit, 2500));
+      final b = parseBody('awash', 'Dear Customer, ETB 300.00 has been deposited to your account 0132***00.')!;
+      expect((b.direction, b.amount, b.accountHint), (Direction.credit, 300, '0132***00'));
+      final c = parseBody('nib', 'Acc 7***12 Dr ETB 1,200.00 POS purchase. Balance: ETB 4,000.00')!;
+      expect((c.direction, c.amount, c.balance), (Direction.debit, 1200, 4000));
     });
 
     test('ATM withdrawal', () {

@@ -496,5 +496,24 @@
       }
     }
   },
-  "yourRecurring": "Your recurring payments"
+  "yourRecurring": "Your recurring payments",
+  "googleBackup": "Google backup",
+  "googleBackupBody": "Encrypted, in your own Google account. Comes back on a new phone.",
+  "googleBackupHelp": "Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.",
+  "backupFound": "Backup found",
+  "backupFoundBody": "Your Google backup from {date} is on this phone. Bring back all your history?",
+  "@backupFoundBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notNow": "Not now",
+  "chooseFile": "Choose a file",
+  "alerts": "Transaction alerts",
+  "alertsBody": "Notify me when a bank message arrives",
+  "alertsDenied": "Allow notifications for Kise in Android settings",
+  "alertPublic": "New transaction",
+  "alertChannel": "Transactions"
 }

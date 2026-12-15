@@ -253,5 +253,17 @@
   "week": "ሳምንት",
   "yearly": "ዓመታዊ",
   "yourAverage": "የወር አማካይችሁ፦ {amount}",
-  "yourRecurring": "የእናንተ ተደጋጋሚ ክፍያዎች"
+  "yourRecurring": "የእናንተ ተደጋጋሚ ክፍያዎች",
+  "googleBackup": "Google ምትኬ",
+  "googleBackupBody": "የተመሰጠረ፣ በራስዎ Google መለያ። በአዲስ ስልክ ይመለሳል።",
+  "googleBackupHelp": "ኪሴ ቅጂውን በዚህ የይለፍ ሐረግ ያመሰጥራል። Android ከስልክዎ ምትኬ ጋር በGoogle መለያዎ ያስቀምጠዋል፣ ኪሴን በአዲስ ወይም በዳግም በተጀመረ ስልክ ሲጭኑም ይመልሰዋል። የሚከፍተው ይህ የይለፍ ሐረግ ብቻ ነው።",
+  "backupFound": "ምትኬ ተገኝቷል",
+  "backupFoundBody": "የ{date} የGoogle ምትኬዎ በዚህ ስልክ አለ። ሙሉ ታሪክዎ ይመለስ?",
+  "notNow": "አሁን አይደለም",
+  "chooseFile": "ፋይል ይምረጡ",
+  "alerts": "የግብይት ማሳወቂያ",
+  "alertsBody": "የባንክ መልዕክት ሲመጣ አሳውቀኝ",
+  "alertsDenied": "በAndroid ቅንብሮች ለኪሴ ማሳወቂያን ይፍቀዱ",
+  "alertPublic": "አዲስ ግብይት",
+  "alertChannel": "ግብይቶች"
 }

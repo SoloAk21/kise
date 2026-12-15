@@ -112,17 +112,22 @@ class ProviderBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = providerById(providerId) ?? cashProvider;
     final logo = providerLogos[p.id];
-    if (logo != null) {
-      return Container(
-        width: size,
-        height: size,
-        padding: EdgeInsets.all(size * 0.12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+    // Logo files are square and already padded for a circle (see assets/providers/README.md).
+    if (logo != null && size >= 24) {
+      return Semantics(
+        label: p.name,
+        excludeSemantics: true,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant, width: 0.5),
+          ),
+          child: ClipOval(
+              child: Image.asset(logo, fit: BoxFit.cover, cacheWidth: (size * 3).round(), filterQuality: FilterQuality.medium)),
         ),
-        child: ClipOval(child: Image.asset(logo, fit: BoxFit.contain, cacheWidth: (size * 3).round())),
       );
     }
     final bg = Color(p.color);

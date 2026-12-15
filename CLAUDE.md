@@ -7,6 +7,8 @@ Flutter, Android only. GPL-3.0-or-later.
 - **Everything stays on the device.** No backend, no developer server, no third-party services:
   no Firebase, analytics, crash reporting, ads, cloud SDKs or HTTP clients. The manifest has no
   `INTERNET` permission and `tool/check_manifest.ps1` fails the build if one appears.
+  Google backup is Android's own backup service copying one already-encrypted file
+  (`files/cloud/kise-latest.kise`); keep `res/xml/*backup*` rules limited to that file.
 - Never read, print or commit `android/key.properties`, `*.jks` or `*.keystore` (denied in
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
@@ -33,6 +35,9 @@ Flutter, Android only. GPL-3.0-or-later.
 - Database: `inTransaction(db, () { ... })` for multi-statement writes; settings via `get/set/deleteSetting`.
   UI and AppState never run SQL directly.
 - Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
+
+- SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
+  `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 
 ## Layout
 `lib/core` pure Dart (sms parsers, analytics, calendar, backup crypto, csv) · `lib/data` schema + repository ·
