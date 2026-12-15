@@ -1,0 +1,226 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+import '../main.dart';
+import '../platform/native.dart';
+import 'passphrase_field.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  int _step = 0;
+  bool _passMode = false;
+  String? _pass;
+  bool _appLock = true;
+  bool _working = false;
+  bool? _smsGranted;
+  bool _asking = false;
+  bool _canLock = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
+  }
+
+  Future<void> _askSms() async {
+    setState(() => _asking = true);
+    final ok = await Native.requestSmsPermission();
+    if (!mounted) return;
+    setState(() {
+      _asking = false;
+      _smsGranted = ok;
+    });
+  }
+
+  Future<void> _finish() async {
+    setState(() => _working = true);
+    try {
+      await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _working = false);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).error(e.runtimeType.toString()))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final theme = Theme.of(context);
+    final (body, action, enabled) = switch (_step) {
+      0 => (_welcome(l, theme), l.getStarted, true),
+      1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
+      _ => (_protect(l, theme), l.getStarted, !(_passMode && _pass == null)),
+    };
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: _step > 0 && !_working
+            ? IconButton(icon: const Icon(Icons.arrow_back), tooltip: l.back, onPressed: () => setState(() => _step--))
+            : null,
+        title: _StepDots(step: _step, count: 3),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: Column(children: [
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(24, 8, 24, 24), child: body)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: _working
+                  ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                      const SizedBox(width: 12),
+                      Text(l.settingUp),
+                    ])
+                  : FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                      onPressed: !enabled
+                          ? null
+                          : () {
+                              if (_step == 1 && _smsGranted == null) {
+                                _askSms();
+                              } else if (_step < 2) {
+                                setState(() => _step++);
+                              } else {
+                                _finish();
+                              }
+                            },
+                      child: Text(action),
+                    ),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _welcome(L l, ThemeData theme) {
+    final state = AppScope.of(context);
+    final lang = langOf(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Align(
+        alignment: Alignment.centerRight,
+        child: SegmentedButton<String>(
+          segments: const [ButtonSegment(value: 'en', label: Text('English')), ButtonSegment(value: 'am', label: Text('አማርኛ'))],
+          selected: {lang == 'am' ? 'am' : 'en'},
+          onSelectionChanged: (s) => state.setOnboardingLocale(Locale(s.first)),
+          showSelectedIcon: false,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+        ),
+      ),
+      const SizedBox(height: 40),
+      Text(l.appName, style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary)),
+      const SizedBox(height: 12),
+      Text(l.welcomeTitle, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 12),
+      Text(l.welcomeBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
+      const SizedBox(height: 32),
+      for (final (icon, text) in [
+        (Icons.wifi_off_outlined, l.promiseNoInternet),
+        (Icons.person_off_outlined, l.promiseNoAccount),
+        (Icons.lock_outline, l.promiseEncrypted),
+        (Icons.cloud_off_outlined, l.promiseBackups),
+      ])
+        Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, size: 22, color: theme.colorScheme.onSurface),
+            const SizedBox(width: 16),
+            Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+          ]),
+        ),
+    ]);
+  }
+
+  Widget _sms(L l, ThemeData theme) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 24),
+      const Avatar(icon: Icons.sms_outlined, size: 56),
+      const SizedBox(height: 24),
+      Text(l.smsTitle, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 12),
+      Text(l.smsBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
+      const SizedBox(height: 32),
+      if (_smsGranted == true)
+        Row(children: [
+          Icon(Icons.check_circle, color: positiveOf(context)),
+          const SizedBox(width: 10),
+          Text(l.allowed, style: theme.textTheme.bodyLarge),
+        ])
+      else if (_smsGranted == false)
+        Text(l.smsDenied, style: theme.textTheme.bodyMedium?.copyWith(color: mutedOf(context)))
+      else
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => setState(() => _smsGranted = false),
+            child: Text(l.skipSms),
+          ),
+        ),
+    ]);
+  }
+
+  Widget _protect(L l, ThemeData theme) {
+    Widget option(bool pass, String title, String body) => RadioListTile<bool>(
+          value: pass,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          title: Text(title, style: theme.textTheme.titleMedium),
+          subtitle: Padding(padding: const EdgeInsets.only(top: 4), child: Text(body)),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 24),
+      Text(l.protectTitle, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 20),
+      RadioGroup<bool>(
+        groupValue: _passMode,
+        onChanged: (v) => _working ? null : setState(() => _passMode = v ?? false),
+        child: Group(margin: EdgeInsets.zero, children: [
+          option(false, l.modeDevice, l.modeDeviceBody),
+          option(true, l.modePassphrase, l.modePassphraseBody),
+        ]),
+      ),
+      const SizedBox(height: 20),
+      if (_passMode) NewPassphraseFields(onChanged: (v) => setState(() => _pass = v), allowGenerate: false),
+      if (!_passMode)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _appLock && _canLock,
+          onChanged: _canLock ? (v) => setState(() => _appLock = v) : null,
+          title: Text(l.useAppLock),
+          subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
+        ),
+    ]);
+  }
+}
+
+class _StepDots extends StatelessWidget {
+  const _StepDots({required this.step, required this.count});
+  final int step;
+  final int count;
+  @override
+  Widget build(BuildContext context) {
+    final on = Theme.of(context).colorScheme.onSurface;
+    final off = Theme.of(context).colorScheme.outlineVariant;
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      for (var i = 0; i < count; i++)
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          width: i == step ? 20 : 6,
+          height: 6,
+          decoration: BoxDecoration(color: i <= step ? on : off, borderRadius: BorderRadius.circular(3)),
+        ),
+    ]);
+  }
+}

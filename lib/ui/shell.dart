@@ -1,0 +1,40 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+import 'activity_screen.dart';
+import 'home_screen.dart';
+import 'plan_screen.dart';
+import 'reports_screen.dart';
+
+class Shell extends StatefulWidget {
+  const Shell({super.key});
+  @override
+  State<Shell> createState() => ShellState();
+}
+
+class ShellState extends State<Shell> {
+  int index = 0;
+
+  void go(int i) => setState(() => index = i);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Scaffold(
+      body: IndexedStack(index: index, children: const [HomeScreen(), ActivityScreen(), PlanScreen(), ReportsScreen()]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: go,
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.account_balance_wallet_outlined),
+              selectedIcon: const Icon(Icons.account_balance_wallet), label: l.home),
+          NavigationDestination(icon: const Icon(Icons.receipt_long_outlined),
+              selectedIcon: const Icon(Icons.receipt_long), label: l.activity),
+          NavigationDestination(icon: const Icon(Icons.flag_outlined), selectedIcon: const Icon(Icons.flag), label: l.plan),
+          NavigationDestination(icon: const Icon(Icons.insights_outlined), selectedIcon: const Icon(Icons.insights),
+              label: l.reports),
+        ],
+      ),
+    );
+  }
+}

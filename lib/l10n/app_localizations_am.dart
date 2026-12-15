@@ -1,0 +1,573 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Amharic (`am`).
+class LAm extends L {
+  LAm([String locale = 'am']) : super(locale);
+
+  @override
+  String get appName => 'ኪሴ';
+
+  @override
+  String get tagline => 'ገንዘብዎ፣ በስልክዎ ላይ ብቻ';
+
+  @override
+  String get welcomeTitle => 'ዝምተኛ የገንዘብ መከታተያ';
+
+  @override
+  String get welcomeBody =>
+      'ኪሴ ባንክዎና ቴሌብር የሚልኩልዎትን የግብይት መልዕክቶች አንብቦ ወደ ቀሪ ሂሳብ፣ በጀትና ሪፖርት ይቀይራቸዋል።';
+
+  @override
+  String get promiseNoInternet =>
+      'የኢንተርኔት ፈቃድ የለውም። ኪሴ ምንም ነገር ወደ የትም መላክ አይችልም።';
+
+  @override
+  String get promiseNoAccount => 'መለያ፣ ምዝገባ ወይም ክትትል የለም።';
+
+  @override
+  String get promiseEncrypted => 'ሁሉም ነገር በዚህ ስልክ ላይ ተመስጥሮ ይቀመጣል።';
+
+  @override
+  String get promiseBackups => 'ምትኬዎች ከመተግበሪያው ከመውጣታቸው በፊት በይለፍ ሐረግዎ ይቆለፋሉ።';
+
+  @override
+  String get getStarted => 'እንጀምር';
+
+  @override
+  String get next => 'ቀጣይ';
+
+  @override
+  String get back => 'ተመለስ';
+
+  @override
+  String get protectTitle => 'ኪሴ መረጃዎን እንዴት ይጠብቅ?';
+
+  @override
+  String get modeDevice => 'የስልክ ደህንነት';
+
+  @override
+  String get modeDeviceBody =>
+      'ቁልፉ በስልክዎ ደህንነቱ የተጠበቀ ሃርድዌር ይያዛል። በአሻራ ወይም በስክሪን መቆለፊያ ይከፈታል።';
+
+  @override
+  String get modePassphrase => 'የይለፍ ሐረግ';
+
+  @override
+  String get modePassphraseBody =>
+      'መረጃው የሚከፈተው እርስዎ በሚጽፉት የይለፍ ሐረግ ብቻ ነው። በጣም ጠንካራ ነው፤ ቢረሱት ግን በዚህ ስልክ ያለው መረጃ ይጠፋል።';
+
+  @override
+  String get passphrase => 'የይለፍ ሐረግ';
+
+  @override
+  String get confirmPassphrase => 'የይለፍ ሐረጉን ይድገሙ';
+
+  @override
+  String get passphraseTooShort => 'ቢያንስ 10 ፊደላት ይጠቀሙ።';
+
+  @override
+  String get passphraseMismatch => 'የይለፍ ሐረጎቹ አይመሳሰሉም።';
+
+  @override
+  String get strengthWeak => 'ደካማ';
+
+  @override
+  String get strengthOk => 'መካከለኛ';
+
+  @override
+  String get strengthStrong => 'ጠንካራ';
+
+  @override
+  String get useAppLock => 'ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
+
+  @override
+  String get smsTitle => 'የባንክ መልዕክቶችን ማንበብ';
+
+  @override
+  String get smsBody =>
+      'ኪሴ የሚያየው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከሚያውቃቸው ባንኮችና ዋሌቶች የመጡ መልዕክቶችን ብቻ ነው። ከሰዎች የመጡ መልዕክቶች በፍጹም አይነበቡም።';
+
+  @override
+  String get allowSms => 'መልዕክቶችን እንዲያነብ ፍቀድ';
+
+  @override
+  String get skipSms => 'አሁን አይደለም፤ ግብይቶችን በእጅ እጨምራለሁ';
+
+  @override
+  String get smsDenied => 'የመልዕክት ፈቃድ አልተሰጠም። በኋላ በቅንብሮች ውስጥ መፍቀድ ይችላሉ።';
+
+  @override
+  String get importing => 'የባንክ መልዕክቶችዎን እያነበበ ነው…';
+
+  @override
+  String importDone(int count) {
+    return '$count ግብይቶች ተገኝተዋል';
+  }
+
+  @override
+  String get settingUp => 'ምስጠራ እየተዘጋጀ ነው…';
+
+  @override
+  String get unlock => 'ክፈት';
+
+  @override
+  String get unlockTitle => 'ኪሴ ተቆልፏል';
+
+  @override
+  String get unlockReason => 'ገንዘብዎን ለማየት ይክፈቱ';
+
+  @override
+  String get wrongPassphrase => 'የይለፍ ሐረጉ ትክክል አይደለም።';
+
+  @override
+  String get home => 'መነሻ';
+
+  @override
+  String get activity => 'ግብይቶች';
+
+  @override
+  String get plan => 'ዕቅድ';
+
+  @override
+  String get reports => 'ሪፖርቶች';
+
+  @override
+  String get settings => 'ቅንብሮች';
+
+  @override
+  String get totalBalance => 'ጠቅላላ ቀሪ ሂሳብ';
+
+  @override
+  String get balanceUnknown => 'እስካሁን ቀሪ ሂሳብ የለም';
+
+  @override
+  String get moneyIn => 'ገቢ';
+
+  @override
+  String get moneyOut => 'ወጪ';
+
+  @override
+  String get fees => 'ክፍያዎች';
+
+  @override
+  String get thisMonth => 'በዚህ ወር';
+
+  @override
+  String get accounts => 'ሂሳቦች';
+
+  @override
+  String get recent => 'የቅርብ ጊዜ';
+
+  @override
+  String get seeAll => 'ሁሉንም እይ';
+
+  @override
+  String get noTransactions => 'እስካሁን ግብይት የለም';
+
+  @override
+  String get noTransactionsBody =>
+      'ባንክዎ መልዕክት ሲልክ እዚህ ይታያል። የጥሬ ገንዘብ ወጪን በ + ቁልፍ መጨመርም ይችላሉ።';
+
+  @override
+  String get upcoming => 'የሚመጡ';
+
+  @override
+  String dueOn(String date) {
+    return 'በ$date';
+  }
+
+  @override
+  String unrecognisedBanner(int count) {
+    return '$count የባንክ መልዕክቶች ሊነበቡ አልቻሉም';
+  }
+
+  @override
+  String get review => 'ይመልከቱ';
+
+  @override
+  String get search => 'ስም፣ ማስታወሻ ወይም መጠን ይፈልጉ';
+
+  @override
+  String get filterAll => 'ሁሉም';
+
+  @override
+  String get filterIn => 'ገቢ';
+
+  @override
+  String get filterOut => 'ወጪ';
+
+  @override
+  String get filterUncategorised => 'ምድብ የሌላቸው';
+
+  @override
+  String get today => 'ዛሬ';
+
+  @override
+  String get yesterday => 'ትናንት';
+
+  @override
+  String get addTransaction => 'ግብይት ጨምር';
+
+  @override
+  String get amount => 'መጠን';
+
+  @override
+  String get spent => 'ወጪ';
+
+  @override
+  String get received => 'ገቢ';
+
+  @override
+  String get payee => 'የተከፈለለት / የተቀበሉት ከ';
+
+  @override
+  String get note => 'ማስታወሻ';
+
+  @override
+  String get date => 'ቀን';
+
+  @override
+  String get category => 'ምድብ';
+
+  @override
+  String get noCategory => 'ምድብ የለም';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get cancel => 'ይቅር';
+
+  @override
+  String get delete => 'ሰርዝ';
+
+  @override
+  String get deleteConfirm => 'ይህ ግብይት ይሰረዝ?';
+
+  @override
+  String get account => 'ሂሳብ';
+
+  @override
+  String get reference => 'መለያ ቁጥር';
+
+  @override
+  String get serviceCharge => 'የአገልግሎት ክፍያ';
+
+  @override
+  String get vat => 'ተ.እ.ታ';
+
+  @override
+  String get balanceAfter => 'ከግብይቱ በኋላ ቀሪ';
+
+  @override
+  String get originalMessage => 'ዋናው መልዕክት';
+
+  @override
+  String get excludeFromTotals => 'ከድምሮችና ከበጀት አስወጣ';
+
+  @override
+  String get excludeHint => 'በራስዎ ሂሳቦች መካከል ለሚደረግ ዝውውር';
+
+  @override
+  String alwaysUseCategory(String name) {
+    return 'ለ\"$name\" ሁሉም ግብይቶች ይህን ምድብ ልጠቀም?';
+  }
+
+  @override
+  String updatedSimilar(int count) {
+    return '$count ተመሳሳይ ግብይቶች ተስተካክለዋል';
+  }
+
+  @override
+  String get budgets => 'ወርሃዊ በጀቶች';
+
+  @override
+  String get budgetsEmpty => 'ምን ያህል እንደቀረ ለማየት ለአንድ ምድብ ወርሃዊ ገደብ ያስቀምጡ።';
+
+  @override
+  String get addBudget => 'በጀት ጨምር';
+
+  @override
+  String get limit => 'ወርሃዊ ገደብ';
+
+  @override
+  String leftOf(String left, String limit) {
+    return 'ከ$limit $left ቀርቷል';
+  }
+
+  @override
+  String overBy(String amount) {
+    return 'በ$amount አልፏል';
+  }
+
+  @override
+  String get goals => 'የቁጠባ ግቦች';
+
+  @override
+  String get goalsEmpty => 'ለአንድ ነገር እየቆጠቡ ነው? ግብ ጨምረው እዚህ ይከታተሉት።';
+
+  @override
+  String get addGoal => 'ግብ ጨምር';
+
+  @override
+  String get goalName => 'ለምን እየቆጠቡ ነው?';
+
+  @override
+  String get target => 'የታለመ መጠን';
+
+  @override
+  String get savedSoFar => 'እስካሁን የተቆጠበ';
+
+  @override
+  String get addMoney => 'ገንዘብ ጨምር';
+
+  @override
+  String get deadlineOptional => 'እስከ ቀን (አማራጭ)';
+
+  @override
+  String get pickDate => 'ቀን ይምረጡ';
+
+  @override
+  String get lastSixMonths => 'ያለፉት 6 ወራት';
+
+  @override
+  String get byCategory => 'ወጪ በምድብ';
+
+  @override
+  String get feesByBank => 'የተከፈሉ ክፍያዎችና ተ.እ.ታ';
+
+  @override
+  String get feesExplain => 'ባንኮችና ዋሌቶች የወሰዷቸው የአገልግሎት ክፍያዎች፣ ቀረጥና ተ.እ.ታ።';
+
+  @override
+  String get recurring => 'የሚደጋገሙ ክፍያዎች';
+
+  @override
+  String get recurringEmpty => 'በየሳምንቱ ወይም በየወሩ የሚደጋገሙ ክፍያዎች እዚህ ይታያሉ።';
+
+  @override
+  String get everyWeek => 'በየሳምንቱ';
+
+  @override
+  String get everyMonth => 'በየወሩ';
+
+  @override
+  String get nothingThisMonth => 'በዚህ ወር ምንም ወጪ የለም';
+
+  @override
+  String get language => 'ቋንቋ';
+
+  @override
+  String get security => 'ደህንነት';
+
+  @override
+  String get appLock => 'የመተግበሪያ መቆለፊያ';
+
+  @override
+  String get appLockBody => 'ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
+
+  @override
+  String get hideContent => 'በቅርብ መተግበሪያዎች ውስጥ ደብቅ፣ ስክሪንሾትን ከልክል';
+
+  @override
+  String get protection => 'ጥበቃ';
+
+  @override
+  String get changePassphrase => 'የይለፍ ሐረግ ቀይር';
+
+  @override
+  String get switchToPassphrase => 'ወደ የይለፍ ሐረግ ቀይር';
+
+  @override
+  String get switchToDevice => 'ወደ የስልክ ደህንነት ቀይር';
+
+  @override
+  String get backup => 'ምትኬ';
+
+  @override
+  String get backupNow => 'አሁን ምትኬ ያስቀምጡ';
+
+  @override
+  String get backupNowBody =>
+      'የተመሰጠረ ምትኬ በስልክዎ፣ በGoogle Drive፣ በNextcloud ወይም በማንኛውም የማከማቻ መተግበሪያ ያስቀምጡ';
+
+  @override
+  String get restore => 'ከምትኬ መልስ';
+
+  @override
+  String get restoreBody => 'በኪሴ ያለውን ሁሉ በምትኬው ይተካል';
+
+  @override
+  String restoreConfirm(String date) {
+    return 'የ$date ምትኬ ይመለስ? አሁን በኪሴ ያለው ሁሉ ይተካል።';
+  }
+
+  @override
+  String get restored => 'ምትኬው ተመልሷል';
+
+  @override
+  String get backupSaved => 'ምትኬው ተቀምጧል';
+
+  @override
+  String get backupPassphraseTitle => 'የምትኬ ይለፍ ሐረግ';
+
+  @override
+  String get backupPassphraseBody =>
+      'ምትኬው በዚህ የይለፍ ሐረግ ይመሰጠራል። ያለ እሱ ማንም፣ እርስዎንም ጨምሮ፣ ምትኬውን መክፈት አይችልም። ይጻፉት።';
+
+  @override
+  String get generate => 'አንድ ፍጠርልኝ';
+
+  @override
+  String get copied => 'ተቀድቷል';
+
+  @override
+  String get autoBackup => 'ራስ-ሰር ምትኬ';
+
+  @override
+  String get autoBackupOff => 'ጠፍቷል';
+
+  @override
+  String autoBackupOn(int days, String folder) {
+    return 'በየ$days ቀኑ ወደ $folder';
+  }
+
+  @override
+  String get chooseFolder => 'አቃፊ ይምረጡ';
+
+  @override
+  String get turnOff => 'አጥፋ';
+
+  @override
+  String get daily => 'በየቀኑ';
+
+  @override
+  String get weekly => 'በየሳምንቱ';
+
+  @override
+  String lastBackup(String date) {
+    return 'የመጨረሻ ምትኬ፦ $date';
+  }
+
+  @override
+  String get notABackup => 'ይህ ፋይል የኪሴ ምትኬ አይደለም።';
+
+  @override
+  String get backupDamaged => 'የይለፍ ሐረጉ ትክክል አይደለም፣ ወይም ፋይሉ ተበላሽቷል።';
+
+  @override
+  String get backupNewer => 'ይህ ምትኬ የተሰራው በአዲስ የኪሴ ስሪት ነው።';
+
+  @override
+  String get exportCsv => 'እንደ ተመን ሉህ (CSV) ላክ';
+
+  @override
+  String get exportCsvBody => 'አልተመሰጠረም። ፋይሉን ያገኘ ማንም ሊያነበው ይችላል።';
+
+  @override
+  String get categories => 'ምድቦችና ደንቦች';
+
+  @override
+  String get rules => 'ደንቦች';
+
+  @override
+  String get rulesEmpty => 'ምድብ መርጠው \"ሁልጊዜ ተጠቀም\"ን ሲመርጡ ደንብ እዚህ ይታያል።';
+
+  @override
+  String get newCategory => 'አዲስ ምድብ';
+
+  @override
+  String get name => 'ስም';
+
+  @override
+  String get income => 'ገቢ';
+
+  @override
+  String get manageAccounts => 'ሂሳቦች';
+
+  @override
+  String get rename => 'ስም ቀይር';
+
+  @override
+  String get hide => 'ደብቅ';
+
+  @override
+  String get show => 'አሳይ';
+
+  @override
+  String get unrecognised => 'ያልተለዩ መልዕክቶች';
+
+  @override
+  String get unrecognisedEmpty => 'ሁሉም የባንክ መልዕክቶች ተረድተዋል።';
+
+  @override
+  String get unrecognisedHelp =>
+      'እነዚህ መልዕክቶች የባንክ ማሳወቂያ ይመስላሉ፤ ኪሴ ግን ሊያነባቸው አልቻለም። በእጅ መጨመር ይችላሉ።';
+
+  @override
+  String get addByHand => 'በእጅ ጨምር';
+
+  @override
+  String get dismiss => 'አስወግድ';
+
+  @override
+  String get rescan => 'አዲስ መልዕክቶችን ፈልግ';
+
+  @override
+  String rescanDone(int count) {
+    return '$count አዲስ ግብይቶች';
+  }
+
+  @override
+  String get eraseAll => 'ሁሉንም መረጃ አጥፋ';
+
+  @override
+  String get eraseConfirm =>
+      'በዚህ ስልክ ያሉ ሁሉም ግብይቶች፣ በጀቶችና ግቦች ይጥፉ? ይህ ሊቀለበስ አይችልም። ሊያስፈልግዎ ከቻለ መጀመሪያ ምትኬ ያስቀምጡ።';
+
+  @override
+  String get erase => 'አጥፋ';
+
+  @override
+  String get about => 'ስለ ኪሴና ግላዊነት';
+
+  @override
+  String get aboutBody =>
+      'ኪሴ ነፃና ክፍት ምንጭ ሶፍትዌር ነው (GPL-3.0)። የኢንተርኔት ፈቃድ፣ ትንታኔ ወይም ማስታወቂያ የለውም። እርስዎ ራስዎ ካልላኩት ወይም ምትኬ ካላስቀመጡት በስተቀር መረጃዎ ከስልክዎ አይወጣም።';
+
+  @override
+  String get messageAccess => 'የመልዕክት ፈቃድ';
+
+  @override
+  String get allowed => 'ተፈቅዷል';
+
+  @override
+  String get notAllowed => 'አልተፈቀደም';
+
+  @override
+  String error(String what) {
+    return 'ስህተት ተፈጥሯል፦ $what';
+  }
+
+  @override
+  String get onlyThisOne => 'ይህን ብቻ';
+
+  @override
+  String get always => 'ሁልጊዜ';
+
+  @override
+  String get restoreAction => 'መልስ';
+
+  @override
+  String get copy => 'ቅዳ';
+
+  @override
+  String get writeItDown => 'ይህን ጽፈው በጥንቃቄ ያስቀምጡ። ኪሴ ዳግም ሊያሳየው አይችልም።';
+
+  @override
+  String get appLockNeedsScreenLock => 'መጀመሪያ በስልክዎ ቅንብሮች ውስጥ የስክሪን መቆለፊያ ያብሩ።';
+}

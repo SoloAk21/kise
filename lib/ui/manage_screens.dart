@@ -1,0 +1,163 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+import '../main.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+class AccountsScreen extends StatelessWidget {
+  const AccountsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    if (!s.isOpen) return const Scaffold();
+    final all = s.repo.accounts(includeHidden: true);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.manageAccounts)),
+      body: ListView(children: [
+        for (final a in all)
+          ListTile(
+            leading: ProviderBadge(a.providerId),
+            title: Text(accountLabel(a, langOf(context)), style: a.hidden ? const TextStyle(decoration: TextDecoration.lineThrough) : null),
+            subtitle: Text(a.balance == null ? '—' : money(a.balance!, lang)),
+            trailing: PopupMenuButton<String>(
+              onSelected: (v) async {
+                if (v == 'hide') s.mutate((r) => r.updateAccount(a.id, hidden: !a.hidden));
+                if (v == 'rename') {
+                  final c = TextEditingController(text: a.label);
+                  final name = await showDialog<String>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(l.rename),
+                      content: TextField(controller: c, autofocus: true, decoration: InputDecoration(labelText: l.name)),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+                        FilledButton(onPressed: () => Navigator.pop(ctx, c.text.trim()), child: Text(l.save)),
+                      ],
+                    ),
+                  );
+                  if (name != null && name.isNotEmpty) s.mutate((r) => r.updateAccount(a.id, label: name));
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'rename', child: Text(l.rename)),
+                PopupMenuItem(value: 'hide', child: Text(a.hidden ? l.show : l.hide)),
+              ],
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+class CategoriesScreen extends StatelessWidget {
+  const CategoriesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.categories)),
+      floatingActionButton: FloatingActionButton.extended(
+        icon: const Icon(Icons.add),
+        label: Text(l.newCategory),
+        onPressed: () => _newCategory(context),
+      ),
+      body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+        for (final c in s.categories)
+          ListTile(
+            leading: Icon(categoryIcon(c.icon)),
+            title: Text(c.label(lang)),
+            subtitle: c.isIncome ? Text(l.income) : null,
+            trailing: c.builtin
+                ? null
+                : IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    tooltip: l.delete,
+                    onPressed: () => s.mutate((r) => r.deleteCategory(c.id)),
+                  ),
+          ),
+        SectionTitle(l.rules),
+        if (s.rules.isEmpty)
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.rulesEmpty))
+        else
+          for (final r in s.rules)
+            ListTile(
+              leading: const Icon(Icons.rule),
+              title: Text('"${r.pattern}"'),
+              subtitle: Text('→ ${s.category(r.categoryId)?.label(lang) ?? '?'}'),
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l.delete,
+                onPressed: () => s.mutate((repo) => repo.deleteRule(r.id)),
+              ),
+            ),
+      ]),
+    );
+  }
+
+  Future<void> _newCategory(BuildContext context) async {
+    final s = AppScope.read(context);
+    final l = L.of(context);
+    final name = TextEditingController();
+    var income = false;
+    var icon = 'label';
+    const colors = [0xFF2F6B4F, 0xFF1F6FB2, 0xFFE2A832, 0xFFB3261E, 0xFF6D4C41, 0xFF5E35B1, 0xFFAD1457, 0xFF00897B];
+    var color = colors.first;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => AlertDialog(
+          title: Text(l.newCategory),
+          content: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              TextField(controller: name, autofocus: true, decoration: InputDecoration(labelText: l.name)),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.income),
+                value: income,
+                onChanged: (v) => set(() => income = v),
+              ),
+              Wrap(spacing: 4, children: [
+                for (final e in categoryIcons.entries)
+                  IconButton(
+                    isSelected: icon == e.key,
+                    icon: Icon(e.value, color: icon == e.key ? Color(color) : null),
+                    onPressed: () => set(() => icon = e.key),
+                  ),
+              ]),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, children: [
+                for (final c in colors)
+                  GestureDetector(
+                    onTap: () => set(() => color = c),
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: Color(c),
+                      child: color == c ? const Icon(Icons.check, size: 16, color: Colors.white) : null,
+                    ),
+                  ),
+              ]),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton(
+              onPressed: () {
+                if (name.text.trim().isEmpty) return;
+                s.mutate((r) => r.addCategory(name.text.trim(), icon: icon, color: color, income: income));
+                Navigator.pop(ctx);
+              },
+              child: Text(l.save),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

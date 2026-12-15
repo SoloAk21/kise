@@ -1,0 +1,161 @@
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Design tokens. One accent colour, neutral greys, colour only where it carries meaning
+/// (money in, over budget, destructive actions).
+class Kc {
+  static const accent = Color(0xFF0E7A5A); // primary actions, money in
+  static const positive = Color(0xFF0E7A5A);
+  static const negative = Color(0xFFC93C37); // over budget, errors, destructive
+  static const warning = Color(0xFFB7791F);
+  static const ink = Color(0xFF16181B);
+  static const muted = Color(0xFF6A7078);
+  static const line = Color(0xFFE7E9EC);
+  static const fill = Color(0xFFF3F4F6);
+
+  static const inkDark = Color(0xFFEDEEF0);
+  static const mutedDark = Color(0xFF9AA0A8);
+  static const lineDark = Color(0xFF2A2D31);
+  static const fillDark = Color(0xFF1C1E21);
+  static const bgDark = Color(0xFF111214);
+}
+
+/// Neutral fill for grouped sections and avatars, theme-aware.
+Color fillOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.fillDark : Kc.fill;
+Color mutedOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.mutedDark : Kc.muted;
+Color positiveOf(BuildContext c) =>
+    Theme.of(c).brightness == Brightness.dark ? const Color(0xFF4CC79A) : Kc.positive;
+
+ThemeData buildTheme(Brightness b) {
+  final dark = b == Brightness.dark;
+  final ink = dark ? Kc.inkDark : Kc.ink;
+  final muted = dark ? Kc.mutedDark : Kc.muted;
+  final line = dark ? Kc.lineDark : Kc.line;
+  final bg = dark ? Kc.bgDark : Colors.white;
+  final accent = dark ? const Color(0xFF4CC79A) : Kc.accent;
+
+  final scheme = ColorScheme.fromSeed(seedColor: Kc.accent, brightness: b).copyWith(
+    primary: accent,
+    onPrimary: dark ? Kc.bgDark : Colors.white,
+    secondary: accent,
+    surface: bg,
+    onSurface: ink,
+    onSurfaceVariant: muted,
+    surfaceContainerHighest: dark ? Kc.fillDark : Kc.fill,
+    outline: muted,
+    outlineVariant: line,
+    error: Kc.negative,
+  );
+
+  final base = ThemeData(colorScheme: scheme, useMaterial3: true, brightness: b, splashFactory: InkSparkle.splashFactory);
+  const tabular = [FontFeature.tabularFigures()];
+  final t = base.textTheme;
+
+  return base.copyWith(
+    scaffoldBackgroundColor: bg,
+    dividerColor: line,
+    dividerTheme: DividerThemeData(color: line, thickness: 1, space: 1),
+    textTheme: t.copyWith(
+      displaySmall: t.displaySmall?.copyWith(
+          fontSize: 38, fontWeight: FontWeight.w600, letterSpacing: -1.2, color: ink, fontFeatures: tabular),
+      headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.4, color: ink),
+      titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.2, color: ink),
+      titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w500, color: ink),
+      titleSmall: t.titleSmall?.copyWith(color: muted, fontWeight: FontWeight.w500),
+      bodyLarge: t.bodyLarge?.copyWith(color: ink, height: 1.45),
+      bodyMedium: t.bodyMedium?.copyWith(color: ink, height: 1.4),
+      bodySmall: t.bodySmall?.copyWith(color: muted, height: 1.4),
+      labelMedium: t.labelMedium?.copyWith(color: muted, fontWeight: FontWeight.w500),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: bg,
+      foregroundColor: ink,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: t.titleLarge?.copyWith(fontWeight: FontWeight.w600, color: ink, fontSize: 20),
+    ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: dark ? Kc.fillDark : Kc.fill,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      margin: EdgeInsets.zero,
+    ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      iconColor: muted,
+      subtitleTextStyle: t.bodySmall?.copyWith(color: muted),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: bg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      height: 64,
+      indicatorColor: dark ? Kc.fillDark : Kc.fill,
+      labelTextStyle: WidgetStateProperty.resolveWith((s) => t.labelSmall?.copyWith(
+            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
+            color: s.contains(WidgetState.selected) ? ink : muted,
+          )),
+      iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? ink : muted)),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 44),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(textStyle: const TextStyle(fontWeight: FontWeight.w600)),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: ink,
+      foregroundColor: bg,
+      elevation: 0,
+      highlightElevation: 0,
+      shape: const CircleBorder(),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: dark ? Kc.fillDark : Kc.fill,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: accent, width: 1.5)),
+      errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Kc.negative)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    ),
+    chipTheme: base.chipTheme.copyWith(
+      side: BorderSide(color: line),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      showCheckmark: false,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? accent : null),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: bg, surfaceTintColor: Colors.transparent),
+    dialogTheme: DialogThemeData(backgroundColor: bg, surfaceTintColor: Colors.transparent),
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+    }),
+  );
+}
+
+String money(double v, String lang, {bool signed = false}) {
+  final s = NumberFormat('#,##0.00', 'en').format(v.abs());
+  final sign = signed ? (v < 0 ? '−' : '+') : (v < 0 ? '−' : '');
+  return lang == 'am' ? '$sign$s ብር' : '$sign$s ETB';
+}
+
+String _loc(String lang) => lang == 'am' ? 'am' : 'en';
+String shortDate(DateTime d, String lang) => DateFormat.MMMd(_loc(lang)).format(d);
+String longDate(DateTime d, String lang) => DateFormat.yMMMd(_loc(lang)).add_jm().format(d);
+String monthName(DateTime d, String lang) => DateFormat.yMMMM(_loc(lang)).format(d);
+String timeOnly(DateTime d, String lang) => DateFormat.jm(_loc(lang)).format(d);

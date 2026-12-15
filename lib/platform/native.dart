@@ -1,0 +1,81 @@
+/// Thin wrappers over the app's own Kotlin code (android/app/src/main/kotlin).
+/// No third-party plugin touches SMS, keys or files.
+library;
+
+import 'package:flutter/services.dart';
+
+import '../core/model/models.dart';
+
+class Native {
+  static const _ch = MethodChannel('kise/native');
+
+  // ---------------------------------------------------------------- SMS
+  static Future<bool> hasSmsPermission() async => await _ch.invokeMethod<bool>('sms.hasPermission') ?? false;
+
+  static Future<bool> requestSmsPermission() async =>
+      await _ch.invokeMethod<bool>('sms.requestPermission') ?? false;
+
+  /// Inbox messages with id > [sinceId] whose sender matches one of [senders]
+  /// (normalised aliases). Filtering happens in Kotlin so personal messages are
+  /// never copied into the Dart side.
+  static Future<List<RawSms>> readSms({required int sinceId, required List<String> senders}) async {
+    final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
+            'sms.read', {'sinceId': sinceId, 'senders': senders}) ??
+        const [];
+    return [
+      for (final m in list)
+        RawSms(
+          id: (m['id'] as num).toInt(),
+          address: m['address'] as String? ?? '',
+          body: m['body'] as String? ?? '',
+          date: DateTime.fromMillisecondsSinceEpoch((m['date'] as num).toInt()),
+        ),
+    ];
+  }
+
+  // ---------------------------------------------------------------- keystore
+  /// Encrypts [data] with a non-exportable AES-256-GCM key in the Android Keystore.
+  static Future<Uint8List> keystoreWrap(Uint8List data) async =>
+      (await _ch.invokeMethod<Uint8List>('keystore.wrap', {'data': data}))!;
+
+  static Future<Uint8List> keystoreUnwrap(Uint8List data) async =>
+      (await _ch.invokeMethod<Uint8List>('keystore.unwrap', {'data': data}))!;
+
+  static Future<void> keystoreDelete() => _ch.invokeMethod('keystore.delete');
+
+  // ---------------------------------------------------------------- auth
+  static Future<void> copySensitive(String text) => _ch.invokeMethod('clip.sensitive', {'text': text});
+
+  static Future<bool> canAuthenticate() async => await _ch.invokeMethod<bool>('auth.available') ?? false;
+
+  /// Shows the system biometric / device PIN prompt.
+  static Future<bool> authenticate(String title, String subtitle) async =>
+      await _ch.invokeMethod<bool>('auth.prompt', {'title': title, 'subtitle': subtitle}) ?? false;
+
+  // ---------------------------------------------------------------- files (Storage Access Framework)
+  /// Lets the user choose where to save [bytes] (phone storage or any storage
+  /// app such as Google Drive or Nextcloud). Returns false if cancelled.
+  static Future<bool> saveFile(String name, String mime, Uint8List bytes) async =>
+      await _ch.invokeMethod<bool>('files.save', {'name': name, 'mime': mime, 'bytes': bytes}) ?? false;
+
+  /// Lets the user pick a file; returns its bytes or null if cancelled.
+  static Future<Uint8List?> openFile() => _ch.invokeMethod<Uint8List>('files.open');
+
+  /// Lets the user pick a folder for automatic backups; returns a persisted URI.
+  static Future<String?> pickFolder() => _ch.invokeMethod<String>('files.pickFolder');
+
+  static Future<void> writeToFolder(String treeUri, String name, Uint8List bytes, {int keep = 5}) =>
+      _ch.invokeMethod('files.writeToFolder', {'uri': treeUri, 'name': name, 'bytes': bytes, 'keep': keep});
+
+  static Future<String?> folderName(String treeUri) => _ch.invokeMethod<String>('files.folderName', {'uri': treeUri});
+
+  // ---------------------------------------------------------------- system
+  static Future<String> databasePath() async => (await _ch.invokeMethod<String>('sys.dbPath'))!;
+
+  /// Test builds made with --dart-define=KISE_SCREENSHOTS=true never set FLAG_SECURE, so screens can be captured.
+  static const _screenshotBuild = bool.fromEnvironment('KISE_SCREENSHOTS');
+  static Future<void> setSecureWindow(bool on) =>
+      _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
+
+  static Future<void> deleteDatabaseFiles() => _ch.invokeMethod('sys.deleteDb');
+}

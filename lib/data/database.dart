@@ -1,0 +1,93 @@
+/// Encrypted SQLite database (SQLite3MultipleCiphers, ChaCha20-Poly1305).
+library;
+
+import 'dart:typed_data';
+
+import 'package:sqlite3/sqlite3.dart';
+
+const schemaVersion = 1;
+
+/// Columns of every table. Backups are restored through this whitelist only.
+const tableColumns = <String, List<String>>{
+  'accounts': ['id', 'provider', 'label', 'number_hint', 'balance', 'balance_at', 'is_hidden'],
+  'categories': ['id', 'name', 'name_am', 'icon', 'color', 'is_income', 'is_builtin'],
+  'transactions': [
+    'id', 'account_id', 'sms_id', 'provider', 'direction', 'kind', 'amount', 'fee', 'vat',
+    'balance_after', 'counterparty', 'reference', 'occurred_at', 'category_id', 'note', 'raw',
+    'is_manual', 'is_excluded',
+  ],
+  'rules': ['id', 'pattern', 'category_id', 'priority'],
+  'budgets': ['id', 'category_id', 'monthly_limit'],
+  'goals': ['id', 'name', 'target', 'saved', 'deadline'],
+  'unparsed': ['sms_id', 'provider', 'body', 'received_at'],
+  'settings': ['key', 'value'],
+};
+
+const _schema = '''
+CREATE TABLE IF NOT EXISTS accounts(
+  id INTEGER PRIMARY KEY, provider TEXT NOT NULL, label TEXT NOT NULL, number_hint TEXT NOT NULL DEFAULT '',
+  balance REAL, balance_at INTEGER, is_hidden INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(provider, number_hint));
+CREATE TABLE IF NOT EXISTS categories(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, name_am TEXT NOT NULL DEFAULT '', icon TEXT NOT NULL,
+  color INTEGER NOT NULL, is_income INTEGER NOT NULL DEFAULT 0, is_builtin INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS transactions(
+  id INTEGER PRIMARY KEY, account_id INTEGER REFERENCES accounts(id) ON DELETE SET NULL,
+  sms_id INTEGER UNIQUE, provider TEXT NOT NULL, direction TEXT NOT NULL, kind TEXT NOT NULL,
+  amount REAL NOT NULL, fee REAL NOT NULL DEFAULT 0, vat REAL NOT NULL DEFAULT 0, balance_after REAL,
+  counterparty TEXT, reference TEXT, occurred_at INTEGER NOT NULL,
+  category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, note TEXT, raw TEXT,
+  is_manual INTEGER NOT NULL DEFAULT 0, is_excluded INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(provider, reference));
+CREATE INDEX IF NOT EXISTS tx_time ON transactions(occurred_at DESC);
+CREATE TABLE IF NOT EXISTS rules(
+  id INTEGER PRIMARY KEY, pattern TEXT NOT NULL,
+  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE, priority INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS budgets(
+  id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL UNIQUE REFERENCES categories(id) ON DELETE CASCADE,
+  monthly_limit REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS goals(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, target REAL NOT NULL, saved REAL NOT NULL DEFAULT 0,
+  deadline INTEGER);
+CREATE TABLE IF NOT EXISTS unparsed(
+  sms_id INTEGER PRIMARY KEY, provider TEXT NOT NULL, body TEXT NOT NULL, received_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+''';
+
+String toHex(List<int> b) => b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+
+class WrongKeyException implements Exception {}
+
+/// Opens (or creates) the database at [path] with the 256-bit [key].
+/// Pass a null key only in tests that need a plain in-memory database.
+Database openDatabase(String path, Uint8List? key) {
+  final db = path == ':memory:' ? sqlite3.openInMemory() : sqlite3.open(path);
+  try {
+    if (key != null) {
+      if (key.length != 32) throw ArgumentError('key must be 32 bytes');
+      // Refuse to run if the encrypting SQLite build did not load (a silent fallback to the
+      // system's plain SQLite would store everything unencrypted).
+      // Plain SQLite ignores the unknown pragma and returns no row.
+      final cipher = db.select("PRAGMA cipher = 'chacha20';");
+      if (cipher.isEmpty || '${cipher.first.values.first}'.toLowerCase() != 'chacha20') {
+        db.close();
+        throw StateError('SQLite3MultipleCiphers is not available; refusing to open unencrypted');
+      }
+      db.execute("PRAGMA hexkey = '${toHex(key)}';");
+    }
+    db.select('SELECT count(*) FROM sqlite_master;'); // Fails here when the key is wrong.
+  } on SqliteException {
+    db.close();
+    throw WrongKeyException();
+  }
+  db.execute('PRAGMA foreign_keys = ON;');
+  db.execute('PRAGMA journal_mode = WAL;');
+  final v = db.select('PRAGMA user_version;').first.values.first as int;
+  if (v < schemaVersion) {
+    db.execute('BEGIN;');
+    db.execute(_schema);
+    db.execute('PRAGMA user_version = $schemaVersion;');
+    db.execute('COMMIT;');
+  }
+  return db;
+}

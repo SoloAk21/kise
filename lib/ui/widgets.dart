@@ -1,0 +1,298 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/model/models.dart';
+import '../core/sms/providers.dart';
+import '../l10n/app_localizations.dart';
+import 'theme.dart';
+
+/// Icons a category can use. Const references keep release icon tree-shaking working.
+const categoryIcons = <String, IconData>{
+  'restaurant': Icons.restaurant_outlined,
+  'directions_bus': Icons.directions_bus_outlined,
+  'phone_android': Icons.phone_android_outlined,
+  'receipt_long': Icons.receipt_long_outlined,
+  'home': Icons.home_outlined,
+  'local_hospital': Icons.local_hospital_outlined,
+  'school': Icons.school_outlined,
+  'shopping_bag': Icons.shopping_bag_outlined,
+  'favorite': Icons.favorite_border,
+  'call_made': Icons.north_east,
+  'atm': Icons.local_atm_outlined,
+  'account_balance': Icons.account_balance_outlined,
+  'work': Icons.work_outline,
+  'call_received': Icons.south_west,
+  'savings': Icons.savings_outlined,
+  'coffee': Icons.coffee_outlined,
+  'church': Icons.church_outlined,
+  'sports': Icons.sports_soccer_outlined,
+  'pets': Icons.pets_outlined,
+  'local_gas_station': Icons.local_gas_station_outlined,
+  'checkroom': Icons.checkroom_outlined,
+  'celebration': Icons.celebration_outlined,
+  'label': Icons.label_outline,
+};
+
+IconData categoryIcon(String name) => categoryIcons[name] ?? Icons.label_outline;
+
+/// Round neutral avatar holding either an icon or short text.
+class Avatar extends StatelessWidget {
+  const Avatar({super.key, this.icon, this.text, this.size = 40});
+  final IconData? icon;
+  final String? text;
+  final double size;
+  @override
+  Widget build(BuildContext context) {
+    final fg = Theme.of(context).colorScheme.onSurface;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      // Inside a filled Group the avatar takes the page colour so it stays visible.
+      decoration: BoxDecoration(
+          color: _InGroup.of(context) ? Theme.of(context).colorScheme.surface : fillOf(context), shape: BoxShape.circle),
+      child: icon != null
+          ? Icon(icon, size: size * 0.48, color: fg)
+          : Text(text ?? '',
+              style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: size * ((text?.length ?? 0) > 2 ? 0.27 : 0.34))),
+    );
+  }
+}
+
+const _initials = {'cbe': 'CBE', 'telebirr': 'tb', 'mpesa': 'MP', 'boa': 'BoA', 'cbebirr': 'CB', 'coop': 'CBO'};
+const _filler = {'of', 'the', 'bank', 'and', 's.c.', 'sc'};
+
+String providerInitials(String providerId) {
+  final p = providerById(providerId) ?? cashProvider;
+  final known = _initials[p.id];
+  if (known != null) return known;
+  final words = p.name.split(RegExp(r'[\s-]')).where((w) => w.isNotEmpty && !_filler.contains(w.toLowerCase())).toList();
+  if (words.isEmpty) return p.name.substring(0, math.min(2, p.name.length));
+  if (words.length == 1) return words.first.substring(0, math.min(2, words.first.length));
+  return words.take(2).map((w) => w[0]).join().toUpperCase();
+}
+
+/// An account's name for display. Names Kise made itself ("Bank of Abyssinia ••93") follow the app
+/// language; a name the person typed is shown as typed.
+String accountLabel(Account a, String lang) {
+  final p = providerById(a.providerId);
+  if (p == null || lang != 'am') return a.label;
+  final auto = p.id == 'cbe' ? 'CBE' : p.name;
+  final suffix = a.numberHint.isEmpty ? '' : ' ••${a.numberHint}';
+  return a.label == '$auto$suffix' ? '${p.id == 'cbe' ? 'ንግድ ባንክ' : p.nameAm}$suffix' : a.label;
+}
+
+class ProviderBadge extends StatelessWidget {
+  const ProviderBadge(this.providerId, {super.key, this.size = 40});
+  final String providerId;
+  final double size;
+  @override
+  Widget build(BuildContext context) => providerId == 'cash'
+      ? Avatar(icon: Icons.payments_outlined, size: size)
+      : Avatar(text: providerInitials(providerId), size: size);
+}
+
+class TxTile extends StatelessWidget {
+  const TxTile({super.key, required this.tx, required this.category, required this.lang, this.onTap, this.showDate = false});
+  final Tx tx;
+  final Category? category;
+  final String lang;
+  final VoidCallback? onTap;
+  final bool showDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final credit = tx.direction == Direction.credit;
+    final provider = providerById(tx.providerId);
+    final providerName = provider == null ? tx.providerId : (lang == 'am' ? provider.nameAm : provider.name);
+    final title = tx.counterparty?.isNotEmpty == true ? tx.counterparty! : providerName;
+    final subtitle = [
+      category?.label(lang) ?? L.of(context).noCategory,
+      showDate ? shortDate(tx.occurredAt, lang) : timeOnly(tx.occurredAt, lang),
+    ].where((s) => s.isNotEmpty).join(' · ');
+    return ListTile(
+      onTap: onTap,
+      minVerticalPadding: 10,
+      leading: category == null ? ProviderBadge(tx.providerId) : Avatar(icon: categoryIcon(category!.icon)),
+      title: Text(title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w500, decoration: tx.excluded ? TextDecoration.lineThrough : null)),
+      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: Text(
+        money(credit ? tx.amount : -(tx.amount + tx.fee + tx.vat), lang, signed: credit),
+        style: theme.textTheme.bodyLarge?.copyWith(
+          color: credit ? positiveOf(context) : theme.colorScheme.onSurface,
+          fontWeight: FontWeight.w500,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+    );
+  }
+}
+
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key, this.action});
+  final String text;
+  final Widget? action;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 28, action == null ? 20 : 8, 6),
+        child: Row(children: [
+          Expanded(
+              child: Text(text, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600))),
+          ?action,
+        ]),
+      );
+}
+
+/// A rounded, filled container for a group of rows (settings-style).
+class Group extends StatelessWidget {
+  const Group({super.key, required this.children, this.margin = const EdgeInsets.symmetric(horizontal: 16)});
+  final List<Widget> children;
+  final EdgeInsets margin;
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) rows.add(const Divider(indent: 16, endIndent: 16));
+      rows.add(children[i]);
+    }
+    return Padding(
+      padding: margin,
+      child: Material(
+        color: fillOf(context),
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: _InGroup(child: Column(mainAxisSize: MainAxisSize.min, children: rows)),
+      ),
+    );
+  }
+}
+
+class _InGroup extends InheritedWidget {
+  const _InGroup({required super.child});
+  static bool of(BuildContext c) => c.dependOnInheritedWidgetOfExactType<_InGroup>() != null;
+  @override
+  bool updateShouldNotify(_InGroup old) => false;
+}
+
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.title, required this.body, this.icon = Icons.inbox_outlined});
+  final String title;
+  final String body;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(32, 40, 32, 32),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Avatar(icon: icon, size: 56),
+          const SizedBox(height: 16),
+          Text(title, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
+          if (body.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(body, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ]),
+      );
+}
+
+/// Thin progress bar; turns red when over 100 %.
+class Meter extends StatelessWidget {
+  const Meter(this.ratio, {super.key});
+  final double ratio;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(3),
+      child: LinearProgressIndicator(
+        value: ratio.clamp(0, 1).toDouble(),
+        minHeight: 6,
+        backgroundColor: theme.colorScheme.outlineVariant,
+        color: ratio > 1 ? Kc.negative : theme.colorScheme.onSurface,
+      ),
+    );
+  }
+}
+
+/// Paired in/out monthly bars drawn by hand (no chart dependency).
+class InOutBars extends StatelessWidget {
+  const InOutBars({super.key, required this.labels, required this.income, required this.expense});
+  final List<String> labels;
+  final List<double> income;
+  final List<double> expense;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      label: 'Chart of money in and out per month',
+      child: SizedBox(
+        height: 168,
+        child: CustomPaint(
+          painter: _BarsPainter(labels, income, expense, theme.textTheme.labelSmall!.copyWith(color: mutedOf(context)),
+              theme.colorScheme.outlineVariant, positiveOf(context), theme.colorScheme.onSurface),
+          size: Size.infinite,
+        ),
+      ),
+    );
+  }
+}
+
+class _BarsPainter extends CustomPainter {
+  _BarsPainter(this.labels, this.income, this.expense, this.style, this.grid, this.inColor, this.outColor);
+  final List<String> labels;
+  final List<double> income, expense;
+  final TextStyle style;
+  final Color grid, inColor, outColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final maxV = [...income, ...expense, 1.0].reduce(math.max);
+    const labelH = 20.0;
+    final chartH = size.height - labelH;
+    final n = labels.length;
+    final slot = size.width / n;
+    final barW = math.min(10.0, slot * 0.22);
+    canvas.drawLine(Offset(0, chartH), Offset(size.width, chartH), Paint()..color = grid);
+    for (var i = 0; i < n; i++) {
+      final cx = slot * i + slot / 2;
+      void bar(double v, double dx, Color c) {
+        if (v <= 0) return;
+        final h = math.max(2.0, v / maxV * (chartH - 8));
+        canvas.drawRRect(
+          RRect.fromRectAndCorners(Rect.fromLTWH(cx + dx, chartH - h, barW, h),
+              topLeft: const Radius.circular(2), topRight: const Radius.circular(2)),
+          Paint()..color = c,
+        );
+      }
+
+      bar(income[i], -barW - 2, inColor);
+      bar(expense[i], 2, outColor);
+      final tp = TextPainter(text: TextSpan(text: labels[i], style: style), textDirection: TextDirection.ltr)
+        ..layout(maxWidth: slot);
+      tp.paint(canvas, Offset(cx - tp.width / 2, chartH + 6));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BarsPainter old) =>
+      old.income != income || old.expense != expense || old.outColor != outColor;
+}
+
+class Legend extends StatelessWidget {
+  const Legend(this.items, {super.key});
+  final List<(Color, String)> items;
+  @override
+  Widget build(BuildContext context) => Wrap(spacing: 20, children: [
+        for (final (c, t) in items)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+            const SizedBox(width: 6),
+            Text(t, style: Theme.of(context).textTheme.labelMedium),
+          ]),
+      ]);
+}

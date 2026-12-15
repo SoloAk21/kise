@@ -1,0 +1,306 @@
+package io.github.soloak21.kise
+
+import android.Manifest
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.PersistableBundle
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.DocumentsContract
+import android.provider.Telephony
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.view.WindowManager
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
+import io.flutter.embedding.android.FlutterFragmentActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.security.KeyStore
+import java.util.concurrent.Executors
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/**
+ * All native code of the app lives here and in nothing else: SMS reading, the
+ * Keystore key wrapper, the biometric prompt and Storage Access Framework files.
+ * The app has no INTERNET permission, so none of this can send anything anywhere.
+ */
+class MainActivity : FlutterFragmentActivity() {
+    private val io = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
+
+    private var pending: MethodChannel.Result? = null
+    private var pendingBytes: ByteArray? = null
+
+    private val smsPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> finish(granted) }
+
+    private val createDoc =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val bytes = pendingBytes
+            pendingBytes = null
+            if (uri == null || bytes == null) finish(false) else background({
+                contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
+                true
+            }, pending.also { pending = null })
+        }
+
+    private val openDoc =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) finish(null) else background({
+                contentResolver.openInputStream(uri)!!.use { input ->
+                    val bytes = input.readBytes()
+                    require(bytes.size <= 200 * 1024 * 1024) { "File too large" }
+                    bytes
+                }
+            }, pending.also { pending = null })
+        }
+
+    private val openTree =
+        registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+            if (uri == null) finish(null) else {
+                contentResolver.takePersistableUriPermission(
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+                finish(uri.toString())
+            }
+        }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kise/native")
+            .setMethodCallHandler { call, result -> handle(call, result) }
+    }
+
+    private fun handle(call: MethodCall, result: MethodChannel.Result) {
+        try {
+            when (call.method) {
+                "sms.hasPermission" -> result.success(hasSms())
+                "sms.requestPermission" ->
+                    if (hasSms()) result.success(true) else start(result) { smsPermission.launch(Manifest.permission.READ_SMS) }
+                "sms.read" -> {
+                    val since = (call.argument<Number>("sinceId") ?: 0).toLong()
+                    val senders = call.argument<List<String>>("senders") ?: emptyList()
+                    background({ readSms(since, senders.toSet()) }, result)
+                }
+
+                "keystore.wrap" -> result.success(wrap(call.argument<ByteArray>("data")!!))
+                "keystore.unwrap" -> result.success(unwrap(call.argument<ByteArray>("data")!!))
+                "keystore.delete" -> {
+                    keyStore().deleteEntry(KEY_ALIAS); result.success(null)
+                }
+
+                "auth.available" -> result.success(
+                    BiometricManager.from(this).canAuthenticate(AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS
+                )
+                "clip.sensitive" -> {
+                    copySensitive(call.argument<String>("text") ?: ""); result.success(null)
+                }
+                "auth.prompt" -> prompt(call.argument("title") ?: "", call.argument("subtitle") ?: "", result)
+
+                "files.save" -> {
+                    pendingBytes = call.argument<ByteArray>("bytes")
+                    start(result) { createDoc.launch(call.argument<String>("name")!!) }
+                }
+                "files.open" -> start(result) { openDoc.launch(arrayOf("*/*")) }
+                "files.pickFolder" -> start(result) { openTree.launch(null) }
+                "files.writeToFolder" -> background({
+                    writeToFolder(
+                        Uri.parse(call.argument<String>("uri")!!), call.argument<String>("name")!!,
+                        call.argument<ByteArray>("bytes")!!, call.argument<Int>("keep") ?: 5
+                    )
+                    null
+                }, result)
+                "files.folderName" -> background({ folderName(Uri.parse(call.argument<String>("uri")!!)) }, result)
+
+                "sys.dbPath" -> {
+                    val f = getDatabasePath("kise.db"); f.parentFile?.mkdirs(); result.success(f.absolutePath)
+                }
+                "sys.deleteDb" -> {
+                    for (s in listOf("", "-wal", "-shm", "-journal")) File(getDatabasePath("kise.db").path + s).delete()
+                    result.success(null)
+                }
+                "sys.secure" -> {
+                    if (call.argument<Boolean>("on") == true) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        } catch (e: Exception) {
+            result.error("native", e.javaClass.simpleName, null) // Never echo message contents.
+        }
+    }
+
+    // ------------------------------------------------------------------ helpers
+    private fun start(result: MethodChannel.Result, launch: () -> Unit) {
+        pending?.error("busy", "Another request replaced this one", null)
+        pending = result
+        launch()
+    }
+
+    private fun finish(value: Any?) {
+        pending?.success(value)
+        pending = null
+    }
+
+    private fun background(work: () -> Any?, result: MethodChannel.Result?) {
+        io.execute {
+            try {
+                val v = work()
+                main.post { result?.success(v) }
+            } catch (e: Exception) {
+                main.post { result?.error("native", e.javaClass.simpleName, null) }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ SMS
+    private fun hasSms() =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
+
+    private fun normalize(s: String) = s.lowercase().replace(Regex("[\\s\\-_.]"), "")
+
+    /** Mirrors providerForSender() in lib/core/sms/providers.dart. */
+    private fun isBankSender(address: String, aliases: Set<String>): Boolean {
+        val s = normalize(address)
+        if (s.isEmpty() || Regex("^\\+?\\d{9,}$").matches(s)) return false
+        if (s in aliases) return true
+        return aliases.any { it.length >= 4 && !it.all(Char::isDigit) && s.startsWith(it) }
+    }
+
+    private fun readSms(sinceId: Long, aliases: Set<String>): List<Map<String, Any>> {
+        val out = ArrayList<Map<String, Any>>()
+        if (!hasSms()) return out
+        contentResolver.query(
+            Telephony.Sms.Inbox.CONTENT_URI,
+            arrayOf(Telephony.Sms._ID, Telephony.Sms.ADDRESS, Telephony.Sms.BODY, Telephony.Sms.DATE),
+            "${Telephony.Sms._ID} > ?", arrayOf(sinceId.toString()), "${Telephony.Sms._ID} ASC"
+        )?.use { c ->
+            while (c.moveToNext()) {
+                val address = c.getString(1) ?: continue
+                if (!isBankSender(address, aliases)) continue
+                out.add(mapOf("id" to c.getLong(0), "address" to address, "body" to (c.getString(2) ?: ""), "date" to c.getLong(3)))
+            }
+        }
+        return out
+    }
+
+    // ------------------------------------------------------------------ Keystore
+    private fun keyStore() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+
+    private fun key(): SecretKey {
+        (keyStore().getKey(KEY_ALIAS, null) as? SecretKey)?.let { return it }
+        fun gen(strongBox: Boolean): SecretKey {
+            val spec = KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .setRandomizedEncryptionRequired(true)
+            if (strongBox && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) spec.setIsStrongBoxBacked(true)
+            return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+                .apply { init(spec.build()) }.generateKey()
+        }
+        return try { gen(true) } catch (e: Exception) { gen(false) }
+    }
+
+    private fun wrap(data: ByteArray): ByteArray {
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.ENCRYPT_MODE, key())
+        return c.iv + c.doFinal(data)
+    }
+
+    private fun unwrap(blob: ByteArray): ByteArray {
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, blob, 0, 12))
+        return c.doFinal(blob, 12, blob.size - 12)
+    }
+
+    // ------------------------------------------------------------------ clipboard
+    /** Copies a secret marked sensitive (hidden from the clipboard preview) and clears it after a minute. */
+    private fun copySensitive(text: String) {
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Kise", text)
+        clip.description.extras = PersistableBundle().apply {
+            if (Build.VERSION.SDK_INT >= 33) putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+            else putBoolean("android.content.extra.IS_SENSITIVE", true)
+        }
+        cm.setPrimaryClip(clip)
+        main.postDelayed({
+            val now = cm.primaryClip
+            if (now != null && now.itemCount > 0 && now.getItemAt(0).text?.toString() == text) {
+                if (Build.VERSION.SDK_INT >= 28) cm.clearPrimaryClip() else cm.setPrimaryClip(ClipData.newPlainText("", ""))
+            }
+        }, 60_000)
+    }
+
+    // ------------------------------------------------------------------ biometric / device credential
+    private fun prompt(title: String, subtitle: String, result: MethodChannel.Result) {
+        val info = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(title).setSubtitle(subtitle)
+            .setAllowedAuthenticators(AUTHENTICATORS)
+            .build()
+        var done = false
+        BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult) {
+                if (!done) { done = true; result.success(true) }
+            }
+            override fun onAuthenticationError(code: Int, msg: CharSequence) {
+                if (!done) { done = true; result.success(false) }
+            }
+        }).authenticate(info)
+    }
+
+    // ------------------------------------------------------------------ folder backups
+    private fun writeToFolder(tree: Uri, name: String, bytes: ByteArray, keep: Int) {
+        val rootId = DocumentsContract.getTreeDocumentId(tree)
+        val parent = DocumentsContract.buildDocumentUriUsingTree(tree, rootId)
+        val doc = DocumentsContract.createDocument(contentResolver, parent, "application/octet-stream", name)
+            ?: throw IllegalStateException("create failed")
+        contentResolver.openOutputStream(doc, "wt")!!.use { it.write(bytes) }
+
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, rootId)
+        val autos = ArrayList<Pair<String, String>>()
+        contentResolver.query(
+            children,
+            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+            null, null, null
+        )?.use { c ->
+            while (c.moveToNext()) {
+                val n = c.getString(1) ?: continue
+                if (n.startsWith("kise-auto-")) autos.add(c.getString(0) to n)
+            }
+        }
+        autos.sortByDescending { it.second }
+        for ((id, _) in autos.drop(keep)) {
+            DocumentsContract.deleteDocument(contentResolver, DocumentsContract.buildDocumentUriUsingTree(tree, id))
+        }
+    }
+
+    private fun folderName(tree: Uri): String? {
+        val doc = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+        contentResolver.query(doc, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) return c.getString(0)
+        }
+        return null
+    }
+
+    companion object {
+        private const val KEY_ALIAS = "kise_db_key_wrap"
+        private const val AUTHENTICATORS =
+            BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+    }
+}
