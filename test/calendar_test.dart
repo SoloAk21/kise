@@ -27,10 +27,10 @@ void main() {
     expect(daysLeftInMonth(dec), 25);
     final pagume = DateTime(2027, 9, 8);
     expect(EthDate.fromGregorian(pagume).month, 13);
-    expect(monthStartIn(pagume), EthDate(2019, 12, 1).toGregorian());
+    expect(monthStartIn(pagume), const EthDate(2019, 12, 1).toGregorian());
     expect(monthEndIn(pagume), DateTime(2027, 9, 12));
     expect(addMonths(dec, -1), DateTime(2026, 11, 10)); // Hidar 1
-    expect(addMonths(dec, 2), EthDate(2019, 6, 1).toGregorian());
+    expect(addMonths(dec, 2), const EthDate(2019, 6, 1).toGregorian());
   });
 
   test('Gregorian helpers', () {

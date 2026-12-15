@@ -477,7 +477,7 @@ class _GoalEditorState extends State<GoalEditor> {
               value: _accounts.contains(a.id),
               onChanged: (v) => setState(() => v == true ? _accounts.add(a.id) : _accounts.remove(a.id)),
               title: Text(accountLabel(a, lang)),
-              secondary: Text(a.balance == null ? '—' : money(a.balance!, lang)),
+              subtitle: Text(a.balance == null ? '—' : money(a.balance!, lang)),
             ),
         ],
         ListTile(
@@ -498,7 +498,7 @@ class _GoalEditorState extends State<GoalEditor> {
           },
         ),
         const SizedBox(height: 16),
-        Meter(target <= 0 ? 0 : current / target),
+        Meter(target <= 0 ? 0 : (current / target).clamp(0, 1).toDouble()),
         const SizedBox(height: 6),
         Text('${money(current, lang)} / ${money(target, lang)}', style: theme.textTheme.bodySmall),
       ]),

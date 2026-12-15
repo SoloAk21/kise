@@ -163,9 +163,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _open(Uint8List key) {
-    _dbKey = Uint8List.fromList(key); // Our own writable copy, so lock() can zero it.
+    final own = Uint8List.fromList(key); // Our own writable copy, so lock() can zero it.
     wipe(key);
-    _repo = Repository(openDatabase(_dbPath, key))..seedIfEmpty();
+    _dbKey = own;
+    _repo = Repository(openDatabaseRecovering(_dbPath, own))..seedIfEmpty();
     phase = Phase.ready;
     reload();
     importNew().then((_) => runAutoBackupIfDue());

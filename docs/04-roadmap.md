@@ -20,8 +20,20 @@ Priorities: P0 = MVP (in this release), P1 = next, P2 = later.
 - [x] No `INTERNET` permission, verified by a build check
 - [x] Unit tests: parsers, crypto/backup, repository on encrypted DB, analytics
 
+## Milestone 1.2 (v1.2.0) — done
+- [x] Home: net worth with per-wallet bar and month-to-date change, hide-amounts toggle,
+      runway ("N weeks until broke at X/day"), "Today you can spend" / "Spent without a budget",
+      Day / Week / Month period cards
+- [x] Wallets screen grouped by bank, per-account history, cash counting by birr note
+- [x] Recurring tab: detected payments with match %, confirm / dismiss, manual entries, upcoming on Home
+- [x] Plan: overall monthly spending cap, balance-linked goals (emergency fund), suggestions from
+      your own spending, near limit / on track / achieved summary
+- [x] People: totals sent to and received from each counterparty
+- [x] Ethiopian calendar option (labels and month boundaries), JSON export with a plain-text warning
+- [x] Schema v2 with in-place migration; older backups still restore
+
 ## Milestone 2 — P1
-- Recurring payment detection with reminders (local notifications only)
+- Reminders for recurring payments (local notifications only)
 - More providers: Zemen, Wegagen, Coop Bank of Oromia, Hibret, Abay, Enat, Nib, Bunna, Apollo, Ebirr (needs real sample messages from users; add a "share an unrecognised message as a redacted template" helper that copies to clipboard, never uploads)
 - Parser definitions as data (JSON) so new formats can ship without code changes
 - Re-parse all stored raw SMS after a parser update

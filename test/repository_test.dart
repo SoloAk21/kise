@@ -45,6 +45,24 @@ void main() {
       expect(again.transactions().single.counterparty, 'Almaz Tesfaye');
       again.close();
     });
+
+    test('a database made with the all-zero key is re-encrypted with the real key', () {
+      final path = '${dir.path}/z.db';
+      final zero = Repository(openDatabase(path, Uint8List(32)));
+      zero.importSms([sms(1, 'CBE', cbeOut)]);
+      zero.close();
+
+      final key = randomBytes(32);
+      final fixed = Repository(openDatabaseRecovering(path, key));
+      expect(fixed.transactions().single.counterparty, 'Almaz Tesfaye');
+      fixed.close();
+
+      expect(() => openDatabase(path, Uint8List(32)), throwsA(isA<WrongKeyException>()));
+      final again = Repository(openDatabase(path, key));
+      expect(again.transactions(), hasLength(1));
+      again.close();
+      expect(() => openDatabaseRecovering(path, randomBytes(32)), throwsA(isA<WrongKeyException>()));
+    });
   });
 
   test('account hints keep only the digits after the mask', () {

@@ -11,6 +11,10 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 * **Your backups, your cloud:** encrypted `.kise` backups (Argon2id + AES-256-GCM) that you
   save to phone storage, Google Drive, Nextcloud or any storage app. Only ciphertext leaves
   the app. Automatic backups to a folder you choose are supported.
+* **See where you stand:** net worth across every bank and wallet, how long your money lasts at your
+  current pace, what you can spend today under a monthly cap, recurring payments, and who you send
+  money to most.
+* **Gregorian or Ethiopian calendar**, and a one-tap switch that hides every amount.
 * **English and Amharic.**
 * **Free software:** GPL-3.0-or-later.
 

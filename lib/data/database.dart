@@ -108,6 +108,21 @@ Database openDatabase(String path, Uint8List? key) {
   return db;
 }
 
+/// Like [openDatabase], and also repairs databases made by versions up to 1.2.0, which zeroed
+/// the key before using it and so encrypted the database with 32 zero bytes. Such a database
+/// is opened once with that key and re-encrypted with the real one.
+Database openDatabaseRecovering(String path, Uint8List key) {
+  try {
+    return openDatabase(path, key);
+  } on WrongKeyException {
+    final db = openDatabase(path, Uint8List(32)); // Still WrongKeyException if not that case.
+    db.execute('PRAGMA journal_mode = DELETE;'); // Rekeying is not supported in WAL mode.
+    db.execute("PRAGMA hexrekey = '${toHex(key)}';");
+    db.execute('PRAGMA journal_mode = WAL;');
+    return db;
+  }
+}
+
 /// Upgrades an existing database step by step. Each step runs inside the caller's transaction.
 void _migrate(Database db, int from) {
   if (from < 2) {
