@@ -34,7 +34,7 @@ class UnrecognisedScreen extends StatelessWidget {
                         Row(children: [
                           ProviderBadge(provider, size: 24),
                           const SizedBox(width: 8),
-                          Expanded(child: Text(providerById(provider)?.name ?? provider)),
+                          Expanded(child: Text(providerName(provider, langOf(context)))),
                           Text(shortDate(at, lang)),
                         ]),
                         const SizedBox(height: 8),

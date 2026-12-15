@@ -367,7 +367,7 @@ class _CapCard extends StatelessWidget {
 
 /// Full-page editor for a goal: a manual savings goal, or one that follows wallet balances.
 Future<void> openGoalEditor(BuildContext context, {Goal? existing, Goal? preset}) =>
-    Navigator.push(context, MaterialPageRoute(builder: (_) => GoalEditor(existing: existing, preset: preset)));
+    openPage(context, GoalEditor(existing: existing, preset: preset));
 
 class GoalEditor extends StatefulWidget {
   const GoalEditor({super.key, this.existing, this.preset});

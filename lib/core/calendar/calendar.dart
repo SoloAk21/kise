@@ -106,8 +106,13 @@ DateTime weekStart(DateTime d) {
 
 DateTime dayStart(DateTime d) => DateTime(d.year, d.month, d.day);
 
+/// Whole calendar days from [a] to [b] (negative if [b] is earlier). UTC dates, so daylight-saving
+/// changes never make a day 23 or 25 hours long.
+int daysBetween(DateTime a, DateTime b) =>
+    DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
+
 /// Days from [d] to the end of its month, counting [d] itself.
 int daysLeftInMonth(DateTime d, [CalendarKind? cal]) {
   final end = monthEndIn(d, cal);
-  return DateTime.utc(end.year, end.month, end.day).difference(DateTime.utc(d.year, d.month, d.day)).inDays;
+  return daysBetween(d, end);
 }

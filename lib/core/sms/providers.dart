@@ -60,6 +60,13 @@ Provider? providerById(String id) {
   return null;
 }
 
+/// A provider's name in the app language; unknown ids are shown as they are.
+String providerName(String id, [String lang = 'en']) {
+  final p = providerById(id);
+  if (p == null) return id;
+  return lang == 'am' ? p.nameAm : p.name;
+}
+
 /// Finds the provider for an SMS sender address, or null for anything else
 /// (including every personal phone number).
 Provider? providerForSender(String address) {

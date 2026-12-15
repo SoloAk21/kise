@@ -100,12 +100,6 @@ abstract class L {
   /// **'Kise'**
   String get appName;
 
-  /// No description provided for @tagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Your money, only on your phone'**
-  String get tagline;
-
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
@@ -268,18 +262,6 @@ abstract class L {
   /// **'Message access was not given. You can allow it later in Settings.'**
   String get smsDenied;
 
-  /// No description provided for @importing.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading your bank messages…'**
-  String get importing;
-
-  /// No description provided for @importDone.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} transactions found'**
-  String importDone(int count);
-
   /// No description provided for @settingUp.
   ///
   /// In en, this message translates to:
@@ -340,12 +322,6 @@ abstract class L {
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @totalBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Total balance'**
-  String get totalBalance;
-
   /// No description provided for @balanceUnknown.
   ///
   /// In en, this message translates to:
@@ -369,12 +345,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Fees'**
   String get fees;
-
-  /// No description provided for @thisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get thisMonth;
 
   /// No description provided for @accounts.
   ///
@@ -423,12 +393,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{count} bank messages could not be read'**
   String unrecognisedBanner(int count);
-
-  /// No description provided for @review.
-  ///
-  /// In en, this message translates to:
-  /// **'Review'**
-  String get review;
 
   /// No description provided for @search.
   ///
@@ -693,12 +657,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'By date (optional)'**
   String get deadlineOptional;
-
-  /// No description provided for @pickDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a date'**
-  String get pickDate;
 
   /// No description provided for @lastSixMonths.
   ///
@@ -1258,12 +1216,6 @@ abstract class L {
   /// **'Create goal'**
   String get createGoal;
 
-  /// No description provided for @currentPeriods.
-  ///
-  /// In en, this message translates to:
-  /// **'Current periods'**
-  String get currentPeriods;
-
   /// No description provided for @day.
   ///
   /// In en, this message translates to:
@@ -1528,12 +1480,6 @@ abstract class L {
   /// **'Recurring per month'**
   String get perMonth;
 
-  /// No description provided for @receivedAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'received {amount}'**
-  String receivedAmount(String amount);
-
   /// No description provided for @recurringTab.
   ///
   /// In en, this message translates to:
@@ -1581,12 +1527,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Sent'**
   String get sent;
-
-  /// No description provided for @sentAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'sent {amount}'**
-  String sentAmount(String amount);
 
   /// No description provided for @showAmounts.
   ///
@@ -1647,12 +1587,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 txn} other{{count} txns}}'**
   String txnCount(int count);
-
-  /// No description provided for @updated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {date}'**
-  String updated(String date);
 
   /// No description provided for @wallets.
   ///

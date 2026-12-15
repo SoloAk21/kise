@@ -29,14 +29,14 @@ class WalletsScreen extends StatelessWidget {
     double sum(List<Account> as) => as.fold(0, (t, a) => t + (a.balance ?? 0));
     final ordered = groups.entries.toList()..sort((a, b) => sum(b.value).compareTo(sum(a.value)));
     final hasCash = groups.containsKey(cashProvider.id);
-    final total = sum(s.accounts);
+    final total = s.netWorth;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.wallets), actions: [
         IconButton(
           tooltip: l.manageAccounts,
           icon: const Icon(Icons.tune),
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountsScreen())),
+          onPressed: () => openPage(context, const AccountsScreen()),
         ),
       ]),
       body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
@@ -56,7 +56,7 @@ class WalletsScreen extends StatelessWidget {
             for (final a in e.value)
               ListTile(
                 leading: ProviderBadge(a.providerId, size: 40),
-                title: Text(_providerName(a.providerId, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+                title: Text(providerName(a.providerId, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: Text(
                     [
                       if (a.numberHint.isNotEmpty) '•••${a.numberHint}',
@@ -66,8 +66,8 @@ class WalletsScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis),
                 trailing: Text(a.balance == null ? '—' : money(a.balance!, lang),
                     style: theme.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()])),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AccountTxScreen(account: a))),
+                        ?.copyWith(fontWeight: FontWeight.w600)),
+                onTap: () => openPage(context, AccountTxScreen(account: a)),
               ),
           ListTile(
             leading: const SizedBox(width: 40, child: Icon(Icons.calculate_outlined)),
@@ -81,11 +81,6 @@ class WalletsScreen extends StatelessWidget {
     );
   }
 
-  static String _providerName(String id, String lang) {
-    final p = providerById(id);
-    if (p == null) return id;
-    return lang == 'am' ? p.nameAm : p.name;
-  }
 }
 
 /// Transactions of one account.

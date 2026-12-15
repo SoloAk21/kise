@@ -140,12 +140,12 @@ class _ItemTile extends StatelessWidget {
     final every = switch (item.intervalDays) { 7 => l.everyWeek, 365 => l.everyYear, _ => l.everyMonth };
     return ListTile(
       minVerticalPadding: 12,
-      leading: Avatar(text: item.name.isEmpty ? '?' : item.name.characters.first.toUpperCase(), size: 36),
+      leading: Avatar(text: initialsOf(item.name), size: 36),
       title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text('$every · ${dueLabel(l, due, now, lang)}'),
       trailing: Text(money(item.amount, lang),
           style: Theme.of(context).textTheme.bodyLarge
-              ?.copyWith(fontWeight: FontWeight.w500, fontFeatures: const [FontFeature.tabularFigures()])),
+              ?.copyWith(fontWeight: FontWeight.w500)),
       onTap: () => editRecurring(context, existing: item),
     );
   }

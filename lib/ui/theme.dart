@@ -50,6 +50,7 @@ ThemeData buildTheme(Brightness b) {
   );
 
   final base = ThemeData(colorScheme: scheme, useMaterial3: true, brightness: b, splashFactory: InkSparkle.splashFactory);
+  // Digits line up in every column (amounts, dates, counts) without each widget asking for it.
   const tabular = [FontFeature.tabularFigures()];
   final t = base.textTheme;
 
@@ -58,16 +59,17 @@ ThemeData buildTheme(Brightness b) {
     dividerColor: line,
     dividerTheme: DividerThemeData(color: line, thickness: 1, space: 1),
     textTheme: t.copyWith(
-      displaySmall: t.displaySmall?.copyWith(
-          fontSize: 38, fontWeight: FontWeight.w600, letterSpacing: -1.2, color: ink, fontFeatures: tabular),
-      headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.4, color: ink),
-      titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.2, color: ink),
-      titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w500, color: ink),
-      titleSmall: t.titleSmall?.copyWith(color: muted, fontWeight: FontWeight.w500),
-      bodyLarge: t.bodyLarge?.copyWith(color: ink, height: 1.45),
-      bodyMedium: t.bodyMedium?.copyWith(color: ink, height: 1.4),
-      bodySmall: t.bodySmall?.copyWith(color: muted, height: 1.4),
-      labelMedium: t.labelMedium?.copyWith(color: muted, fontWeight: FontWeight.w500),
+      displaySmall: t.displaySmall?.copyWith(fontFeatures: tabular, 
+          fontSize: 38, fontWeight: FontWeight.w600, letterSpacing: -1.2, color: ink),
+      headlineSmall: t.headlineSmall?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w600, letterSpacing: -0.4, color: ink),
+      titleLarge: t.titleLarge?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w600, letterSpacing: -0.2, color: ink),
+      titleMedium: t.titleMedium?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w500, color: ink),
+      titleSmall: t.titleSmall?.copyWith(fontFeatures: tabular, color: muted, fontWeight: FontWeight.w500),
+      bodyLarge: t.bodyLarge?.copyWith(fontFeatures: tabular, color: ink, height: 1.45),
+      bodyMedium: t.bodyMedium?.copyWith(fontFeatures: tabular, color: ink, height: 1.4),
+      bodySmall: t.bodySmall?.copyWith(fontFeatures: tabular, color: muted, height: 1.4),
+      labelMedium: t.labelMedium?.copyWith(fontFeatures: tabular, color: muted, fontWeight: FontWeight.w500),
+      labelSmall: t.labelSmall?.copyWith(fontFeatures: tabular),
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: bg,

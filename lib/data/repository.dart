@@ -29,6 +29,8 @@ class Repository {
     return r.isEmpty ? null : r.first['value'] as String;
   }
 
+  void deleteSetting(String key) => db.execute('DELETE FROM settings WHERE key = ?', [key]);
+
   void setSetting(String key, String value) =>
       db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
           [key, value]);
@@ -114,8 +116,7 @@ class Repository {
   ImportResult importSms(List<RawSms> messages) {
     final cz = categorizer();
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
-    db.execute('BEGIN;');
-    try {
+    inTransaction(db, () {
       for (final m in messages) {
         if (m.id > maxId) maxId = m.id;
         final provider = providerForSender(m.address);
@@ -152,11 +153,7 @@ class Repository {
         }
       }
       lastSmsId = maxId;
-      db.execute('COMMIT;');
-    } catch (_) {
-      db.execute('ROLLBACK;');
-      rethrow;
-    }
+    });
     return ImportResult(added, dup, unrec);
   }
 
@@ -378,44 +375,41 @@ class Repository {
     final tables = snap['tables'];
     if (tables is! Map<String, dynamic>) throw const FormatException('Missing tables');
     db.execute('PRAGMA foreign_keys = OFF;');
-    db.execute('BEGIN;');
     try {
-      for (final name in tableColumns.keys) {
-        if (name == 'settings') {
-          db.execute('DELETE FROM settings WHERE key NOT IN (${_localOnlySettings.map((_) => '?').join(',')})',
-              _localOnlySettings.toList());
-        } else {
-          db.execute('DELETE FROM $name');
-        }
-      }
-      // Insert parents before children.
-      for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'recurring', 'unparsed',
-        'settings']) {
-        final rows = tables[name];
-        if (rows == null) continue;
-        if (rows is! List) throw const FormatException('Bad table');
-        final cols = tableColumns[name]!;
-        final st = db.prepare(
-            'INSERT OR REPLACE INTO $name(${cols.join(', ')}) VALUES (${cols.map((_) => '?').join(', ')})');
-        try {
-          for (final row in rows) {
-            if (row is! Map) throw const FormatException('Bad row');
-            if (name == 'settings' && _localOnlySettings.contains(row['key'])) continue;
-            // Backups from an older schema lack newer columns: use their defaults.
-            st.execute([
-              for (final c in cols) row.containsKey(c) ? _sqlValue(row[c]) : columnDefaults[c],
-            ]);
+      inTransaction(db, () {
+        for (final name in tableColumns.keys) {
+          if (name == 'settings') {
+            db.execute('DELETE FROM settings WHERE key NOT IN (${_localOnlySettings.map((_) => '?').join(',')})',
+                _localOnlySettings.toList());
+          } else {
+            db.execute('DELETE FROM $name');
           }
-        } finally {
-          st.close();
         }
-      }
-      final bad = db.select('PRAGMA foreign_key_check;');
-      if (bad.isNotEmpty) throw const FormatException('Broken references');
-      db.execute('COMMIT;');
-    } catch (_) {
-      db.execute('ROLLBACK;');
-      rethrow;
+        // Insert parents before children.
+        for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'recurring', 'unparsed',
+          'settings']) {
+          final rows = tables[name];
+          if (rows == null) continue;
+          if (rows is! List) throw const FormatException('Bad table');
+          final cols = tableColumns[name]!;
+          final st = db.prepare(
+              'INSERT OR REPLACE INTO $name(${cols.join(', ')}) VALUES (${cols.map((_) => '?').join(', ')})');
+          try {
+            for (final row in rows) {
+              if (row is! Map) throw const FormatException('Bad row');
+              if (name == 'settings' && _localOnlySettings.contains(row['key'])) continue;
+              // Backups from an older schema lack newer columns: use their defaults.
+              st.execute([
+                for (final c in cols) row.containsKey(c) ? _sqlValue(row[c]) : columnDefaults[c],
+              ]);
+            }
+          } finally {
+            st.close();
+          }
+        }
+        final bad = db.select('PRAGMA foreign_key_check;');
+        if (bad.isNotEmpty) throw const FormatException('Broken references');
+      });
     } finally {
       db.execute('PRAGMA foreign_keys = ON;');
     }
@@ -430,15 +424,12 @@ class Repository {
   /// Deletes every row (used by "Erase all data").
   void eraseAll() {
     db.execute('PRAGMA foreign_keys = OFF;');
-    db.execute('BEGIN;');
     try {
-      for (final t in tableColumns.keys) {
-        db.execute('DELETE FROM $t');
-      }
-      db.execute('COMMIT;');
-    } catch (_) {
-      db.execute('ROLLBACK;');
-      rethrow;
+      inTransaction(db, () {
+        for (final t in tableColumns.keys) {
+          db.execute('DELETE FROM $t');
+        }
+      });
     } finally {
       db.execute('PRAGMA foreign_keys = ON;');
     }

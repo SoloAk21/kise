@@ -207,7 +207,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               final csv = transactionsToCsv(
                 s.txs,
                 categoryName: (id) => s.category(id)?.label(lang) ?? '',
-                providerName: (id) => providerById(id)?.name ?? id,
+                providerName: providerName,
               );
               if (await s.exportCsv(csv)) _snack(l.backupSaved);
             }),
@@ -238,18 +238,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.account_balance_outlined),
             title: Text(l.manageAccounts),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountsScreen())),
+            onTap: () => openPage(context, const AccountsScreen()),
           ),
           ListTile(
             leading: const Icon(Icons.category_outlined),
             title: Text(l.categories),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CategoriesScreen())),
+            onTap: () => openPage(context, const CategoriesScreen()),
           ),
           ListTile(
             leading: const Icon(Icons.help_outline),
             title: Text(l.unrecognised),
             trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : null,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const UnrecognisedScreen())),
+            onTap: () => openPage(context, const UnrecognisedScreen()),
           ),
           ListTile(
             leading: const Icon(Icons.refresh),

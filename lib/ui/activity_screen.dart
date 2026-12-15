@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/analytics/analytics.dart';
+import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
@@ -49,8 +50,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
     final today = DateTime.now();
     String dayLabel(DateTime d) {
-      final a = DateTime(d.year, d.month, d.day);
-      final diff = DateTime(today.year, today.month, today.day).difference(a).inDays;
+      final diff = daysBetween(d, today);
       if (diff == 0) return l.today;
       if (diff == 1) return l.yesterday;
       return shortDate(d, lang);
@@ -170,26 +170,18 @@ class _PeopleList extends StatelessWidget {
         final split = p.sent > 0 && p.received > 0 ? '↓${compact(p.received, lang)} ↑${compact(p.sent, lang)} · ' : '';
         return ListTile(
           minVerticalPadding: 10,
-          leading: Avatar(text: _initials(p.name)),
+          leading: Avatar(text: initialsOf(p.name)),
           title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle: Text('$split${l.txnCount(p.count)} · ${shortDate(p.last, lang)}',
               maxLines: 1, overflow: TextOverflow.ellipsis),
           trailing: Text(money(p.net, lang, signed: true),
               style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: p.net >= 0 ? positiveOf(context) : null,
-                  fontFeatures: const [FontFeature.tabularFigures()])),
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PersonScreen(name: p.name))),
+                  color: p.net >= 0 ? positiveOf(context) : null)),
+          onTap: () => openPage(context, PersonScreen(name: p.name)),
         );
       },
     );
-  }
-
-  static String _initials(String name) {
-    final w = name.trim().split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
-    if (w.isEmpty) return '?';
-    if (w.length == 1) return w.first.characters.first.toUpperCase();
-    return (w[0].characters.first + w[1].characters.first).toUpperCase();
   }
 }
 

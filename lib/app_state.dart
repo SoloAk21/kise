@@ -214,6 +214,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<Recurring> get detectedRecurring => _detected ??= detectRecurring(txs);
   List<PersonSummary> get peopleSummary => _people ??= people(txs);
 
+  /// Accounts with a known balance, largest first.
+  List<Account> get fundedAccounts =>
+      accounts.where((a) => a.balance != null).toList()..sort((a, b) => b.balance!.compareTo(a.balance!));
+
+  /// Sum of every known balance.
+  double get netWorth => accounts.fold(0, (t, a) => t + (a.balance ?? 0));
+
   /// Latest known balance per visible account.
   Map<int, double> get balances => {for (final a in accounts) if (a.balance != null) a.id: a.balance!};
 
@@ -237,7 +244,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final r = _repo;
     if (r == null) return;
     if (cap == null || cap <= 0) {
-      r.db.execute("DELETE FROM settings WHERE key = 'spending_cap'");
+      r.deleteSetting('spending_cap');
     } else {
       r.setSetting('spending_cap', cap.toStringAsFixed(2));
     }
@@ -345,7 +352,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   void disableAutoBackup() {
     for (final k in ['auto_backup_uri', 'auto_backup_key', 'auto_backup_salt', 'auto_backup_kdf']) {
-      repo.db.execute('DELETE FROM settings WHERE key = ?', [k]);
+      repo.deleteSetting(k);
     }
     notifyListeners();
   }

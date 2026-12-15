@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appName": "Kise",
-  "tagline": "Your money, only on your phone",
   "welcomeTitle": "A money tracker that keeps quiet",
   "welcomeBody": "Kise reads the transaction messages your bank and telebirr already send you and turns them into balances, budgets and reports.",
   "promiseNoInternet": "No internet permission. Kise cannot send anything anywhere.",
@@ -29,15 +28,6 @@
   "allowSms": "Allow access to messages",
   "skipSms": "Not now, I'll add transactions by hand",
   "smsDenied": "Message access was not given. You can allow it later in Settings.",
-  "importing": "Reading your bank messages…",
-  "importDone": "{count} transactions found",
-  "@importDone": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingUp": "Setting up encryption…",
   "unlock": "Unlock",
   "unlockTitle": "Kise is locked",
@@ -48,12 +38,10 @@
   "plan": "Plan",
   "reports": "Reports",
   "settings": "Settings",
-  "totalBalance": "Total balance",
   "balanceUnknown": "No balance yet",
   "moneyIn": "In",
   "moneyOut": "Out",
   "fees": "Fees",
-  "thisMonth": "This month",
   "accounts": "Accounts",
   "recent": "Recent",
   "seeAll": "See all",
@@ -76,7 +64,6 @@
       }
     }
   },
-  "review": "Review",
   "search": "Search name, note or amount",
   "filterAll": "All",
   "filterIn": "Money in",
@@ -152,7 +139,6 @@
   "savedSoFar": "Saved so far",
   "addMoney": "Add money",
   "deadlineOptional": "By date (optional)",
-  "pickDate": "Pick a date",
   "lastSixMonths": "Last 6 months",
   "byCategory": "Spending by category",
   "feesByBank": "Fees and VAT paid",
@@ -312,7 +298,6 @@
   "countCash": "Count cash",
   "countCashBody": "Count the notes in your pocket and Kise keeps the cash balance.",
   "createGoal": "Create goal",
-  "currentPeriods": "Current periods",
   "day": "Day",
   "detectedForYou": "Detected for you ({count})",
   "@detectedForYou": {
@@ -434,14 +419,6 @@
   },
   "people": "People",
   "perMonth": "Recurring per month",
-  "receivedAmount": "received {amount}",
-  "@receivedAmount": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "recurringTab": "Recurring",
   "resetsIn": "{count, plural, =1{resets {date} · in 1 day} other{resets {date} · in {count} days}}",
   "@resetsIn": {
@@ -477,14 +454,6 @@
     }
   },
   "sent": "Sent",
-  "sentAmount": "sent {amount}",
-  "@sentAmount": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "showAmounts": "Show amounts",
   "showMore": "Show all ({count} more)",
   "@showMore": {
@@ -513,14 +482,6 @@
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "updated": "Updated {date}",
-  "@updated": {
-    "placeholders": {
-      "date": {
-        "type": "String"
       }
     }
   },

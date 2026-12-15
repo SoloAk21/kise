@@ -12,9 +12,6 @@ class LAm extends L {
   String get appName => 'ኪሴ';
 
   @override
-  String get tagline => 'ገንዘብዎ፣ በስልክዎ ላይ ብቻ';
-
-  @override
   String get welcomeTitle => 'ዝምተኛ የገንዘብ መከታተያ';
 
   @override
@@ -101,14 +98,6 @@ class LAm extends L {
   String get smsDenied => 'የመልዕክት ፈቃድ አልተሰጠም። በኋላ በቅንብሮች ውስጥ መፍቀድ ይችላሉ።';
 
   @override
-  String get importing => 'የባንክ መልዕክቶችዎን እያነበበ ነው…';
-
-  @override
-  String importDone(int count) {
-    return '$count ግብይቶች ተገኝተዋል';
-  }
-
-  @override
   String get settingUp => 'ምስጠራ እየተዘጋጀ ነው…';
 
   @override
@@ -139,9 +128,6 @@ class LAm extends L {
   String get settings => 'ቅንብሮች';
 
   @override
-  String get totalBalance => 'ጠቅላላ ቀሪ ሂሳብ';
-
-  @override
   String get balanceUnknown => 'እስካሁን ቀሪ ሂሳብ የለም';
 
   @override
@@ -152,9 +138,6 @@ class LAm extends L {
 
   @override
   String get fees => 'ክፍያዎች';
-
-  @override
-  String get thisMonth => 'በዚህ ወር';
 
   @override
   String get accounts => 'ሂሳቦች';
@@ -184,9 +167,6 @@ class LAm extends L {
   String unrecognisedBanner(int count) {
     return '$count የባንክ መልዕክቶች ሊነበቡ አልቻሉም';
   }
-
-  @override
-  String get review => 'ይመልከቱ';
 
   @override
   String get search => 'ስም፣ ማስታወሻ ወይም መጠን ይፈልጉ';
@@ -327,9 +307,6 @@ class LAm extends L {
 
   @override
   String get deadlineOptional => 'እስከ ቀን (አማራጭ)';
-
-  @override
-  String get pickDate => 'ቀን ይምረጡ';
 
   @override
   String get lastSixMonths => 'ያለፉት 6 ወራት';
@@ -635,9 +612,6 @@ class LAm extends L {
   String get createGoal => 'ግብ ፍጠር';
 
   @override
-  String get currentPeriods => 'የአሁኑ ጊዜያት';
-
-  @override
   String get day => 'ቀን';
 
   @override
@@ -795,11 +769,6 @@ class LAm extends L {
   String get perMonth => 'ተደጋጋሚ በወር';
 
   @override
-  String receivedAmount(String amount) {
-    return '$amount ተቀብላችኋል';
-  }
-
-  @override
   String get recurringTab => 'ተደጋጋሚ';
 
   @override
@@ -828,11 +797,6 @@ class LAm extends L {
 
   @override
   String get sent => 'የተላከ';
-
-  @override
-  String sentAmount(String amount) {
-    return '$amount ልካችኋል';
-  }
 
   @override
   String get showAmounts => 'መጠኖችን አሳይ';
@@ -868,11 +832,6 @@ class LAm extends L {
   @override
   String txnCount(int count) {
     return '$count ግብይት';
-  }
-
-  @override
-  String updated(String date) {
-    return '$date ተዘምኗል';
   }
 
   @override

@@ -24,6 +24,16 @@ Flutter, Android only. GPL-3.0-or-later.
 - Calendar: `activeCalendar` (Gregorian/Ethiopian) drives month boundaries in `core/analytics` and
   date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
 
+## Shared helpers (use these, don't re-write them)
+- Pages: `openPage(context, page)`; names: `providerName(id, lang)`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
+- Dates: `daysBetween`, `dayStart`, `weekStart`, `monthStartIn`/`monthEndIn`, `addMonths` (`core/calendar`).
+- Money: `money()` / `compact()`; digits are tabular in every theme text style, so don't add `fontFeatures`.
+- Totals and lookups: `AppState.netWorth`, `fundedAccounts`, `category(id)`, `account(id)`,
+  `detectedRecurring`, `peopleSummary` (cached per data change).
+- Database: `inTransaction(db, () { ... })` for multi-statement writes; settings via `get/set/deleteSetting`.
+  UI and AppState never run SQL directly.
+- Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
+
 ## Layout
 `lib/core` pure Dart (sms parsers, analytics, calendar, backup crypto, csv) · `lib/data` schema + repository ·
 `lib/platform` MethodChannel wrappers · `lib/security` key manager · `lib/ui` screens · `test/` unit tests.

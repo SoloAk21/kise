@@ -9,10 +9,10 @@ import 'theme.dart';
 import 'widgets.dart';
 
 void openTx(BuildContext context, int id) =>
-    Navigator.push(context, MaterialPageRoute(builder: (_) => TxDetailScreen(id: id)));
+    openPage(context, TxDetailScreen(id: id));
 
 void openAddTransaction(BuildContext context, {String? prefillNote}) =>
-    Navigator.push(context, MaterialPageRoute(builder: (_) => AddTxScreen(prefillNote: prefillNote)));
+    openPage(context, AddTxScreen(prefillNote: prefillNote));
 
 /// Bottom sheet listing categories; returns the chosen id, or -1 for "none".
 Future<int?> pickCategory(BuildContext context, {bool? income, bool allowNone = true}) {
@@ -142,7 +142,7 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.counterparty ?? (providerById(t.providerId)?.name ?? ''), style: theme.textTheme.titleLarge),
+              Text(t.counterparty ?? providerName(t.providerId, langOf(context)), style: theme.textTheme.titleLarge),
               Text(longDate(t.occurredAt, lang)),
             ]),
           ),

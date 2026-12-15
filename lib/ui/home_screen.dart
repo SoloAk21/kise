@@ -23,9 +23,8 @@ class HomeScreen extends StatelessWidget {
     final lang = langOf(context);
     final theme = Theme.of(context);
     final now = DateTime.now();
-    final withBalance = s.accounts.where((a) => a.balance != null).toList()
-      ..sort((a, b) => b.balance!.compareTo(a.balance!));
-    final total = withBalance.fold<double>(0, (sum, a) => sum + a.balance!);
+    final withBalance = s.fundedAccounts;
+    final total = s.netWorth;
     final month = thisMonth(s.txs, now);
     final perDay = burnRate(s.txs, now);
     final runway = withBalance.isEmpty ? null : runwayDays(total, perDay);
@@ -54,7 +53,7 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())),
+            onPressed: () => openPage(context, const SettingsScreen()),
           ),
           const SizedBox(width: 4),
         ],
@@ -78,7 +77,7 @@ class HomeScreen extends StatelessWidget {
                 leading: const Icon(Icons.error_outline),
                 title: Text(l.unrecognisedBanner(s.unparsedCount)),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const UnrecognisedScreen())),
+                onTap: () => openPage(context, const UnrecognisedScreen()),
               ),
             ]),
           ],
@@ -119,7 +118,7 @@ class HomeScreen extends StatelessWidget {
 }
 
 TextStyle? _tabular(ThemeData t) =>
-    t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500, fontFeatures: const [FontFeature.tabularFigures()]);
+    t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500);
 
 /// Active recurring payments due within the next two weeks, soonest first, skipping ones
 /// already paid in this cycle.
@@ -137,7 +136,7 @@ List<(RecurringItem, DateTime)> upcomingRecurring(List<RecurringItem> items, Lis
 }
 
 String dueLabel(L l, DateTime due, DateTime now, String lang) {
-  final days = DateTime.utc(due.year, due.month, due.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+  final days = daysBetween(now, due);
   if (days == 0) return l.dueToday;
   if (days == 1) return l.dueTomorrow;
   return l.dueOn(shortDate(due, lang));
@@ -200,7 +199,7 @@ class _NetWorth extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletsScreen())),
+          onTap: () => openPage(context, const WalletsScreen()),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -270,7 +269,7 @@ class _LegendRow extends StatelessWidget {
         Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium)),
         Text(compact(value, langOf(context)),
             style: theme.textTheme.bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w500, fontFeatures: const [FontFeature.tabularFigures()])),
+                ?.copyWith(fontWeight: FontWeight.w500)),
       ]),
     );
   }
@@ -309,7 +308,7 @@ class _AllowanceCard extends StatelessWidget {
         leading: Icon(icon),
         title: Text(label, style: theme.textTheme.bodySmall),
         subtitle: Text(value,
-            style: theme.textTheme.titleLarge?.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()])),
+            style: theme.textTheme.titleLarge?.copyWith(color: color)),
         trailing: const Icon(Icons.chevron_right),
       ),
     ]);
@@ -342,7 +341,7 @@ class _PeriodsState extends State<_Periods> {
       1 => (thisWeek(s.txs, now), '${shortDate(ws, lang)} – ${shortDate(ws.add(const Duration(days: 6)), lang)}'),
       _ => (widget.month, monthName(now, lang)),
     };
-    final fig = theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()]);
+    final fig = theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600);
     final outShare = p.income <= 0 ? (p.expense > 0 ? 1.0 : 0.0) : (p.expense / p.income).clamp(0.0, 1.0);
 
     Widget figure(IconData icon, Color color, String label, double v) => Expanded(

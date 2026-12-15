@@ -12,9 +12,6 @@ class LEn extends L {
   String get appName => 'Kise';
 
   @override
-  String get tagline => 'Your money, only on your phone';
-
-  @override
   String get welcomeTitle => 'A money tracker that keeps quiet';
 
   @override
@@ -104,14 +101,6 @@ class LEn extends L {
       'Message access was not given. You can allow it later in Settings.';
 
   @override
-  String get importing => 'Reading your bank messages…';
-
-  @override
-  String importDone(int count) {
-    return '$count transactions found';
-  }
-
-  @override
   String get settingUp => 'Setting up encryption…';
 
   @override
@@ -142,9 +131,6 @@ class LEn extends L {
   String get settings => 'Settings';
 
   @override
-  String get totalBalance => 'Total balance';
-
-  @override
   String get balanceUnknown => 'No balance yet';
 
   @override
@@ -155,9 +141,6 @@ class LEn extends L {
 
   @override
   String get fees => 'Fees';
-
-  @override
-  String get thisMonth => 'This month';
 
   @override
   String get accounts => 'Accounts';
@@ -187,9 +170,6 @@ class LEn extends L {
   String unrecognisedBanner(int count) {
     return '$count bank messages could not be read';
   }
-
-  @override
-  String get review => 'Review';
 
   @override
   String get search => 'Search name, note or amount';
@@ -332,9 +312,6 @@ class LEn extends L {
 
   @override
   String get deadlineOptional => 'By date (optional)';
-
-  @override
-  String get pickDate => 'Pick a date';
 
   @override
   String get lastSixMonths => 'Last 6 months';
@@ -654,9 +631,6 @@ class LEn extends L {
   String get createGoal => 'Create goal';
 
   @override
-  String get currentPeriods => 'Current periods';
-
-  @override
   String get day => 'Day';
 
   @override
@@ -840,11 +814,6 @@ class LEn extends L {
   String get perMonth => 'Recurring per month';
 
   @override
-  String receivedAmount(String amount) {
-    return 'received $amount';
-  }
-
-  @override
   String get recurringTab => 'Recurring';
 
   @override
@@ -879,11 +848,6 @@ class LEn extends L {
 
   @override
   String get sent => 'Sent';
-
-  @override
-  String sentAmount(String amount) {
-    return 'sent $amount';
-  }
 
   @override
   String get showAmounts => 'Show amounts';
@@ -925,11 +889,6 @@ class LEn extends L {
       one: '1 txn',
     );
     return '$_temp0';
-  }
-
-  @override
-  String updated(String date) {
-    return 'Updated $date';
   }
 
   @override

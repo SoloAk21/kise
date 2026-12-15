@@ -92,21 +92,29 @@ Database openDatabase(String path, Uint8List? key) {
   db.execute('PRAGMA journal_mode = WAL;');
   final v = db.select('PRAGMA user_version;').first.values.first as int;
   if (v < schemaVersion) {
-    db.execute('BEGIN;');
-    try {
+    inTransaction(db, () {
       if (v == 0) {
         db.execute(_schema);
       } else {
         _migrate(db, v);
       }
       db.execute('PRAGMA user_version = $schemaVersion;');
-      db.execute('COMMIT;');
-    } catch (_) {
-      db.execute('ROLLBACK;');
-      rethrow;
-    }
+    });
   }
   return db;
+}
+
+/// Runs [body] as one transaction: either all of its changes are stored or, if it throws, none are.
+T inTransaction<T>(Database db, T Function() body) {
+  db.execute('BEGIN;');
+  try {
+    final result = body();
+    db.execute('COMMIT;');
+    return result;
+  } catch (_) {
+    db.execute('ROLLBACK;');
+    rethrow;
+  }
 }
 
 /// Like [openDatabase], and also repairs databases made by versions up to 1.2.0, which zeroed

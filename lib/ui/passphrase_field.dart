@@ -110,7 +110,7 @@ class _NewPassphraseFieldsState extends State<NewPassphraseFields> {
             Expanded(
               child: SelectableText(_generated!,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      letterSpacing: 0.5, fontFeatures: const [FontFeature.tabularFigures()])),
+                      letterSpacing: 0.5)),
             ),
             IconButton(
               tooltip: l.copy,

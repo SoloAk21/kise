@@ -35,6 +35,18 @@ const categoryIcons = <String, IconData>{
   'label': Icons.label_outline,
 };
 
+/// Pushes [page] with the platform's standard transition.
+Future<T?> openPage<T>(BuildContext context, Widget page) =>
+    Navigator.push<T>(context, MaterialPageRoute(builder: (_) => page));
+
+/// One or two capital letters for a person or payee, e.g. "Almaz Tesfaye" → "AT".
+String initialsOf(String name) {
+  final w = name.trim().split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+  if (w.isEmpty) return '?';
+  if (w.length == 1) return w.first.characters.first.toUpperCase();
+  return (w[0].characters.first + w[1].characters.first).toUpperCase();
+}
+
 IconData categoryIcon(String name) => categoryIcons[name] ?? Icons.label_outline;
 
 /// Round neutral avatar holding either an icon or short text.
@@ -152,9 +164,7 @@ class TxTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final credit = tx.direction == Direction.credit;
-    final provider = providerById(tx.providerId);
-    final providerName = provider == null ? tx.providerId : (lang == 'am' ? provider.nameAm : provider.name);
-    final title = tx.counterparty?.isNotEmpty == true ? tx.counterparty! : providerName;
+    final title = tx.counterparty?.isNotEmpty == true ? tx.counterparty! : providerName(tx.providerId, lang);
     final subtitle = [
       category?.label(lang) ?? L.of(context).noCategory,
       showDate ? shortDate(tx.occurredAt, lang) : timeOnly(tx.occurredAt, lang),
@@ -191,8 +201,7 @@ class TxTile extends StatelessWidget {
         money(credit ? tx.amount : -(tx.amount + tx.fee + tx.vat), lang, signed: credit),
         style: theme.textTheme.bodyLarge?.copyWith(
           color: credit ? positiveOf(context) : theme.colorScheme.onSurface,
-          fontWeight: FontWeight.w500,
-          fontFeatures: const [FontFeature.tabularFigures()],
+          fontWeight: FontWeight.w500
         ),
       ),
     );

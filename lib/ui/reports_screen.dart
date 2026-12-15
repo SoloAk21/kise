@@ -91,7 +91,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         for (final e in fees)
           ListTile(
             leading: ProviderBadge(e.key, size: 36),
-            title: Text(providerById(e.key)?.name ?? e.key),
+            title: Text(providerName(e.key, langOf(context))),
             trailing: Text(money(e.value, lang), style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
           ),
         SectionTitle(l.recurring),
