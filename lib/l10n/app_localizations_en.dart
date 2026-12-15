@@ -1177,4 +1177,22 @@ class LEn extends L {
   String spentTodayShort(String amount) {
     return 'Today −$amount';
   }
+
+  @override
+  String get alertFrom => 'From';
+
+  @override
+  String get alertTo => 'To';
+
+  @override
+  String get alertAccount => 'Account';
+
+  @override
+  String get alertFee => 'Fee';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get accountsShort => 'Accounts';
 }

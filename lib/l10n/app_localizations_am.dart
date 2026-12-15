@@ -1117,4 +1117,22 @@ class LAm extends L {
   String spentTodayShort(String amount) {
     return 'ዛሬ −$amount';
   }
+
+  @override
+  String get alertFrom => 'ከ';
+
+  @override
+  String get alertTo => 'ለ';
+
+  @override
+  String get alertAccount => 'ሂሳብ';
+
+  @override
+  String get alertFee => 'ክፍያ';
+
+  @override
+  String get add => 'ጨምር';
+
+  @override
+  String get accountsShort => 'ሂሳቦች';
 }

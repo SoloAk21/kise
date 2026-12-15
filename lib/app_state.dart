@@ -282,6 +282,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       publicText: l.alertPublic,
       channel: l.alertChannel,
       balanceLabel: l.alertBalance,
+      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut],
     );
   }
 

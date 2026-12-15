@@ -326,5 +326,11 @@
   "budgetNearTitle": "{name} · {pct}% ተጠቅመዋል",
   "budgetOverTitle": "{name} · ከበጀት በላይ",
   "budgetSpentOf": "{spent} ከ{limit}",
-  "spentTodayShort": "ዛሬ −{amount}"
+  "spentTodayShort": "ዛሬ −{amount}",
+  "alertFrom": "ከ",
+  "alertTo": "ለ",
+  "alertAccount": "ሂሳብ",
+  "alertFee": "ክፍያ",
+  "add": "ጨምር",
+  "accountsShort": "ሂሳቦች"
 }

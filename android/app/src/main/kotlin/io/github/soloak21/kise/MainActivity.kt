@@ -169,7 +169,8 @@ class MainActivity : FlutterFragmentActivity() {
                         this, call.argument<Boolean>("on") == true, call.argument<Boolean>("hide") == true,
                         senders.mapKeys { BankSenders.normalize(it.key) },
                         call.argument<String>("public") ?: "", call.argument<String>("channel") ?: "",
-                        call.argument<String>("balance") ?: ""
+                        call.argument<String>("balance") ?: "",
+                        call.argument<List<String>>("labels") ?: emptyList()
                     )
                     result.success(null)
                 }

@@ -2055,6 +2055,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Today −{amount}'**
   String spentTodayShort(String amount);
+
+  /// No description provided for @alertFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get alertFrom;
+
+  /// No description provided for @alertTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get alertTo;
+
+  /// No description provided for @alertAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get alertAccount;
+
+  /// No description provided for @alertFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get alertFee;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @accountsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsShort;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

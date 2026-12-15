@@ -591,5 +591,11 @@
   "budgetSpentOf": "{spent} of {limit}",
   "@budgetSpentOf": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
   "spentTodayShort": "Today −{amount}",
-  "@spentTodayShort": {"placeholders": {"amount": {"type": "String"}}}
+  "@spentTodayShort": {"placeholders": {"amount": {"type": "String"}}},
+  "alertFrom": "From",
+  "alertTo": "To",
+  "alertAccount": "Account",
+  "alertFee": "Fee",
+  "add": "Add",
+  "accountsShort": "Accounts"
 }

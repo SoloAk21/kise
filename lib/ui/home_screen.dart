@@ -59,11 +59,6 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(width: 4),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l.addTransaction,
-        onPressed: () => openAddTransaction(context),
-        child: const Icon(Icons.add),
-      ),
       body: RefreshIndicator(
         onRefresh: () => _rescan(context),
         child: ListView(padding: const EdgeInsets.only(bottom: 104), children: [
@@ -82,6 +77,7 @@ class HomeScreen extends StatelessWidget {
               ]),
             ),
           _NetWorth(accounts: withBalance, total: total, monthNet: month.net),
+          _QuickActions(shell: shell),
           const SizedBox(height: 12),
           _AllowanceCard(cap: s.spendingCap, onTap: () => shell?.go(2)),
           if (s.unparsedCount > 0) ...[
@@ -201,67 +197,68 @@ class _NetWorth extends StatelessWidget {
     final start = total - monthNet;
     final pct = start.abs() < 1 ? null : monthNet / start.abs() * 100;
     final up = monthNet >= 0;
-    final positives = accounts.where((a) => a.balance! > 0).toList();
-    final shown = positives.take(3).toList();
-    final rest = positives.skip(3).toList();
-    final restSum = rest.fold<double>(0, (a, b) => a + b.balance!);
-    final ink = theme.colorScheme.onSurface;
-    final shades = [for (final a in shown) providerColor(a.providerId), ink.withValues(alpha: 0.16)];
+    const white = Colors.white;
+    final soft = white.withValues(alpha: 0.72);
 
-    // The hero sits on the page itself, not in a sheet: the number is the design.
+    // The "pocket": one deep-green card that holds the balance and every account in it.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Material(
-        type: MaterialType.transparency,
+        color: deepOf(context),
+        borderRadius: BorderRadius.circular(28),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: BorderRadius.circular(kRadius),
           onTap: () => openPage(context, const WalletsScreen()),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Expanded(
-                    child: Text(l.netWorth.toUpperCase(),
-                        style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.1))),
+                Expanded(child: Text(l.netWorth, style: theme.textTheme.bodyMedium?.copyWith(color: soft))),
                 if (accounts.isNotEmpty && monthNet != 0)
-                  Text(
-                    '${up ? '↑' : '↓'} ${compact(monthNet.abs(), lang)}'
-                    '${pct == null || amountsHidden ? '' : ' · ${pct.abs().toStringAsFixed(1)}%'} · ${l.mtd}',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                        color: up ? positiveOf(context) : Kc.negative, fontWeight: FontWeight.w600),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                        color: white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
+                    child: Text(
+                      '${up ? '↑' : '↓'} ${compact(monthNet.abs(), lang)}'
+                      '${pct == null || amountsHidden ? '' : ' · ${pct.abs().toStringAsFixed(1)}%'}',
+                      style: theme.textTheme.labelMedium?.copyWith(color: white, fontWeight: FontWeight.w600),
+                    ),
                   ),
               ]),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(accounts.isEmpty ? '—' : money(total, lang), style: theme.textTheme.displaySmall),
+                child: Text(accounts.isEmpty ? '—' : money(total, lang),
+                    style: theme.textTheme.displaySmall?.copyWith(color: white)),
               ),
               if (accounts.isEmpty)
-                Text(l.balanceUnknown, style: theme.textTheme.bodySmall)
-              else if (total > 0 && positives.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: SizedBox(
-                    height: 8,
-                    child: Row(children: [
-                      for (var i = 0; i < shown.length; i++)
-                        Expanded(
-                          flex: (shown[i].balance! / total * 1000).round().clamp(1, 1000),
-                          child: Container(
-                              margin: EdgeInsets.only(right: i == shown.length - 1 && rest.isEmpty ? 0 : 2),
-                              color: shades[i]),
-                        ),
-                      if (rest.isNotEmpty)
-                        Expanded(flex: (restSum / total * 1000).round().clamp(1, 1000), child: Container(color: shades[3])),
-                    ]),
+                Text(l.balanceUnknown, style: theme.textTheme.bodySmall?.copyWith(color: soft))
+              else ...[
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: accounts.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
+                    itemBuilder: (_, i) {
+                      final a = accounts[i];
+                      return Container(
+                        padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                        decoration: BoxDecoration(
+                            color: white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(22)),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          ProviderBadge(a.providerId, size: 32),
+                          const SizedBox(width: 8),
+                          Text(compact(a.balance!, lang),
+                              style: theme.textTheme.bodyMedium?.copyWith(color: white, fontWeight: FontWeight.w600)),
+                        ]),
+                      );
+                    },
                   ),
                 ),
-                const SizedBox(height: 10),
-                for (var i = 0; i < shown.length; i++)
-                  _LegendRow(color: shades[i], label: accountLabel(shown[i], lang), value: shown[i].balance!),
-                if (rest.isNotEmpty) _LegendRow(color: shades[3], label: l.otherAccounts(rest.length), value: restSum),
               ],
             ]),
           ),
@@ -271,23 +268,49 @@ class _NetWorth extends StatelessWidget {
   }
 }
 
-class _LegendRow extends StatelessWidget {
-  const _LegendRow({required this.color, required this.label, required this.value});
-  final Color color;
-  final String label;
-  final double value;
+/// Four round shortcuts under the balance: the things people do most.
+class _QuickActions extends StatelessWidget {
+  const _QuickActions({required this.shell});
+  final ShellState? shell;
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final l = L.of(context);
+    Widget item(IconData icon, String label, VoidCallback onTap, {bool primary = false}) {
+      final theme = Theme.of(context);
+      return Expanded(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: primary ? theme.colorScheme.primary : fillOf(context),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Icon(icon, color: primary ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface),
+              ),
+              const SizedBox(height: 6),
+              Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
+            ]),
+          ),
+        ),
+      );
+    }
+
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
       child: Row(children: [
-        Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-        const SizedBox(width: 10),
-        Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium)),
-        Text(compact(value, langOf(context)),
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w500)),
+        item(Icons.add, l.add, () => openAddTransaction(context), primary: true),
+        item(Icons.flag_outlined, l.plan, () => shell?.go(2)),
+        item(Icons.insights_outlined, l.reports, () => shell?.go(3)),
+        item(Icons.account_balance_outlined, l.accountsShort, () => openPage(context, const WalletsScreen())),
       ]),
     );
   }

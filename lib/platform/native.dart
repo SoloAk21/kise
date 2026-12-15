@@ -117,7 +117,7 @@ class Native {
 
   /// What the SMS receiver needs while the app is closed: no financial data.
   static Future<void> configureAlerts({required bool on, required bool hide, required Map<String, String> senders,
-          required String publicText, required String channel, required String balanceLabel}) =>
+          required String publicText, required String channel, required String balanceLabel, List<String> labels = const []}) =>
       _ch.invokeMethod('alerts.configure', {
         'on': on,
         'hide': hide,
@@ -125,5 +125,6 @@ class Native {
         'public': publicText,
         'channel': channel,
         'balance': balanceLabel,
+        'labels': labels,
       });
 }

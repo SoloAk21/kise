@@ -60,11 +60,13 @@ object Alerts {
     class Config(
         val names: Map<String, String>, val hide: Boolean, val publicText: String, val channel: String,
         val balanceLabel: String,
+        /** Translated "From", "To", "Account", "Fee", "Money in", "Money out". */
+        val labels: List<String>,
     )
 
     fun save(
         context: Context, on: Boolean, hide: Boolean, senders: Map<String, String>, publicText: String,
-        channel: String, balanceLabel: String,
+        channel: String, balanceLabel: String, labels: List<String>,
     ) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean("on", on)
@@ -73,6 +75,7 @@ object Alerts {
             .putString("public", publicText)
             .putString("channel", channel)
             .putString("balance", balanceLabel)
+            .putString("labels", labels.joinToString("\t"))
             .apply()
         if (on) ensureChannel(context, channel)
     }
@@ -86,6 +89,7 @@ object Alerts {
         return Config(
             names, p.getBoolean("hide", false), p.getString("public", "") ?: "", p.getString("channel", "") ?: "",
             p.getString("balance", "") ?: "",
+            (p.getString("labels", "") ?: "").split('\t'),
         )
     }
 
@@ -118,7 +122,24 @@ object Alerts {
         "balance[^\\d]{0,40}?(\\d[\\d,]*(?:\\.\\d+)?)", RegexOption.IGNORE_CASE
     )
 
-    class Parsed(val credit: Boolean, val amount: String, val balance: String?)
+    private val feeFigure = Regex(
+        "(?:service charge|charge|fee|commission)[^\\d]{0,30}?(\\d[\\d,]*(?:\\.\\d+)?)", RegexOption.IGNORE_CASE
+    )
+    private val accountRef = Regex(
+        "(?:account|acc(?:t)?\\.?|a/c)\\s*(?:no\\.?|number)?\\s*[:#]?\\s*([0-9][0-9*xX]{3,}|[*xX]+[0-9]{2,})",
+        RegexOption.IGNORE_CASE
+    )
+    // A name right after "from"/"to": words that start with a capital, stopping at a bracket,
+    // "on", "at", punctuation or a digit.
+    private val party = Regex(
+        "\\b(from|to)\\s+([A-Z][A-Za-z'.]+(?:\\s+[A-Z][A-Za-z'.]+){0,3})"
+    )
+    private val notNames = setOf("Your", "You", "Account", "The", "Bank", "ETB", "Birr", "CBE", "Telebirr")
+
+    class Parsed(
+        val credit: Boolean, val amount: String, val balance: String?,
+        val party: String? = null, val account: String? = null, val fee: String? = null,
+    )
 
     private fun etb(v: String): String? =
         v.replace(",", "").toDoubleOrNull()?.let { "ETB ${String.format(java.util.Locale.US, "%,.2f", it)}" }
@@ -137,7 +158,17 @@ object Alerts {
         if (c == Int.MAX_VALUE && d == Int.MAX_VALUE) return null
         val value = etb(amount) ?: return null
         val balance = balanceFigure.find(body)?.groupValues?.get(1)?.let(::etb)
-        return Parsed(c < d, value, balance)
+        val credit = c < d
+        val who = party.findAll(body).firstOrNull { m ->
+            // Money in names the sender ("from"), money out the receiver ("to").
+            m.groupValues[1].lowercase() == (if (credit) "from" else "to") &&
+                m.groupValues[2].split(' ').first() !in notNames
+        }?.groupValues?.get(2)?.trim()
+        val acct = accountRef.find(body)?.groupValues?.get(1)?.filter(Char::isDigit)?.takeLast(4)
+            ?.takeIf { it.length >= 2 }?.let { "••$it" }
+        val fee = feeFigure.find(body)?.groupValues?.get(1)
+            ?.takeIf { (it.replace(",", "").toDoubleOrNull() ?: 0.0) > 0 }?.let(::etb)
+        return Parsed(credit, value, balance, who, acct, fee)
     }
 
     fun show(context: Context, cfg: Config, provider: String, body: String) {
@@ -164,7 +195,8 @@ object Alerts {
             .setColorized(false)
             // The amount is the headline; who and what is left go underneath.
             .setContentTitle(if (cfg.hide) provider else text)
-            .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(provider, balance).joinToString("  ·  "))
+            .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(tx.party ?: provider, balance).joinToString("  ·  "))
+            .setSubText(if (cfg.hide) null else label(cfg, if (tx.credit) 4 else 5))
             .setGroup(GROUP)
             .setShowWhen(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
@@ -172,6 +204,7 @@ object Alerts {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
             .setContentIntent(open)
+            .apply { if (!cfg.hide) setStyle(details(cfg, provider, tx, text)) }
             .build()
         // Several messages stack under one "Kise" summary instead of filling the shade.
         val summary = NotificationCompat.Builder(context, CHANNEL)
@@ -193,6 +226,18 @@ object Alerts {
         } catch (_: SecurityException) {
             // Notification permission withdrawn between the check and the call.
         }
+    }
+
+    private fun label(cfg: Config, i: Int) = cfg.labels.getOrNull(i)?.takeIf { it.isNotEmpty() }
+
+    /** Expanded view: every detail the message carries, one per line. */
+    private fun details(cfg: Config, provider: String, tx: Parsed, text: String): NotificationCompat.InboxStyle {
+        val s = NotificationCompat.InboxStyle().setBigContentTitle(text)
+        tx.party?.let { s.addLine("${label(cfg, if (tx.credit) 0 else 1) ?: ""}  $it".trim()) }
+        s.addLine(listOfNotNull(provider, tx.account).joinToString("  "))
+        tx.fee?.let { s.addLine("${label(cfg, 3) ?: "Fee"}  $it") }
+        tx.balance?.let { s.addLine("${cfg.balanceLabel}  $it") }
+        return s
     }
 
     /** A budget warning ("Food: 90% used"), posted by the app when an import crosses a threshold. */

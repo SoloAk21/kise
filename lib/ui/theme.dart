@@ -3,29 +3,33 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/calendar/calendar.dart';
 
-/// Design tokens: "ledger" style. A warm paper page, white sheets outlined by a hairline,
-/// ink for text and selection, one green accent for money in and primary actions, red only
-/// for overspending and destructive actions.
+/// Design tokens: "pocket" style. A cool green-grey page, soft white cards with no outline,
+/// one deep Kise-green card for the balance, green-black ink, the Kise green accent for money
+/// in and primary actions, red only for overspending and destructive actions.
 class Kc {
-  static const accent = Color(0xFF0E7A5A); // primary actions, money in
+  static const accent = Color(0xFF0E7A5A); // brand: primary actions, money in
   static const positive = Color(0xFF0E7A5A);
   static const negative = Color(0xFFC93C37); // over budget, errors, destructive
   static const warning = Color(0xFFB7791F);
-  static const ink = Color(0xFF141414);
-  static const muted = Color(0xFF6E6A63);
-  static const line = Color(0xFFE6E2DA);
-  static const fill = Color(0xFFFFFFFF); // sheets
-  static const page = Color(0xFFF6F4EF); // background
+  static const ink = Color(0xFF101814);
+  static const muted = Color(0xFF66706B);
+  static const line = Color(0xFFE3E8E5);
+  static const fill = Color(0xFFFFFFFF); // cards
+  static const page = Color(0xFFF1F4F2); // background
+  static const deep = Color(0xFF0B3B2C); // the balance card and tab bar
 
-  static const inkDark = Color(0xFFEDEBE6);
-  static const mutedDark = Color(0xFF9C978F);
-  static const lineDark = Color(0xFF2B2A27);
-  static const fillDark = Color(0xFF1A1917);
-  static const bgDark = Color(0xFF0F0F0E);
+  static const inkDark = Color(0xFFE9EFEC);
+  static const mutedDark = Color(0xFF93A09A);
+  static const lineDark = Color(0xFF26302B);
+  static const fillDark = Color(0xFF161D1A);
+  static const bgDark = Color(0xFF0B0F0D);
+  static const deepDark = Color(0xFF0F3326);
 }
 
-/// Corner radius used by every sheet, field and button.
-const kRadius = 18.0;
+/// Corner radius used by every card, field and button.
+const kRadius = 22.0;
+
+Color deepOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.deepDark : Kc.deep;
 
 /// Neutral fill for grouped sections and avatars, theme-aware.
 Color fillOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.fillDark : Kc.fill;
@@ -90,7 +94,7 @@ ThemeData buildTheme(Brightness b) {
     cardTheme: CardThemeData(
       elevation: 0,
       color: sheet,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius), side: BorderSide(color: line)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
       margin: EdgeInsets.zero,
     ),
     listTileTheme: ListTileThemeData(
@@ -124,8 +128,8 @@ ThemeData buildTheme(Brightness b) {
       style: TextButton.styleFrom(textStyle: const TextStyle(fontWeight: FontWeight.w600)),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: ink,
-      foregroundColor: bg,
+      backgroundColor: accent,
+      foregroundColor: Colors.white,
       elevation: 0,
       highlightElevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
