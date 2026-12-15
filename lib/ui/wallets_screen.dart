@@ -49,45 +49,34 @@ class WalletsScreen extends StatelessWidget {
             Text(l.accountsCount(s.accounts.length), style: theme.textTheme.bodySmall),
           ]),
         ),
-        for (final e in ordered) ...[
-          SectionTitle(_providerName(e.key, lang), action: Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Text(money(sum(e.value), lang),
-                style: theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.onSurface, fontFeatures: const [FontFeature.tabularFigures()])),
-          )),
-          Group(children: [
+        const SizedBox(height: 16),
+        Group(children: [
+          // One row per account, largest provider first: badge, name, last digits and update date.
+          for (final e in ordered)
             for (final a in e.value)
               ListTile(
-                leading: ProviderBadge(a.providerId, size: 36),
-                title: Text(a.numberHint.isEmpty ? accountLabel(a, lang) : '••• ${a.numberHint}',
-                    maxLines: 1, overflow: TextOverflow.ellipsis),
-                subtitle: a.balanceAt == null ? null : Text(l.updated(shortDate(a.balanceAt!, lang))),
+                leading: ProviderBadge(a.providerId, size: 40),
+                title: Text(_providerName(a.providerId, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: Text(
+                    [
+                      if (a.numberHint.isNotEmpty) '•••${a.numberHint}',
+                      if (a.balanceAt != null) shortDate(a.balanceAt!, lang),
+                    ].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
                 trailing: Text(a.balance == null ? '—' : money(a.balance!, lang),
                     style: theme.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w500, fontFeatures: const [FontFeature.tabularFigures()])),
+                        ?.copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()])),
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AccountTxScreen(account: a))),
               ),
-            if (e.key == cashProvider.id)
-              ListTile(
-                leading: const Icon(Icons.calculate_outlined),
-                title: Text(l.countCash),
-                onTap: () => countCash(context),
-              ),
-          ]),
-        ],
-        if (!hasCash) ...[
-          SectionTitle(cashProvider.name),
-          Group(children: [
-            ListTile(
-              leading: const Icon(Icons.payments_outlined),
-              title: Text(l.countCash),
-              subtitle: Text(l.countCashBody),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => countCash(context),
-            ),
-          ]),
-        ],
+          ListTile(
+            leading: const SizedBox(width: 40, child: Icon(Icons.calculate_outlined)),
+            title: Text(l.countCash),
+            subtitle: hasCash ? null : Text(l.countCashBody, maxLines: 2),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => countCash(context),
+          ),
+        ]),
       ]),
     );
   }

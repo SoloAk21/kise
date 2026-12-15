@@ -430,10 +430,18 @@ class Repository {
   /// Deletes every row (used by "Erase all data").
   void eraseAll() {
     db.execute('PRAGMA foreign_keys = OFF;');
-    for (final t in tableColumns.keys) {
-      db.execute('DELETE FROM $t');
+    db.execute('BEGIN;');
+    try {
+      for (final t in tableColumns.keys) {
+        db.execute('DELETE FROM $t');
+      }
+      db.execute('COMMIT;');
+    } catch (_) {
+      db.execute('ROLLBACK;');
+      rethrow;
+    } finally {
+      db.execute('PRAGMA foreign_keys = ON;');
     }
-    db.execute('PRAGMA foreign_keys = ON;');
     seedIfEmpty();
   }
 }

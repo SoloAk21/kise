@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/analytics/analytics.dart';
 import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
@@ -29,7 +28,7 @@ class _RecurringScreenState extends State<RecurringScreen> {
     final theme = Theme.of(context);
     final now = DateTime.now();
     final known = {for (final r in s.recurring) r.key};
-    final detected = detectRecurring(s.txs).where((r) => !known.contains(r.key)).toList();
+    final detected = s.detectedRecurring.where((r) => !known.contains(r.key)).toList();
     final active = s.recurring.where((r) => r.status == RecurringStatus.active).toList()
       ..sort((a, b) => a.nextDueFrom(now).compareTo(b.nextDueFrom(now)));
     final dismissed = s.recurring.where((r) => r.status == RecurringStatus.dismissed).toList();

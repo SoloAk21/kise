@@ -7,6 +7,7 @@ import 'app_state.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/lock_screen.dart';
 import 'ui/onboarding_screen.dart';
+import 'ui/provider_logos.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
 
@@ -16,8 +17,7 @@ Future<void> main() async {
     // Test builds only: full errors in logcat. Release builds never log app data.
     FlutterError.onError = (d) => debugPrint('kise.error ${d.exception}\n${d.stack}');
   }
-  await initializeDateFormatting('en');
-  await initializeDateFormatting('am');
+  await Future.wait([initializeDateFormatting('en'), initializeDateFormatting('am'), loadProviderLogos()]);
   final state = AppState();
   runApp(KiseApp(state: state));
   await state.start();
@@ -30,6 +30,10 @@ class AppScope extends InheritedNotifier<AppState> {
   static AppState of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
   static AppState read(BuildContext context) => context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
 }
+
+// Built once: ColorScheme.fromSeed is not free and MaterialApp rebuilds on every state change.
+final _light = buildTheme(Brightness.light);
+final _dark = buildTheme(Brightness.dark);
 
 class KiseApp extends StatelessWidget {
   const KiseApp({super.key, required this.state});
@@ -44,8 +48,8 @@ class KiseApp extends StatelessWidget {
         builder: (context, _) => MaterialApp(
           title: 'Kise',
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
+          theme: _light,
+          darkTheme: _dark,
           locale: state.phase == Phase.starting ? null : state.locale,
           supportedLocales: L.supportedLocales,
           localizationsDelegates: const [
@@ -55,6 +59,17 @@ class KiseApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           navigatorKey: rootNavigator,
+          // Tablets, foldables and landscape: keep a readable column instead of stretching rows across
+          // the screen. Very large font settings are capped so figures and rows still fit.
+          builder: (context, child) => MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.6,
+            child: ColoredBox(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              child: Center(
+                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: child),
+              ),
+            ),
+          ),
           home: const _Root(),
         ),
       ),

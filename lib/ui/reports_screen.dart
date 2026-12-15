@@ -29,7 +29,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
     final byCat = spendByCategory(s.txs, month);
     final totalSpent = byCat.fold<double>(0, (a, e) => a + e.value);
     final fees = feesByProvider(s.txs, month: month).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-    final recurring = detectRecurring(s.txs);
+    final recurring = s.detectedRecurring;
     final isCurrent = _offset == 0;
 
     return Scaffold(

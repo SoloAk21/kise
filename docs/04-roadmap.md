@@ -20,6 +20,10 @@ Priorities: P0 = MVP (in this release), P1 = next, P2 = later.
 - [x] No `INTERNET` permission, verified by a build check
 - [x] Unit tests: parsers, crypto/backup, repository on encrypted DB, analytics
 
+## Milestone 1.3 (v1.3.0) — done
+- Production audit (docs/05-audit-1.3.md): security hardening, performance, brand badges, compact layouts,
+  tablet/landscape and large-font support.
+
 ## Milestone 1.2 (v1.2.0) — done
 - [x] Home: net worth with per-wallet bar and month-to-date change, hide-amounts toggle,
       runway ("N weeks until broke at X/day"), "Today you can spend" / "Spent without a budget",

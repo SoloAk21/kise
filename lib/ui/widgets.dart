@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/model/models.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
+import 'provider_logos.dart';
 import 'theme.dart';
 
 /// Icons a category can use. Const references keep release icon tree-shaking working.
@@ -83,14 +84,60 @@ String accountLabel(Account a, String lang) {
   return a.label == '$auto$suffix' ? '${p.id == 'cbe' ? 'ንግድ ባንክ' : p.nameAm}$suffix' : a.label;
 }
 
+/// A provider's brand colour, used for its badge and its share of the net worth bar.
+Color providerColor(String providerId) => Color((providerById(providerId) ?? cashProvider).color);
+
+/// Black or white, whichever reads better on [bg].
+Color onColor(Color bg) => bg.computeLuminance() > 0.45 ? const Color(0xFF16181B) : Colors.white;
+
+/// The bank or wallet's logo when one is bundled (`assets/providers/<id>.png`), otherwise a monogram
+/// in the brand colour.
 class ProviderBadge extends StatelessWidget {
   const ProviderBadge(this.providerId, {super.key, this.size = 40});
   final String providerId;
   final double size;
   @override
-  Widget build(BuildContext context) => providerId == 'cash'
-      ? Avatar(icon: Icons.payments_outlined, size: size)
-      : Avatar(text: providerInitials(providerId), size: size);
+  Widget build(BuildContext context) {
+    final p = providerById(providerId) ?? cashProvider;
+    final logo = providerLogos[p.id];
+    if (logo != null) {
+      return Container(
+        width: size,
+        height: size,
+        padding: EdgeInsets.all(size * 0.12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        child: ClipOval(child: Image.asset(logo, fit: BoxFit.contain, cacheWidth: (size * 3).round())),
+      );
+    }
+    final bg = Color(p.color);
+    final fg = onColor(bg);
+    final text = providerInitials(p.id);
+    return Semantics(
+      label: p.name,
+      excludeSemantics: true,
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+        child: size < 24
+            ? null // A dot of brand colour; letters would be unreadable.
+            : p.id == 'cash'
+            ? Icon(Icons.payments_outlined, size: size * 0.5, color: fg)
+            : Text(text,
+                maxLines: 1,
+                style: TextStyle(
+                    color: fg,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
+                    fontSize: size * (text.length > 2 ? 0.28 : 0.36))),
+      ),
+    );
+  }
 }
 
 class TxTile extends StatelessWidget {
@@ -115,7 +162,25 @@ class TxTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       minVerticalPadding: 10,
-      leading: category == null ? ProviderBadge(tx.providerId) : Avatar(icon: categoryIcon(category!.icon)),
+      leading: category == null
+          ? ProviderBadge(tx.providerId)
+          : SizedBox(
+              width: 44,
+              height: 44,
+              child: Stack(children: [
+                Avatar(icon: categoryIcon(category!.icon)),
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Theme.of(context).colorScheme.surface, width: 2)),
+                    child: ProviderBadge(tx.providerId, size: 18),
+                  ),
+                ),
+              ]),
+            ),
       title: Text(title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

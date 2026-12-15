@@ -61,11 +61,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val openDoc =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri == null) finish(null) else background({
-                contentResolver.openInputStream(uri)!!.use { input ->
-                    val bytes = input.readBytes()
-                    require(bytes.size <= 200 * 1024 * 1024) { "File too large" }
-                    bytes
-                }
+                contentResolver.openInputStream(uri)!!.use { input -> readLimited(input, MAX_IMPORT_BYTES) }
             }, pending.also { pending = null })
         }
 
@@ -78,6 +74,12 @@ class MainActivity : FlutterFragmentActivity() {
                 finish(uri.toString())
             }
         }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Tapjacking: ignore touches while another app draws over Kise.
+        window.decorView.filterTouchesWhenObscured = true
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -97,8 +99,9 @@ class MainActivity : FlutterFragmentActivity() {
                     background({ readSms(since, senders.toSet()) }, result)
                 }
 
-                "keystore.wrap" -> result.success(wrap(call.argument<ByteArray>("data")!!))
-                "keystore.unwrap" -> result.success(unwrap(call.argument<ByteArray>("data")!!))
+                // Keystore operations can take hundreds of ms (StrongBox): never on the UI thread.
+                "keystore.wrap" -> call.argument<ByteArray>("data")!!.let { d -> background({ wrap(d) }, result) }
+                "keystore.unwrap" -> call.argument<ByteArray>("data")!!.let { d -> background({ unwrap(d) }, result) }
                 "keystore.delete" -> {
                     keyStore().deleteEntry(KEY_ALIAS); result.success(null)
                 }
@@ -168,16 +171,32 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    /** Reads at most [limit] bytes, failing early instead of loading a huge file into memory. */
+    private fun readLimited(input: java.io.InputStream, limit: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            require(out.size() + n <= limit) { "File too large" }
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
     // ------------------------------------------------------------------ SMS
     private fun hasSms() =
         ContextCompat.checkSelfPermission(this, Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
 
-    private fun normalize(s: String) = s.lowercase().replace(Regex("[\\s\\-_.]"), "")
+    private val separators = Regex("[\\s\\-_.]")
+    private val phoneNumber = Regex("^\\+?\\d{9,}$")
+
+    private fun normalize(s: String) = s.lowercase().replace(separators, "")
 
     /** Mirrors providerForSender() in lib/core/sms/providers.dart. */
     private fun isBankSender(address: String, aliases: Set<String>): Boolean {
         val s = normalize(address)
-        if (s.isEmpty() || Regex("^\\+?\\d{9,}$").matches(s)) return false
+        if (s.isEmpty() || phoneNumber.matches(s)) return false
         if (s in aliases) return true
         return aliases.any { it.length >= 4 && !it.all(Char::isDigit) && s.startsWith(it) }
     }
@@ -300,6 +319,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     companion object {
         private const val KEY_ALIAS = "kise_db_key_wrap"
+        private const val MAX_IMPORT_BYTES = 64 * 1024 * 1024
         private const val AUTHENTICATORS =
             BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
     }

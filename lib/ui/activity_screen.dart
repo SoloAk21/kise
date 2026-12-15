@@ -56,19 +56,19 @@ class _ActivityScreenState extends State<ActivityScreen> {
       return shortDate(d, lang);
     }
 
-    final children = <Widget>[];
+    // Flat list of day headers (String) and transactions (Tx), built lazily by ListView.builder so
+    // thousands of rows cost only what is on screen.
+    final rows = <Object>[];
     String? last;
     for (final t in list) {
       final label = dayLabel(t.occurredAt);
       if (label != last) {
-        children.add(Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
-          child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
-        ));
+        rows.add(label);
         last = label;
       }
-      children.add(TxTile(tx: t, category: s.category(t.categoryId), lang: lang, onTap: () => openTx(context, t.id)));
+      rows.add(t);
     }
+    final headerStyle = Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.activity)),
@@ -126,7 +126,18 @@ class _ActivityScreenState extends State<ActivityScreen> {
         Expanded(
           child: list.isEmpty
               ? ListView(children: [EmptyState(title: l.noTransactions, body: l.noTransactionsBody)])
-              : ListView(padding: const EdgeInsets.only(bottom: 96), children: children),
+              : ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 96),
+                  itemCount: rows.length,
+                  itemBuilder: (context, i) => switch (rows[i]) {
+                    final Tx t =>
+                      TxTile(tx: t, category: s.category(t.categoryId), lang: lang, onTap: () => openTx(context, t.id)),
+                    final Object label => Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
+                        child: Text('$label', style: headerStyle),
+                      ),
+                  },
+                ),
         ),
         ],
       ]),
@@ -146,7 +157,7 @@ class _PeopleList extends StatelessWidget {
     final lang = langOf(context);
     final theme = Theme.of(context);
     final q = query.toLowerCase();
-    final list = people(s.txs).where((p) => q.isEmpty || p.name.toLowerCase().contains(q)).toList();
+    final list = s.peopleSummary.where((p) => q.isEmpty || p.name.toLowerCase().contains(q)).toList();
     if (list.isEmpty) {
       return ListView(children: [EmptyState(icon: Icons.people_outline, title: l.noPeople, body: l.noPeopleBody)]);
     }
@@ -155,16 +166,14 @@ class _PeopleList extends StatelessWidget {
       itemCount: list.length,
       itemBuilder: (context, i) {
         final p = list[i];
-        final parts = [
-          if (p.sent > 0) l.sentAmount(money(p.sent, lang)),
-          if (p.received > 0) l.receivedAmount(money(p.received, lang)),
-        ];
+        // Both directions: show the split, since the net alone hides it.
+        final split = p.sent > 0 && p.received > 0 ? '↓${compact(p.received, lang)} ↑${compact(p.sent, lang)} · ' : '';
         return ListTile(
           minVerticalPadding: 10,
           leading: Avatar(text: _initials(p.name)),
           title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-          subtitle: Text('${parts.join(' · ')}\n${l.txnCount(p.count)} · ${shortDate(p.last, lang)}'),
-          isThreeLine: true,
+          subtitle: Text('$split${l.txnCount(p.count)} · ${shortDate(p.last, lang)}',
+              maxLines: 1, overflow: TextOverflow.ellipsis),
           trailing: Text(money(p.net, lang, signed: true),
               style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w500,

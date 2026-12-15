@@ -1,7 +1,7 @@
 name: kise
 description: "Kise: a private, local-first money tracker for Ethiopian bank and wallet SMS. No accounts, no servers, no tracking."
 publish_to: 'none'
-version: 1.2.0+5
+version: 1.3.0+6
 
 environment:
   sdk: ^3.8.0
@@ -25,6 +25,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/providers/
 
 # Bundle SQLite3MultipleCiphers instead of plain SQLite: whole-database encryption.
 hooks:

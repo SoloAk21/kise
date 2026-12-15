@@ -82,23 +82,8 @@ class HomeScreen extends StatelessWidget {
               ),
             ]),
           ],
-          SectionTitle(l.currentPeriods),
-          SizedBox(
-            height: 148,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                _PeriodCard(title: l.day, range: shortDate(now, lang), p: today(s.txs, now)),
-                _PeriodCard(
-                  title: l.week,
-                  range: '${shortDate(weekStart(now), lang)} – ${shortDate(weekStart(now).add(const Duration(days: 6)), lang)}',
-                  p: thisWeek(s.txs, now),
-                ),
-                _PeriodCard(title: l.monthLabel, range: monthName(now, lang), p: month),
-              ],
-            ),
-          ),
+          const SizedBox(height: 12),
+          _Periods(now: now, month: month),
           if (upcoming.isNotEmpty) ...[
             SectionTitle(l.upcoming,
                 action: TextButton(onPressed: () => shell?.go(3), child: Text(l.seeAll))),
@@ -206,7 +191,7 @@ class _NetWorth extends StatelessWidget {
     final rest = positives.skip(3).toList();
     final restSum = rest.fold<double>(0, (a, b) => a + b.balance!);
     final ink = theme.colorScheme.onSurface;
-    final shades = [ink, ink.withValues(alpha: 0.55), ink.withValues(alpha: 0.32), ink.withValues(alpha: 0.16)];
+    final shades = [for (final a in shown) providerColor(a.providerId), ink.withValues(alpha: 0.16)];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -331,48 +316,82 @@ class _AllowanceCard extends StatelessWidget {
   }
 }
 
-class _PeriodCard extends StatelessWidget {
-  const _PeriodCard({required this.title, required this.range, required this.p});
-  final String title;
-  final String range;
-  final PeriodSummary p;
+/// One card for the current day, week or month: a segmented switch, the date range, and money in,
+/// out and net side by side with a bar showing how much of what came in went out.
+class _Periods extends StatefulWidget {
+  const _Periods({required this.now, required this.month});
+  final DateTime now;
+  final PeriodSummary month;
+  @override
+  State<_Periods> createState() => _PeriodsState();
+}
+
+class _PeriodsState extends State<_Periods> {
+  int _sel = 2; // month
+
   @override
   Widget build(BuildContext context) {
+    final s = AppScope.of(context);
     final l = L.of(context);
     final lang = langOf(context);
     final theme = Theme.of(context);
-    final small = theme.textTheme.labelMedium;
-    final fig = theme.textTheme.titleSmall?.copyWith(
-        color: theme.colorScheme.onSurface, fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()]);
-    return Container(
-      width: 220,
-      margin: const EdgeInsets.only(right: 10),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(16)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-          const Spacer(),
-          Text(l.txnCount(p.count), style: small),
+    final now = widget.now;
+    final ws = weekStart(now);
+    final (p, range) = switch (_sel) {
+      0 => (today(s.txs, now), shortDate(now, lang)),
+      1 => (thisWeek(s.txs, now), '${shortDate(ws, lang)} – ${shortDate(ws.add(const Duration(days: 6)), lang)}'),
+      _ => (widget.month, monthName(now, lang)),
+    };
+    final fig = theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()]);
+    final outShare = p.income <= 0 ? (p.expense > 0 ? 1.0 : 0.0) : (p.expense / p.income).clamp(0.0, 1.0);
+
+    Widget figure(IconData icon, Color color, String label, double v) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(icon, size: 14, color: color),
+              const SizedBox(width: 4),
+              Flexible(child: Text(label, style: theme.textTheme.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ]),
+            const SizedBox(height: 2),
+            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(compact(v, lang), style: fig)),
+          ]),
+        );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(16)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<int>(
+              showSelectedIcon: false,
+              style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+              segments: [
+                ButtonSegment(value: 0, label: Text(l.day)),
+                ButtonSegment(value: 1, label: Text(l.week)),
+                ButtonSegment(value: 2, label: Text(l.monthLabel)),
+              ],
+              selected: {_sel},
+              onSelectionChanged: (v) => setState(() => _sel = v.first),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: Text(range, style: theme.textTheme.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            Text(l.txnCount(p.count), style: theme.textTheme.labelMedium),
+          ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            figure(Icons.south_west, positiveOf(context), l.filterIn, p.income),
+            figure(Icons.north_east, mutedOf(context), l.filterOut, p.expense),
+            figure(Icons.drag_handle, theme.colorScheme.onSurface, l.net, p.net),
+          ]),
+          const SizedBox(height: 10),
+          Meter(outShare.toDouble()),
         ]),
-        Text(range, style: small, maxLines: 1, overflow: TextOverflow.ellipsis),
-        const Spacer(),
-        Row(children: [
-          Text(l.net, style: small),
-          const Spacer(),
-          Text(compact(p.net, lang), style: fig?.copyWith(fontSize: 18)),
-        ]),
-        const SizedBox(height: 8),
-        Row(children: [
-          Icon(Icons.south_west, size: 14, color: positiveOf(context)),
-          const SizedBox(width: 4),
-          Text(compact(p.income, lang), style: fig),
-          const Spacer(),
-          Icon(Icons.north_east, size: 14, color: mutedOf(context)),
-          const SizedBox(width: 4),
-          Text(compact(p.expense, lang), style: fig),
-        ]),
-      ]),
+      ),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
+import 'core/analytics/analytics.dart';
 import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
@@ -25,6 +26,10 @@ Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
 
 Future<Map<String, dynamic>> _decodeInBackground(Uint8List bytes, String pass) =>
     Isolate.run(() => BackupCodec.decode(bytes, pass));
+
+Future<Uint8List> _encodeWithKeyInBackground(
+        Map<String, dynamic> snap, Uint8List key, Uint8List salt, KdfParams kdf) =>
+    Isolate.run(() => BackupCodec.encodeWithKey(snap, key, salt, kdf));
 
 enum Phase { starting, onboarding, locked, ready }
 
@@ -133,6 +138,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     rules = const [];
     recurring = const [];
     unparsedCount = 0;
+    _categoryById = const {};
+    _accountById = const {};
+    _detected = null;
+    _people = null;
     spendingCap = null;
     phase = Phase.locked;
     notifyListeners();
@@ -184,19 +193,26 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     rules = r.rules();
     recurring = r.recurring();
     unparsedCount = r.unparsed().length;
+    _categoryById = {for (final c in categories) c.id: c};
+    _accountById = {for (final a in accounts) a.id: a};
+    _detected = null;
+    _people = null;
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
     activeCalendar = r.getSetting('calendar') == 'ethiopian' ? CalendarKind.ethiopian : CalendarKind.gregorian;
     notifyListeners();
   }
 
-  Category? category(int? id) {
-    if (id == null) return null;
-    for (final c in categories) {
-      if (c.id == id) return c;
-    }
-    return null;
-  }
+  Map<int, Category> _categoryById = const {};
+  Map<int, Account> _accountById = const {};
+
+  Category? category(int? id) => id == null ? null : _categoryById[id];
+
+  // Derived figures that scan every transaction, computed once per data change instead of on every build.
+  List<Recurring>? _detected;
+  List<PersonSummary>? _people;
+  List<Recurring> get detectedRecurring => _detected ??= detectRecurring(txs);
+  List<PersonSummary> get peopleSummary => _people ??= people(txs);
 
   /// Latest known balance per visible account.
   Map<int, double> get balances => {for (final a in accounts) if (a.balance != null) a.id: a.balance!};
@@ -237,12 +253,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     reload();
   }
 
-  Account? account(int? id) {
-    for (final a in accounts) {
-      if (a.id == id) return a;
-    }
-    return null;
-  }
+  Account? account(int? id) => id == null ? null : _accountById[id];
 
   /// Reads new bank SMS (if permitted) and stores them. Returns how many were added.
   Future<int> importNew() async {
@@ -348,7 +359,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final last = DateTime.tryParse(r.getSetting('last_auto_backup') ?? '');
     if (!force && last != null && DateTime.now().difference(last).inDays < autoBackupDays) return;
     try {
-      final bytes = await BackupCodec.encodeWithKey(
+      final bytes = await _encodeWithKeyInBackground(
         r.snapshot(),
         base64Decode(keyB64),
         base64Decode(r.getSetting('auto_backup_salt')!),
@@ -380,6 +391,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (_dbKey != null) wipe(_dbKey!);
     _dbKey = null;
     txs = const [];
+    accounts = const [];
+    _categoryById = const {};
+    _accountById = const {};
+    _detected = null;
+    _people = null;
     phase = Phase.onboarding;
     notifyListeners();
   }

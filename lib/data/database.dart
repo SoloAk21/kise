@@ -88,6 +88,7 @@ Database openDatabase(String path, Uint8List? key) {
     throw WrongKeyException();
   }
   db.execute('PRAGMA foreign_keys = ON;');
+  db.execute('PRAGMA secure_delete = ON;'); // Deleted rows are overwritten, not left in free pages.
   db.execute('PRAGMA journal_mode = WAL;');
   final v = db.select('PRAGMA user_version;').first.values.first as int;
   if (v < schemaVersion) {
