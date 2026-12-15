@@ -2019,6 +2019,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'In the next screen, open the menu, choose Drive and your account, then Save.'**
   String get driveHint;
+
+  /// No description provided for @alertBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get alertBalance;
+
+  /// No description provided for @budgetChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetChannel;
+
+  /// No description provided for @budgetNearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {pct}% used'**
+  String budgetNearTitle(String name, int pct);
+
+  /// No description provided for @budgetOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · over budget'**
+  String budgetOverTitle(String name);
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @spentTodayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Today −{amount}'**
+  String spentTodayShort(String amount);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

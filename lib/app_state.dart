@@ -19,7 +19,7 @@ import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
 import 'platform/native.dart';
 import 'security/key_manager.dart';
-import 'ui/theme.dart' show amountsHidden;
+import 'ui/theme.dart' show amountsHidden, money;
 
 // Top-level so the isolate closures capture nothing but their arguments.
 Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
@@ -213,6 +213,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
     activeCalendar = r.getSetting('calendar') == 'ethiopian' ? CalendarKind.ethiopian : CalendarKind.gregorian;
+    _syncWidget();
     notifyListeners();
   }
 
@@ -280,7 +281,65 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       },
       publicText: l.alertPublic,
       channel: l.alertChannel,
+      balanceLabel: l.alertBalance,
     );
+  }
+
+  String get _lang =>
+      (locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode == 'am' ? 'am' : 'en';
+
+  String _lastWidget = '';
+
+  /// Keeps the home-screen widget in step with the data (cheap: skipped when nothing changed).
+  void _syncWidget() {
+    final lang = _lang;
+    final l = lookupL(Locale(lang));
+    final now = DateTime.now();
+    final cap = spendingCap;
+    final String label, value;
+    if (cap != null) {
+      final v = safeToSpendToday(txs, cap, now);
+      label = l.todayYouCanSpend;
+      value = money(v < 0 ? 0 : v, lang);
+    } else {
+      label = l.netWorth;
+      value = accounts.any((a) => a.balance != null) ? money(netWorth, lang) : '—';
+    }
+    final spent = today(txs, now).expense;
+    final sub = spent > 0 ? l.spentTodayShort(money(spent, lang)) : '';
+    final key = '$label|$value|$sub';
+    if (key == _lastWidget) return;
+    _lastWidget = key;
+    Native.updateWidget(label, value, sub).catchError((_) {});
+  }
+
+  /// After an import, warns once per month when a budget passes 90% and again when it is exceeded.
+  void _checkBudgets() {
+    final r = _repo;
+    if (r == null || !alertsOn || budgets.isEmpty) return;
+    final lang = _lang;
+    final l = lookupL(Locale(lang));
+    final now = DateTime.now();
+    final month = '${monthStartIn(now).year}-${monthStartIn(now).month}';
+    final sent = (r.getSetting('budget_alerts') ?? '').split(',').where((e) => e.startsWith('$month:')).toSet();
+    var changed = false;
+    for (final st in budgetStatus(txs, budgets, now)) {
+      final level = st.over ? 100 : st.ratio >= 0.9 ? 90 : 0;
+      if (level == 0) continue;
+      final tag = '$month:${st.budget.categoryId}:$level';
+      if (sent.contains(tag)) continue;
+      sent.add(tag);
+      changed = true;
+      final c = category(st.budget.categoryId);
+      final name = c == null ? '' : (lang == 'am' && c.nameAm.isNotEmpty ? c.nameAm : c.name);
+      Native.budgetAlert(
+        st.budget.categoryId,
+        l.budgetChannel,
+        st.over ? l.budgetOverTitle(name) : l.budgetNearTitle(name, (st.ratio * 100).round()),
+        l.budgetSpentOf(money(st.spent, lang), money(st.limit, lang)),
+      ).catchError((_) {});
+    }
+    if (changed) r.setSetting('budget_alerts', sent.join(','));
   }
 
   CalendarKind get calendar => activeCalendar;
@@ -323,6 +382,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       final msgs = await Native.readSms(sinceId: repo.lastSmsId, senders: allSenderAliases());
       final res = repo.importSms(msgs);
       reload();
+      if (res.added > 0) _checkBudgets();
       return res.added;
     } finally {
       busy = false;
@@ -564,7 +624,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final cloud = File(await Native.cloudBackupPath());
     if (cloud.existsSync()) cloud.deleteSync();
     await Native.cloudBackupChanged();
-    await Native.configureAlerts(on: false, hide: true, senders: const {}, publicText: '', channel: '');
+    await Native.configureAlerts(
+        on: false, hide: true, senders: const {}, publicText: '', channel: '', balanceLabel: '');
+    await Native.updateWidget('Kise', '—', '');
+    _lastWidget = '';
     _repo?.close();
     _repo = null;
     await Native.deleteDatabaseFiles();

@@ -8,7 +8,8 @@ $flutter = if ($env:FLUTTER) { $env:FLUTTER } else { "flutter" }
 if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 & $flutter analyze
 if ($LASTEXITCODE -ne 0) { throw "analyze failed" }
-& $flutter build apk --release
+# Obfuscated, with debug symbols kept out of the APK (smaller download; symbols stay in build/symbols).
+& $flutter build apk --release --obfuscate --split-debug-info=build/symbols
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 
 & "$PSScriptRoot\check_manifest.ps1" "build/app/outputs/flutter-apk/app-release.apk"

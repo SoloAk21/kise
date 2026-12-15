@@ -95,7 +95,21 @@ class Native {
   /// Calls [onChange] while the app is open whenever the SMS inbox changes.
   static void onSmsChanged(void Function() onChange) => _ch.setMethodCallHandler((call) async {
         if (call.method == 'sms.changed') onChange();
+        if (call.method == 'app.action') onAction?.call();
       });
+
+  /// Called when the widget, an app shortcut or a notification asks for a screen while Kise is open.
+  static void Function()? onAction;
+
+  /// "add" or "plan" from the widget, app shortcuts or a budget alert; null when there is none.
+  static Future<String?> takeAction() => _ch.invokeMethod<String>('app.takeAction');
+
+  /// Text for the home-screen widget, already formatted (and masked when amounts are hidden).
+  static Future<void> updateWidget(String label, String value, String sub) =>
+      _ch.invokeMethod('widget.update', {'label': label, 'value': value, 'sub': sub});
+
+  static Future<void> budgetAlert(int id, String channel, String title, String text) =>
+      _ch.invokeMethod('alerts.budget', {'id': id, 'channel': channel, 'title': title, 'text': text});
 
   /// Asks for RECEIVE_SMS and, on Android 13+, POST_NOTIFICATIONS.
   static Future<bool> requestAlertPermissions() async => await _ch.invokeMethod<bool>('alerts.request') ?? false;
@@ -103,7 +117,13 @@ class Native {
 
   /// What the SMS receiver needs while the app is closed: no financial data.
   static Future<void> configureAlerts({required bool on, required bool hide, required Map<String, String> senders,
-          required String publicText, required String channel}) =>
-      _ch.invokeMethod('alerts.configure',
-          {'on': on, 'hide': hide, 'senders': senders, 'public': publicText, 'channel': channel});
+          required String publicText, required String channel, required String balanceLabel}) =>
+      _ch.invokeMethod('alerts.configure', {
+        'on': on,
+        'hide': hide,
+        'senders': senders,
+        'public': publicText,
+        'channel': channel,
+        'balance': balanceLabel,
+      });
 }

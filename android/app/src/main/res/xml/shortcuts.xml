@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="add"
+        android:shortcutShortLabel="@string/shortcut_add">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.soloak21.kise.MainActivity"
+            android:targetPackage="io.github.soloak21.kise">
+            <extra android:name="kise_action" android:value="add" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="plan"
+        android:shortcutShortLabel="@string/shortcut_plan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.soloak21.kise.MainActivity"
+            android:targetPackage="io.github.soloak21.kise">
+            <extra android:name="kise_action" android:value="plan" />
+        </intent>
+    </shortcut>
+</shortcuts>

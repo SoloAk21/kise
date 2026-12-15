@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add">Add transaction</string>
+    <string name="shortcut_plan">Budgets</string>
+    <string name="widget_description">Today you can spend, and a quick add button</string>
+    <string name="widget_preview_label">TODAY YOU CAN SPEND</string>
+</resources>

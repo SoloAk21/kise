@@ -43,7 +43,15 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+        <!-- Home-screen widget: shows text the app already formatted; reads nothing else. -->
+        <receiver android:name=".KiseWidget" android:exported="true" android:label="Kise">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/kise_widget_info" />
+        </receiver>
         <!-- Only Android itself (holding BROADCAST_SMS) can deliver to this receiver. -->
         <receiver
             android:name=".SmsReceiver"

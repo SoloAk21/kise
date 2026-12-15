@@ -79,241 +79,281 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: AbsorbPointer(
         absorbing: _working,
-        child: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
-          ListTile(
-            leading: const Icon(Icons.translate),
-            title: Text(l.language),
-            trailing: SegmentedButton<String>(
-              segments: const [ButtonSegment(value: 'en', label: Text('English')), ButtonSegment(value: 'am', label: Text('አማርኛ'))],
-              selected: {lang == 'am' ? 'am' : 'en'},
-              showSelectedIcon: false,
-              onSelectionChanged: (v) => s.setLanguage(v.first),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.calendar_month_outlined),
-            title: Text(l.calendar),
-            trailing: SegmentedButton<CalendarKind>(
-              segments: [
-                ButtonSegment(value: CalendarKind.gregorian, label: Text(l.gregorian)),
-                ButtonSegment(value: CalendarKind.ethiopian, label: Text(l.ethiopian)),
-              ],
-              selected: {s.calendar},
-              showSelectedIcon: false,
-              onSelectionChanged: (v) => s.setCalendar(v.first),
-            ),
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.visibility_outlined),
-            title: Text(l.hideAmounts),
-            subtitle: Text(l.hideAmountsBody),
-            value: s.hideAmounts,
-            onChanged: (_) => s.toggleHideAmounts(),
-          ),
-          SectionTitle(l.security),
-          if (!passMode)
-            SwitchListTile(
-              secondary: const Icon(Icons.fingerprint),
-              title: Text(l.appLock),
-              subtitle: Text(_canLock ? l.appLockBody : l.appLockNeedsScreenLock),
-              value: s.appLock && _canLock,
-              onChanged: _canLock ? s.setAppLock : null,
-            ),
-          SwitchListTile(
-            secondary: const Icon(Icons.visibility_off_outlined),
-            title: Text(l.hideContent),
-            value: s.secureWindow,
-            onChanged: s.setSecureWindow,
-          ),
-          ListTile(
-            leading: const Icon(Icons.key_outlined),
-            title: Text(l.protection),
-            subtitle: Text(passMode ? l.modePassphrase : l.modeDevice),
-          ),
-          if (passMode) ...[
-            ListTile(
-              leading: const SizedBox(),
-              title: Text(l.changePassphrase),
-              onTap: () async {
-                final p = await askNewPassphrase(context, title: l.changePassphrase, body: l.modePassphraseBody, action: l.save);
-                if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
-              },
-            ),
-            ListTile(
-              leading: const SizedBox(),
-              title: Text(l.switchToDevice),
-              onTap: () => _run(() => s.changeProtection()),
-            ),
-          ] else
-            ListTile(
-              leading: const SizedBox(),
-              title: Text(l.switchToPassphrase),
-              onTap: () async {
-                final p = await askNewPassphrase(context, title: l.modePassphrase, body: l.modePassphraseBody, action: l.save);
-                if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
-              },
-            ),
-          ListTile(
-            leading: const Icon(Icons.sms_outlined),
-            title: Text(l.messageAccess),
-            subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
-            trailing: _sms == true
-                ? null
-                : TextButton(
-                    onPressed: () async {
-                      final ok = await Native.requestSmsPermission();
-                      setState(() => _sms = ok);
-                      if (ok) await s.importNew();
-                    },
-                    child: Text(l.allowSms),
+        child: ListView(
+          padding: const EdgeInsets.only(top: 8, bottom: 40),
+          children: [
+            Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.translate),
+                  title: Text(l.language),
+                  trailing: SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(value: 'en', label: Text('English')),
+                      ButtonSegment(value: 'am', label: Text('አማርኛ')),
+                    ],
+                    selected: {lang == 'am' ? 'am' : 'en'},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (v) => s.setLanguage(v.first),
                   ),
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.notifications_active_outlined),
-            title: Text(l.alerts),
-            subtitle: Text(l.alertsBody),
-            value: s.alertsOn,
-            onChanged: (on) async {
-              if (!await s.setAlerts(on)) _snack(l.alertsDenied);
-            },
-          ),
-          SectionTitle(l.backup),
-          SwitchListTile(
-            secondary: const Icon(Icons.cloud_done_outlined),
-            title: Text(l.googleBackup),
-            subtitle: Text([
-              l.googleBackupBody,
-              if (s.cloudBackupOn && s.lastCloudBackup != null) l.lastBackup(shortDate(s.lastCloudBackup!, lang)),
-            ].join('\n')),
-            isThreeLine: true,
-            value: s.cloudBackupOn,
-            onChanged: (on) async {
-              if (!on) return _run(s.disableCloudBackup);
-              final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
-              if (p != null) await _run(() => s.enableCloudBackup(p));
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.backup_outlined),
-            title: Text(l.backupNow),
-            subtitle: Text(l.backupNowBody),
-            onTap: () async {
-              final p = await askNewPassphrase(context, title: l.backupPassphraseTitle, body: l.backupPassphraseBody,
-                  action: l.backupNow);
-              if (p == null) return;
-              await _run(() async {
-                if (await s.backupNow(p)) _snack(l.backupSaved);
-              });
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.schedule),
-            title: Text(l.autoBackup),
-            subtitle: Text([
-              s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
-              if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
-            ].join('\n')),
-            isThreeLine: s.lastAutoBackup != null,
-            trailing: s.autoBackupFolder == null
-                ? null
-                : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
-            onTap: () => _setupAuto(context),
-          ),
-          ListTile(
-            leading: const Icon(Icons.settings_backup_restore),
-            title: Text(l.restore),
-            subtitle: Text(l.restoreBody),
-            onTap: () => _restore(context),
-          ),
-          ListTile(
-            leading: const Icon(Icons.table_view_outlined),
-            title: Text(l.exportCsv),
-            subtitle: Text(l.exportCsvBody),
-            onTap: () => _run(() async {
-              final csv = transactionsToCsv(
-                s.txs,
-                categoryName: (id) => s.category(id)?.label(lang) ?? '',
-                providerName: providerName,
-              );
-              if (await s.exportCsv(csv)) _snack(l.backupSaved);
-            }),
-          ),
-          ListTile(
-            leading: const Icon(Icons.data_object),
-            title: Text(l.exportJson),
-            subtitle: Text(l.exportJsonBody),
-            onTap: () async {
-              final ok = await showDialog<bool>(
-                context: context,
-                builder: (ctx) => AlertDialog(
+                ),
+                ListTile(
+                  leading: const Icon(Icons.calendar_month_outlined),
+                  title: Text(l.calendar),
+                  trailing: SegmentedButton<CalendarKind>(
+                    segments: [
+                      ButtonSegment(value: CalendarKind.gregorian, label: Text(l.gregorian)),
+                      ButtonSegment(value: CalendarKind.ethiopian, label: Text(l.ethiopian)),
+                    ],
+                    selected: {s.calendar},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (v) => s.setCalendar(v.first),
+                  ),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.visibility_outlined),
+                  title: Text(l.hideAmounts),
+                  value: s.hideAmounts,
+                  onChanged: (_) => s.toggleHideAmounts(),
+                ),
+              ],
+            ),
+            SectionTitle(l.security),
+            Group(
+              children: [
+                if (!passMode)
+                  SwitchListTile(
+                    secondary: const Icon(Icons.fingerprint),
+                    title: Text(l.appLock),
+                    subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
+                    value: s.appLock && _canLock,
+                    onChanged: _canLock ? s.setAppLock : null,
+                  ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.visibility_off_outlined),
+                  title: Text(l.hideContent),
+                  value: s.secureWindow,
+                  onChanged: s.setSecureWindow,
+                ),
+                ListTile(
+                  leading: const Icon(Icons.key_outlined),
+                  title: Text(l.protection),
+                  subtitle: Text(passMode ? l.modePassphrase : l.modeDevice),
+                ),
+                if (passMode) ...[
+                  ListTile(
+                    leading: const SizedBox(),
+                    title: Text(l.changePassphrase),
+                    onTap: () async {
+                      final p = await askNewPassphrase(
+                        context,
+                        title: l.changePassphrase,
+                        body: l.modePassphraseBody,
+                        action: l.save,
+                      );
+                      if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
+                    },
+                  ),
+                  ListTile(
+                    leading: const SizedBox(),
+                    title: Text(l.switchToDevice),
+                    onTap: () => _run(() => s.changeProtection()),
+                  ),
+                ] else
+                  ListTile(
+                    leading: const SizedBox(),
+                    title: Text(l.switchToPassphrase),
+                    onTap: () async {
+                      final p = await askNewPassphrase(
+                        context,
+                        title: l.modePassphrase,
+                        body: l.modePassphraseBody,
+                        action: l.save,
+                      );
+                      if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
+                    },
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.sms_outlined),
+                  title: Text(l.messageAccess),
+                  subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
+                  trailing: _sms == true
+                      ? null
+                      : TextButton(
+                          onPressed: () async {
+                            final ok = await Native.requestSmsPermission();
+                            setState(() => _sms = ok);
+                            if (ok) await s.importNew();
+                          },
+                          child: Text(l.allowSms),
+                        ),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.notifications_active_outlined),
+                  title: Text(l.alerts),
+                  value: s.alertsOn,
+                  onChanged: (on) async {
+                    if (!await s.setAlerts(on)) _snack(l.alertsDenied);
+                  },
+                ),
+              ],
+            ),
+            SectionTitle(l.backup),
+            Group(
+              children: [
+                SwitchListTile(
+                  secondary: const Icon(Icons.cloud_done_outlined),
+                  title: Text(l.googleBackup),
+                  subtitle: s.cloudBackupOn && s.lastCloudBackup != null
+                      ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang)))
+                      : null,
+                  value: s.cloudBackupOn,
+                  onChanged: (on) async {
+                    if (!on) return _run(s.disableCloudBackup);
+                    final p = await askNewPassphrase(
+                      context,
+                      title: l.googleBackup,
+                      body: l.googleBackupHelp,
+                      action: l.save,
+                    );
+                    if (p != null) await _run(() => s.enableCloudBackup(p));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.backup_outlined),
+                  title: Text(l.backupNow),
+                  onTap: () async {
+                    final p = await askNewPassphrase(
+                      context,
+                      title: l.backupPassphraseTitle,
+                      body: l.backupPassphraseBody,
+                      action: l.backupNow,
+                    );
+                    if (p == null) return;
+                    await _run(() async {
+                      if (await s.backupNow(p)) _snack(l.backupSaved);
+                    });
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.schedule),
+                  title: Text(l.autoBackup),
+                  subtitle: Text(
+                    [
+                      s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
+                      if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
+                    ].join('\n'),
+                  ),
+                  isThreeLine: s.lastAutoBackup != null,
+                  trailing: s.autoBackupFolder == null
+                      ? null
+                      : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
+                  onTap: () => _setupAuto(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.settings_backup_restore),
+                  title: Text(l.restore),
+                  onTap: () => _restore(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.table_view_outlined),
+                  title: Text(l.exportCsv),
+                  subtitle: Text(l.exportCsvBody),
+                  onTap: () => _run(() async {
+                    final csv = transactionsToCsv(
+                      s.txs,
+                      categoryName: (id) => s.category(id)?.label(lang) ?? '',
+                      providerName: providerName,
+                    );
+                    if (await s.exportCsv(csv)) _snack(l.backupSaved);
+                  }),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.data_object),
                   title: Text(l.exportJson),
-                  content: Text(l.exportJsonWarning),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
-                  ],
+                  onTap: () async {
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: Text(l.exportJson),
+                        content: Text(l.exportJsonWarning),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
+                        ],
+                      ),
+                    );
+                    if (ok != true) return;
+                    await _run(() async {
+                      if (await s.exportJson()) _snack(l.backupSaved);
+                    });
+                  },
                 ),
-              );
-              if (ok != true) return;
-              await _run(() async {
-                if (await s.exportJson()) _snack(l.backupSaved);
-              });
-            },
-          ),
-          SectionTitle(l.manageAccounts),
-          ListTile(
-            leading: const Icon(Icons.account_balance_outlined),
-            title: Text(l.manageAccounts),
-            onTap: () => openPage(context, const AccountsScreen()),
-          ),
-          ListTile(
-            leading: const Icon(Icons.category_outlined),
-            title: Text(l.categories),
-            onTap: () => openPage(context, const CategoriesScreen()),
-          ),
-          ListTile(
-            leading: const Icon(Icons.help_outline),
-            title: Text(l.unrecognised),
-            trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : null,
-            onTap: () => openPage(context, const UnrecognisedScreen()),
-          ),
-          ListTile(
-            leading: const Icon(Icons.refresh),
-            title: Text(l.rescan),
-            onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
-          ),
-          SectionTitle(l.about),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(l.aboutBody, style: theme.textTheme.bodyMedium),
-          ),
-          const SizedBox(height: 16),
-          ListTile(
-            leading: const Icon(Icons.delete_forever_outlined, color: Kc.negative),
-            title: Text(l.eraseAll, style: const TextStyle(color: Kc.negative)),
-            onTap: () async {
-              final ok = await showDialog<bool>(
-                context: context,
-                builder: (ctx) => AlertDialog(
-                  title: Text(l.eraseAll),
-                  content: Text(l.eraseConfirm),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                    FilledButton(
-                      style: FilledButton.styleFrom(backgroundColor: Kc.negative),
-                      onPressed: () => Navigator.pop(ctx, true),
-                      child: Text(l.erase),
-                    ),
-                  ],
+              ],
+            ),
+            SectionTitle(l.manageAccounts),
+            Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.account_balance_outlined),
+                  title: Text(l.manageAccounts),
+                  onTap: () => openPage(context, const AccountsScreen()),
                 ),
-              );
-              if (ok == true && context.mounted) {
-                Navigator.popUntil(context, (r) => r.isFirst);
-                await s.eraseEverything();
-              }
-            },
-          ),
-        ]),
+                ListTile(
+                  leading: const Icon(Icons.category_outlined),
+                  title: Text(l.categories),
+                  onTap: () => openPage(context, const CategoriesScreen()),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.help_outline),
+                  title: Text(l.unrecognised),
+                  trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : null,
+                  onTap: () => openPage(context, const UnrecognisedScreen()),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.refresh),
+                  title: Text(l.rescan),
+                  onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
+                ),
+              ],
+            ),
+            SectionTitle(l.about),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(l.aboutBody, style: theme.textTheme.bodySmall),
+            ),
+            const SizedBox(height: 16),
+            Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.delete_forever_outlined, color: Kc.negative),
+                  title: Text(l.eraseAll, style: const TextStyle(color: Kc.negative)),
+                  onTap: () async {
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: Text(l.eraseAll),
+                        content: Text(l.eraseConfirm),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                          FilledButton(
+                            style: FilledButton.styleFrom(backgroundColor: Kc.negative),
+                            onPressed: () => Navigator.pop(ctx, true),
+                            child: Text(l.erase),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (ok == true && context.mounted) {
+                      Navigator.popUntil(context, (r) => r.isFirst);
+                      await s.eraseEverything();
+                    }
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -323,36 +363,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     final days = await showDialog<int>(
       context: context,
-      builder: (ctx) => SimpleDialog(title: Text(l.autoBackup), children: [
-        SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 1), child: Text(l.daily)),
-        SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 7), child: Text(l.weekly)),
-      ]),
+      builder: (ctx) => SimpleDialog(
+        title: Text(l.autoBackup),
+        children: [
+          SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 1), child: Text(l.daily)),
+          SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 7), child: Text(l.weekly)),
+        ],
+      ),
     );
     if (days == null || !context.mounted) return;
     final toFile = await showDialog<bool>(
       context: context,
-      builder: (ctx) => SimpleDialog(title: Text(l.backupWhere), children: [
-        SimpleDialogOption(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: ListTile(
+      builder: (ctx) => SimpleDialog(
+        title: Text(l.backupWhere),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: ListTile(
               leading: const Icon(Icons.add_to_drive),
               title: Text(l.backupToDrive),
-              subtitle: Text(l.backupToDriveBody)),
-        ),
-        SimpleDialogOption(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: ListTile(
+              subtitle: Text(l.backupToDriveBody),
+            ),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: ListTile(
               leading: const Icon(Icons.folder_outlined),
               title: Text(l.backupToFolder),
-              subtitle: Text(l.backupToFolderBody)),
-        ),
-      ]),
+              subtitle: Text(l.backupToFolderBody),
+            ),
+          ),
+        ],
+      ),
     );
     if (toFile == null || !context.mounted) return;
-    final p = await askNewPassphrase(context,
-        title: l.backupPassphraseTitle,
-        body: toFile ? '${l.backupPassphraseBody}\n\n${l.driveHint}' : l.backupPassphraseBody,
-        action: toFile ? l.chooseInDrive : l.chooseFolder);
+    final p = await askNewPassphrase(
+      context,
+      title: l.backupPassphraseTitle,
+      body: toFile ? '${l.backupPassphraseBody}\n\n${l.driveHint}' : l.backupPassphraseBody,
+      action: toFile ? l.chooseInDrive : l.chooseFolder,
+    );
     if (p == null) return;
     await _run(() async {
       if (await s.enableAutoBackup(p, days, toFile: toFile)) {
@@ -374,20 +424,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (cloud != null) {
         final choice = await showDialog<bool>(
           context: context,
-          builder: (ctx) => SimpleDialog(title: Text(l.restore), children: [
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: ListTile(
-                leading: const Icon(Icons.cloud_done_outlined),
-                title: Text(l.googleBackup),
-                subtitle: Text(_backupDate(cloud.$2, lang)),
+          builder: (ctx) => SimpleDialog(
+            title: Text(l.restore),
+            children: [
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: ListTile(
+                  leading: const Icon(Icons.cloud_done_outlined),
+                  title: Text(l.googleBackup),
+                  subtitle: Text(_backupDate(cloud.$2, lang)),
+                ),
               ),
-            ),
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: ListTile(leading: const Icon(Icons.folder_open_outlined), title: Text(l.chooseFile)),
-            ),
-          ]),
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: ListTile(leading: const Icon(Icons.folder_open_outlined), title: Text(l.chooseFile)),
+              ),
+            ],
+          ),
         );
         if (choice == null || !context.mounted) return;
         fromCloud = choice;
@@ -410,21 +463,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
 
-String _backupDate(BackupInfo info, String lang) => info.created == null ? '?' : longDate(info.created!.toLocal(), lang);
+String _backupDate(BackupInfo info, String lang) =>
+    info.created == null ? '?' : longDate(info.created!.toLocal(), lang);
 
 /// Asks for the backup passphrase until it opens [bytes], then restores. False if cancelled.
 Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool fromCloud = false}) async {
   final s = AppScope.read(context);
   final l = L.of(context);
-  final p = await askPassphrase(context, title: l.backupPassphraseTitle, action: l.restoreAction, check: (p) async {
-    try {
-      await s.restore(bytes, p, fromCloud: fromCloud);
-      return null;
-    } on BackupException catch (e) {
-      if (e.error == BackupError.wrongPassphraseOrDamaged) return l.backupDamaged;
-      rethrow;
-    }
-  });
+  final p = await askPassphrase(
+    context,
+    title: l.backupPassphraseTitle,
+    action: l.restoreAction,
+    check: (p) async {
+      try {
+        await s.restore(bytes, p, fromCloud: fromCloud);
+        return null;
+      } on BackupException catch (e) {
+        if (e.error == BackupError.wrongPassphraseOrDamaged) return l.backupDamaged;
+        rethrow;
+      }
+    },
+  );
   return p != null;
 }
 

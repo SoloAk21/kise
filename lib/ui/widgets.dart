@@ -102,7 +102,7 @@ Color providerColor(String providerId) => Color((providerById(providerId) ?? cas
 /// Black or white, whichever reads better on [bg].
 Color onColor(Color bg) => bg.computeLuminance() > 0.45 ? const Color(0xFF16181B) : Colors.white;
 
-/// The bank or wallet's logo when one is bundled (`assets/providers/<id>.png`), otherwise a monogram
+/// The bank or wallet's logo when one is bundled (`assets/providers/<id>.webp`), otherwise a monogram
 /// in the brand colour.
 class ProviderBadge extends StatelessWidget {
   const ProviderBadge(this.providerId, {super.key, this.size = 40});

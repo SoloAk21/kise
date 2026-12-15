@@ -6,6 +6,8 @@ import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart' show offerCloudRestore;
+import 'tx_screens.dart' show openAddTransaction;
+import '../platform/native.dart';
 
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -19,7 +21,26 @@ class ShellState extends State<Shell> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => offerCloudRestore(context));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      offerCloudRestore(context);
+      _takeAction();
+    });
+    Native.onAction = _takeAction;
+  }
+
+  @override
+  void dispose() {
+    if (Native.onAction == _takeAction) Native.onAction = null;
+    super.dispose();
+  }
+
+  /// Widget, app-shortcut and budget-alert taps.
+  Future<void> _takeAction() async {
+    final a = await Native.takeAction();
+    if (!mounted || a == null) return;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    if (a == 'add') openAddTransaction(context);
+    if (a == 'plan') go(2);
   }
 
   void go(int i) => setState(() => index = i);

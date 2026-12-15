@@ -117,6 +117,17 @@ class MainActivity : FlutterFragmentActivity() {
         super.onCreate(savedInstanceState)
         // Tapjacking: ignore touches while another app draws over Kise.
         window.decorView.filterTouchesWhenObscured = true
+        pendingAction = intent?.getStringExtra(EXTRA_ACTION)
+    }
+
+    // From the home-screen widget, app shortcuts and budget alerts: "add" or "plan".
+    private var pendingAction: String? = null
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val a = intent.getStringExtra(EXTRA_ACTION) ?: return
+        pendingAction = a
+        channel?.invokeMethod("app.action", null)
     }
 
     override fun onResume() {
@@ -157,7 +168,23 @@ class MainActivity : FlutterFragmentActivity() {
                     Alerts.save(
                         this, call.argument<Boolean>("on") == true, call.argument<Boolean>("hide") == true,
                         senders.mapKeys { BankSenders.normalize(it.key) },
-                        call.argument<String>("public") ?: "", call.argument<String>("channel") ?: ""
+                        call.argument<String>("public") ?: "", call.argument<String>("channel") ?: "",
+                        call.argument<String>("balance") ?: ""
+                    )
+                    result.success(null)
+                }
+                "alerts.budget" -> {
+                    Alerts.budget(
+                        this, call.argument<Int>("id") ?: 0, call.argument<String>("channel") ?: "",
+                        call.argument<String>("title") ?: "", call.argument<String>("text") ?: ""
+                    )
+                    result.success(null)
+                }
+                "app.takeAction" -> result.success(pendingAction.also { pendingAction = null })
+                "widget.update" -> {
+                    KiseWidget.save(
+                        this, call.argument<String>("label") ?: "", call.argument<String>("value") ?: "",
+                        call.argument<String>("sub") ?: ""
                     )
                     result.success(null)
                 }
@@ -412,6 +439,7 @@ class MainActivity : FlutterFragmentActivity() {
     companion object {
         @Volatile
         var inForeground = false
+        const val EXTRA_ACTION = "kise_action"
         private const val KEY_ALIAS = "kise_db_key_wrap"
         private const val MAX_IMPORT_BYTES = 64 * 1024 * 1024
         private const val AUTHENTICATORS =

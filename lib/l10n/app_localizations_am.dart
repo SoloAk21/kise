@@ -1091,4 +1091,30 @@ class LAm extends L {
   @override
   String get driveHint =>
       'በሚቀጥለው ገጽ ምናሌውን ይክፈቱ፣ Drive እና መለያዎን ይምረጡ፣ ከዚያ ያስቀምጡ።';
+
+  @override
+  String get alertBalance => 'ቀሪ';
+
+  @override
+  String get budgetChannel => 'በጀቶች';
+
+  @override
+  String budgetNearTitle(String name, int pct) {
+    return '$name · $pct% ተጠቅመዋል';
+  }
+
+  @override
+  String budgetOverTitle(String name) {
+    return '$name · ከበጀት በላይ';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent ከ$limit';
+  }
+
+  @override
+  String spentTodayShort(String amount) {
+    return 'ዛሬ −$amount';
+  }
 }

@@ -39,6 +39,10 @@ Flutter, Android only. GPL-3.0-or-later.
   UI and AppState never run SQL directly.
 - Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
 
+- Home-screen widget `KiseWidget.kt` shows text `AppState._syncWidget` formats (masked when amounts
+  are hidden); widget, app shortcuts (`res/xml/shortcuts.xml`) and budget alerts pass `kise_action`
+  ("add"/"plan") that `Shell` takes via `Native.takeAction`. Release builds use
+  `--obfuscate --split-debug-info=build/symbols`; bank logos are WebP.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 

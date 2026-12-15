@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add">ግብይት ጨምር</string>
+    <string name="shortcut_plan">በጀቶች</string>
+    <string name="widget_description">ዛሬ ማውጣት የምትችሉት እና ፈጣን መጨመሪያ</string>
+    <string name="widget_preview_label">ዛሬ ማውጣት የምትችሉት</string>
+</resources>

@@ -1151,4 +1151,30 @@ class LEn extends L {
   @override
   String get driveHint =>
       'In the next screen, open the menu, choose Drive and your account, then Save.';
+
+  @override
+  String get alertBalance => 'Balance';
+
+  @override
+  String get budgetChannel => 'Budgets';
+
+  @override
+  String budgetNearTitle(String name, int pct) {
+    return '$name · $pct% used';
+  }
+
+  @override
+  String budgetOverTitle(String name) {
+    return '$name · over budget';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String spentTodayShort(String amount) {
+    return 'Today −$amount';
+  }
 }

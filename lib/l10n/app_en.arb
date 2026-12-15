@@ -581,5 +581,15 @@
   "backupToFolder": "A folder",
   "backupToFolderBody": "On this phone, a memory card, or another storage app. Keeps the last 5 copies.",
   "chooseInDrive": "Choose in Drive",
-  "driveHint": "In the next screen, open the menu, choose Drive and your account, then Save."
+  "driveHint": "In the next screen, open the menu, choose Drive and your account, then Save.",
+  "alertBalance": "Balance",
+  "budgetChannel": "Budgets",
+  "budgetNearTitle": "{name} · {pct}% used",
+  "@budgetNearTitle": {"placeholders": {"name": {"type": "String"}, "pct": {"type": "int"}}},
+  "budgetOverTitle": "{name} · over budget",
+  "@budgetOverTitle": {"placeholders": {"name": {"type": "String"}}},
+  "budgetSpentOf": "{spent} of {limit}",
+  "@budgetSpentOf": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "spentTodayShort": "Today −{amount}",
+  "@spentTodayShort": {"placeholders": {"amount": {"type": "String"}}}
 }

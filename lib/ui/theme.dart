@@ -169,6 +169,17 @@ ThemeData buildTheme(Brightness b) {
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
+    datePickerTheme: DatePickerThemeData(
+      backgroundColor: sheet,
+      surfaceTintColor: Colors.transparent,
+      headerBackgroundColor: sheet,
+      headerForegroundColor: ink,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius + 6)),
+      todayBorder: BorderSide(color: ink),
+      dayBackgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : null),
+      dayForegroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : null),
+    ),
+    timePickerTheme: TimePickerThemeData(backgroundColor: sheet),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: sheet, surfaceTintColor: Colors.transparent),
     dialogTheme: DialogThemeData(
         backgroundColor: sheet,
