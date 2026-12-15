@@ -219,16 +219,17 @@ class SectionTitle extends StatelessWidget {
   final Widget? action;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.fromLTRB(20, 28, action == null ? 20 : 8, 6),
+        padding: EdgeInsets.fromLTRB(24, 32, action == null ? 24 : 12, 8),
         child: Row(children: [
           Expanded(
-              child: Text(text, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600))),
+              child: Text(text.toUpperCase(),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.1))),
           ?action,
         ]),
       );
 }
 
-/// A rounded, filled container for a group of rows (settings-style).
+/// A white sheet with a hairline border for a group of rows (settings-style).
 class Group extends StatelessWidget {
   const Group({super.key, required this.children, this.margin = const EdgeInsets.symmetric(horizontal: 16)});
   final List<Widget> children;
@@ -244,7 +245,9 @@ class Group extends StatelessWidget {
       padding: margin,
       child: Material(
         color: fillOf(context),
-        borderRadius: BorderRadius.circular(14),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kRadius),
+            side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
         clipBehavior: Clip.antiAlias,
         child: _InGroup(child: Column(mainAxisSize: MainAxisSize.min, children: rows)),
       ),
@@ -287,10 +290,10 @@ class Meter extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(3),
+      borderRadius: BorderRadius.circular(2),
       child: LinearProgressIndicator(
         value: ratio.clamp(0, 1).toDouble(),
-        minHeight: 6,
+        minHeight: 4,
         backgroundColor: theme.colorScheme.outlineVariant,
         color: ratio > 1 ? Kc.negative : theme.colorScheme.onSurface,
       ),

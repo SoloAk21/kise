@@ -1050,4 +1050,15 @@ class LAm extends L {
 
   @override
   String get copyRedacted => 'የግል መረጃ ሳይኖር ቅዳ';
+
+  @override
+  String recurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ንቁ',
+      zero: 'እስካሁን የለም',
+    );
+    return '$_temp0';
+  }
 }

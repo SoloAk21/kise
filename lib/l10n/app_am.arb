@@ -312,5 +312,6 @@
   "maxAmount": "እስከ መጠን",
   "clearFilters": "አጽዳ",
   "summary": "ማጠቃለያ",
-  "copyRedacted": "የግል መረጃ ሳይኖር ቅዳ"
+  "copyRedacted": "የግል መረጃ ሳይኖር ቅዳ",
+  "recurringCount": "{count, plural, =0{እስካሁን የለም} other{{count} ንቁ}}"
 }

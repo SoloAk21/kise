@@ -572,5 +572,7 @@
   "maxAmount": "To amount",
   "clearFilters": "Clear",
   "summary": "Summary",
-  "copyRedacted": "Copy without private details"
+  "copyRedacted": "Copy without private details",
+  "recurringCount": "{count, plural, =0{None yet} =1{1 active} other{{count} active}}",
+  "@recurringCount": {"placeholders": {"count": {"type": "int"}}}
 }

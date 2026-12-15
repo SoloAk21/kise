@@ -13,7 +13,10 @@ Flutter, Android only. GPL-3.0-or-later.
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
   not third-party plugins that touch SMS, keys or files.
-- UI: neutral greys, one green accent (`Kc.accent`), grouped settings-style lists, no decoration.
+- UI ("ledger" design): warm paper page (`Kc.page`), white sheets with a hairline border (`Group`,
+  `kRadius`), ink for text and selected states, one green accent (`Kc.accent`) for money in and
+  primary actions, uppercase letter-spaced section labels, light large numerals for headline amounts,
+  4 tabs (Home, Activity, Plan, Reports). No shadows, gradients or decoration.
   Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
 - Publishing (Play Store, F-Droid, public GitHub) needs the owner's explicit go-ahead.
 

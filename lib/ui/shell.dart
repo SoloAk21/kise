@@ -4,7 +4,6 @@ import '../l10n/app_localizations.dart';
 import 'activity_screen.dart';
 import 'home_screen.dart';
 import 'plan_screen.dart';
-import 'recurring_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart' show offerCloudRestore;
 
@@ -29,8 +28,10 @@ class ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return Scaffold(
-      body: IndexedStack(index: index, children: const [HomeScreen(), ActivityScreen(), PlanScreen(), RecurringScreen(), ReportsScreen()]),
-      bottomNavigationBar: NavigationBar(
+      body: IndexedStack(index: index, children: const [HomeScreen(), ActivityScreen(), PlanScreen(), ReportsScreen()]),
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
+        child: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: go,
         destinations: [
@@ -39,11 +40,10 @@ class ShellState extends State<Shell> {
           NavigationDestination(icon: const Icon(Icons.receipt_long_outlined),
               selectedIcon: const Icon(Icons.receipt_long), label: l.activity),
           NavigationDestination(icon: const Icon(Icons.flag_outlined), selectedIcon: const Icon(Icons.flag), label: l.plan),
-          NavigationDestination(icon: const Icon(Icons.event_repeat_outlined),
-              selectedIcon: const Icon(Icons.event_repeat), label: l.recurringTab),
           NavigationDestination(icon: const Icon(Icons.insights_outlined), selectedIcon: const Icon(Icons.insights),
               label: l.reports),
         ],
+      ),
       ),
     );
   }

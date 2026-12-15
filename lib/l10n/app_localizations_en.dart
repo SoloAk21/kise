@@ -1109,4 +1109,16 @@ class LEn extends L {
 
   @override
   String get copyRedacted => 'Copy without private details';
+
+  @override
+  String recurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active',
+      one: '1 active',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
 }

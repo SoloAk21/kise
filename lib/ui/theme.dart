@@ -3,24 +3,29 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/calendar/calendar.dart';
 
-/// Design tokens. One accent colour, neutral greys, colour only where it carries meaning
-/// (money in, over budget, destructive actions).
+/// Design tokens: "ledger" style. A warm paper page, white sheets outlined by a hairline,
+/// ink for text and selection, one green accent for money in and primary actions, red only
+/// for overspending and destructive actions.
 class Kc {
   static const accent = Color(0xFF0E7A5A); // primary actions, money in
   static const positive = Color(0xFF0E7A5A);
   static const negative = Color(0xFFC93C37); // over budget, errors, destructive
   static const warning = Color(0xFFB7791F);
-  static const ink = Color(0xFF16181B);
-  static const muted = Color(0xFF6A7078);
-  static const line = Color(0xFFE7E9EC);
-  static const fill = Color(0xFFF3F4F6);
+  static const ink = Color(0xFF141414);
+  static const muted = Color(0xFF6E6A63);
+  static const line = Color(0xFFE6E2DA);
+  static const fill = Color(0xFFFFFFFF); // sheets
+  static const page = Color(0xFFF6F4EF); // background
 
-  static const inkDark = Color(0xFFEDEEF0);
-  static const mutedDark = Color(0xFF9AA0A8);
-  static const lineDark = Color(0xFF2A2D31);
-  static const fillDark = Color(0xFF1C1E21);
-  static const bgDark = Color(0xFF111214);
+  static const inkDark = Color(0xFFEDEBE6);
+  static const mutedDark = Color(0xFF9C978F);
+  static const lineDark = Color(0xFF2B2A27);
+  static const fillDark = Color(0xFF1A1917);
+  static const bgDark = Color(0xFF0F0F0E);
 }
+
+/// Corner radius used by every sheet, field and button.
+const kRadius = 18.0;
 
 /// Neutral fill for grouped sections and avatars, theme-aware.
 Color fillOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.fillDark : Kc.fill;
@@ -33,7 +38,8 @@ ThemeData buildTheme(Brightness b) {
   final ink = dark ? Kc.inkDark : Kc.ink;
   final muted = dark ? Kc.mutedDark : Kc.muted;
   final line = dark ? Kc.lineDark : Kc.line;
-  final bg = dark ? Kc.bgDark : Colors.white;
+  final bg = dark ? Kc.bgDark : Kc.page;
+  final sheet = dark ? Kc.fillDark : Kc.fill;
   final accent = dark ? const Color(0xFF4CC79A) : Kc.accent;
 
   final scheme = ColorScheme.fromSeed(seedColor: Kc.accent, brightness: b).copyWith(
@@ -59,8 +65,8 @@ ThemeData buildTheme(Brightness b) {
     dividerColor: line,
     dividerTheme: DividerThemeData(color: line, thickness: 1, space: 1),
     textTheme: t.copyWith(
-      displaySmall: t.displaySmall?.copyWith(fontFeatures: tabular, 
-          fontSize: 38, fontWeight: FontWeight.w600, letterSpacing: -1.2, color: ink),
+      displaySmall: t.displaySmall?.copyWith(fontFeatures: tabular,
+          fontSize: 44, fontWeight: FontWeight.w300, letterSpacing: -1.6, height: 1.1, color: ink),
       headlineSmall: t.headlineSmall?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w600, letterSpacing: -0.4, color: ink),
       titleLarge: t.titleLarge?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w600, letterSpacing: -0.2, color: ink),
       titleMedium: t.titleMedium?.copyWith(fontFeatures: tabular, fontWeight: FontWeight.w500, color: ink),
@@ -78,12 +84,13 @@ ThemeData buildTheme(Brightness b) {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: t.titleLarge?.copyWith(fontWeight: FontWeight.w600, color: ink, fontSize: 20),
+      titleTextStyle: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: ink, fontSize: 26, letterSpacing: -0.6),
+      toolbarHeight: 64,
     ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: dark ? Kc.fillDark : Kc.fill,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      color: sheet,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius), side: BorderSide(color: line)),
       margin: EdgeInsets.zero,
     ),
     listTileTheme: ListTileThemeData(
@@ -95,8 +102,9 @@ ThemeData buildTheme(Brightness b) {
       backgroundColor: bg,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      height: 64,
-      indicatorColor: dark ? Kc.fillDark : Kc.fill,
+      height: 68,
+      indicatorColor: Colors.transparent,
+      labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
       labelTextStyle: WidgetStateProperty.resolveWith((s) => t.labelSmall?.copyWith(
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
             color: s.contains(WidgetState.selected) ? ink : muted,
@@ -105,8 +113,10 @@ ThemeData buildTheme(Brightness b) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(64, 44),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        minimumSize: const Size(64, 52),
+        backgroundColor: ink,
+        foregroundColor: bg,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
@@ -118,22 +128,37 @@ ThemeData buildTheme(Brightness b) {
       foregroundColor: bg,
       elevation: 0,
       highlightElevation: 0,
-      shape: const CircleBorder(),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        side: WidgetStatePropertyAll(BorderSide(color: line)),
+        backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : sheet),
+        foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : ink),
+        textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w600)),
+        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius))),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: dark ? Kc.fillDark : Kc.fill,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      fillColor: sheet,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(kRadius), borderSide: BorderSide(color: line)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(kRadius), borderSide: BorderSide(color: line)),
       focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: accent, width: 1.5)),
+          borderRadius: BorderRadius.circular(kRadius), borderSide: BorderSide(color: ink, width: 1.5)),
       errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Kc.negative)),
+          borderRadius: BorderRadius.circular(kRadius), borderSide: const BorderSide(color: Kc.negative)),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
     chipTheme: base.chipTheme.copyWith(
       side: BorderSide(color: line),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      backgroundColor: sheet,
+      selectedColor: ink,
+      secondarySelectedColor: ink,
+      labelStyle: TextStyle(color: ink, fontWeight: FontWeight.w500),
+      secondaryLabelStyle: TextStyle(color: bg, fontWeight: FontWeight.w600),
+      iconTheme: IconThemeData(color: ink, size: 18),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
       showCheckmark: false,
     ),
     switchTheme: SwitchThemeData(
@@ -144,8 +169,11 @@ ThemeData buildTheme(Brightness b) {
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
-    bottomSheetTheme: BottomSheetThemeData(backgroundColor: bg, surfaceTintColor: Colors.transparent),
-    dialogTheme: DialogThemeData(backgroundColor: bg, surfaceTintColor: Colors.transparent),
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: sheet, surfaceTintColor: Colors.transparent),
+    dialogTheme: DialogThemeData(
+        backgroundColor: sheet,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius + 6))),
     pageTransitionsTheme: const PageTransitionsTheme(builders: {
       TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
     }),

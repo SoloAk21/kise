@@ -7,6 +7,7 @@ import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'loans_groups.dart';
+import 'recurring_screen.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
@@ -47,6 +48,18 @@ class PlanScreen extends StatelessWidget {
             _Stat(icon: Icons.track_changes, text: l.onTrackCount(onTrack)),
             _Stat(icon: Icons.flag_outlined, text: l.achievedCount(achieved),
                 color: achieved > 0 ? positiveOf(context) : null),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Group(children: [
+            ListTile(
+              leading: const Icon(Icons.event_repeat_outlined),
+              title: Text(l.recurring),
+              subtitle: Text(l.recurringCount(s.recurring.where((r) => r.status == RecurringStatus.active).length)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openPage(context, const RecurringScreen()),
+            ),
           ]),
         ),
         SectionTitle(l.spendingCap),

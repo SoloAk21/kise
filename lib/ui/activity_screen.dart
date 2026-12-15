@@ -139,7 +139,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
       }
       rows.add(t);
     }
-    final headerStyle = Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600);
+    final headerStyle = Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.1);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.activity)),
@@ -215,7 +215,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       TxTile(tx: t, category: s.category(t.categoryId), lang: lang, onTap: () => openTx(context, t.id)),
                     final Object label => Padding(
                         padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
-                        child: Text('$label', style: headerStyle),
+                        child: Text('$label'.toUpperCase(), style: headerStyle),
                       ),
                   },
                 ),

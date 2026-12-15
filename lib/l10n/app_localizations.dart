@@ -1971,6 +1971,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Copy without private details'**
   String get copyRedacted;
+
+  /// No description provided for @recurringCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None yet} =1{1 active} other{{count} active}}'**
+  String recurringCount(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

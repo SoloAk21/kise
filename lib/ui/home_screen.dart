@@ -5,6 +5,7 @@ import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import 'recurring_screen.dart';
 import 'settings_screen.dart';
 import 'shell.dart';
 import 'theme.dart';
@@ -98,7 +99,7 @@ class HomeScreen extends StatelessWidget {
           _Periods(now: now, month: month),
           if (upcoming.isNotEmpty) ...[
             SectionTitle(l.upcoming,
-                action: TextButton(onPressed: () => shell?.go(3), child: Text(l.seeAll))),
+                action: TextButton(onPressed: () => openPage(context, const RecurringScreen()), child: Text(l.seeAll))),
             Group(children: [
               for (final (r, due) in upcoming)
                 ListTile(
@@ -114,9 +115,11 @@ class HomeScreen extends StatelessWidget {
           if (s.txs.isEmpty)
             EmptyState(title: l.noTransactions, body: l.noTransactionsBody)
           else
-            for (final t in s.txs.take(8))
-              TxTile(
-                  tx: t, category: s.category(t.categoryId), lang: lang, showDate: true, onTap: () => openTx(context, t.id)),
+            Group(children: [
+              for (final t in s.txs.take(6))
+                TxTile(
+                    tx: t, category: s.category(t.categoryId), lang: lang, showDate: true, onTap: () => openTx(context, t.id)),
+            ]),
         ]),
       ),
     );
@@ -205,19 +208,21 @@ class _NetWorth extends StatelessWidget {
     final ink = theme.colorScheme.onSurface;
     final shades = [for (final a in shown) providerColor(a.providerId), ink.withValues(alpha: 0.16)];
 
+    // The hero sits on the page itself, not in a sheet: the number is the design.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Material(
-        color: fillOf(context),
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
+        type: MaterialType.transparency,
         child: InkWell(
+          borderRadius: BorderRadius.circular(kRadius),
           onTap: () => openPage(context, const WalletsScreen()),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Expanded(child: Text(l.netWorth, style: theme.textTheme.titleSmall)),
+                Expanded(
+                    child: Text(l.netWorth.toUpperCase(),
+                        style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.1))),
                 if (accounts.isNotEmpty && monthNet != 0)
                   Text(
                     '${up ? '↑' : '↓'} ${compact(monthNet.abs(), lang)}'
@@ -373,7 +378,10 @@ class _PeriodsState extends State<_Periods> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(
+            color: fillOf(context),
+            borderRadius: BorderRadius.circular(kRadius),
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SizedBox(
             width: double.infinity,
