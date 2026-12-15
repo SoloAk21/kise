@@ -126,7 +126,7 @@
   "copied": "ተቀድቷል",
   "autoBackup": "ራስ-ሰር ምትኬ",
   "autoBackupOff": "ጠፍቷል",
-  "autoBackupOn": "በየ{days} ቀኑ ወደ {folder}",
+  "autoBackupOn": "{days, plural, =1{በየቀኑ} other{በየ{days} ቀኑ}} ወደ {folder}",
   "chooseFolder": "አቃፊ ይምረጡ",
   "turnOff": "አጥፋ",
   "daily": "በየቀኑ",
@@ -313,5 +313,12 @@
   "clearFilters": "አጽዳ",
   "summary": "ማጠቃለያ",
   "copyRedacted": "የግል መረጃ ሳይኖር ቅዳ",
-  "recurringCount": "{count, plural, =0{እስካሁን የለም} other{{count} ንቁ}}"
+  "recurringCount": "{count, plural, =0{እስካሁን የለም} other{{count} ንቁ}}",
+  "backupWhere": "ምትኬው የት ይቀመጥ?",
+  "backupToDrive": "Google Drive",
+  "backupToDriveBody": "የGoogle መለያዎን እና በDrive ውስጥ አቃፊ ይምረጡ። ኪሴ እዚያ አንድ የተመሰጠረ ፋይል ያዘምናል፣ የDrive መተግበሪያው ይሰቅለዋል።",
+  "backupToFolder": "አቃፊ",
+  "backupToFolderBody": "በዚህ ስልክ፣ በሚሞሪ ካርድ ወይም በሌላ የማከማቻ መተግበሪያ። የመጨረሻዎቹን 5 ቅጂዎች ይይዛል።",
+  "chooseInDrive": "በDrive ይምረጡ",
+  "driveHint": "በሚቀጥለው ገጽ ምናሌውን ይክፈቱ፣ Drive እና መለያዎን ይምረጡ፣ ከዚያ ያስቀምጡ።"
 }

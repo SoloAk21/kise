@@ -417,7 +417,13 @@ class LEn extends L {
 
   @override
   String autoBackupOn(int days, String folder) {
-    return 'Every $days days to $folder';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Every $days days',
+      one: 'Every day',
+    );
+    return '$_temp0 to $folder';
   }
 
   @override
@@ -1121,4 +1127,28 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get backupWhere => 'Where should backups go?';
+
+  @override
+  String get backupToDrive => 'Google Drive';
+
+  @override
+  String get backupToDriveBody =>
+      'Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.';
+
+  @override
+  String get backupToFolder => 'A folder';
+
+  @override
+  String get backupToFolderBody =>
+      'On this phone, a memory card, or another storage app. Keeps the last 5 copies.';
+
+  @override
+  String get chooseInDrive => 'Choose in Drive';
+
+  @override
+  String get driveHint =>
+      'In the next screen, open the menu, choose Drive and your account, then Save.';
 }

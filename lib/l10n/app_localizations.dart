@@ -853,7 +853,7 @@ abstract class L {
   /// No description provided for @autoBackupOn.
   ///
   /// In en, this message translates to:
-  /// **'Every {days} days to {folder}'**
+  /// **'{days, plural, =1{Every day} other{Every {days} days}} to {folder}'**
   String autoBackupOn(int days, String folder);
 
   /// No description provided for @chooseFolder.
@@ -1977,6 +1977,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{count, plural, =0{None yet} =1{1 active} other{{count} active}}'**
   String recurringCount(int count);
+
+  /// No description provided for @backupWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should backups go?'**
+  String get backupWhere;
+
+  /// No description provided for @backupToDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get backupToDrive;
+
+  /// No description provided for @backupToDriveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.'**
+  String get backupToDriveBody;
+
+  /// No description provided for @backupToFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder'**
+  String get backupToFolder;
+
+  /// No description provided for @backupToFolderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone, a memory card, or another storage app. Keeps the last 5 copies.'**
+  String get backupToFolderBody;
+
+  /// No description provided for @chooseInDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose in Drive'**
+  String get chooseInDrive;
+
+  /// No description provided for @driveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In the next screen, open the menu, choose Drive and your account, then Save.'**
+  String get driveHint;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -329,11 +329,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]),
     );
     if (days == null || !context.mounted) return;
-    final p = await askNewPassphrase(context, title: l.backupPassphraseTitle, body: l.backupPassphraseBody,
-        action: l.chooseFolder);
+    final toFile = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => SimpleDialog(title: Text(l.backupWhere), children: [
+        SimpleDialogOption(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: ListTile(
+              leading: const Icon(Icons.add_to_drive),
+              title: Text(l.backupToDrive),
+              subtitle: Text(l.backupToDriveBody)),
+        ),
+        SimpleDialogOption(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: ListTile(
+              leading: const Icon(Icons.folder_outlined),
+              title: Text(l.backupToFolder),
+              subtitle: Text(l.backupToFolderBody)),
+        ),
+      ]),
+    );
+    if (toFile == null || !context.mounted) return;
+    final p = await askNewPassphrase(context,
+        title: l.backupPassphraseTitle,
+        body: toFile ? '${l.backupPassphraseBody}\n\n${l.driveHint}' : l.backupPassphraseBody,
+        action: toFile ? l.chooseInDrive : l.chooseFolder);
     if (p == null) return;
     await _run(() async {
-      if (await s.enableAutoBackup(p, days)) {
+      if (await s.enableAutoBackup(p, days, toFile: toFile)) {
         final uri = s.autoBackupFolder;
         if (uri != null) _folder = await Native.folderName(uri);
         _snack(l.backupSaved);

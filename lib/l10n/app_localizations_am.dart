@@ -410,7 +410,13 @@ class LAm extends L {
 
   @override
   String autoBackupOn(int days, String folder) {
-    return 'በየ$days ቀኑ ወደ $folder';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'በየ$days ቀኑ',
+      one: 'በየቀኑ',
+    );
+    return '$_temp0 ወደ $folder';
   }
 
   @override
@@ -1061,4 +1067,28 @@ class LAm extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get backupWhere => 'ምትኬው የት ይቀመጥ?';
+
+  @override
+  String get backupToDrive => 'Google Drive';
+
+  @override
+  String get backupToDriveBody =>
+      'የGoogle መለያዎን እና በDrive ውስጥ አቃፊ ይምረጡ። ኪሴ እዚያ አንድ የተመሰጠረ ፋይል ያዘምናል፣ የDrive መተግበሪያው ይሰቅለዋል።';
+
+  @override
+  String get backupToFolder => 'አቃፊ';
+
+  @override
+  String get backupToFolderBody =>
+      'በዚህ ስልክ፣ በሚሞሪ ካርድ ወይም በሌላ የማከማቻ መተግበሪያ። የመጨረሻዎቹን 5 ቅጂዎች ይይዛል።';
+
+  @override
+  String get chooseInDrive => 'በDrive ይምረጡ';
+
+  @override
+  String get driveHint =>
+      'በሚቀጥለው ገጽ ምናሌውን ይክፈቱ፣ Drive እና መለያዎን ይምረጡ፣ ከዚያ ያስቀምጡ።';
 }

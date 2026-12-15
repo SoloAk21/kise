@@ -67,6 +67,14 @@ class Native {
   static Future<void> writeToFolder(String treeUri, String name, Uint8List bytes, {int keep = 5}) =>
       _ch.invokeMethod('files.writeToFolder', {'uri': treeUri, 'name': name, 'bytes': bytes, 'keep': keep});
 
+  /// Lets the user create one backup file in any storage app (Google Drive included), writes
+  /// [bytes] to it and keeps write access; returns its URI or null if cancelled.
+  static Future<String?> linkFile(String name, Uint8List bytes) =>
+      _ch.invokeMethod<String>('files.linkFile', {'name': name, 'bytes': bytes});
+
+  static Future<void> writeFile(String uri, Uint8List bytes) =>
+      _ch.invokeMethod('files.writeFile', {'uri': uri, 'bytes': bytes});
+
   static Future<String?> folderName(String treeUri) => _ch.invokeMethod<String>('files.folderName', {'uri': treeUri});
 
   // ---------------------------------------------------------------- system

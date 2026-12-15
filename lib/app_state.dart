@@ -460,21 +460,50 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   int get autoBackupDays => int.tryParse(_repo?.getSetting('auto_backup_days') ?? '') ?? 7;
   DateTime? get lastAutoBackup => DateTime.tryParse(_repo?.getSetting('last_auto_backup') ?? '');
 
-  Future<bool> enableAutoBackup(String passphrase, int days) async {
-    final uri = await Native.pickFolder();
-    if (uri == null) return false;
+  /// True when automatic backups overwrite one linked file (for example in Google Drive)
+  /// instead of adding dated files to a folder.
+  bool get autoBackupToFile => _repo?.getSetting('auto_backup_mode') == 'file';
+
+  /// [toFile]: the user creates one file in any storage app (Google Drive offers files, not
+  /// folders) and Kise keeps it up to date; otherwise they pick a folder.
+  Future<bool> enableAutoBackup(String passphrase, int days, {bool toFile = false}) async {
+    final hadKey = repo.getSetting('auto_backup_key') != null;
     await _setBackupKey(passphrase); // Shared with the Google backup: the newest passphrase opens both.
+    String? uri;
+    if (toFile) {
+      final r = repo;
+      final bytes = await _encodeWithKeyInBackground(
+        r.snapshot(),
+        base64Decode(r.getSetting('auto_backup_key')!),
+        base64Decode(r.getSetting('auto_backup_salt')!),
+        KdfParams.fromJson(jsonDecode(r.getSetting('auto_backup_kdf')!) as Map<String, dynamic>),
+      );
+      uri = await Native.linkFile('kise-backup.kise', bytes);
+    } else {
+      uri = await Native.pickFolder();
+    }
+    if (uri == null) {
+      if (!hadKey) _dropBackupKey();
+      return false;
+    }
     repo
       ..setSetting('auto_backup_uri', uri)
+      ..setSetting('auto_backup_mode', toFile ? 'file' : 'folder')
       ..setSetting('auto_backup_days', '$days')
-      ..setSetting('last_auto_backup', '');
+      ..setSetting('last_auto_backup', toFile ? DateTime.now().toIso8601String() : '');
+    if (toFile) {
+      notifyListeners();
+      return true;
+    }
     await runAutoBackupIfDue(force: true);
     notifyListeners();
     return true;
   }
 
   void disableAutoBackup() {
-    repo.deleteSetting('auto_backup_uri');
+    repo
+      ..deleteSetting('auto_backup_uri')
+      ..deleteSetting('auto_backup_mode');
     if (!cloudBackupOn) _dropBackupKey();
     notifyListeners();
   }
@@ -508,7 +537,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         r.setSetting('last_cloud_backup', now.toIso8601String());
       }
       if (folderDue) {
-        await Native.writeToFolder(uri, 'kise-auto-${_stamp(now)}.kise', bytes);
+        if (r.getSetting('auto_backup_mode') == 'file') {
+          await Native.writeFile(uri, bytes);
+        } else {
+          await Native.writeToFolder(uri, 'kise-auto-${_stamp(now)}.kise', bytes);
+        }
         r.setSetting('last_auto_backup', now.toIso8601String());
       }
       notifyListeners();

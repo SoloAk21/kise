@@ -76,6 +76,26 @@ class MainActivity : FlutterFragmentActivity() {
             }, pending.also { pending = null })
         }
 
+    // Auto-backup to one file the user creates in any storage app, Google Drive included (Drive
+    // offers single files, not folders, to other apps). Kise keeps write access and overwrites it;
+    // the storage app does the uploading, so Kise itself still needs no network access.
+    private val linkDoc =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val bytes = pendingBytes
+            pendingBytes = null
+            if (uri == null || bytes == null) finish(null) else background({
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {
+                    // Provider without lasting grants: the first copy is still written below.
+                }
+                writeFile(uri, bytes)
+                uri.toString()
+            }, pending.also { pending = null })
+        }
+
     private val openDoc =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri == null) finish(null) else background({
@@ -167,6 +187,14 @@ class MainActivity : FlutterFragmentActivity() {
                     start(result) { createDoc.launch(call.argument<String>("name")!!) }
                 }
                 "files.open" -> start(result) { openDoc.launch(arrayOf("*/*")) }
+                "files.linkFile" -> {
+                    pendingBytes = call.argument<ByteArray>("bytes")
+                    start(result) { linkDoc.launch(call.argument<String>("name")!!) }
+                }
+                "files.writeFile" -> background({
+                    writeFile(Uri.parse(call.argument<String>("uri")!!), call.argument<ByteArray>("bytes")!!)
+                    null
+                }, result)
                 "files.pickFolder" -> start(result) { openTree.launch(null) }
                 "files.writeToFolder" -> background({
                     writeToFolder(
@@ -357,8 +385,24 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
-    private fun folderName(tree: Uri): String? {
-        val doc = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+    private fun writeFile(uri: Uri, bytes: ByteArray) {
+        val out = try {
+            contentResolver.openOutputStream(uri, "wt")
+        } catch (_: Exception) {
+            null
+        } ?: contentResolver.openOutputStream(uri, "w")!!
+        out.use { it.write(bytes) }
+    }
+
+    /** Display name of a backup folder or linked file, with "Google Drive · " in front for Drive. */
+    private fun folderName(uri: Uri): String? {
+        val doc = if (DocumentsContract.isTreeUri(uri))
+            DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri)) else uri
+        val name = queryName(doc) ?: return null
+        return if (uri.authority?.startsWith("com.google.android.apps.docs") == true) "Google Drive · $name" else name
+    }
+
+    private fun queryName(doc: Uri): String? {
         contentResolver.query(doc, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) return c.getString(0)
         }
