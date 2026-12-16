@@ -1,43 +1,82 @@
 # Kise privacy policy
 
-Effective 16 December 2026. Kise is free software; "we" means its developer.
+Effective 16 December 2026 · applies to Kise 1.0.0 and later for Android.
+Kise is free, open-source software (GPL-3.0). "We" means its developer.
 
-**In short: Kise does not collect any data. Nothing you do in Kise is sent to us or to anyone else.**
+**In short: Kise collects nothing. It has no internet permission, no account, no analytics, no
+crash reporting and no ads. Your money data never leaves your phone unless you move it yourself,
+and every copy that leaves is locked first.**
 
-## What Kise reads
-- **SMS from banks and wallets.** With your permission, Kise reads transaction messages from
-  senders it recognises (for example CBE, Telebirr, Awash, Dashen). Messages from people are
-  never read. Messages are turned into transactions on your phone.
-- **What you type:** transactions, budgets, goals, names of people and accounts, and your name if
-  you add it to your profile.
+## 1. What Kise uses, and why
+| Data | Why | Where it stays |
+|---|---|---|
+| Transaction SMS from banks and wallets it recognises (for example CBE, Telebirr, Awash, Dashen) | To turn them into transactions, balances and alerts | On your phone |
+| What you type: transactions, budgets, goals, people, account names, your profile name | To show your own records | On your phone |
+| Settings such as language, theme and alert choices | To remember how you like the app | On your phone |
 
-## Where it is kept
-Everything stays on your phone, in a database encrypted with a key held by the Android Keystore
-(and, if you choose, a passphrase). The app has no internet permission, so it cannot send
-anything over the network. There is no account, no analytics, no crash reporting and no ads.
+Kise never reads messages from people, contacts, location, photos, call logs or advertising IDs.
+Scam warnings are worked out on your phone only.
 
-## Backups
-- **Google backup (optional, on by default during setup).** Kise writes one encrypted file, which
-  Android's own backup service may copy to your Google account.
-  - *Automatic mode* (Android 9 and later with a screen lock): the file is locked with a random key
-    that Kise sends only inside Android's end-to-end encrypted backup, which is locked with your
-    screen lock. Google cannot open it, and neither can we.
-  - *Passphrase mode* (older phones, or if you choose a passphrase): the file is locked with your
-    backup passphrase, and only that passphrase opens it.
-  You can turn it off in Settings > Backup, and manage Android backup in your phone's settings.
-- **Backups and exports you make yourself** go where you choose to save them. CSV and JSON exports
-  are not encrypted.
+## 2. What Kise does not do
+- It cannot send anything over the network: the Android permission for internet access is removed
+  from the app, and anyone can check this in the published source and APK.
+- It does not sell, rent or share data, because we never receive any.
+- It has no third-party code that collects data: no Firebase, no analytics, no crash reporting,
+  no advertising SDKs.
 
-## Permissions
-SMS (read and receive bank messages), notifications (money alerts), display over other apps
-(the optional pop-up card), biometrics (app lock). Kise asks for each and works without them.
+## 3. How your data is protected
+- The database is encrypted (ChaCha20, SQLite3 Multiple Ciphers). Its key is held by your phone's
+  secure hardware (Android Keystore) and, if you choose, also by a passphrase.
+- You can require your fingerprint or screen lock to open Kise, hide amounts, and block
+  screenshots and the recent-apps preview.
 
-## Deleting your data
-Uninstalling Kise or clearing its storage deletes everything on the phone. Delete any backups
-you saved elsewhere, and Kise's Android backup from your Google account settings.
+## 4. Backups
+- **Google backup (on by default during setup; you can turn it off).** Kise writes one encrypted
+  file that Android's own backup service may copy to your Google account. Kise itself never
+  contacts Google.
+  - *Automatic mode* (Android 9 and later, with a screen lock): the file is locked with a random
+    key. That key is included only in Android's end-to-end encrypted backup, which is locked with
+    your screen lock, so neither Google nor we can open it. On a new phone, signing in to the same
+    Google account with your old screen lock brings everything back.
+  - *Passphrase mode* (older phones, phones without a screen lock, or if you choose it): the file is
+    locked with your backup passphrase (Argon2id and AES-256-GCM). Only that passphrase opens it.
+- **Automatic folder backups and "Back up now"** save the same kind of locked file wherever you
+  choose, for example Google Drive. That service's own privacy policy then applies to the file.
+- **CSV and JSON exports are not encrypted.** Kise warns you before making one.
 
-## Children
-Kise is not directed at children under 13.
+## 5. When something leaves the app because you asked
+- **Check for updates** and **Report a problem** open Kise's GitHub page in your browser. The
+  browser, not Kise, connects, and GitHub's privacy policy applies there.
+- **Send to the developer** (on a message Kise couldn't read) opens Android's share menu with the
+  message text. Names, account and phone numbers and references are removed first, and you choose the app
+  and the recipient.
 
-## Contact
+## 6. Permissions
+| Permission | Used for | Without it |
+|---|---|---|
+| SMS (read, receive) | Reading bank and wallet messages | You add transactions by hand |
+| Notifications | Money and budget alerts | No alerts |
+| Display over other apps | The optional pop-up card | No pop-up card |
+| Biometrics | App lock | Kise uses your screen lock or passphrase |
+
+## 7. Keeping and deleting your data
+Your data stays as long as Kise is installed. You can delete everything at any time with
+Settings > About Kise > Erase all data, or by uninstalling Kise. Delete any backups you saved
+elsewhere yourself, and Kise's Android backup from your phone's Google backup settings.
+
+## 8. Your rights
+Because everything is on your device and under your control, you can see, correct, export
+(CSV or JSON) and delete all of it yourself, in the app, without asking us. This follows the
+principles of Ethiopia's Personal Data Protection Proclamation (No. 1321/2024) and similar laws:
+data is used only for the purpose you see, kept on your device, and processed with your consent.
+
+## 9. Children
+Kise is not directed at children under 13 and does not knowingly collect anything from them.
+It does not collect anything from anyone.
+
+## 10. Changes
+If this policy changes, the new version is published here with a new date, and the app's
+changelog says so. We will never add data collection silently.
+
+## 11. Contact
 Open an issue at https://github.com/SoloAk21/kise/issues.
