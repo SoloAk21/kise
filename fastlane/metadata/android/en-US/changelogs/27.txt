@@ -1,0 +1,3 @@
+• Google backup is automatic: nothing to remember, and a new phone brings everything back by itself
+• Backup page shows at a glance whether your data is safe
+• Check for updates link in About

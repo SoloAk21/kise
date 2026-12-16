@@ -1436,4 +1436,23 @@ class LTi extends L {
   @override
   String get autoBackupNote =>
       'ብባዕሉ፦ ባክኣፕ ስልኪ Google ብመዕጸዊ ስክሪንካ ይዓጽዎ። ክትዝክሮ ዘድልየካ የለን፤ ኣብ ሓድሽ ስልኪ ብተመሳሳሊ ሕሳብ Google ኣቲኻ ናይ ቀደም መዕጸዊ ስክሪን ኣእቱ።';
+
+  @override
+  String get bkAutoTitle => 'ብባዕሉ ባክኣፕ ተገይሩ';
+
+  @override
+  String get bkAutoBody =>
+      'ክትዝክሮ ዘድልየካ የለን። ኣብ ሓድሽ ስልኪ ብተመሳሳሊ ሕሳብ Google ኣቲኻ ናይ ቀደም መዕጸዊ ስክሪን ኣእቱ፤ ኪሴ ኩሉ ይመልሶ።';
+
+  @override
+  String get bkPassTitle => 'ብመሕለፊ ቃል ባክኣፕካ ተዓጽዩ';
+
+  @override
+  String get bkPassBody => 'ኣብ ሓድሽ ስልኪ ኪሴ ጽዒንካ እዚ ቃል ኣእቱ። ኣብ ውሑስ ቦታ ጽሒፍካ ሓዞ።';
+
+  @override
+  String get bkOffTitle => 'ባክኣፕ ኣይተገብረን';
+
+  @override
+  String get bkOffBody => 'ስልኪ እንተጠፊኡ መዝገብ ገንዘብካ ከይጠፍእ ባክኣፕ Google ወልዕ።';
 }

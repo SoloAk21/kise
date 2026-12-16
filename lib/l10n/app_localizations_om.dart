@@ -1465,4 +1465,25 @@ class LOm extends L {
   @override
   String get autoBackupNote =>
       'Ofumaan: Kuusaan bilbilaa Google cufaa iskiriinii keetiin cufa. Wanti yaadattu hin jiru; bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi.';
+
+  @override
+  String get bkAutoTitle => 'Ofumaan kuufameera';
+
+  @override
+  String get bkAutoBody =>
+      'Wanti yaadattu hin jiru. Bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi; Kiseen hunda deebisa.';
+
+  @override
+  String get bkPassTitle => 'Jecha icciitii kuusaa keetiin cufameera';
+
+  @override
+  String get bkPassBody =>
+      'Bilbila haaraa irratti Kise fe\'iitii jecha kana barreessi. Bakka nagaa qabu barreessii kaa\'i.';
+
+  @override
+  String get bkOffTitle => 'Hin kuufamne';
+
+  @override
+  String get bkOffBody =>
+      'Bilbilli yoo bade galmeen maallaqaa akka hin badneef Kuusaa Google bani.';
 }

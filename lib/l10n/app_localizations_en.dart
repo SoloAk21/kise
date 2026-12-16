@@ -1452,4 +1452,25 @@ class LEn extends L {
   @override
   String get autoBackupNote =>
       'Automatic: Google\'s phone backup locks it with your screen lock. Nothing to remember; on a new phone, sign in to the same Google account and enter your old screen lock.';
+
+  @override
+  String get bkAutoTitle => 'Backed up automatically';
+
+  @override
+  String get bkAutoBody =>
+      'Nothing to remember. On a new phone, sign in to the same Google account and enter your old screen lock; Kise brings everything back.';
+
+  @override
+  String get bkPassTitle => 'Locked with your backup passphrase';
+
+  @override
+  String get bkPassBody =>
+      'On a new phone, install Kise and type this passphrase. Keep it written down somewhere safe.';
+
+  @override
+  String get bkOffTitle => 'Not backed up';
+
+  @override
+  String get bkOffBody =>
+      'Turn on Google backup so a lost phone doesn\'t mean lost money records.';
 }

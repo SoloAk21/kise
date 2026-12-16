@@ -35,6 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _working = false;
   bool _popup = false;
   bool _battery = true;
+  bool _autoBackup = false;
   String? _version;
   // Back from Android's "display over other apps" screen: show whether it was granted.
   late final _life = AppLifecycleListener(onResume: _refreshPopup);
@@ -42,6 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _refreshPopup() {
     Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
     Native.batteryOk().then((v) => mounted ? setState(() => _battery = v) : null);
+    AppScope.read(context).cloudBackupAutomatic.then((v) => mounted ? setState(() => _autoBackup = v) : null);
   }
 
   @override
@@ -361,7 +363,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final s = AppScope.of(context);
     final l = L.of(context);
     final lang = langOf(context);
+    final on = s.cloudBackupOn;
+    final (icon, title, body) = !on
+        ? (Icons.cloud_off_outlined, l.bkOffTitle, l.bkOffBody)
+        : _autoBackup
+            ? (Icons.verified_user_outlined, l.bkAutoTitle, l.bkAutoBody)
+            : (Icons.key_outlined, l.bkPassTitle, l.bkPassBody);
+    final tint = on ? Theme.of(context).colorScheme.primary : negativeOf(context);
     return [
+      // One glance: is my data safe, and what do I do on a new phone?
+      Padding(
+        padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, color: tint, size: 28),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: tint)),
+              const SizedBox(height: 4),
+              Text(body, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: mutedOf(context))),
+            ]),
+          ),
+        ]),
+      ),
       Group(children: [
         SwitchListTile(
           secondary: const Icon(Icons.cloud_done_outlined),
@@ -370,10 +394,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           value: s.cloudBackupOn,
           onChanged: (on) async {
             if (!on) return _run(s.disableCloudBackup);
-            if (await Native.autoBackupOk()) return _run(() => s.enableCloudBackup());
+            if (await Native.autoBackupOk()) {
+              await _run(() => s.enableCloudBackup());
+              if (mounted) setState(() => _autoBackup = true);
+              return;
+            }
             if (!context.mounted) return;
             final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
             if (p != null) await _run(() => s.enableCloudBackup(p));
+            if (mounted) setState(() => _autoBackup = false);
           },
         ),
         if (s.cloudBackupOn)

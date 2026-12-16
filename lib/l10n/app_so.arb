@@ -409,5 +409,11 @@
   "batteryOn": "Kise wuu ka shaqayn karaa gadaasha.",
   "checkUpdates": "Hubi cusboonaysiin",
   "checkUpdatesBody": "Wuxuu browser-kaaga ka furayaa bogga lagala soo dego",
-  "autoBackupNote": "Si toos ah: Kaydka taleefanka ee Google wuxuu ku qufulaa qufulka shaashaddaada. Waxba ma xasuusan doontid; taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda."
+  "autoBackupNote": "Si toos ah: Kaydka taleefanka ee Google wuxuu ku qufulaa qufulka shaashaddaada. Waxba ma xasuusan doontid; taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda.",
+  "bkAutoTitle": "Si toos ah ayaa loo kaydiyay",
+  "bkAutoBody": "Waxba ma xasuusan doontid. Taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda; Kise wax walba wuu soo celinayaa.",
+  "bkPassTitle": "Waxaa lagu qufulay erayga sirta ah ee kaydka",
+  "bkPassBody": "Taleefan cusub ku rakib Kise oo qor eraygan. Meel ammaan ah ku qor.",
+  "bkOffTitle": "Lama kaydin",
+  "bkOffBody": "Daar Kaydka Google si haddii taleefanku lumo aysan diiwaannada lacagtu u lumin."
 }

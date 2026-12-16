@@ -1422,4 +1422,24 @@ class LAm extends L {
   @override
   String get autoBackupNote =>
       'ራስ-ሰር፦ የጉግል የስልክ ባክአፕ በስክሪን መቆለፊያዎ ይቆልፈዋል። የሚያስታውሱት ነገር የለም፤ በአዲስ ስልክ በዚያው የጉግል መለያ ገብተው የድሮውን የስክሪን መቆለፊያ ያስገቡ።';
+
+  @override
+  String get bkAutoTitle => 'በራስ-ሰር ባክአፕ ተደርጓል';
+
+  @override
+  String get bkAutoBody =>
+      'የሚያስታውሱት ነገር የለም። በአዲስ ስልክ በዚያው የጉግል መለያ ገብተው የድሮውን የስክሪን መቆለፊያ ያስገቡ፤ ኪሴ ሁሉንም ይመልሳል።';
+
+  @override
+  String get bkPassTitle => 'በባክአፕ የይለፍ ሐረግዎ ተቆልፏል';
+
+  @override
+  String get bkPassBody =>
+      'በአዲስ ስልክ ኪሴን ጭነው ይህንን ሐረግ ያስገቡ። ደህንነቱ በተጠበቀ ቦታ ጽፈው ያስቀምጡት።';
+
+  @override
+  String get bkOffTitle => 'ባክአፕ አልተደረገም';
+
+  @override
+  String get bkOffBody => 'ስልክዎ ቢጠፋ የገንዘብ መዝገብዎ እንዳይጠፋ የጉግል ባክአፕን ያብሩ።';
 }

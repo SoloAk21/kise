@@ -409,5 +409,11 @@
   "batteryOn": "Kiseen duubaan hojjechuu danda'a.",
   "checkUpdates": "Fooyya'insa barbaadi",
   "checkUpdatesBody": "Fuula buufannaa browser keetiin bana",
-  "autoBackupNote": "Ofumaan: Kuusaan bilbilaa Google cufaa iskiriinii keetiin cufa. Wanti yaadattu hin jiru; bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi."
+  "autoBackupNote": "Ofumaan: Kuusaan bilbilaa Google cufaa iskiriinii keetiin cufa. Wanti yaadattu hin jiru; bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi.",
+  "bkAutoTitle": "Ofumaan kuufameera",
+  "bkAutoBody": "Wanti yaadattu hin jiru. Bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi; Kiseen hunda deebisa.",
+  "bkPassTitle": "Jecha icciitii kuusaa keetiin cufameera",
+  "bkPassBody": "Bilbila haaraa irratti Kise fe'iitii jecha kana barreessi. Bakka nagaa qabu barreessii kaa'i.",
+  "bkOffTitle": "Hin kuufamne",
+  "bkOffBody": "Bilbilli yoo bade galmeen maallaqaa akka hin badneef Kuusaa Google bani."
 }

@@ -1464,4 +1464,25 @@ class LSo extends L {
   @override
   String get autoBackupNote =>
       'Si toos ah: Kaydka taleefanka ee Google wuxuu ku qufulaa qufulka shaashaddaada. Waxba ma xasuusan doontid; taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda.';
+
+  @override
+  String get bkAutoTitle => 'Si toos ah ayaa loo kaydiyay';
+
+  @override
+  String get bkAutoBody =>
+      'Waxba ma xasuusan doontid. Taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda; Kise wax walba wuu soo celinayaa.';
+
+  @override
+  String get bkPassTitle => 'Waxaa lagu qufulay erayga sirta ah ee kaydka';
+
+  @override
+  String get bkPassBody =>
+      'Taleefan cusub ku rakib Kise oo qor eraygan. Meel ammaan ah ku qor.';
+
+  @override
+  String get bkOffTitle => 'Lama kaydin';
+
+  @override
+  String get bkOffBody =>
+      'Daar Kaydka Google si haddii taleefanku lumo aysan diiwaannada lacagtu u lumin.';
 }

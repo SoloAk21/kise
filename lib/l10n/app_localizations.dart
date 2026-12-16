@@ -2559,6 +2559,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Automatic: Google\'s phone backup locks it with your screen lock. Nothing to remember; on a new phone, sign in to the same Google account and enter your old screen lock.'**
   String get autoBackupNote;
+
+  /// No description provided for @bkAutoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up automatically'**
+  String get bkAutoTitle;
+
+  /// No description provided for @bkAutoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to remember. On a new phone, sign in to the same Google account and enter your old screen lock; Kise brings everything back.'**
+  String get bkAutoBody;
+
+  /// No description provided for @bkPassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked with your backup passphrase'**
+  String get bkPassTitle;
+
+  /// No description provided for @bkPassBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new phone, install Kise and type this passphrase. Keep it written down somewhere safe.'**
+  String get bkPassBody;
+
+  /// No description provided for @bkOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up'**
+  String get bkOffTitle;
+
+  /// No description provided for @bkOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Google backup so a lost phone doesn\'t mean lost money records.'**
+  String get bkOffBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

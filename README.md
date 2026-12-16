@@ -26,6 +26,7 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 | [docs/03-architecture.md](docs/03-architecture.md) | Stack, code layout, key management, backup format, schema |
 | [docs/04-roadmap.md](docs/04-roadmap.md) | MVP scope and what comes next |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | User guide: setup, backup, new phone, fixes |
 | [PRIVACY.md](PRIVACY.md) | Privacy policy |
 | [brand/BRAND.md](brand/BRAND.md) | Brand guide and logo files |
 | [docs/publishing.md](docs/publishing.md) | Play Store and F-Droid release steps |

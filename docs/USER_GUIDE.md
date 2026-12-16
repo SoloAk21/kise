@@ -1,0 +1,44 @@
+# Kise user guide
+
+Kise reads your bank and Telebirr SMS and turns them into balances, budgets and reports.
+Everything stays on your phone.
+
+## Start (2 minutes)
+1. Install Kise and pick your language.
+2. Allow **SMS**. Kise finds your bank messages by itself.
+3. Allow **alerts** if you want a notice for every payment.
+4. Keep **Google backup** on. That's all.
+
+## Backup
+**You don't need to do anything.** With Google backup on, Kise saves a locked copy every few
+hours. Check it any time in **Settings > Backup**:
+
+| You see | It means |
+|---|---|
+| Green: *Backed up automatically* | Safe. Nothing to remember. |
+| Green: *Locked with your backup passphrase* | Safe. Keep the passphrase written down. |
+| Red: *Not backed up* | Turn Google backup on. |
+
+**Want a second copy?** Settings > Backup > Automatic backup > pick a folder or Google Drive.
+
+## New phone
+1. Sign in to the **same Google account**.
+2. When the phone asks, enter your **old phone's screen lock** and restore your apps.
+3. Open Kise and finish setup. Your history comes back by itself.
+
+No Google backup? On the old phone tap **Back up now** and send the file to yourself (for
+example Telegram Saved Messages). On the new phone: **Settings > Backup > Restore from backup**.
+
+## If something looks wrong
+| Problem | Fix |
+|---|---|
+| Balance differs from the bank | It fixes itself with the next bank SMS that shows a balance. |
+| Wrong category | Open the transaction, pick the right one. Kise remembers. |
+| Alerts are late or missing | Settings > Alerts and messages > **Keep alerts working**. |
+| A bank isn't read | Settings > Alerts and messages > Unrecognised messages > **Send to the developer** (share icon). |
+
+More answers: **Settings > Help**. Report a problem: https://github.com/SoloAk21/kise/issues
+
+## Privacy in one line
+No internet permission, no account, no tracking. Backups are locked before they leave the app.
+Full policy: [PRIVACY.md](../PRIVACY.md)
