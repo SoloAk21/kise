@@ -422,5 +422,8 @@
   "nkAirtime": "Kaardii bilbilaa",
   "nkCash": "Maallaqa baasuu",
   "nkRefund": "Deebii",
-  "nkReason": "Sababa"
+  "nkReason": "Sababa",
+  "correctBalance": "Haftee sirreessi",
+  "correctBalanceBody": "Haftee appiin baankii ykn waalleetii keessanii amma agarsiisu galchaa. Ergaawwan haaraan achii itti fufu.",
+  "balanceSet": "Hafteen {amount} ta'eera"
 }

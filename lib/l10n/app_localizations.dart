@@ -2637,6 +2637,24 @@ abstract class L {
   /// In en, this message translates to:
   /// **'For'**
   String get nkReason;
+
+  /// No description provided for @correctBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct balance'**
+  String get correctBalance;
+
+  /// No description provided for @correctBalanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the balance your bank or wallet app shows right now. New messages carry on from it.'**
+  String get correctBalanceBody;
+
+  /// No description provided for @balanceSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance set to {amount}'**
+  String balanceSet(String amount);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

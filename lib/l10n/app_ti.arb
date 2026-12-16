@@ -422,5 +422,8 @@
   "nkAirtime": "ካርድ ስልኪ",
   "nkCash": "ጥረ ገንዘብ ምውጻእ",
   "nkRefund": "ዝተመልሰ",
-  "nkReason": "ምኽንያት"
+  "nkReason": "ምኽንያት",
+  "correctBalance": "ተረፍ ኣስተኻኽል",
+  "correctBalanceBody": "ኣፕ ባንክኻ ወይ ዋሌትካ ሕጂ ዘርእዮ ተረፍ ኣእቱ። ሓደስቲ መልእኽትታት ካብኡ ይቕጽሉ።",
+  "balanceSet": "ተረፍ {amount} ኮይኑ"
 }

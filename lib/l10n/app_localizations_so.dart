@@ -1506,4 +1506,16 @@ class LSo extends L {
 
   @override
   String get nkReason => 'Sababta';
+
+  @override
+  String get correctBalance => 'Sax haraaga';
+
+  @override
+  String get correctBalanceBody =>
+      'Geli haraaga uu hadda muujinayo app-ka bangigaaga ama boorsadaada. Fariimaha cusubi halkaas ayay ka sii socdaan.';
+
+  @override
+  String balanceSet(String amount) {
+    return 'Haraaga waxaa la dhigay $amount';
+  }
 }

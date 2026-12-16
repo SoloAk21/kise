@@ -1494,4 +1494,16 @@ class LEn extends L {
 
   @override
   String get nkReason => 'For';
+
+  @override
+  String get correctBalance => 'Correct balance';
+
+  @override
+  String get correctBalanceBody =>
+      'Type the balance your bank or wallet app shows right now. New messages carry on from it.';
+
+  @override
+  String balanceSet(String amount) {
+    return 'Balance set to $amount';
+  }
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
+import 'wallets_screen.dart';
 import 'widgets.dart';
 
 class AccountsScreen extends StatelessWidget {
@@ -25,6 +26,7 @@ class AccountsScreen extends StatelessWidget {
             subtitle: Text(a.balance == null ? '—' : money(a.balance!, lang)),
             trailing: PopupMenuButton<String>(
               onSelected: (v) async {
+                if (v == 'balance') return correctBalance(context, a);
                 if (v == 'hide') s.mutate((r) => r.updateAccount(a.id, hidden: !a.hidden));
                 if (v == 'rename') {
                   final c = TextEditingController(text: a.label);
@@ -44,6 +46,7 @@ class AccountsScreen extends StatelessWidget {
               },
               itemBuilder: (_) => [
                 PopupMenuItem(value: 'rename', child: Text(l.rename)),
+                if (a.providerId != 'cash') PopupMenuItem(value: 'balance', child: Text(l.correctBalance)),
                 PopupMenuItem(value: 'hide', child: Text(a.hidden ? l.show : l.hide)),
               ],
             ),

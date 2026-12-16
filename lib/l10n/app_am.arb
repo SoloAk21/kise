@@ -422,5 +422,8 @@
   "nkAirtime": "የአየር ሰዓት",
   "nkCash": "ጥሬ ገንዘብ ማውጣት",
   "nkRefund": "ተመላሽ",
-  "nkReason": "ምክንያት"
+  "nkReason": "ምክንያት",
+  "correctBalance": "ቀሪ ሂሳብ ያስተካክሉ",
+  "correctBalanceBody": "የባንክዎ ወይም የዋሌትዎ መተግበሪያ አሁን የሚያሳየውን ቀሪ ሂሳብ ያስገቡ። አዳዲስ መልዕክቶች ከዚህ ይቀጥላሉ።",
+  "balanceSet": "ቀሪ ሂሳብ {amount} ሆኗል"
 }

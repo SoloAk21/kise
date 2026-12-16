@@ -422,5 +422,8 @@
   "nkAirtime": "Kaarka hadalka",
   "nkCash": "Lacag la qaatay",
   "nkRefund": "Celin",
-  "nkReason": "Sababta"
+  "nkReason": "Sababta",
+  "correctBalance": "Sax haraaga",
+  "correctBalanceBody": "Geli haraaga uu hadda muujinayo app-ka bangigaaga ama boorsadaada. Fariimaha cusubi halkaas ayay ka sii socdaan.",
+  "balanceSet": "Haraaga waxaa la dhigay {amount}"
 }

@@ -94,7 +94,14 @@ class AccountTxScreen extends StatelessWidget {
     final l = L.of(context);
     final list = s.txs.where((t) => t.accountId == account.id).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(accountLabel(account, lang))),
+      appBar: AppBar(title: Text(accountLabel(account, lang)), actions: [
+        if (account.providerId != cashProvider.id)
+          IconButton(
+            tooltip: l.correctBalance,
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => correctBalance(context, account),
+          ),
+      ]),
       body: list.isEmpty
           ? ListView(children: [EmptyState(title: l.noTransactions, body: '')])
           : ListView(padding: const EdgeInsets.only(bottom: 40), children: [
@@ -114,6 +121,42 @@ class AccountTxScreen extends StatelessWidget {
 const _denominations = <double>[200, 100, 50, 10, 5, 1];
 
 /// Lets the person count their notes; saves the total as the cash balance.
+/// Lets the person type the balance their bank app shows when Kise's differs.
+Future<void> correctBalance(BuildContext context, Account a) async {
+  final s = AppScope.of(context);
+  final l = L.of(context);
+  final lang = langOf(context);
+  final c = TextEditingController(text: a.balance?.toStringAsFixed(2) ?? '');
+  final v = await showDialog<double>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.correctBalance),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.correctBalanceBody),
+        const SizedBox(height: 12),
+        TextField(
+          controller: c,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,-]'))],
+          decoration: InputDecoration(labelText: accountLabel(a, lang), suffixText: 'ETB'),
+        ),
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+        FilledButton(
+            onPressed: () => Navigator.pop(ctx, double.tryParse(c.text.replaceAll(',', '').trim())),
+            child: Text(l.save)),
+      ],
+    ),
+  );
+  if (v == null) return;
+  s.setAccountBalance(a.id, v);
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.balanceSet(money(v, lang)))));
+  }
+}
+
 Future<void> countCash(BuildContext context) async {
   final s = AppScope.read(context);
   final l = L.of(context);

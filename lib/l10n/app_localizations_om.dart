@@ -1507,4 +1507,16 @@ class LOm extends L {
 
   @override
   String get nkReason => 'Sababa';
+
+  @override
+  String get correctBalance => 'Haftee sirreessi';
+
+  @override
+  String get correctBalanceBody =>
+      'Haftee appiin baankii ykn waalleetii keessanii amma agarsiisu galchaa. Ergaawwan haaraan achii itti fufu.';
+
+  @override
+  String balanceSet(String amount) {
+    return 'Hafteen $amount ta\'eera';
+  }
 }

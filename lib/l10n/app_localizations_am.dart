@@ -1463,4 +1463,16 @@ class LAm extends L {
 
   @override
   String get nkReason => 'ምክንያት';
+
+  @override
+  String get correctBalance => 'ቀሪ ሂሳብ ያስተካክሉ';
+
+  @override
+  String get correctBalanceBody =>
+      'የባንክዎ ወይም የዋሌትዎ መተግበሪያ አሁን የሚያሳየውን ቀሪ ሂሳብ ያስገቡ። አዳዲስ መልዕክቶች ከዚህ ይቀጥላሉ።';
+
+  @override
+  String balanceSet(String amount) {
+    return 'ቀሪ ሂሳብ $amount ሆኗል';
+  }
 }

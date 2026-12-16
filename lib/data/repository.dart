@@ -59,28 +59,68 @@ class Repository {
     return digits.length <= 4 ? digits : digits.substring(digits.length - 4);
   }
 
-  int accountFor(String providerId, String? rawHint) {
-    var hint = normalizeHint(rawHint);
+  /// Two hints name the same account when one ends with the other: banks mask the same number
+  /// as "1*****4449" in one message and "1*********49" in the next.
+  static bool sameHint(String a, String b) => a.isNotEmpty && b.isNotEmpty && (a.endsWith(b) || b.endsWith(a));
+
+  /// The account a message belongs to. [p] and [at] let a message that names no account (or an
+  /// ambiguous one) be matched by its balance: the account whose last balance, moved by this
+  /// message, gives the balance the message states.
+  int accountFor(String providerId, String? rawHint, {ParsedSms? p, int? at}) {
+    final hint = normalizeHint(rawHint);
+    final all = db.select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id',
+        [providerId]);
     if (hint.isEmpty) {
-      // No number in the message: reuse the provider's only account if there is one.
-      final existing = db.select('SELECT id FROM accounts WHERE provider = ?', [providerId]);
-      if (existing.length == 1) return existing.first['id'] as int;
-    }
-    final found = db.select('SELECT id FROM accounts WHERE provider = ? AND number_hint = ?', [providerId, hint]);
-    if (found.isNotEmpty) return found.first['id'] as int;
-    // A hint-less placeholder account exists and this is the first numbered one: adopt it.
-    if (hint.isNotEmpty) {
-      final blank = db.select("SELECT id FROM accounts WHERE provider = ? AND number_hint = ''", [providerId]);
-      final numbered = db.select("SELECT id FROM accounts WHERE provider = ? AND number_hint != ''", [providerId]);
-      if (blank.length == 1 && numbered.isEmpty) {
+      if (all.length == 1) return all.first['id'] as int;
+      if (all.isNotEmpty) {
+        final numbered = all.where((r) => (r['number_hint'] as String).isNotEmpty).toList();
+        return _bestByBalance(numbered.isEmpty ? all : numbered, p);
+      }
+    } else {
+      final exact = all.where((r) => r['number_hint'] == hint).toList();
+      if (exact.isNotEmpty) return exact.first['id'] as int;
+      final similar = all.where((r) => sameHint(r['number_hint'] as String, hint)).toList();
+      if (similar.isNotEmpty) {
+        final id = similar.length == 1 ? similar.first['id'] as int : _bestByBalance(similar, p);
+        final row = similar.firstWhere((r) => r['id'] == id);
+        if (hint.length > (row['number_hint'] as String).length) _setHint(id, providerId, hint);
+        return id;
+      }
+      // A hint-less placeholder account exists and this is the first numbered one: adopt it.
+      final blank = all.where((r) => (r['number_hint'] as String).isEmpty).toList();
+      if (blank.length == 1 && blank.length == all.length) {
         final id = blank.first['id'] as int;
-        db.execute('UPDATE accounts SET number_hint = ?, label = ? WHERE id = ?', [hint, _label(providerId, hint), id]);
+        _setHint(id, providerId, hint);
         return id;
       }
     }
     db.execute('INSERT INTO accounts(provider, label, number_hint) VALUES (?, ?, ?)',
         [providerId, _label(providerId, hint), hint]);
     return db.lastInsertRowId;
+  }
+
+  /// Keeps a label the person typed; replaces one Kise made.
+  void _setHint(int id, String providerId, String hint) {
+    final old = db.select('SELECT label, number_hint FROM accounts WHERE id = ?', [id]).first;
+    final auto = old['label'] == _label(providerId, old['number_hint'] as String);
+    db.execute('UPDATE accounts SET number_hint = ?${auto ? ', label = ?' : ''} WHERE id = ?',
+        [hint, if (auto) _label(providerId, hint), id]);
+  }
+
+  /// Picks among [rows] the account this message continues: its balance moved by the message
+  /// equals the balance the message states. Otherwise the most recently active account.
+  int _bestByBalance(List<Row> rows, ParsedSms? p) {
+    final stated = p?.balance;
+    if (p != null && stated != null) {
+      for (final r in rows) {
+        final known = (r['balance'] as num?)?.toDouble();
+        if (known == null) continue;
+        final moved = p.direction == Direction.credit ? known + p.amount : known - p.amount - p.fee - p.vat;
+        if ((moved - stated).abs() < 0.015) return r['id'] as int;
+      }
+    }
+    final sorted = [...rows]..sort((a, b) => ((b['balance_at'] as int?) ?? 0).compareTo((a['balance_at'] as int?) ?? 0));
+    return sorted.first['id'] as int;
   }
 
   String _label(String providerId, String hint) {
@@ -105,8 +145,9 @@ class Repository {
     if (label != null) db.execute('UPDATE accounts SET label = ? WHERE id = ?', [label, id]);
     if (hidden != null) db.execute('UPDATE accounts SET is_hidden = ? WHERE id = ?', [hidden ? 1 : 0, id]);
     if (balance != null) {
-      db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?',
-          [balance, DateTime.now().millisecondsSinceEpoch, id]);
+      final now = DateTime.now().millisecondsSinceEpoch;
+      setSetting('anchor_$id', '$balance|$now');
+      db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [balance, now, id]);
     }
   }
 
@@ -137,6 +178,10 @@ class Repository {
         _store(m.id, m.body, m.date, p, cz) ? added++ : dup++;
       }
       added += _retryUnparsed(cz);
+      for (final id in _touched) {
+        recomputeBalance(id);
+      }
+      _touched.clear();
       lastSmsId = maxId;
     });
     return ImportResult(added, dup, unrec);
@@ -149,7 +194,7 @@ class Repository {
         'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) OR (provider = ? AND reference = ?)',
         [smsId, ms, body, p.providerId, p.reference]);
     if (exists.isNotEmpty) return false;
-    final acct = accountFor(p.providerId, p.accountHint);
+    final acct = accountFor(p.providerId, p.accountHint, p: p, at: ms);
     final cat = cz.categorize(counterparty: p.counterparty, text: body, direction: p.direction, kind: p.kind);
     db.execute(
       'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
@@ -158,6 +203,7 @@ class Repository {
         p.counterparty, p.reference, ms, cat, body],
     );
     _moveBalance(acct, ms, p);
+    _touched.add(acct);
     _pairOwnTransfer(db.lastInsertRowId, acct, ms, p);
     return true;
   }
@@ -196,6 +242,149 @@ class Repository {
     }
     if (next == null) return;
     db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [next, ms, acct]);
+  }
+
+  final _touched = <int>{};
+
+  /// Works an account's balance out from its whole history: the newest balance a message states
+  /// (or one the person typed), moved by every later message that states none. Rebuilding it this
+  /// way, instead of nudging a stored number, means a late, missing or doubled message can't
+  /// leave it wrong for good.
+  void recomputeBalance(int acct) {
+    final events = <(int, double?, double)>[]; // (time, stated balance, change)
+    for (final r in db.select(
+        'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
+        'WHERE account_id = ? AND is_manual = 0 ORDER BY occurred_at, id', [acct])) {
+      final amount = (r['amount'] as num).toDouble();
+      final change = r['direction'] == Direction.credit.name
+          ? amount
+          : -amount - (r['fee'] as num).toDouble() - (r['vat'] as num).toDouble();
+      events.add((r['occurred_at'] as int, (r['balance_after'] as num?)?.toDouble(), change));
+    }
+    if (events.isEmpty) return; // Nothing from messages: keep what the person typed.
+    final anchor = getSetting('anchor_$acct')?.split('|');
+    if (anchor != null && anchor.length == 2) {
+      final v = double.tryParse(anchor[0]), t = int.tryParse(anchor[1]);
+      if (v != null && t != null) {
+        events.add((t, v, 0));
+        events.sort((a, b) => a.$1.compareTo(b.$1)); // Stable: a typed balance follows messages of the same time.
+      }
+    }
+    double? bal;
+    int? at;
+    for (final (t, stated, change) in events) {
+      if (stated != null) {
+        bal = stated;
+      } else if (bal != null) {
+        bal = ((bal + change) * 100).roundToDouble() / 100;
+      }
+      if (bal != null) at = t;
+    }
+    if (bal == null) return;
+    db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [bal, at, acct]);
+  }
+
+  /// Repairs accounts and balances saved by earlier versions; safe to run on every start.
+  /// Merges accounts that are one real account under two masks, folds a number-less copy into
+  /// the provider's only numbered account, then rebuilds every balance.
+  void reconcile() {
+    inTransaction(db, () {
+      if (getSetting('balance_v2') == null) {
+        // A balance typed by the person carries a time no message has: keep it as an anchor.
+        for (final a in db.select('SELECT id, balance, balance_at FROM accounts WHERE balance IS NOT NULL')) {
+          final at = a['balance_at'] as int?;
+          if (at == null) continue;
+          final fromSms = db.select('SELECT 1 FROM transactions WHERE account_id = ? AND occurred_at = ? LIMIT 1',
+              [a['id'], at]);
+          if (fromSms.isEmpty) setSetting('anchor_${a['id']}', '${a['balance']}|$at');
+        }
+        setSetting('balance_v2', '1');
+      }
+      final byProvider = <String, List<Row>>{};
+      for (final a in db.select('SELECT id, provider, number_hint FROM accounts ORDER BY id')) {
+        byProvider.putIfAbsent(a['provider'] as String, () => []).add(a);
+      }
+      for (final list in byProvider.values) {
+        final numbered = list.where((r) => (r['number_hint'] as String).isNotEmpty).toList()
+          ..sort((a, b) => (b['number_hint'] as String).length.compareTo((a['number_hint'] as String).length));
+        final gone = <int>{};
+        for (final keep in numbered) {
+          if (gone.contains(keep['id'])) continue;
+          for (final other in numbered) {
+            if (other['id'] == keep['id'] || gone.contains(other['id'])) continue;
+            final k = keep['number_hint'] as String, o = other['number_hint'] as String;
+            // Only merge when exactly one longer account matches the shorter mask.
+            if (o.length < k.length && k.endsWith(o) &&
+                numbered.where((n) => n['id'] != other['id'] && (n['number_hint'] as String).endsWith(o)).length == 1) {
+              _mergeAccount(other['id'] as int, keep['id'] as int);
+              gone.add(other['id'] as int);
+            }
+          }
+        }
+        final left = numbered.where((n) => !gone.contains(n['id'])).toList();
+        final blank = list.where((r) => (r['number_hint'] as String).isEmpty).toList();
+        if (left.length == 1) {
+          for (final b in blank) {
+            _mergeAccount(b['id'] as int, left.first['id'] as int);
+          }
+        }
+      }
+      for (final a in db.select('SELECT id FROM accounts')) {
+        recomputeBalance(a['id'] as int);
+      }
+      if (getSetting('categories_v2') == null) {
+        _refileCategories();
+        setSetting('categories_v2', '1');
+      }
+    });
+  }
+
+  /// Files again, with the better rules, the transactions whose category Kise chose. One the
+  /// person picked (it differs from what Kise would have chosen) is never touched.
+  void _refileCategories() {
+    final rows = db.select('SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+        'WHERE is_manual = 0 AND raw IS NOT NULL');
+    if (rows.isEmpty) return;
+    final old = categorizer();
+    final auto = <Row>[];
+    final picked = <String, Map<int, int>>{};
+    for (final r in rows) {
+      final dir = Direction.values.byName(r['direction'] as String);
+      final kind = TxKind.values.byName(r['kind'] as String);
+      final was = old.categorize(
+          counterparty: r['counterparty'] as String?, text: r['raw'] as String, direction: dir, kind: kind, legacy: true);
+      if (was == r['category_id']) {
+        auto.add(r);
+      } else if (r['counterparty'] != null && r['category_id'] != null) {
+        final m = picked.putIfAbsent((r['counterparty'] as String).trim().toLowerCase(), () => {});
+        m[r['category_id'] as int] = (m[r['category_id'] as int] ?? 0) + 1;
+      }
+    }
+    final learned = {
+      for (final e in picked.entries)
+        e.key: (e.value.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key,
+    };
+    final cz = Categorizer(rules: rules(), categories: categories(), learned: learned);
+    for (final r in auto) {
+      final now = cz.categorize(
+          counterparty: r['counterparty'] as String?, text: r['raw'] as String,
+          direction: Direction.values.byName(r['direction'] as String), kind: TxKind.values.byName(r['kind'] as String));
+      if (now != r['category_id']) db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
+    }
+  }
+
+  void _mergeAccount(int from, int into) {
+    db.execute('UPDATE transactions SET account_id = ? WHERE account_id = ?', [into, from]);
+    final hidden = db.select('SELECT is_hidden FROM accounts WHERE id = ?', [from]).first['is_hidden'];
+    if (hidden == 0) db.execute('UPDATE accounts SET is_hidden = 0 WHERE id = ?', [into]);
+    for (final g in db.select('SELECT id, account_ids FROM goals WHERE account_ids != \'\'')) {
+      final ids = (g['account_ids'] as String).split(',').map((e) => e == '$from' ? '$into' : e).toSet().join(',');
+      db.execute('UPDATE goals SET account_ids = ? WHERE id = ?', [ids, g['id']]);
+    }
+    final anchor = getSetting('anchor_$from');
+    if (anchor != null && getSetting('anchor_$into') == null) setSetting('anchor_$into', anchor);
+    deleteSetting('anchor_$from');
+    db.execute('DELETE FROM accounts WHERE id = ?', [from]);
   }
 
   /// Reads the unrecognised messages again: each app update teaches the parser new formats,
@@ -545,6 +734,7 @@ class Repository {
     } finally {
       db.execute('PRAGMA foreign_keys = ON;');
     }
+    reconcile();
   }
 
   static Object? _sqlValue(Object? v) {

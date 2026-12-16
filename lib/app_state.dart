@@ -204,7 +204,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final own = Uint8List.fromList(key); // Our own writable copy, so lock() can zero it.
     wipe(key);
     _dbKey = own;
-    _repo = Repository(openDatabaseRecovering(_dbPath, own))..seedIfEmpty();
+    _repo = Repository(openDatabaseRecovering(_dbPath, own))..seedIfEmpty()
+      ..reconcile();
     phase = Phase.ready;
     reload();
     importNew().then((_) => runAutoBackupIfDue());
@@ -438,6 +439,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (r == null) return;
     final id = r.accountFor('cash', null);
     r.updateAccount(id, balance: amount, hidden: false);
+    reload();
+  }
+
+  /// The person corrects an account's balance; later messages carry on from it.
+  void setAccountBalance(int id, double amount) {
+    _repo?.updateAccount(id, balance: amount);
     reload();
   }
 

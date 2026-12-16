@@ -50,7 +50,7 @@ ParsedSms? parseBody(String providerId, String rawBody) {
     amount: amount,
     fee: _round(fee),
     vat: _round(vat),
-    balance: _first(body, _balanceRes),
+    balance: _balance(body),
     counterparty: counterparty,
     reference: _reference(body),
     accountHint: _accountHint(body, direction),
@@ -210,6 +210,24 @@ final _balanceRes = <RegExp>[
   _re('ቀሪ ሒሳብ(?:ዎ)?(?: ዎ)?\\s*$_num'),
   _re('ቀሪ ሂሳብ(?:ዎ)?\\s*$_num'),
 ];
+
+// A balance of something other than the account itself: a loan, an overdraft, reward points,
+// airtime or a savings pot. Reading one as the account balance makes net worth wrong.
+final _otherBalanceRe = _re(
+    r'(\b(?:loan|outstanding|overdraft|fuliza|endekise|mela|dube|credit limit|reward|points?|bonus|airtime|'
+    r'package|data|minutes|sanduq|equb|due|limit)\b|ብድር)[^.,;]{0,24}$');
+
+/// The account's own balance: the first balance figure not about a loan, points or airtime.
+double? _balance(String body) {
+  for (final r in _balanceRes) {
+    for (final m in r.allMatches(body)) {
+      if (_otherBalanceRe.hasMatch(body.substring(m.start > 40 ? m.start - 40 : 0, m.start))) continue;
+      final v = toAmount(m.group(1)!);
+      if (v != null) return v;
+    }
+  }
+  return null;
+}
 
 final _counterpartyRes = <RegExp>[
   _re(r'to account \S+ \(([^)]{2,60})\)'), // CBE transfer out

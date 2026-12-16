@@ -1,0 +1,3 @@
+• Net worth is right: one account per real account, balance rebuilt from your messages, loan and reward balances ignored
+• Correct balance: type what your bank app shows and Kise carries on from it
+• Better categories: Telebirr payments are no longer filed as Airtime; past ones are fixed, your own choices kept

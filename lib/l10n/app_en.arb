@@ -814,5 +814,15 @@
   "nkAirtime": "Airtime",
   "nkCash": "Cash withdrawal",
   "nkRefund": "Refund",
-  "nkReason": "For"
+  "nkReason": "For",
+  "correctBalance": "Correct balance",
+  "correctBalanceBody": "Type the balance your bank or wallet app shows right now. New messages carry on from it.",
+  "balanceSet": "Balance set to {amount}",
+  "@balanceSet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

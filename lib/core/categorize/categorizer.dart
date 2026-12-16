@@ -65,26 +65,52 @@ class Categorizer {
   final Map<int, bool> _income;
   final Map<String, int> _learned;
 
+  /// Links, thank-you lines and adverts are the same in every message from a provider, so a word
+  /// in them ("ethiotelecom" in every telebirr receipt link) must not decide the category.
+  static final _link = RegExp(r'(https?://|www\.)\S+', caseSensitive: false);
+  static final _boilerplate = RegExp(
+      r'[^.!]*\b(thank you|thanks for|dial|call|visit|download|for more|link your|fayda|click|to check|'
+      r'customer service|contact)\b[^.!]*[.!]?',
+      caseSensitive: false);
+
+  static String clean(String text) => text.replaceAll(_link, ' ').replaceAll(_boilerplate, ' ');
+
+  /// The category for one transaction. In order: the person's own rules; a hint in the other
+  /// party's name; the category this party was filed under before; a hint in the message itself;
+  /// then the kind of transaction. [legacy] reproduces the order used up to build 28, only to tell
+  /// which saved categories Kise chose (and may now improve) from ones the person picked.
   int? categorize({required String? counterparty, required String text, required Direction direction,
-      required TxKind kind}) {
-    final hay = '${counterparty ?? ''} $text'.toLowerCase();
+      required TxKind kind, bool legacy = false}) {
+    final cp = (counterparty ?? '').toLowerCase();
+    final body = (legacy ? text : clean(text)).toLowerCase();
+    final hay = '$cp $body';
 
     for (final r in _rules) {
       final p = r.pattern.trim().toLowerCase();
       if (p.isNotEmpty && hay.contains(p)) return r.categoryId;
     }
 
-    for (final e in _hints.entries) {
-      final id = _byName[e.key];
-      if (id == null) continue;
-      final cat = e.key == 'Salary';
-      if (cat && direction != Direction.credit) continue;
-      if (!cat && direction == Direction.credit) continue;
-      if (_hintRes[e.key]!.hasMatch(hay)) return id;
+    int? hint(String s) {
+      for (final e in _hints.entries) {
+        final id = _byName[e.key];
+        if (id == null) continue;
+        final salary = e.key == 'Salary';
+        if (salary != (direction == Direction.credit)) continue;
+        if (_hintRes[e.key]!.hasMatch(s)) return id;
+      }
+      return null;
     }
 
     final seen = counterparty == null ? null : _learned[counterparty.trim().toLowerCase()];
-    if (seen != null && _income[seen] == (direction == Direction.credit)) return seen;
+    final learned = seen != null && _income[seen] == (direction == Direction.credit) ? seen : null;
+    if (legacy) {
+      final h = hint(hay);
+      if (h != null) return h;
+      if (learned != null) return learned;
+    } else {
+      final h = (cp.isEmpty ? null : hint(cp)) ?? learned ?? hint(body);
+      if (h != null) return h;
+    }
 
     String? byKind;
     if (direction == Direction.credit) {

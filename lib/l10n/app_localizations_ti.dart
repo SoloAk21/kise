@@ -1476,4 +1476,16 @@ class LTi extends L {
 
   @override
   String get nkReason => 'ምኽንያት';
+
+  @override
+  String get correctBalance => 'ተረፍ ኣስተኻኽል';
+
+  @override
+  String get correctBalanceBody =>
+      'ኣፕ ባንክኻ ወይ ዋሌትካ ሕጂ ዘርእዮ ተረፍ ኣእቱ። ሓደስቲ መልእኽትታት ካብኡ ይቕጽሉ።';
+
+  @override
+  String balanceSet(String amount) {
+    return 'ተረፍ $amount ኮይኑ';
+  }
 }
