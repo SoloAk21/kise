@@ -34,7 +34,12 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.appName),
+        titleSpacing: 20,
+        title: Row(mainAxisSize: MainAxisSize.min, children: [
+          const KiseLogo(size: 34),
+          const SizedBox(width: 10),
+          Text(l.appName),
+        ]),
         actions: [
           IconButton(
             tooltip: s.hideAmounts ? l.showAmounts : l.hideAmounts,
@@ -68,11 +73,11 @@ class HomeScreen extends StatelessWidget {
                 child: Group(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.cloud_off_outlined, color: Kc.warning),
+                      leading: Icon(Icons.cloud_off_outlined, color: warningOf(context)),
                       title: Text(l.backupStale),
                       subtitle: Text(l.googleBackup),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => openPage(context, const SettingsScreen()),
+                      onTap: () => openPage(context, const SettingsScreen(page: SettingsPage.backup)),
                     ),
                   ],
                 ),
@@ -184,7 +189,7 @@ class _RunwayLine extends StatelessWidget {
         : days < 90
         ? l.nWeeks(days ~/ 7)
         : l.nMonths(days ~/ 30);
-    final color = warn ? Kc.warning : mutedOf(context);
+    final color = warn ? warningOf(context) : mutedOf(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
       child: Row(
@@ -391,7 +396,7 @@ class _AllowanceCard extends StatelessWidget {
       label = l.todayYouCanSpend;
       value = money(v < 0 ? 0 : v, lang);
       icon = Icons.today_outlined;
-      if (v <= 0) color = Kc.negative;
+      if (v <= 0) color = negativeOf(context);
     } else {
       label = l.spentWithoutBudget;
       value = money(spentWithoutBudget(s.txs, s.budgets, now), lang);
@@ -458,7 +463,7 @@ class _PeriodsState extends State<_Periods> {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(compact(v, lang), style: fig),
+            child: Text(compact(v, lang), style: color == theme.colorScheme.onSurface ? fig : fig?.copyWith(color: color)),
           ),
         ],
       ),
@@ -471,7 +476,6 @@ class _PeriodsState extends State<_Periods> {
         decoration: BoxDecoration(
           color: fillOf(context),
           borderRadius: BorderRadius.circular(kRadius),
-          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -506,7 +510,7 @@ class _PeriodsState extends State<_Periods> {
             Row(
               children: [
                 figure(Icons.south_west, positiveOf(context), l.filterIn, p.income),
-                figure(Icons.north_east, mutedOf(context), l.filterOut, p.expense),
+                figure(Icons.north_east, negativeOf(context), l.filterOut, p.expense),
                 figure(Icons.drag_handle, theme.colorScheme.onSurface, l.net, p.net),
               ],
             ),

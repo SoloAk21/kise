@@ -16,7 +16,7 @@ class LEn extends L {
 
   @override
   String get welcomeBody =>
-      'Kise reads the transaction messages your bank and telebirr already send you and turns them into balances, budgets and reports.';
+      'Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.';
 
   @override
   String get promiseNoInternet =>
@@ -88,7 +88,7 @@ class LEn extends L {
 
   @override
   String get smsBody =>
-      'Kise only looks at messages from banks and wallets it knows, like CBE, telebirr, Awash or Dashen. Messages from people are never read.';
+      'Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.';
 
   @override
   String get allowSms => 'Allow access to messages';
@@ -320,7 +320,7 @@ class LEn extends L {
   String get byCategory => 'Spending by category';
 
   @override
-  String get feesByBank => 'Fees and VAT paid';
+  String get feesByBank => 'Fees by bank';
 
   @override
   String get feesExplain =>
@@ -838,7 +838,7 @@ class LEn extends L {
 
   @override
   String runway(String span, String perDay) {
-    return '$span until broke at $perDay/day';
+    return 'Lasts $span at $perDay a day';
   }
 
   @override
@@ -891,8 +891,8 @@ class LEn extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count txns',
-      one: '1 txn',
+      other: '$count transactions',
+      one: '1 transaction',
     );
     return '$_temp0';
   }
@@ -1064,32 +1064,32 @@ class LEn extends L {
 
   @override
   String savedOfIncome(String pct) {
-    return 'Kept $pct% of what came in';
+    return 'Saved $pct%';
   }
 
   @override
   String spendingUp(String pct) {
-    return 'Spending up $pct% from last month';
+    return '+$pct%';
   }
 
   @override
   String spendingDown(String pct) {
-    return 'Spending down $pct% from last month';
+    return '−$pct%';
   }
 
   @override
-  String get monthEnd => 'Expected at month end';
+  String get monthEnd => 'Month-end estimate';
 
   @override
   String get monthEndBody =>
       'Today\'s balance, less your usual spending, plus usual income still to come';
 
   @override
-  String get feesThisYear => 'Bank fees this year';
+  String get feesThisYear => 'Fees this year';
 
   @override
   String feesYearBody(String count) {
-    return '$count transactions had a service charge, VAT or levy';
+    return '$count charges';
   }
 
   @override
@@ -1214,4 +1214,54 @@ class LEn extends L {
 
   @override
   String get popupCardBody => 'Kise card over the screen when money moves';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get privacySecurity => 'Privacy and security';
+
+  @override
+  String get alertsSection => 'Alerts and messages';
+
+  @override
+  String get accountsAndData => 'Accounts and categories';
+
+  @override
+  String get aboutKise => 'About Kise';
+
+  @override
+  String get aboutShort => 'Private, offline, open source';
+
+  @override
+  String versionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get stateOn => 'On';
+
+  @override
+  String get stateOff => 'Off';
+
+  @override
+  String get exportSection => 'Export';
+
+  @override
+  String get vsLastMonth => 'Spending vs last month';
+
+  @override
+  String get savedLabel => 'Saved';
 }

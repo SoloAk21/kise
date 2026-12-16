@@ -35,7 +35,7 @@ Future<Uint8List> deriveKeyBytes(String passphrase, List<int> salt, KdfParams p)
 
 class KeyFile {
   KeyFile({required this.mode, required this.wrapped, this.salt, this.kdf, this.appLock = false,
-      this.secureWindow = true, this.lang});
+      this.secureWindow = true, this.lang, this.theme});
 
   ProtectionMode mode;
   Uint8List wrapped;
@@ -44,6 +44,9 @@ class KeyFile {
   bool appLock;
   bool secureWindow;
   String? lang;
+
+  /// 'light' or 'dark'; null follows the phone. Kept here (not in the database) so the lock screen uses it.
+  String? theme;
 
   Map<String, dynamic> toJson() => {
         'v': 1,
@@ -54,6 +57,7 @@ class KeyFile {
         'appLock': appLock,
         'secureWindow': secureWindow,
         if (lang != null) 'lang': lang,
+        if (theme != null) 'theme': theme,
       };
 
   static KeyFile fromJson(Map<String, dynamic> j) => KeyFile(
@@ -64,6 +68,7 @@ class KeyFile {
         appLock: j['appLock'] as bool? ?? false,
         secureWindow: j['secureWindow'] as bool? ?? true,
         lang: j['lang'] as String?,
+        theme: j['theme'] as String?,
       );
 }
 
@@ -87,9 +92,10 @@ class KeyManager {
     _cache = k;
   }
 
-  void savePrefs({bool? appLock, bool? secureWindow, String? lang}) {
+  void savePrefs({bool? appLock, bool? secureWindow, String? lang, String? theme}) {
     final k = load();
     if (lang != null) k.lang = lang.isEmpty ? null : lang;
+    if (theme != null) k.theme = theme.isEmpty || theme == 'system' ? null : theme;
     if (appLock != null) k.appLock = appLock;
     if (secureWindow != null) k.secureWindow = secureWindow;
     _save(k);
@@ -137,7 +143,7 @@ class KeyManager {
   Future<void> rewrap(Uint8List dbKey, {String? newPassphrase}) async {
     final k = load();
     await _store(dbKey, newPassphrase, appLock: k.appLock, secureWindow: k.secureWindow);
-    savePrefs(lang: k.lang ?? '');
+    savePrefs(lang: k.lang ?? '', theme: k.theme ?? '');
   }
 
   Future<void> destroy() async {

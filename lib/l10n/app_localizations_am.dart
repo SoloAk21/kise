@@ -315,7 +315,7 @@ class LAm extends L {
   String get byCategory => 'ወጪ በምድብ';
 
   @override
-  String get feesByBank => 'የተከፈሉ ክፍያዎችና ተ.እ.ታ';
+  String get feesByBank => 'ክፍያዎች በባንክ';
 
   @override
   String get feesExplain => 'ባንኮችና ዋሌቶች የወሰዷቸው የአገልግሎት ክፍያዎች፣ ቀረጥና ተ.እ.ታ።';
@@ -1006,31 +1006,31 @@ class LAm extends L {
 
   @override
   String savedOfIncome(String pct) {
-    return 'ከገቢው $pct% ቀርቷል';
+    return '$pct% ተቆጥቧል';
   }
 
   @override
   String spendingUp(String pct) {
-    return 'ወጪ ካለፈው ወር $pct% ጨምሯል';
+    return '+$pct%';
   }
 
   @override
   String spendingDown(String pct) {
-    return 'ወጪ ካለፈው ወር $pct% ቀንሷል';
+    return '−$pct%';
   }
 
   @override
-  String get monthEnd => 'በወሩ መጨረሻ የሚጠበቅ';
+  String get monthEnd => 'የወር መጨረሻ ግምት';
 
   @override
   String get monthEndBody => 'የዛሬ ቀሪ፣ የተለመደ ወጪ ተቀንሶ፣ ገና የሚመጣ የተለመደ ገቢ ተደምሮ';
 
   @override
-  String get feesThisYear => 'የዘንድሮ የባንክ ክፍያዎች';
+  String get feesThisYear => 'የዘንድሮ ክፍያዎች';
 
   @override
   String feesYearBody(String count) {
-    return '$count ግብይቶች የአገልግሎት ክፍያ፣ ቫት ወይም ቀረጥ ነበራቸው';
+    return '$count ክፍያዎች';
   }
 
   @override
@@ -1154,4 +1154,54 @@ class LAm extends L {
 
   @override
   String get popupCardBody => 'ገንዘብ ሲንቀሳቀስ በማያ ገጹ ላይ የኪሴ ካርድ';
+
+  @override
+  String get general => 'አጠቃላይ';
+
+  @override
+  String get privacySecurity => 'ግላዊነት እና ደህንነት';
+
+  @override
+  String get alertsSection => 'ማሳወቂያዎች እና መልዕክቶች';
+
+  @override
+  String get accountsAndData => 'ሂሳቦች እና ምድቦች';
+
+  @override
+  String get aboutKise => 'ስለ ኪሴ';
+
+  @override
+  String get aboutShort => 'የግል፣ ከመስመር ውጭ፣ ክፍት ምንጭ';
+
+  @override
+  String versionLabel(String version) {
+    return 'ስሪት $version';
+  }
+
+  @override
+  String get appearance => 'ገጽታ';
+
+  @override
+  String get themeSystem => 'እንደ ስልኩ';
+
+  @override
+  String get themeLight => 'ብሩህ';
+
+  @override
+  String get themeDark => 'ጨለማ';
+
+  @override
+  String get stateOn => 'በርቷል';
+
+  @override
+  String get stateOff => 'ጠፍቷል';
+
+  @override
+  String get exportSection => 'ወደ ውጭ መላክ';
+
+  @override
+  String get vsLastMonth => 'ወጪ ካለፈው ወር ጋር';
+
+  @override
+  String get savedLabel => 'ተቆጥቧል';
 }

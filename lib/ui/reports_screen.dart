@@ -60,43 +60,48 @@ class _ReportsScreenState extends State<ReportsScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(child: _Figure(label: l.moneyIn, value: compact(cur.income, lang), color: positiveOf(context))),
-                Expanded(child: _Figure(label: l.moneyOut, value: compact(cur.expense, lang))),
-                Expanded(child: _Figure(label: l.net, value: compact(cur.net, lang))),
+                Expanded(child: _Figure(label: l.moneyOut, value: compact(cur.expense, lang), color: negativeOf(context))),
+                Expanded(
+                    child: _Figure(
+                        label: l.net,
+                        value: compact(cur.net, lang),
+                        color: cur.net < 0 ? negativeOf(context) : null)),
               ]),
               if (rate != null) ...[
                 const SizedBox(height: 14),
-                Meter(rate.clamp(0, 1).toDouble()),
+                Meter(rate.clamp(0, 1).toDouble(), color: positiveOf(context)),
                 const SizedBox(height: 6),
-                Text(l.savedOfIncome('${(rate * 100).round()}'), style: theme.textTheme.bodyMedium),
-              ],
-              if (change != null && change.abs() >= 0.01) ...[
-                const SizedBox(height: 4),
-                Text(
-                  change > 0
-                      ? l.spendingUp('${(change * 100).round()}')
-                      : l.spendingDown('${(-change * 100).round()}'),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: change > 0 ? Kc.warning : positiveOf(context)),
-                ),
+                Text(l.savedOfIncome('${(rate * 100).round()}'), style: theme.textTheme.labelMedium),
               ],
             ]),
           ),
-          if (forecast != null)
-            ListTile(
-              leading: const Icon(Icons.trending_flat),
-              title: Text(l.monthEnd),
-              subtitle: Text(l.monthEndBody),
-              trailing: Text(money(forecast, lang),
-                  style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
-            ),
-          if (yearFees > 0)
-            ListTile(
-              leading: const Icon(Icons.receipt_long_outlined),
-              title: Text(l.feesThisYear),
-              subtitle: Text(l.feesYearBody('$feeCount')),
-              trailing: Text(money(yearFees, lang),
-                  style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, color: Kc.negative)),
-            ),
         ]),
+        // Short facts as tiles: two per row on phones, all in one row when there is room.
+        if ((change != null && change.abs() >= 0.01) || forecast != null || yearFees > 0)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: LayoutBuilder(builder: (context, c) {
+              final tiles = [
+                if (change != null && change.abs() >= 0.01)
+                  _Stat(
+                    label: l.vsLastMonth,
+                    value: change > 0
+                        ? l.spendingUp('${(change * 100).round()}')
+                        : l.spendingDown('${(-change * 100).round()}'),
+                    color: change > 0 ? negativeOf(context) : positiveOf(context),
+                  ),
+                if (forecast != null)
+                  _Stat(label: l.monthEnd, value: money(forecast, lang),
+                      color: forecast < 0 ? negativeOf(context) : null),
+                if (yearFees > 0)
+                  _Stat(label: l.feesThisYear, value: money(yearFees, lang), note: l.feesYearBody('$feeCount'),
+                      color: negativeOf(context)),
+              ];
+              final perRow = c.maxWidth >= 520 || tiles.length < 2 ? tiles.length : 2;
+              final w = (c.maxWidth - 10 * (perRow - 1)) / perRow;
+              return Wrap(spacing: 10, runSpacing: 10, children: [for (final t in tiles) SizedBox(width: w, child: t)]);
+            }),
+          ),
         SectionTitle(l.lastSixMonths),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -108,7 +113,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-          child: Legend([(positiveOf(context), l.moneyIn), (theme.colorScheme.onSurface, l.moneyOut)]),
+          child: Legend([(positiveOf(context), l.moneyIn), (negativeOf(context), l.moneyOut)]),
         ),
         SectionTitle(l.byCategory),
         if (byCat.isEmpty)
@@ -134,17 +139,18 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 ]),
               );
             }),
-        SectionTitle(l.feesByBank),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(l.feesExplain, style: theme.textTheme.bodySmall),
-        ),
-        for (final e in fees)
-          ListTile(
-            leading: ProviderBadge(e.key, size: 36),
-            title: Text(providerName(e.key, langOf(context))),
-            trailing: Text(money(e.value, lang), style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
-          ),
+        if (fees.isNotEmpty) ...[
+          SectionTitle(l.feesByBank),
+          Group(children: [
+            for (final e in fees)
+              ListTile(
+                leading: ProviderBadge(e.key, size: 36),
+                title: Text(providerName(e.key, lang)),
+                trailing: Text(money(-e.value, lang),
+                    style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500, color: negativeOf(context))),
+              ),
+          ]),
+        ],
         SectionTitle(l.recurring),
         if (recurring.isEmpty)
           Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.recurringEmpty))
@@ -174,5 +180,32 @@ class _Figure extends StatelessWidget {
       const SizedBox(height: 2),
       Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: color)),
     ]);
+  }
+}
+
+/// One short fact on Reports: a small label over a large figure, with an optional note.
+class _Stat extends StatelessWidget {
+  const _Stat({required this.label, required this.value, this.note, this.color});
+  final String label;
+  final String value;
+  final String? note;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(kRadius - 6)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelMedium),
+        const SizedBox(height: 6),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: color)),
+        ),
+        if (note != null) Text(note!, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
+      ]),
+    );
   }
 }

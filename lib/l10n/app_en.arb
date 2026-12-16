@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appName": "Kise",
   "welcomeTitle": "A money tracker that keeps quiet",
-  "welcomeBody": "Kise reads the transaction messages your bank and telebirr already send you and turns them into balances, budgets and reports.",
+  "welcomeBody": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
   "promiseNoInternet": "No internet permission. Kise cannot send anything anywhere.",
   "promiseNoAccount": "No account, no sign-up, no tracking.",
   "promiseEncrypted": "Everything is stored encrypted on this phone.",
@@ -24,7 +24,7 @@
   "strengthStrong": "Strong",
   "useAppLock": "Ask for fingerprint or screen lock when opening",
   "smsTitle": "Read bank messages",
-  "smsBody": "Kise only looks at messages from banks and wallets it knows, like CBE, telebirr, Awash or Dashen. Messages from people are never read.",
+  "smsBody": "Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.",
   "allowSms": "Allow access to messages",
   "skipSms": "Not now, I'll add transactions by hand",
   "smsDenied": "Message access was not given. You can allow it later in Settings.",
@@ -141,7 +141,7 @@
   "deadlineOptional": "By date (optional)",
   "lastSixMonths": "Last 6 months",
   "byCategory": "Spending by category",
-  "feesByBank": "Fees and VAT paid",
+  "feesByBank": "Fees by bank",
   "feesExplain": "Service charges, levies and VAT taken by banks and wallets.",
   "recurring": "Repeating payments",
   "recurringEmpty": "Payments that repeat every week or month will appear here.",
@@ -432,7 +432,7 @@
     }
   },
   "restoreItem": "Restore",
-  "runway": "{span} until broke at {perDay}/day",
+  "runway": "Lasts {span} at {perDay} a day",
   "@runway": {
     "placeholders": {
       "span": {
@@ -477,7 +477,7 @@
   "todayYouCanSpend": "Today you can spend",
   "total": "Total",
   "transactions": "Transactions",
-  "txnCount": "{count, plural, =1{1 txn} other{{count} txns}}",
+  "txnCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
   "@txnCount": {
     "placeholders": {
       "count": {
@@ -530,11 +530,32 @@
   "paidThisRound": "Paid this round",
   "potReceivedLabel": "I received the pot",
   "paidSoFar": "{amount} paid so far",
-  "@paidSoFar": {"placeholders": {"amount": {"type": "String"}}},
+  "@paidSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "potOn": "Pot {amount} on {date}",
-  "@potOn": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}}},
+  "@potOn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "nextPaymentOn": "Next payment {date}",
-  "@nextPaymentOn": {"placeholders": {"date": {"type": "String"}}},
+  "@nextPaymentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "loans": "Loans",
   "addLoan": "Add loan",
   "editLoan": "Edit loan",
@@ -543,9 +564,21 @@
   "iBorrowed": "I borrowed",
   "personName": "Person",
   "owedToYou": "Owed to you {amount}",
-  "@owedToYou": {"placeholders": {"amount": {"type": "String"}}},
+  "@owedToYou": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "youOwe": "You owe {amount}",
-  "@youOwe": {"placeholders": {"amount": {"type": "String"}}},
+  "@youOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "repaidSoFar": "Repaid so far",
   "addRepayment": "Add repayment",
   "dueDateOptional": "Due date (optional)",
@@ -553,18 +586,48 @@
   "settled": "Settled",
   "rollover": "Carry unspent money to next month",
   "carriedOver": "+{amount} from last month",
-  "@carriedOver": {"placeholders": {"amount": {"type": "String"}}},
-  "savedOfIncome": "Kept {pct}% of what came in",
-  "@savedOfIncome": {"placeholders": {"pct": {"type": "String"}}},
-  "spendingUp": "Spending up {pct}% from last month",
-  "@spendingUp": {"placeholders": {"pct": {"type": "String"}}},
-  "spendingDown": "Spending down {pct}% from last month",
-  "@spendingDown": {"placeholders": {"pct": {"type": "String"}}},
-  "monthEnd": "Expected at month end",
+  "@carriedOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savedOfIncome": "Saved {pct}%",
+  "@savedOfIncome": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingUp": "+{pct}%",
+  "@spendingUp": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingDown": "−{pct}%",
+  "@spendingDown": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "monthEnd": "Month-end estimate",
   "monthEndBody": "Today's balance, less your usual spending, plus usual income still to come",
-  "feesThisYear": "Bank fees this year",
-  "feesYearBody": "{count} transactions had a service charge, VAT or levy",
-  "@feesYearBody": {"placeholders": {"count": {"type": "String"}}},
+  "feesThisYear": "Fees this year",
+  "feesYearBody": "{count} charges",
+  "@feesYearBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "backupStale": "No backup in the last 7 days",
   "filters": "Filters",
   "allAccounts": "All accounts",
@@ -574,7 +637,13 @@
   "summary": "Summary",
   "copyRedacted": "Copy without private details",
   "recurringCount": "{count, plural, =0{None yet} =1{1 active} other{{count} active}}",
-  "@recurringCount": {"placeholders": {"count": {"type": "int"}}},
+  "@recurringCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupWhere": "Where should backups go?",
   "backupToDrive": "Google Drive",
   "backupToDriveBody": "Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.",
@@ -585,13 +654,43 @@
   "alertBalance": "Balance",
   "budgetChannel": "Budgets",
   "budgetNearTitle": "{name} · {pct}% used",
-  "@budgetNearTitle": {"placeholders": {"name": {"type": "String"}, "pct": {"type": "int"}}},
+  "@budgetNearTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "budgetOverTitle": "{name} · over budget",
-  "@budgetOverTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@budgetOverTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "budgetSpentOf": "{spent} of {limit}",
-  "@budgetSpentOf": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "spentTodayShort": "Today −{amount}",
-  "@spentTodayShort": {"placeholders": {"amount": {"type": "String"}}},
+  "@spentTodayShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "alertFrom": "From",
   "alertTo": "To",
   "alertAccount": "Account",
@@ -603,5 +702,28 @@
   "popupOpen": "Open Kise",
   "popupStop": "Stop",
   "popupCard": "Pop-up card",
-  "popupCardBody": "Kise card over the screen when money moves"
+  "popupCardBody": "Kise card over the screen when money moves",
+  "general": "General",
+  "privacySecurity": "Privacy and security",
+  "alertsSection": "Alerts and messages",
+  "accountsAndData": "Accounts and categories",
+  "aboutKise": "About Kise",
+  "aboutShort": "Private, offline, open source",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appearance": "Appearance",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "stateOn": "On",
+  "stateOff": "Off",
+  "exportSection": "Export",
+  "vsLastMonth": "Spending vs last month",
+  "savedLabel": "Saved"
 }

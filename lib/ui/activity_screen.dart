@@ -258,7 +258,7 @@ class _PeopleList extends StatelessWidget {
           trailing: Text(money(p.net, lang, signed: true),
               style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: p.net >= 0 ? positiveOf(context) : null)),
+                  color: p.net >= 0 ? positiveOf(context) : negativeOf(context))),
           onTap: () => openPage(context, PersonScreen(name: p.name)),
         );
       },
@@ -287,7 +287,7 @@ class PersonScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
             child: Row(children: [
-              Expanded(child: _Fig(label: l.sent, value: money(p.sent, lang))),
+              Expanded(child: _Fig(label: l.sent, value: money(p.sent, lang), color: negativeOf(context))),
               Expanded(child: _Fig(label: l.received, value: money(p.received, lang), color: positiveOf(context))),
             ]),
           ),

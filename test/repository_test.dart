@@ -348,4 +348,28 @@ void main() {
     expect(r.budgets().single.rollover, isTrue);
     r.close();
   });
+
+  group('balances', () {
+    const teleNoBal = 'Dear Abebe You have received ETB 100.00 from Sara Ali (2519****5678) on 04/11/2026 10:00:00. '
+        'Your transaction number is DM33AB44CD.';
+    double? bal(Repository r) => r.accounts().singleWhere((a) => a.providerId == 'telebirr').balance;
+
+    test('the newest message wins even when messages arrive out of order', () {
+      final r = openRepo();
+      r.importSms([sms(3, '127', airtime), sms(2, '127', teleIn)]);
+      expect(bal(r), 800);
+      r.importSms([sms(1, '127', teleIn.replaceAll('DK11AB22CD', 'DK00').replaceAll('850.00', '700.00'))]);
+      expect(bal(r), 800, reason: 'an older message must not overwrite a newer balance');
+      r.close();
+    });
+
+    test('a message without a balance moves the last known one', () {
+      final r = openRepo();
+      r.importSms([sms(1, '127', airtime)]);
+      expect(bal(r), 800);
+      r.importSms([sms(2, '127', teleNoBal)]);
+      expect(bal(r), 900);
+      r.close();
+    });
+  });
 }

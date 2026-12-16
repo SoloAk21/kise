@@ -109,7 +109,7 @@ abstract class L {
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Kise reads the transaction messages your bank and telebirr already send you and turns them into balances, budgets and reports.'**
+  /// **'Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.'**
   String get welcomeBody;
 
   /// No description provided for @promiseNoInternet.
@@ -241,7 +241,7 @@ abstract class L {
   /// No description provided for @smsBody.
   ///
   /// In en, this message translates to:
-  /// **'Kise only looks at messages from banks and wallets it knows, like CBE, telebirr, Awash or Dashen. Messages from people are never read.'**
+  /// **'Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.'**
   String get smsBody;
 
   /// No description provided for @allowSms.
@@ -673,7 +673,7 @@ abstract class L {
   /// No description provided for @feesByBank.
   ///
   /// In en, this message translates to:
-  /// **'Fees and VAT paid'**
+  /// **'Fees by bank'**
   String get feesByBank;
 
   /// No description provided for @feesExplain.
@@ -1501,7 +1501,7 @@ abstract class L {
   /// No description provided for @runway.
   ///
   /// In en, this message translates to:
-  /// **'{span} until broke at {perDay}/day'**
+  /// **'Lasts {span} at {perDay} a day'**
   String runway(String span, String perDay);
 
   /// No description provided for @saveCashBalance.
@@ -1585,7 +1585,7 @@ abstract class L {
   /// No description provided for @txnCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 txn} other{{count} txns}}'**
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
   String txnCount(int count);
 
   /// No description provided for @wallets.
@@ -1885,25 +1885,25 @@ abstract class L {
   /// No description provided for @savedOfIncome.
   ///
   /// In en, this message translates to:
-  /// **'Kept {pct}% of what came in'**
+  /// **'Saved {pct}%'**
   String savedOfIncome(String pct);
 
   /// No description provided for @spendingUp.
   ///
   /// In en, this message translates to:
-  /// **'Spending up {pct}% from last month'**
+  /// **'+{pct}%'**
   String spendingUp(String pct);
 
   /// No description provided for @spendingDown.
   ///
   /// In en, this message translates to:
-  /// **'Spending down {pct}% from last month'**
+  /// **'−{pct}%'**
   String spendingDown(String pct);
 
   /// No description provided for @monthEnd.
   ///
   /// In en, this message translates to:
-  /// **'Expected at month end'**
+  /// **'Month-end estimate'**
   String get monthEnd;
 
   /// No description provided for @monthEndBody.
@@ -1915,13 +1915,13 @@ abstract class L {
   /// No description provided for @feesThisYear.
   ///
   /// In en, this message translates to:
-  /// **'Bank fees this year'**
+  /// **'Fees this year'**
   String get feesThisYear;
 
   /// No description provided for @feesYearBody.
   ///
   /// In en, this message translates to:
-  /// **'{count} transactions had a service charge, VAT or levy'**
+  /// **'{count} charges'**
   String feesYearBody(String count);
 
   /// No description provided for @backupStale.
@@ -2127,6 +2127,102 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Kise card over the screen when money moves'**
   String get popupCardBody;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and security'**
+  String get privacySecurity;
+
+  /// No description provided for @alertsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts and messages'**
+  String get alertsSection;
+
+  /// No description provided for @accountsAndData.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts and categories'**
+  String get accountsAndData;
+
+  /// No description provided for @aboutKise.
+  ///
+  /// In en, this message translates to:
+  /// **'About Kise'**
+  String get aboutKise;
+
+  /// No description provided for @aboutShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Private, offline, open source'**
+  String get aboutShort;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @stateOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get stateOn;
+
+  /// No description provided for @stateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get stateOff;
+
+  /// No description provided for @exportSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportSection;
+
+  /// No description provided for @vsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending vs last month'**
+  String get vsLastMonth;
+
+  /// No description provided for @savedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedLabel;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

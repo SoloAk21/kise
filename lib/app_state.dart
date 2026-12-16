@@ -7,6 +7,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import 'core/analytics/analytics.dart';
 import 'core/backup/backup_codec.dart';
@@ -81,6 +82,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Locale? _onboardingLocale;
+
+  /// Light, dark or the phone's setting (the default).
+  ThemeMode get themeMode {
+    if (!keys.exists) return ThemeMode.system;
+    return switch (keys.load().theme) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
+  }
+
+  void setThemeMode(ThemeMode m) {
+    keys.savePrefs(theme: m == ThemeMode.system ? '' : m.name);
+    notifyListeners();
+  }
 
   ProtectionMode get mode => keys.load().mode;
   bool get appLock => keys.load().appLock;
@@ -376,21 +388,34 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Reads new bank SMS (if permitted) and stores them. Returns how many were added.
   Future<int> importNew() async {
-    if (_repo == null || busy) return 0;
+    if (_repo == null) return 0;
+    if (busy) {
+      // A message came in during a scan: read again when it ends, so nothing waits for a manual refresh.
+      _again = true;
+      return 0;
+    }
     if (!await Native.hasSmsPermission()) return 0;
     busy = true;
     notifyListeners();
+    var added = 0;
     try {
-      final msgs = await Native.readSms(sinceId: repo.lastSmsId, senders: allSenderAliases());
-      final res = repo.importSms(msgs);
-      reload();
-      if (res.added > 0) _checkBudgets();
-      return res.added;
+      do {
+        _again = false;
+        if (_repo == null) break;
+        final msgs = await Native.readSms(sinceId: repo.lastSmsId, senders: allSenderAliases());
+        final res = repo.importSms(msgs);
+        added += res.added;
+        reload();
+      } while (_again);
+      if (added > 0) _checkBudgets();
+      return added;
     } finally {
       busy = false;
       notifyListeners();
     }
   }
+
+  bool _again = false;
 
   void mutate(void Function(Repository r) f) {
     f(repo);

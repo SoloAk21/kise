@@ -73,7 +73,7 @@ class Avatar extends StatelessWidget {
   }
 }
 
-const _initials = {'cbe': 'CBE', 'telebirr': 'tb', 'mpesa': 'MP', 'boa': 'BoA', 'cbebirr': 'CB', 'coop': 'CBO'};
+const _initials = {'cbe': 'CBE', 'telebirr': 'TB', 'mpesa': 'MP', 'boa': 'BoA', 'cbebirr': 'CB', 'coop': 'CO'};
 const _filler = {'of', 'the', 'bank', 'and', 's.c.', 'sc'};
 
 String providerInitials(String providerId) {
@@ -90,10 +90,11 @@ String providerInitials(String providerId) {
 /// language; a name the person typed is shown as typed.
 String accountLabel(Account a, String lang) {
   final p = providerById(a.providerId);
-  if (p == null || lang != 'am') return a.label;
-  final auto = p.id == 'cbe' ? 'CBE' : p.name;
+  if (p == null) return a.label;
   final suffix = a.numberHint.isEmpty ? '' : ' ••${a.numberHint}';
-  return a.label == '$auto$suffix' ? '${p.id == 'cbe' ? 'ንግድ ባንክ' : p.nameAm}$suffix' : a.label;
+  // Names saved by older versions ("telebirr ••12", "Commercial Bank of Ethiopia ••34") count as automatic too.
+  final auto = {p.short, p.name, p.name.toLowerCase(), if (p.id == 'cbe') 'CBE'};
+  return auto.any((n) => a.label == '$n$suffix') ? '${providerName(p.id, lang)}$suffix' : a.label;
 }
 
 /// A provider's brand colour, used for its badge and its share of the net worth bar.
@@ -113,7 +114,7 @@ class ProviderBadge extends StatelessWidget {
     final p = providerById(providerId) ?? cashProvider;
     final logo = providerLogos[p.id];
     // Logo files are square and already padded for a circle (see assets/providers/README.md).
-    if (logo != null && size >= 24) {
+    if (logo != null && size >= 16) {
       return Semantics(
         label: p.name,
         excludeSemantics: true,
@@ -205,7 +206,7 @@ class TxTile extends StatelessWidget {
       trailing: Text(
         money(credit ? tx.amount : -(tx.amount + tx.fee + tx.vat), lang, signed: credit),
         style: theme.textTheme.bodyLarge?.copyWith(
-          color: credit ? positiveOf(context) : theme.colorScheme.onSurface,
+          color: credit ? positiveOf(context) : negativeOf(context),
           fontWeight: FontWeight.w500
         ),
       ),
@@ -282,8 +283,9 @@ class EmptyState extends StatelessWidget {
 
 /// Thin progress bar; turns red when over 100 %.
 class Meter extends StatelessWidget {
-  const Meter(this.ratio, {super.key});
+  const Meter(this.ratio, {super.key, this.color});
   final double ratio;
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -293,7 +295,7 @@ class Meter extends StatelessWidget {
         value: ratio.clamp(0, 1).toDouble(),
         minHeight: 4,
         backgroundColor: theme.colorScheme.outlineVariant,
-        color: ratio > 1 ? Kc.negative : theme.colorScheme.onSurface,
+        color: ratio > 1 ? negativeOf(context) : color ?? theme.colorScheme.onSurface,
       ),
     );
   }
@@ -314,7 +316,7 @@ class InOutBars extends StatelessWidget {
         height: 168,
         child: CustomPaint(
           painter: _BarsPainter(labels, income, expense, theme.textTheme.labelSmall!.copyWith(color: mutedOf(context)),
-              theme.colorScheme.outlineVariant, positiveOf(context), theme.colorScheme.onSurface),
+              theme.colorScheme.outlineVariant, positiveOf(context), negativeOf(context)),
           size: Size.infinite,
         ),
       ),
@@ -375,4 +377,44 @@ class Legend extends StatelessWidget {
             Text(t, style: Theme.of(context).textTheme.labelMedium),
           ]),
       ]);
+}
+
+/// The Kise mark, drawn like the launcher icon: a white pocket on the brand-green circle.
+class KiseLogo extends StatelessWidget {
+  const KiseLogo({super.key, this.size = 32});
+  final double size;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: 'Kise',
+        image: true,
+        child: CustomPaint(size: Size.square(size), painter: const _KiseLogoPainter()),
+      );
+}
+
+class _KiseLogoPainter extends CustomPainter {
+  const _KiseLogoPainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Same geometry as res/drawable/ic_launcher_foreground.xml (a 108-unit adaptive icon).
+    final k = size.width / 108;
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 2, Paint()..color = Kc.accent);
+    final pocket = Path()
+      ..moveTo(36 * k, 38 * k)
+      ..lineTo(72 * k, 38 * k)
+      ..lineTo(72 * k, 60 * k)
+      ..cubicTo(72 * k, 69 * k, 63 * k, 75 * k, 54 * k, 79 * k)
+      ..cubicTo(45 * k, 75 * k, 36 * k, 69 * k, 36 * k, 60 * k)
+      ..close();
+    canvas.drawPath(pocket, Paint()..color = Colors.white..isAntiAlias = true);
+    canvas.drawLine(
+        Offset(40 * k, 47 * k),
+        Offset(68 * k, 47 * k),
+        Paint()
+          ..color = Kc.accent
+          ..strokeWidth = 2.5 * k
+          ..strokeCap = StrokeCap.round);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

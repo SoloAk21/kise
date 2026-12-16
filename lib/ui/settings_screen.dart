@@ -16,8 +16,12 @@ import 'theme.dart';
 import 'unrecognised_screen.dart';
 import 'widgets.dart';
 
+/// The areas of Settings. [SettingsPage.home] lists them; each opens as its own page.
+enum SettingsPage { home, general, privacy, alerts, backup, data, about }
+
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.page = SettingsPage.home});
+  final SettingsPage page;
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -28,6 +32,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _folder;
   bool _working = false;
   bool _popup = false;
+  String? _version;
   // Back from Android's "display over other apps" screen: show whether it was granted.
   late final _life = AppLifecycleListener(onResume: _refreshPopup);
 
@@ -44,6 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.initState();
     _life;
     _refreshPopup();
+    Native.appVersion().then((v) => mounted && v.isNotEmpty ? setState(() => _version = v) : null);
     Native.hasSmsPermission().then((v) => mounted ? setState(() => _sms = v) : null);
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
     final uri = AppScope.read(context).autoBackupFolder;
@@ -75,15 +81,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final s = AppScope.of(context);
     final l = L.of(context);
-    final lang = langOf(context);
-    final theme = Theme.of(context);
-    final passMode = s.mode == ProtectionMode.passphrase;
-
+    final title = switch (widget.page) {
+      SettingsPage.home => l.settings,
+      SettingsPage.general => l.general,
+      SettingsPage.privacy => l.privacySecurity,
+      SettingsPage.alerts => l.alertsSection,
+      SettingsPage.backup => l.backup,
+      SettingsPage.data => l.accountsAndData,
+      SettingsPage.about => l.aboutKise,
+    };
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.settings),
+        title: Text(title),
         // Always reserve the 2px so the page does not jump when work starts.
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(2),
@@ -94,292 +104,382 @@ class _SettingsScreenState extends State<SettingsScreen> {
         absorbing: _working,
         child: ListView(
           padding: const EdgeInsets.only(top: 8, bottom: 40),
-          children: [
-            Group(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.translate),
-                  title: Text(l.language),
-                  trailing: SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'en', label: Text('English')),
-                      ButtonSegment(value: 'am', label: Text('አማርኛ')),
-                    ],
-                    selected: {lang == 'am' ? 'am' : 'en'},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (v) => s.setLanguage(v.first),
-                  ),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.calendar_month_outlined),
-                  title: Text(l.calendar),
-                  trailing: SegmentedButton<CalendarKind>(
-                    segments: [
-                      ButtonSegment(value: CalendarKind.gregorian, label: Text(l.gregorian)),
-                      ButtonSegment(value: CalendarKind.ethiopian, label: Text(l.ethiopian)),
-                    ],
-                    selected: {s.calendar},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (v) => s.setCalendar(v.first),
-                  ),
-                ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.visibility_outlined),
-                  title: Text(l.hideAmounts),
-                  value: s.hideAmounts,
-                  onChanged: (_) => s.toggleHideAmounts(),
-                ),
-              ],
-            ),
-            SectionTitle(l.security),
-            Group(
-              children: [
-                if (!passMode)
-                  SwitchListTile(
-                    secondary: const Icon(Icons.fingerprint),
-                    title: Text(l.appLock),
-                    subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
-                    value: s.appLock && _canLock,
-                    onChanged: _canLock ? s.setAppLock : null,
-                  ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.visibility_off_outlined),
-                  title: Text(l.hideContent),
-                  value: s.secureWindow,
-                  onChanged: s.setSecureWindow,
-                ),
-                ListTile(
-                  leading: const Icon(Icons.key_outlined),
-                  title: Text(l.protection),
-                  subtitle: Text(passMode ? l.modePassphrase : l.modeDevice),
-                ),
-                if (passMode) ...[
-                  ListTile(
-                    leading: const SizedBox(),
-                    title: Text(l.changePassphrase),
-                    onTap: () async {
-                      final p = await askNewPassphrase(
-                        context,
-                        title: l.changePassphrase,
-                        body: l.modePassphraseBody,
-                        action: l.save,
-                      );
-                      if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
-                    },
-                  ),
-                  ListTile(
-                    leading: const SizedBox(),
-                    title: Text(l.switchToDevice),
-                    onTap: () => _run(() => s.changeProtection()),
-                  ),
-                ] else
-                  ListTile(
-                    leading: const SizedBox(),
-                    title: Text(l.switchToPassphrase),
-                    onTap: () async {
-                      final p = await askNewPassphrase(
-                        context,
-                        title: l.modePassphrase,
-                        body: l.modePassphraseBody,
-                        action: l.save,
-                      );
-                      if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
-                    },
-                  ),
-                ListTile(
-                  leading: const Icon(Icons.sms_outlined),
-                  title: Text(l.messageAccess),
-                  subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
-                  trailing: _sms == true
-                      ? null
-                      : TextButton(
-                          onPressed: () async {
-                            final ok = await Native.requestSmsPermission();
-                            setState(() => _sms = ok);
-                            if (ok) await s.importNew();
-                          },
-                          child: Text(l.allowSms),
-                        ),
-                ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.notifications_active_outlined),
-                  title: Text(l.alerts),
-                  value: s.alertsOn,
-                  onChanged: (on) async {
-                    if (!await s.setAlerts(on)) _snack(l.alertsDenied);
-                  },
-                ),
-                if (s.alertsOn)
-                  SwitchListTile(
-                    secondary: const Icon(Icons.picture_in_picture_alt_outlined),
-                    title: Text(l.popupCard),
-                    subtitle: Text(l.popupCardBody),
-                    value: _popup,
-                    onChanged: (on) async {
-                      await Native.setPopup(on);
-                      setState(() => _popup = on);
-                    },
-                  ),
-              ],
-            ),
-            SectionTitle(l.backup),
-            Group(
-              children: [
-                SwitchListTile(
-                  secondary: const Icon(Icons.cloud_done_outlined),
-                  title: Text(l.googleBackup),
-                  subtitle: s.cloudBackupOn && s.lastCloudBackup != null
-                      ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang)))
-                      : null,
-                  value: s.cloudBackupOn,
-                  onChanged: (on) async {
-                    if (!on) return _run(s.disableCloudBackup);
-                    final p = await askNewPassphrase(
-                      context,
-                      title: l.googleBackup,
-                      body: l.googleBackupHelp,
-                      action: l.save,
-                    );
-                    if (p != null) await _run(() => s.enableCloudBackup(p));
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.backup_outlined),
-                  title: Text(l.backupNow),
-                  onTap: () async {
-                    final p = await askNewPassphrase(
-                      context,
-                      title: l.backupPassphraseTitle,
-                      body: l.backupPassphraseBody,
-                      action: l.backupNow,
-                    );
-                    if (p == null) return;
-                    await _run(() async {
-                      if (await s.backupNow(p)) _snack(l.backupSaved);
-                    });
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.schedule),
-                  title: Text(l.autoBackup),
-                  subtitle: Text(
-                    [
-                      s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
-                      if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
-                    ].join('\n'),
-                  ),
-                  isThreeLine: s.lastAutoBackup != null,
-                  trailing: s.autoBackupFolder == null
-                      ? null
-                      : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
-                  onTap: () => _setupAuto(context),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.settings_backup_restore),
-                  title: Text(l.restore),
-                  onTap: () => _restore(context),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.table_view_outlined),
-                  title: Text(l.exportCsv),
-                  subtitle: Text(l.exportCsvBody),
-                  onTap: () => _run(() async {
-                    final csv = transactionsToCsv(
-                      s.txs,
-                      categoryName: (id) => s.category(id)?.label(lang) ?? '',
-                      providerName: providerName,
-                    );
-                    if (await s.exportCsv(csv)) _snack(l.backupSaved);
-                  }),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.data_object),
-                  title: Text(l.exportJson),
-                  onTap: () async {
-                    final ok = await showDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: Text(l.exportJson),
-                        content: Text(l.exportJsonWarning),
-                        actions: [
-                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
-                        ],
-                      ),
-                    );
-                    if (ok != true) return;
-                    await _run(() async {
-                      if (await s.exportJson()) _snack(l.backupSaved);
-                    });
-                  },
-                ),
-              ],
-            ),
-            SectionTitle(l.manageAccounts),
-            Group(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.account_balance_outlined),
-                  title: Text(l.manageAccounts),
-                  onTap: () => openPage(context, const AccountsScreen()),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.category_outlined),
-                  title: Text(l.categories),
-                  onTap: () => openPage(context, const CategoriesScreen()),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.help_outline),
-                  title: Text(l.unrecognised),
-                  trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : null,
-                  onTap: () => openPage(context, const UnrecognisedScreen()),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.refresh),
-                  title: Text(l.rescan),
-                  onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
-                ),
-              ],
-            ),
-            SectionTitle(l.about),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Text(l.aboutBody, style: theme.textTheme.bodySmall),
-            ),
-            const SizedBox(height: 16),
-            Group(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.delete_forever_outlined, color: Kc.negative),
-                  title: Text(l.eraseAll, style: const TextStyle(color: Kc.negative)),
-                  onTap: () async {
-                    final ok = await showDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: Text(l.eraseAll),
-                        content: Text(l.eraseConfirm),
-                        actions: [
-                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                          FilledButton(
-                            style: FilledButton.styleFrom(backgroundColor: Kc.negative),
-                            onPressed: () => Navigator.pop(ctx, true),
-                            child: Text(l.erase),
-                          ),
-                        ],
-                      ),
-                    );
-                    if (ok == true && context.mounted) {
-                      Navigator.popUntil(context, (r) => r.isFirst);
-                      await s.eraseEverything();
-                    }
-                  },
-                ),
-              ],
-            ),
-          ],
+          children: switch (widget.page) {
+            SettingsPage.home => _home(context),
+            SettingsPage.general => _general(context),
+            SettingsPage.privacy => _privacy(context),
+            SettingsPage.alerts => _alerts(context),
+            SettingsPage.backup => _backup(context),
+            SettingsPage.data => _data(context),
+            SettingsPage.about => _about(context),
+          },
         ),
       ),
     );
+  }
+
+  String _themeName(L l, ThemeMode m) =>
+      switch (m) { ThemeMode.light => l.themeLight, ThemeMode.dark => l.themeDark, _ => l.themeSystem };
+
+  /// The first page: one row per area, like a phone's own settings. Each row says how it is set now.
+  List<Widget> _home(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final on = l.stateOn, off = l.stateOff;
+    void go(SettingsPage p) => openPage(context, SettingsScreen(page: p));
+    return [
+      Group(children: [
+        _AreaTile(
+          icon: Icons.tune,
+          title: l.general,
+          subtitle: [
+            lang == 'am' ? 'አማርኛ' : 'English',
+            s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
+            _themeName(l, s.themeMode),
+          ].join(' · '),
+          onTap: () => go(SettingsPage.general),
+        ),
+        _AreaTile(
+          icon: Icons.shield_outlined,
+          title: l.privacySecurity,
+          subtitle: [s.mode == ProtectionMode.passphrase ? l.modePassphrase : l.modeDevice, if (s.appLock) l.appLock]
+              .join(' · '),
+          onTap: () => go(SettingsPage.privacy),
+        ),
+        _AreaTile(
+          icon: Icons.notifications_none,
+          title: l.alertsSection,
+          subtitle: '${l.alerts}: ${s.alertsOn ? on : off}',
+          onTap: () => go(SettingsPage.alerts),
+        ),
+        _AreaTile(
+          icon: Icons.cloud_outlined,
+          title: l.backup,
+          subtitle: s.cloudBackupOn && s.lastCloudBackup != null
+              ? l.lastBackup(shortDate(s.lastCloudBackup!, lang))
+              : '${l.googleBackup}: ${s.cloudBackupOn ? on : off}',
+          onTap: () => go(SettingsPage.backup),
+        ),
+        _AreaTile(
+          icon: Icons.account_balance_outlined,
+          title: l.accountsAndData,
+          subtitle: '${l.manageAccounts} · ${l.categories}',
+          onTap: () => go(SettingsPage.data),
+        ),
+        _AreaTile(
+          icon: Icons.info_outline,
+          title: l.aboutKise,
+          subtitle: _version == null ? l.aboutShort : l.versionLabel(_version!),
+          onTap: () => go(SettingsPage.about),
+        ),
+      ]),
+    ];
+  }
+
+  List<Widget> _general(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    return [
+      Group(children: [
+        _ChoiceTile<String>(
+          icon: Icons.translate,
+          title: l.language,
+          value: lang == 'am' ? 'am' : 'en',
+          options: const [('en', 'English'), ('am', 'አማርኛ')],
+          onChanged: s.setLanguage,
+        ),
+        _ChoiceTile<CalendarKind>(
+          icon: Icons.calendar_month_outlined,
+          title: l.calendar,
+          value: s.calendar,
+          options: [(CalendarKind.gregorian, l.gregorian), (CalendarKind.ethiopian, l.ethiopian)],
+          onChanged: s.setCalendar,
+        ),
+        _ChoiceTile<ThemeMode>(
+          icon: Icons.contrast,
+          title: l.appearance,
+          value: s.themeMode,
+          options: [(ThemeMode.system, l.themeSystem), (ThemeMode.light, l.themeLight), (ThemeMode.dark, l.themeDark)],
+          onChanged: s.setThemeMode,
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        SwitchListTile(
+          secondary: const Icon(Icons.visibility_off_outlined),
+          title: Text(l.hideAmounts),
+          value: s.hideAmounts,
+          onChanged: (_) => s.toggleHideAmounts(),
+        ),
+      ]),
+    ];
+  }
+
+  List<Widget> _privacy(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final passMode = s.mode == ProtectionMode.passphrase;
+    Future<void> newPass(String title) async {
+      final p = await askNewPassphrase(context, title: title, body: l.modePassphraseBody, action: l.save);
+      if (p != null) await _run(() => s.changeProtection(newPassphrase: p));
+    }
+
+    return [
+      Group(children: [
+        if (!passMode)
+          SwitchListTile(
+            secondary: const Icon(Icons.fingerprint),
+            title: Text(l.appLock),
+            subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
+            value: s.appLock && _canLock,
+            onChanged: _canLock ? s.setAppLock : null,
+          ),
+        SwitchListTile(
+          secondary: const Icon(Icons.screenshot_monitor_outlined),
+          title: Text(l.hideContent),
+          value: s.secureWindow,
+          onChanged: s.setSecureWindow,
+        ),
+      ]),
+      SectionTitle(l.protection),
+      Group(children: [
+        _ChoiceTile<bool>(
+          icon: Icons.key_outlined,
+          title: l.protection,
+          value: passMode,
+          options: [(false, l.modeDevice), (true, l.modePassphrase)],
+          onChanged: (v) {
+            if (v == passMode) return;
+            v ? newPass(l.modePassphrase) : _run(() => s.changeProtection());
+          },
+        ),
+        if (passMode)
+          ListTile(
+            leading: const Icon(Icons.password),
+            title: Text(l.changePassphrase),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => newPass(l.changePassphrase),
+          ),
+      ]),
+    ];
+  }
+
+  List<Widget> _alerts(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    return [
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.sms_outlined),
+          title: Text(l.messageAccess),
+          subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
+          trailing: _sms == true
+              ? null
+              : TextButton(
+                  onPressed: () async {
+                    final ok = await Native.requestSmsPermission();
+                    setState(() => _sms = ok);
+                    if (ok) await s.importNew();
+                  },
+                  child: Text(l.allowSms),
+                ),
+        ),
+        SwitchListTile(
+          secondary: const Icon(Icons.notifications_active_outlined),
+          title: Text(l.alerts),
+          value: s.alertsOn,
+          onChanged: (on) async {
+            if (!await s.setAlerts(on)) _snack(l.alertsDenied);
+          },
+        ),
+        if (s.alertsOn)
+          SwitchListTile(
+            secondary: const Icon(Icons.picture_in_picture_alt_outlined),
+            title: Text(l.popupCard),
+            subtitle: Text(l.popupCardBody),
+            value: _popup,
+            onChanged: (on) async {
+              await Native.setPopup(on);
+              setState(() => _popup = on);
+            },
+          ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.refresh),
+          title: Text(l.rescan),
+          onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
+        ),
+        ListTile(
+          leading: const Icon(Icons.help_outline),
+          title: Text(l.unrecognised),
+          trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : const Icon(Icons.chevron_right),
+          onTap: () => openPage(context, const UnrecognisedScreen()),
+        ),
+      ]),
+    ];
+  }
+
+  List<Widget> _backup(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    return [
+      Group(children: [
+        SwitchListTile(
+          secondary: const Icon(Icons.cloud_done_outlined),
+          title: Text(l.googleBackup),
+          subtitle: s.cloudBackupOn && s.lastCloudBackup != null ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang))) : null,
+          value: s.cloudBackupOn,
+          onChanged: (on) async {
+            if (!on) return _run(s.disableCloudBackup);
+            final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
+            if (p != null) await _run(() => s.enableCloudBackup(p));
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.schedule),
+          title: Text(l.autoBackup),
+          subtitle: Text(
+            [
+              s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
+              if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
+            ].join('\n'),
+          ),
+          isThreeLine: s.lastAutoBackup != null,
+          trailing: s.autoBackupFolder == null
+              ? const Icon(Icons.chevron_right)
+              : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
+          onTap: () => _setupAuto(context),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.backup_outlined),
+          title: Text(l.backupNow),
+          onTap: () async {
+            final p = await askNewPassphrase(context,
+                title: l.backupPassphraseTitle, body: l.backupPassphraseBody, action: l.backupNow);
+            if (p == null) return;
+            await _run(() async {
+              if (await s.backupNow(p)) _snack(l.backupSaved);
+            });
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.settings_backup_restore),
+          title: Text(l.restore),
+          onTap: () => _restore(context),
+        ),
+      ]),
+      SectionTitle(l.exportSection),
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.table_view_outlined),
+          title: Text(l.exportCsv),
+          subtitle: Text(l.exportCsvBody),
+          onTap: () => _run(() async {
+            final csv = transactionsToCsv(
+              s.txs,
+              categoryName: (id) => s.category(id)?.label(lang) ?? '',
+              providerName: providerName,
+            );
+            if (await s.exportCsv(csv)) _snack(l.backupSaved);
+          }),
+        ),
+        ListTile(
+          leading: const Icon(Icons.data_object),
+          title: Text(l.exportJson),
+          onTap: () async {
+            final ok = await showDialog<bool>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text(l.exportJson),
+                content: Text(l.exportJsonWarning),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
+                ],
+              ),
+            );
+            if (ok != true) return;
+            await _run(() async {
+              if (await s.exportJson()) _snack(l.backupSaved);
+            });
+          },
+        ),
+      ]),
+    ];
+  }
+
+  List<Widget> _data(BuildContext context) {
+    final l = L.of(context);
+    return [
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.account_balance_outlined),
+          title: Text(l.manageAccounts),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openPage(context, const AccountsScreen()),
+        ),
+        ListTile(
+          leading: const Icon(Icons.category_outlined),
+          title: Text(l.categories),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openPage(context, const CategoriesScreen()),
+        ),
+      ]),
+    ];
+  }
+
+  List<Widget> _about(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final theme = Theme.of(context);
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+        child: Column(children: [
+          const KiseLogo(size: 72),
+          const SizedBox(height: 12),
+          Text(l.appName, style: theme.textTheme.headlineSmall),
+          if (_version != null) Text(l.versionLabel(_version!), style: theme.textTheme.bodySmall),
+          const SizedBox(height: 16),
+          Text(l.aboutBody, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+        ]),
+      ),
+      Group(children: [
+        ListTile(
+          leading: Icon(Icons.delete_forever_outlined, color: negativeOf(context)),
+          title: Text(l.eraseAll, style: TextStyle(color: negativeOf(context))),
+          onTap: () async {
+            final ok = await showDialog<bool>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text(l.eraseAll),
+                content: Text(l.eraseConfirm),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                  FilledButton(
+                    style: FilledButton.styleFrom(backgroundColor: negativeOf(ctx), foregroundColor: Colors.white),
+                    onPressed: () => Navigator.pop(ctx, true),
+                    child: Text(l.erase),
+                  ),
+                ],
+              ),
+            );
+            if (ok == true && context.mounted) {
+              Navigator.popUntil(context, (r) => r.isFirst);
+              await s.eraseEverything();
+            }
+          },
+        ),
+      ]),
+    ];
   }
 
   Future<void> _setupAuto(BuildContext context) async {
@@ -536,5 +636,80 @@ Future<void> offerCloudRestore(BuildContext context) async {
     }
   } catch (_) {
     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.backupDamaged)));
+  }
+}
+
+
+/// A row on the first Settings page: a round tinted icon, the area's name and how it is set now.
+class _AreaTile extends StatelessWidget {
+  const _AreaTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.primary;
+    return ListTile(
+      minVerticalPadding: 12,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(color: green.withValues(alpha: 0.14), shape: BoxShape.circle),
+        child: Icon(icon, color: green, size: 22),
+      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    );
+  }
+}
+
+/// A setting with a few fixed values: shows the current one and opens a sheet to pick another.
+class _ChoiceTile<T> extends StatelessWidget {
+  const _ChoiceTile({required this.icon, required this.title, required this.value, required this.options, required this.onChanged});
+  final IconData icon;
+  final String title;
+  final T value;
+  final List<(T, String)> options;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final current = options.firstWhere((o) => o.$1 == value, orElse: () => options.first).$2;
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(current),
+      trailing: const Icon(Icons.unfold_more),
+      onTap: () async {
+        final picked = await showModalBottomSheet<T>(
+          context: context,
+          showDragHandle: true,
+          builder: (ctx) {
+            final theme = Theme.of(ctx);
+            return SafeArea(
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: Text(title, style: theme.textTheme.titleLarge),
+                ),
+                for (final (v, label) in options)
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+                    title: Text(label,
+                        style: TextStyle(fontWeight: v == value ? FontWeight.w600 : FontWeight.w400)),
+                    trailing: v == value ? Icon(Icons.check_circle, color: theme.colorScheme.primary) : null,
+                    onTap: () => Navigator.pop(ctx, v),
+                  ),
+                const SizedBox(height: 12),
+              ]),
+            );
+          },
+        );
+        if (picked != null && picked != value) onChanged(picked);
+      },
+    );
   }
 }

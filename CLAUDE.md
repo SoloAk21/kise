@@ -13,10 +13,11 @@ Flutter, Android only. GPL-3.0-or-later.
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
   not third-party plugins that touch SMS, keys or files.
-- UI ("brand" design, 1.11, Truecaller-like; full spec in `DESIGN.md`): always dark. Black page, charcoal cards with no outline
-  (`Group`, `kRadius`), white text, Kise green (`Kc.accentDark`, theme `primary`) for money in,
-  selected chips/segments, buttons and the selected tab (black text on it); red for money out and
-  warnings; the logo's green gradient (`Kc.brand`, white text `Kc.onBrand`) only on the Home balance
+- UI ("brand" design, Truecaller-like; full spec in `DESIGN.md`): follows the phone's light/dark setting unless
+  Settings > General > Appearance picks one (stored in the key file, `AppState.themeMode`). Dark: black page,
+  charcoal cards with no outline (`Group`, `kRadius`), white text. Kise green (theme `primary`, `positiveOf`) for
+  money in, selected chips/segments, buttons and the selected tab; red (`negativeOf`) for every money-out
+  amount, fee and warning; the logo's green gradient (`Kc.brand`, white text `Kc.onBrand`) only on the Home balance
   card and the pop-up card. No gold or metallic gradients. Bottom bar: icon in a
   green-tinted pill + label. Sentence-case section titles. No shadows.
   Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
@@ -32,7 +33,7 @@ Flutter, Android only. GPL-3.0-or-later.
   date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
 
 ## Shared helpers (use these, don't re-write them)
-- Pages: `openPage(context, page)`; names: `providerName(id, lang)`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
+- Pages: `openPage(context, page)`; logo: `KiseLogo`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
 - Dates: `daysBetween`, `dayStart`, `weekStart`, `monthStartIn`/`monthEndIn`, `addMonths` (`core/calendar`).
 - Money: `money()` / `compact()`; digits are tabular in every theme text style, so don't add `fontFeatures`.
 - Totals and lookups: `AppState.netWorth`, `fundedAccounts`, `category(id)`, `account(id)`,

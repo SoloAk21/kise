@@ -149,7 +149,7 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
         ]),
         const SizedBox(height: 20),
         Text(money(credit ? t.amount : -t.amount, lang, signed: true),
-            style: theme.textTheme.displaySmall?.copyWith(color: credit ? positiveOf(context) : null)),
+            style: theme.textTheme.displaySmall?.copyWith(color: credit ? positiveOf(context) : negativeOf(context))),
         const SizedBox(height: 12),
         const SizedBox(height: 12),
         if (acct != null) row(l.account, accountLabel(acct, lang)),

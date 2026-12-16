@@ -163,6 +163,7 @@ class MainActivity : FlutterFragmentActivity() {
                         alertPermission.launch(perms.toTypedArray())
                     }
                 "alerts.allowed" -> result.success(alertsAllowed())
+                "app.version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName ?: "")
                 "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
                 "popup.set" -> {
                     val on = call.argument<Boolean>("on") == true

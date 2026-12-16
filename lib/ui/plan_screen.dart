@@ -44,7 +44,7 @@ class PlanScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
           child: Wrap(spacing: 18, runSpacing: 6, children: [
             _Stat(icon: Icons.warning_amber_rounded, text: l.nearLimitCount(nearLimit),
-                color: nearLimit > 0 ? Kc.warning : null),
+                color: nearLimit > 0 ? warningOf(context) : null),
             _Stat(icon: Icons.track_changes, text: l.onTrackCount(onTrack)),
             _Stat(icon: Icons.flag_outlined, text: l.achievedCount(achieved),
                 color: achieved > 0 ? positiveOf(context) : null),

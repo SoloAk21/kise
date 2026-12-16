@@ -9,7 +9,8 @@ import '../core/calendar/calendar.dart';
 class Kc {
   static const accent = Color(0xFF0E7A5A); // brand green
   static const positive = Color(0xFF0E7A5A);
-  static const negative = Color(0xFFEF5A5F); // money out, over budget, errors
+  static const negative = Color(0xFFEF5A5F); // money out, over budget, errors (dark page)
+  static const negativeLight = Color(0xFFC62E36); // the same red on the light page
   static const warning = Color(0xFFF5A524);
   static const ink = Color(0xFF101814);
   static const muted = Color(0xFF66706B);
@@ -40,6 +41,12 @@ Color deepOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.d
 Color fillOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.fillDark : Kc.fill;
 Color mutedOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.mutedDark : Kc.muted;
 Color positiveOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.accentDark : Kc.positive;
+
+/// Amber that stays readable on both pages.
+Color warningOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.warning : const Color(0xFF9A5B00);
+
+/// Money out: red, a shade deeper on the light page so it keeps 4.5:1 contrast.
+Color negativeOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.negative : Kc.negativeLight;
 
 ThemeData buildTheme(Brightness b) {
   final dark = b == Brightness.dark;

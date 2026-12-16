@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../security/key_manager.dart';
+import 'widgets.dart';
 
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key});
@@ -70,7 +71,7 @@ class _LockScreenState extends State<LockScreen> {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Icon(Icons.lock_outline, size: 48, color: theme.colorScheme.primary),
+                  const Center(child: KiseLogo(size: 72)),
                   const SizedBox(height: 16),
                   Text(l.unlockTitle, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
                   const SizedBox(height: 32),

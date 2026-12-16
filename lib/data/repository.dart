@@ -84,8 +84,7 @@ class Repository {
   }
 
   String _label(String providerId, String hint) {
-    final p = providerById(providerId);
-    final name = p == null ? providerId : (p.id == 'cbe' ? 'CBE' : p.name);
+    final name = providerName(providerId);
     return hint.isEmpty ? name : '$name ••$hint';
   }
 
@@ -116,8 +115,13 @@ class Repository {
   ImportResult importSms(List<RawSms> messages) {
     final cz = categorizer();
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
+    // Oldest first, so balances always end on the newest message whatever order the phone gave.
+    final ordered = [...messages]..sort((a, b) {
+        final c = a.date.compareTo(b.date);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
     inTransaction(db, () {
-      for (final m in messages) {
+      for (final m in ordered) {
         if (m.id > maxId) maxId = m.id;
         final provider = providerForSender(m.address);
         if (provider == null) continue;
@@ -153,13 +157,25 @@ class Repository {
       [acct, smsId, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
         p.counterparty, p.reference, ms, cat, body],
     );
-    if (p.balance != null) {
-      db.execute(
-        'UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ? AND (balance_at IS NULL OR balance_at <= ?)',
-        [p.balance, ms, acct, ms],
-      );
-    }
+    _moveBalance(acct, ms, p);
     return true;
+  }
+
+  /// Keeps each account at its newest balance. A message that states the balance sets it, unless a
+  /// newer one (or a balance the person typed) is already known. A message without a balance moves
+  /// the last known balance by its amount and fees, so wallets that leave the balance out stay right.
+  void _moveBalance(int acct, int ms, ParsedSms p) {
+    final row = db.select('SELECT balance, balance_at FROM accounts WHERE id = ?', [acct]).first;
+    final known = (row['balance'] as num?)?.toDouble();
+    final knownAt = row['balance_at'] as int?;
+    if (knownAt != null && knownAt > ms) return; // An older message: the balance already moved past it.
+    double? next = p.balance;
+    if (next == null && known != null && knownAt != null && ms > knownAt) {
+      next = p.direction == Direction.credit ? known + p.amount : known - p.amount - p.fee - p.vat;
+      next = (next * 100).roundToDouble() / 100;
+    }
+    if (next == null) return;
+    db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [next, ms, acct]);
   }
 
   /// Reads the unrecognised messages again: each app update teaches the parser new formats,
