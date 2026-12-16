@@ -332,5 +332,7 @@
   "alertAccount": "ሂሳብ",
   "alertFee": "ክፍያ",
   "add": "ጨምር",
-  "accountsShort": "ሂሳቦች"
+  "accountsShort": "ሂሳቦች",
+  "scamTitle": "ሊሆን የሚችል የማጭበርበሪያ መልእክት",
+  "scamBody": "ባንኮች ፒንዎን ወይም ኮድዎን በኤስኤምኤስ አይጠይቁም። ሊንክ አይጫኑ፣ መልስ አይስጡ።"
 }

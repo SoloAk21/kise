@@ -3,27 +3,33 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/calendar/calendar.dart';
 
-/// Design tokens: "pocket" style. A cool green-grey page, soft white cards with no outline,
-/// one deep Kise-green card for the balance, green-black ink, the Kise green accent for money
-/// in and primary actions, red only for overspending and destructive actions.
+/// Design tokens: "gold" style (1.9). A true-black page, charcoal cards, white text, Kise green
+/// for money in, growth and primary actions (green reads as money and safety), red for money
+/// out and warnings, and one metallic gold gradient reserved for the balance card (gold reads
+/// as wealth and premium). Light tokens stay for the system pickers and are not the default.
 class Kc {
-  static const accent = Color(0xFF0E7A5A); // brand: primary actions, money in
+  static const accent = Color(0xFF0E7A5A); // brand green
   static const positive = Color(0xFF0E7A5A);
-  static const negative = Color(0xFFC93C37); // over budget, errors, destructive
-  static const warning = Color(0xFFB7791F);
+  static const negative = Color(0xFFE5484D); // money out, over budget, errors
+  static const warning = Color(0xFFF5A524);
   static const ink = Color(0xFF101814);
   static const muted = Color(0xFF66706B);
   static const line = Color(0xFFE3E8E5);
-  static const fill = Color(0xFFFFFFFF); // cards
-  static const page = Color(0xFFF1F4F2); // background
-  static const deep = Color(0xFF0B3B2C); // the balance card and tab bar
+  static const fill = Color(0xFFFFFFFF);
+  static const page = Color(0xFFF1F4F2);
+  static const deep = Color(0xFF0B3B2C);
 
-  static const inkDark = Color(0xFFE9EFEC);
-  static const mutedDark = Color(0xFF93A09A);
-  static const lineDark = Color(0xFF26302B);
-  static const fillDark = Color(0xFF161D1A);
-  static const bgDark = Color(0xFF0B0F0D);
-  static const deepDark = Color(0xFF0F3326);
+  static const inkDark = Color(0xFFF5F5F5);
+  static const mutedDark = Color(0xFF9A9EA6);
+  static const lineDark = Color(0xFF2A2C31);
+  static const fillDark = Color(0xFF1C1D21); // cards
+  static const bgDark = Color(0xFF000000); // page
+  static const deepDark = Color(0xFF16181C); // bars and raised controls
+  static const accentDark = Color(0xFF22C55E); // brand green, lifted for black backgrounds
+
+  /// Metallic gold, darkest to brightest and back, like a gold card catching light.
+  static const gold = [Color(0xFFB8862F), Color(0xFFE6C66E), Color(0xFFF7E7B0), Color(0xFFD9B45A)];
+  static const onGold = Color(0xFF2A1F08);
 }
 
 /// Corner radius used by every card, field and button.
@@ -34,8 +40,7 @@ Color deepOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.d
 /// Neutral fill for grouped sections and avatars, theme-aware.
 Color fillOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.fillDark : Kc.fill;
 Color mutedOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.mutedDark : Kc.muted;
-Color positiveOf(BuildContext c) =>
-    Theme.of(c).brightness == Brightness.dark ? const Color(0xFF4CC79A) : Kc.positive;
+Color positiveOf(BuildContext c) => Theme.of(c).brightness == Brightness.dark ? Kc.accentDark : Kc.positive;
 
 ThemeData buildTheme(Brightness b) {
   final dark = b == Brightness.dark;
@@ -44,7 +49,7 @@ ThemeData buildTheme(Brightness b) {
   final line = dark ? Kc.lineDark : Kc.line;
   final bg = dark ? Kc.bgDark : Kc.page;
   final sheet = dark ? Kc.fillDark : Kc.fill;
-  final accent = dark ? const Color(0xFF4CC79A) : Kc.accent;
+  final accent = dark ? Kc.accentDark : Kc.accent;
 
   final scheme = ColorScheme.fromSeed(seedColor: Kc.accent, brightness: b).copyWith(
     primary: accent,
@@ -118,8 +123,8 @@ ThemeData buildTheme(Brightness b) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 52),
-        backgroundColor: ink,
-        foregroundColor: bg,
+        backgroundColor: accent,
+        foregroundColor: dark ? Colors.black : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
@@ -137,8 +142,9 @@ ThemeData buildTheme(Brightness b) {
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         side: WidgetStatePropertyAll(BorderSide(color: line)),
-        backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : sheet),
-        foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : ink),
+        backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? accent : sheet),
+        foregroundColor:
+            WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? (dark ? Colors.black : Colors.white) : ink),
         textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w600)),
         shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius))),
       ),
@@ -157,10 +163,10 @@ ThemeData buildTheme(Brightness b) {
     chipTheme: base.chipTheme.copyWith(
       side: BorderSide(color: line),
       backgroundColor: sheet,
-      selectedColor: ink,
-      secondarySelectedColor: ink,
+      selectedColor: accent,
+      secondarySelectedColor: accent,
       labelStyle: TextStyle(color: ink, fontWeight: FontWeight.w500),
-      secondaryLabelStyle: TextStyle(color: bg, fontWeight: FontWeight.w600),
+      secondaryLabelStyle: TextStyle(color: dark ? Colors.black : Colors.white, fontWeight: FontWeight.w600),
       iconTheme: IconThemeData(color: ink, size: 18),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
       showCheckmark: false,
@@ -169,6 +175,7 @@ ThemeData buildTheme(Brightness b) {
       thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null),
       trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? accent : null),
     ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: accent, linearTrackColor: line),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -180,8 +187,9 @@ ThemeData buildTheme(Brightness b) {
       headerForegroundColor: ink,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius + 6)),
       todayBorder: BorderSide(color: ink),
-      dayBackgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : null),
-      dayForegroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : null),
+      dayBackgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? accent : null),
+      dayForegroundColor:
+          WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? (dark ? Colors.black : Colors.white) : null),
     ),
     timePickerTheme: TimePickerThemeData(backgroundColor: sheet),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: sheet, surfaceTintColor: Colors.transparent),

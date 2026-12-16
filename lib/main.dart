@@ -32,7 +32,6 @@ class AppScope extends InheritedNotifier<AppState> {
 }
 
 // Built once: ColorScheme.fromSeed is not free and MaterialApp rebuilds on every state change.
-final _light = buildTheme(Brightness.light);
 final _dark = buildTheme(Brightness.dark);
 
 class KiseApp extends StatelessWidget {
@@ -48,8 +47,10 @@ class KiseApp extends StatelessWidget {
         builder: (context, _) => MaterialApp(
           title: 'Kise',
           debugShowCheckedModeBanner: false,
-          theme: _light,
+          // Kise is dark by design (black page, gold balance card), whatever the phone's setting.
+          theme: _dark,
           darkTheme: _dark,
+          themeMode: ThemeMode.dark,
           locale: state.phase == Phase.starting ? null : state.locale,
           supportedLocales: L.supportedLocales,
           localizationsDelegates: const [

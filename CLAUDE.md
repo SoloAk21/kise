@@ -13,10 +13,11 @@ Flutter, Android only. GPL-3.0-or-later.
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
   not third-party plugins that touch SMS, keys or files.
-- UI ("pocket" design, 1.8): cool green-grey page (`Kc.page`), soft white cards with no outline
-  (`Group`, `kRadius`), one deep-green balance card and floating tab bar (`Kc.deep`/`deepOf`),
-  Kise green (`Kc.accent`) for money in, primary actions and the selected tab, sentence-case
-  section titles, quick-action row on Home, 4 tabs (Home, Activity, Plan, Reports). No shadows or gradients.
+- UI ("gold" design, 1.9, Truecaller-like): always dark. Black page, charcoal cards with no outline
+  (`Group`, `kRadius`), white text, Kise green (`Kc.accentDark`, theme `primary`) for money in,
+  selected chips/segments, buttons and the selected tab; red for money out and warnings; the metallic
+  gold gradient (`Kc.gold`, text `Kc.onGold`) only on the Home balance card. Bottom bar: icon in a
+  green-tinted pill + label. Sentence-case section titles. No shadows.
   Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
 - Publishing (Play Store, F-Droid, public GitHub) needs the owner's explicit go-ahead.
 

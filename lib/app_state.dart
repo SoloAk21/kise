@@ -277,12 +277,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       hide: amountsHidden,
       senders: {
         for (final p in providers)
-          for (final alias in p.senders) alias: providerName(p.id, lang),
+          for (final alias in p.senders) alias: '${p.id}\u0001${providerName(p.id, lang)}',
       },
       publicText: l.alertPublic,
       channel: l.alertChannel,
       balanceLabel: l.alertBalance,
-      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut],
+      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody],
     );
   }
 

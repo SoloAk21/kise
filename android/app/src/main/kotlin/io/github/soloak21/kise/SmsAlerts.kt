@@ -38,14 +38,41 @@ object BankSenders {
 class SmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
-        if (MainActivity.inForeground) return // The open app imports it live instead.
         val cfg = Alerts.load(context) ?: return
         val parts = Telephony.Sms.Intents.getMessagesFromIntent(intent) ?: return
         for ((sender, msgs) in parts.groupBy { it.originatingAddress ?: "" }) {
-            val alias = BankSenders.match(sender, cfg.names.keys) ?: continue
             val body = msgs.joinToString("") { it.messageBody ?: "" }
-            Alerts.show(context, cfg, cfg.names[alias] ?: sender, body)
+            val alias = BankSenders.match(sender, cfg.names.keys)
+            if (alias == null) {
+                // Not a bank: warn when it pretends to be one (asks for a PIN, sends a link about money).
+                if (Scam.looksLike(body)) Alerts.scam(context, cfg, sender)
+                continue
+            }
+            if (MainActivity.inForeground) continue // The open app imports it live instead.
+            Alerts.show(context, cfg, cfg.names[alias] ?: sender, body, cfg.ids[alias])
         }
+    }
+}
+
+/** Fraud patterns seen in Ethiopia: fake bank/telebirr messages, prize scams, PIN/OTP requests. */
+object Scam {
+    private val link = Regex("https?://|www\\.|bit\\.ly|t\\.me/|\\.(?:com|net|xyz|top|link|info|online|site)\\b", RegexOption.IGNORE_CASE)
+    private val money = Regex(
+        "bank|telebirr|cbe|birr|etb|account|wallet|ብር|ባንክ|ሂሳብ|ቴሌብር", RegexOption.IGNORE_CASE
+    )
+    private val secret = Regex("\\b(?:pin|otp|password|passcode|verification code|ሚስጥር|ፒን)\\b", RegexOption.IGNORE_CASE)
+    private val prize = Regex(
+        "congratulat|you (?:have )?won|winner|lottery|prize|reward|bonus|free gift|ሽልማት|አሸናፊ|እንኳን ደስ",
+        RegexOption.IGNORE_CASE
+    )
+    private val urgent = Regex("blocked|suspend|verify|update your|locked|ታግዷል|ይታገዳል", RegexOption.IGNORE_CASE)
+
+    fun looksLike(body: String): Boolean {
+        if (body.length > 2000) return false
+        val m = money.containsMatchIn(body)
+        return (m && secret.containsMatchIn(body)) ||
+            (m && link.containsMatchIn(body) && (prize.containsMatchIn(body) || urgent.containsMatchIn(body))) ||
+            (prize.containsMatchIn(body) && link.containsMatchIn(body))
     }
 }
 
@@ -54,11 +81,12 @@ object Alerts {
     private const val CHANNEL = "transactions"
 
     private const val BUDGET_CHANNEL = "budgets"
+    private const val SCAM_CHANNEL = "scams"
     private const val GROUP = "io.github.soloak21.kise.TX"
     private const val SUMMARY_ID = 1
 
     class Config(
-        val names: Map<String, String>, val hide: Boolean, val publicText: String, val channel: String,
+        val names: Map<String, String>, val ids: Map<String, String>, val hide: Boolean, val publicText: String, val channel: String,
         val balanceLabel: String,
         /** Translated "From", "To", "Account", "Fee", "Money in", "Money out". */
         val labels: List<String>,
@@ -83,11 +111,14 @@ object Alerts {
     fun load(context: Context): Config? {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (!p.getBoolean("on", false)) return null
-        val names = (p.getString("senders", "") ?: "").lines().mapNotNull {
+        // Each line: alias \t provider-id \u0001 display name.
+        val rows = (p.getString("senders", "") ?: "").lines().mapNotNull {
             val i = it.indexOf('\t'); if (i <= 0) null else it.substring(0, i) to it.substring(i + 1)
-        }.toMap()
+        }
+        val names = rows.associate { (k, v) -> k to v.substringAfter('\u0001') }
+        val ids = rows.filter { it.second.contains('\u0001') }.associate { (k, v) -> k to v.substringBefore('\u0001') }
         return Config(
-            names, p.getBoolean("hide", false), p.getString("public", "") ?: "", p.getString("channel", "") ?: "",
+            names, ids, p.getBoolean("hide", false), p.getString("public", "") ?: "", p.getString("channel", "") ?: "",
             p.getString("balance", "") ?: "",
             (p.getString("labels", "") ?: "").split('\t'),
         )
@@ -171,7 +202,50 @@ object Alerts {
         return Parsed(credit, value, balance, who, acct, fee)
     }
 
-    fun show(context: Context, cfg: Config, provider: String, body: String) {
+    /** The bank's own logo, round, for the notification's large icon. Bundled with the app. */
+    private fun logo(context: Context, id: String?): android.graphics.Bitmap? {
+        if (id == null) return null
+        return try {
+            context.assets.open("flutter_assets/assets/providers/$id.webp").use { s ->
+                val src = android.graphics.BitmapFactory.decodeStream(s) ?: return null
+                val size = 192
+                val out = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+                val c = android.graphics.Canvas(out)
+                val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+                p.color = 0xFFFFFFFF.toInt()
+                c.drawCircle(size / 2f, size / 2f, size / 2f, p)
+                val pad = size * 0.14f
+                c.drawBitmap(src, null, android.graphics.RectF(pad, pad, size - pad, size - pad),
+                    android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+                out
+            }
+        } catch (_: Exception) { null }
+    }
+
+    fun scam(context: Context, cfg: Config, sender: String) {
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = context.getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(SCAM_CHANNEL, label(cfg, 6) ?: "Scam warnings", NotificationManager.IMPORTANCE_HIGH)
+            )
+        }
+        val n = NotificationCompat.Builder(context, SCAM_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_kise)
+            .setColor(0xFFC93C37.toInt())
+            .setContentTitle(label(cfg, 6) ?: "Possible scam")
+            .setContentText(listOfNotNull(sender, label(cfg, 7)).joinToString("  ·  "))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$sender\n${label(cfg, 7) ?: ""}".trim()))
+            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify(2000 + (sender.hashCode() and 0xfff), n)
+        } catch (_: SecurityException) {}
+    }
+
+    fun show(context: Context, cfg: Config, provider: String, body: String, providerId: String? = null) {
         val tx = parse(body) ?: return
         val text = "${if (tx.credit) "+" else "−"} ${tx.amount}"
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
@@ -193,6 +267,7 @@ object Alerts {
             // Green for money in, red for money out: readable at a glance in the shade.
             .setColor(if (tx.credit) 0xFF0E7A5A.toInt() else 0xFFC93C37.toInt())
             .setColorized(false)
+            .setLargeIcon(logo(context, providerId))
             // The amount is the headline; who and what is left go underneath.
             .setContentTitle(if (cfg.hide) provider else text)
             .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(tx.party ?: provider, balance).joinToString("  ·  "))

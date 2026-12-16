@@ -597,5 +597,7 @@
   "alertAccount": "Account",
   "alertFee": "Fee",
   "add": "Add",
-  "accountsShort": "Accounts"
+  "accountsShort": "Accounts",
+  "scamTitle": "Possible scam message",
+  "scamBody": "Banks never ask for your PIN or code by SMS. Don't tap links or reply."
 }

@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:letterSpacing="0.08"
             android:maxLines="1"
-            android:textColor="#FF6E6A63"
+            android:textColor="#FF9A9EA6"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-light"
             android:maxLines="1"
-            android:textColor="#FF141414"
+            android:textColor="#FFF5F5F5"
             android:textSize="26sp" />
 
         <TextView
@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="#FF6E6A63"
+            android:textColor="#FF9A9EA6"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -50,6 +50,6 @@
         android:contentDescription="@string/shortcut_add"
         android:gravity="center"
         android:text="+"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#FF000000"
         android:textSize="26sp" />
 </LinearLayout>

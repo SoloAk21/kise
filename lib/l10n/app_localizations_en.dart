@@ -1195,4 +1195,11 @@ class LEn extends L {
 
   @override
   String get accountsShort => 'Accounts';
+
+  @override
+  String get scamTitle => 'Possible scam message';
+
+  @override
+  String get scamBody =>
+      'Banks never ask for your PIN or code by SMS. Don\'t tap links or reply.';
 }

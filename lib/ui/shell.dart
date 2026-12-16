@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
-import 'theme.dart';
 import 'activity_screen.dart';
 import 'home_screen.dart';
 import 'plan_screen.dart';
@@ -65,8 +64,8 @@ class ShellState extends State<Shell> {
   }
 }
 
-/// A floating deep-green bar: the selected tab opens into a green pill with its name,
-/// the others stay as quiet icons.
+/// Bottom bar: icons on black above a hairline, the selected one sits in a soft green pill with
+/// its label bold underneath; the others stay grey.
 class _TabBar extends StatelessWidget {
   const _TabBar({required this.index, required this.onTap, required this.items});
   final int index;
@@ -76,55 +75,65 @@ class _TabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SafeArea(
-      minimum: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-      child: Container(
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(color: deepOf(context), borderRadius: BorderRadius.circular(32)),
-        child: Row(children: [
-          for (var i = 0; i < items.length; i++)
-            Expanded(
-              flex: i == index ? 3 : 2,
-              child: Semantics(
-                selected: i == index,
-                button: true,
-                label: items[i].$3,
-                excludeSemantics: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onTap(i),
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      height: 44,
-                      padding: EdgeInsets.symmetric(horizontal: i == index ? 14 : 10),
-                      decoration: BoxDecoration(
-                        color: i == index ? Kc.accent : Colors.transparent,
-                        borderRadius: BorderRadius.circular(22),
-                      ),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(i == index ? items[i].$2 : items[i].$1,
-                            size: 22, color: i == index ? Colors.white : Colors.white.withValues(alpha: 0.6)),
-                        if (i == index) ...[
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(items[i].$3,
-                                maxLines: 1,
-                                overflow: TextOverflow.fade,
-                                softWrap: false,
-                                style: theme.textTheme.labelLarge
-                                    ?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
+    final green = theme.colorScheme.primary;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
+        border: Border(top: BorderSide(color: theme.colorScheme.outlineVariant)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 76,
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: Semantics(
+                    selected: i == index,
+                    button: true,
+                    label: items[i].$3,
+                    excludeSemantics: true,
+                    child: InkResponse(
+                      onTap: () => onTap(i),
+                      radius: 40,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOutCubic,
+                            width: i == index ? 64 : 48,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              color: i == index ? green.withValues(alpha: 0.18) : Colors.transparent,
+                              borderRadius: BorderRadius.circular(17),
+                            ),
+                            child: Icon(
+                              i == index ? items[i].$2 : items[i].$1,
+                              size: 24,
+                              color: i == index ? green : muted,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            items[i].$3,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: i == index ? theme.colorScheme.onSurface : muted,
+                              fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                            ),
                           ),
                         ],
-                      ]),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-        ]),
+            ],
+          ),
+        ),
       ),
     );
   }

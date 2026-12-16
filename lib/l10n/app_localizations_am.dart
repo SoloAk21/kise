@@ -1135,4 +1135,11 @@ class LAm extends L {
 
   @override
   String get accountsShort => 'ሂሳቦች';
+
+  @override
+  String get scamTitle => 'ሊሆን የሚችል የማጭበርበሪያ መልእክት';
+
+  @override
+  String get scamBody =>
+      'ባንኮች ፒንዎን ወይም ኮድዎን በኤስኤምኤስ አይጠይቁም። ሊንክ አይጫኑ፣ መልስ አይስጡ።';
 }

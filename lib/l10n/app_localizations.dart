@@ -2091,6 +2091,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Accounts'**
   String get accountsShort;
+
+  /// No description provided for @scamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible scam message'**
+  String get scamTitle;
+
+  /// No description provided for @scamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks never ask for your PIN or code by SMS. Don\'t tap links or reply.'**
+  String get scamBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
