@@ -14,9 +14,9 @@ RepoType: git
 Repo: https://github.com/SoloAk21/kise.git
 
 Builds:
-  - versionName: 1.0.1
+  - versionName: 1.0.0
     versionCode: 24
-    commit: v1.0.1
+    commit: v1.0.0
     output: build/app/outputs/flutter-apk/app-release.apk
     srclibs:
       - flutter@3.50.3
@@ -35,5 +35,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.1
+CurrentVersion: 1.0.0
 CurrentVersionCode: 24
