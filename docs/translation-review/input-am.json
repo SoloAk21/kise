@@ -5,11 +5,11 @@
  },
  "welcomeTitle": {
   "en": "A money tracker that keeps quiet",
-  "current": "ገንዘብዎን በጸጥታ የሚከታተል"
+  "current": "ወጪና ገቢዎን በጸጥታ የሚከታተል"
  },
  "welcomeBody": {
   "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
-  "current": "ኪሴ ባንክዎና ቴሌብር የሚልኩልዎትን የግብይት መልዕክቶች አንብቦ ወደ ቀሪ ሂሳብ፣ በጀትና ሪፖርት ይቀይራቸዋል።"
+  "current": "ኪሴ ባንክዎና ቴሌብር የሚልኩልዎትን የግብይት የጽሑፍ መልዕክቶች በማንበብ ወጪዎን፣ ቀሪ ሂሳብዎንና በጀትዎን በግልጽ ያሳውቅዎታል።"
  },
  "promiseNoInternet": {
   "en": "No internet permission. Kise cannot send anything anywhere.",
@@ -17,15 +17,15 @@
  },
  "promiseNoAccount": {
   "en": "No account, no sign-up, no tracking.",
-  "current": "መለያ መክፈትም መመዝገብም የለም፤ ማንም አይከታተልዎትም።"
+  "current": "መለያ መክፈትም ሆነ መመዝገብ አያስፈልግም፤ ማንም አይከታተልዎትም።"
  },
  "promiseEncrypted": {
   "en": "Everything is stored encrypted on this phone.",
-  "current": "ሁሉም ነገር በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል።"
+  "current": "ማንኛውም መረጃ በዚህ ስልክዎ ላይ ብቻ በሚስጥር ተቆልፎ ይቀመጣል።"
  },
  "promiseBackups": {
   "en": "Backups are locked with your passphrase before they leave the app.",
-  "current": "ባክአፖች ከመተግበሪያው ከመውጣታቸው በፊት በይለፍ ሐረግዎ ይቆለፋሉ።"
+  "current": "የባክአፕ ቅጂዎች ከስልክዎ ከመውጣታቸው በፊት በእርስዎ የይለፍ ሐረግ ይቆለፋሉ።"
  },
  "getStarted": {
   "en": "Get started",
@@ -37,19 +37,19 @@
  },
  "back": {
   "en": "Back",
-  "current": "ተመለስ"
+  "current": "ይመለሱ"
  },
  "protectTitle": {
   "en": "How should Kise protect your data?",
-  "current": "ኪሴ መረጃዎን እንዴት ይጠብቅ?"
+  "current": "ኪሴ መረጃዎን እንዴት እንዲጠብቅልዎት ይፈልጋሉ?"
  },
  "modeDevice": {
   "en": "Phone security",
-  "current": "የስልክ ደህንነት"
+  "current": "የስልክ መቆለፊያ (ባዮሜትሪክ)"
  },
  "modeDeviceBody": {
   "en": "The key is held by your phone's secure hardware. Opens with your fingerprint or screen lock.",
-  "current": "ቁልፉን የስልክዎ የደህንነት ክፍል ይይዘዋል። በአሻራ ወይም በስልኩ መቆለፊያ ይከፈታል።"
+  "current": "የመክፈቻው ቁልፍ በስልክዎ የደህንነት ቺፕ ውስጥ ይቀመጣል። በአሻራ፣ በጣት ወይም በስክሪን መቆለፊያ ይከፈታል።"
  },
  "modePassphrase": {
   "en": "Passphrase",
@@ -57,7 +57,7 @@
  },
  "modePassphraseBody": {
   "en": "The data can only be opened with a passphrase you type. Strongest, but if you forget it the data on this phone is lost.",
-  "current": "መረጃው የሚከፈተው እርስዎ በሚጽፉት የይለፍ ሐረግ ብቻ ነው። በጣም ጠንካራ ነው፤ ቢረሱት ግን በዚህ ስልክ ያለው መረጃ ይጠፋል።"
+  "current": "መረጃው እርስዎ በሚመርጡት የይለፍ ሐረግ ብቻ ይከፈታል። በጣም አስተማማኝ ነው፤ ነገር ግን ቢረሱት በዚህ ስልክ ላይ ያለው መረጃ ሊመለስ አይችልም።"
  },
  "passphrase": {
   "en": "Passphrase",
@@ -69,11 +69,11 @@
  },
  "passphraseTooShort": {
   "en": "Use at least 10 characters.",
-  "current": "ቢያንስ 10 ፊደላት ይጠቀሙ።"
+  "current": "እባክዎን ቢያንስ 10 ፊደላት ይጠቀሙ።"
  },
  "passphraseMismatch": {
   "en": "The passphrases don't match.",
-  "current": "የይለፍ ሐረጎቹ አይመሳሰሉም።"
+  "current": "ያስገቧቸው የይለፍ ሐረጎች አልተመሳሰሉም።"
  },
  "strengthWeak": {
   "en": "Weak",
@@ -89,35 +89,35 @@
  },
  "useAppLock": {
   "en": "Ask for fingerprint or screen lock when opening",
-  "current": "ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ"
+  "current": "መተግበሪያው ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ"
  },
  "smsTitle": {
   "en": "Read bank messages",
-  "current": "የባንክ መልዕክቶችን ማንበብ"
+  "current": "የባንክ የጽሑፍ መልዕክቶች"
  },
  "smsBody": {
   "en": "Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.",
-  "current": "ኪሴ የሚያየው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከሚያውቃቸው ባንኮችና ዋሌቶች የመጡ መልዕክቶችን ብቻ ነው። ከሰዎች የመጡ መልዕክቶች በፍጹም አይነበቡም።"
+  "current": "ኪሴ መልዕክት የሚያነበው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከታወቁ ባንኮች ብቻ ነው። ከግለሰቦች የሚላኩ መልዕክቶች በፍጹም አይነበቡም።"
  },
  "allowSms": {
   "en": "Allow access to messages",
-  "current": "መልዕክቶችን እንዲያነብ ፍቀድ"
+  "current": "መልዕክቶችን እንዲያነብ ይፍቀዱ"
  },
  "skipSms": {
   "en": "Not now, I'll add transactions by hand",
-  "current": "አሁን አይደለም፤ ግብይቶችን በእጅ እጨምራለሁ"
+  "current": "ለጊዜው ይቆየኝ፤ ግብይቶችን በእጄ አስገባለሁ"
  },
  "smsDenied": {
   "en": "Message access was not given. You can allow it later in Settings.",
-  "current": "የመልዕክት ፈቃድ አልሰጡም። በኋላ ከቅንብሮች መፍቀድ ይችላሉ።"
+  "current": "የመልዕክት ፈቃድ አልተሰጠም። በኋላ ላይ ከቅንብሮች ውስጥ መፍቀድ ይችላሉ።"
  },
  "settingUp": {
   "en": "Setting up encryption…",
-  "current": "ቁልፍ እየተዘጋጀ ነው…"
+  "current": "የምስጠራ ቁልፉ እየተዘጋጀ ነው…"
  },
  "unlock": {
   "en": "Unlock",
-  "current": "ክፈት"
+  "current": "ይክፈቱ"
  },
  "unlockTitle": {
   "en": "Kise is locked",
@@ -125,7 +125,7 @@
  },
  "unlockReason": {
   "en": "Unlock to see your money",
-  "current": "ገንዘብዎን ለማየት ይክፈቱ"
+  "current": "የሂሳብዎን እንቅስቃሴ ለማየት ይክፈቱ"
  },
  "wrongPassphrase": {
   "en": "That passphrase is not right.",
@@ -137,7 +137,7 @@
  },
  "activity": {
   "en": "Activity",
-  "current": "ግብይቶች"
+  "current": "የሂሳብ እንቅስቃሴ"
  },
  "plan": {
   "en": "Plan",
@@ -153,7 +153,7 @@
  },
  "balanceUnknown": {
   "en": "No balance yet",
-  "current": "እስካሁን ቀሪ ሂሳብ የለም"
+  "current": "እስካሁን የታወቀ ቀሪ ሂሳብ የለም"
  },
  "moneyIn": {
   "en": "In",
@@ -181,11 +181,11 @@
  },
  "noTransactions": {
   "en": "No transactions yet",
-  "current": "እስካሁን ግብይት የለም"
+  "current": "እስካሁን ምንም የሂሳብ እንቅስቃሴ የለም"
  },
  "noTransactionsBody": {
   "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
-  "current": "ባንክዎ መልዕክት ሲልክ እዚህ ይታያል። የጥሬ ገንዘብ ወጪን በ + ቁልፍ መጨመርም ይችላሉ።"
+  "current": "ከባንክዎ የግብይት መልዕክት ሲደርስዎ እዚህ ዝርዝሩ ይታያል። እንዲሁም የጥሬ ገንዘብ ወጪዎችዎን በ + ቁልፍ ማስገባት ይችላሉ።"
  },
  "upcoming": {
   "en": "Coming up",
@@ -197,11 +197,11 @@
  },
  "unrecognisedBanner": {
   "en": "{count} bank messages could not be read",
-  "current": "{count} የባንክ መልዕክቶችን ማንበብ አልተቻለም"
+  "current": "{count} የባንክ መልዕክቶችን ለይቶ ማንበብ አልተቻለም"
  },
  "search": {
   "en": "Search name, note or amount",
-  "current": "ስም፣ ማስታወሻ ወይም መጠን ይፈልጉ"
+  "current": "በስም፣ በማስታወሻ ወይም በብር መጠን ይፈልጉ"
  },
  "filterAll": {
   "en": "All",
@@ -229,7 +229,7 @@
  },
  "addTransaction": {
   "en": "Add transaction",
-  "current": "ግብይት ጨምር"
+  "current": "ግብይት ይጨምሩ"
  },
  "amount": {
   "en": "Amount",
@@ -245,7 +245,7 @@
  },
  "payee": {
   "en": "Paid to / received from",
-  "current": "ለማን / ከማን"
+  "current": "ለማን ተከፈለ / ከማን ተላከ"
  },
  "note": {
   "en": "Note",
@@ -265,7 +265,7 @@
  },
  "save": {
   "en": "Save",
-  "current": "አስቀምጥ"
+  "current": "ያስቀምጡ"
  },
  "cancel": {
   "en": "Cancel",
@@ -273,7 +273,7 @@
  },
  "delete": {
   "en": "Delete",
-  "current": "ሰርዝ"
+  "current": "ይሰርዙ"
  },
  "deleteConfirm": {
   "en": "Delete this transaction?",
@@ -285,7 +285,7 @@
  },
  "reference": {
   "en": "Reference",
-  "current": "የግብይት ቁጥር"
+  "current": "የግብይት መለያ ቁጥር (Txn ID)"
  },
  "serviceCharge": {
   "en": "Service charge",
@@ -297,23 +297,23 @@
  },
  "balanceAfter": {
   "en": "Balance after",
-  "current": "ከግብይቱ በኋላ የቀረው"
+  "current": "ከግብይቱ በኋላ የቀረ ሂሳብ"
  },
  "originalMessage": {
   "en": "Original message",
-  "current": "የመጣው መልዕክት"
+  "current": "የደረሰው የባንክ መልዕክት"
  },
  "excludeFromTotals": {
   "en": "Leave out of totals and budgets",
-  "current": "በድምሩና በበጀት ውስጥ አይቆጠር"
+  "current": "በወጪና ገቢ ድምር እንዲሁም በበጀት ውስጥ አይካተት"
  },
  "excludeHint": {
   "en": "For moves between your own accounts",
-  "current": "በራስዎ ሂሳቦች መካከል ለሚደረግ ዝውውር"
+  "current": "በራስዎ የተለያዩ የባንክ ሂሳቦች መካከል ለተደረገ ዝውውር"
  },
  "alwaysUseCategory": {
   "en": "Use this category for everything with \"{name}\"?",
-  "current": "\"{name}\" ላለባቸው ሁሉ ይህ ምድብ ይሁን?"
+  "current": "\"{name}\" ላለባቸው ግብይቶች ሁልጊዜ ይህ ምድብ ይሁን?"
  },
  "updatedSimilar": {
   "en": "Updated {count} similar transactions",
@@ -325,11 +325,11 @@
  },
  "budgetsEmpty": {
   "en": "Set a monthly limit for a category to see how much is left.",
-  "current": "ምን ያህል እንደቀረ ለማየት ለአንድ ምድብ ወርሃዊ ገደብ ያስቀምጡ።"
+  "current": "የወር ወጪዎን ለመቆጣጠር ለአንድ ምድብ ወርሃዊ የገንዘብ ገደብ ያስቀምጡ።"
  },
  "addBudget": {
   "en": "Add budget",
-  "current": "በጀት ጨምር"
+  "current": "በጀት ይጨምሩ"
  },
  "limit": {
   "en": "Monthly limit",
@@ -345,23 +345,23 @@
  },
  "goals": {
   "en": "Saving goals",
-  "current": "የቁጠባ ግቦች"
+  "current": "የቁጠባ ዕቅዶች"
  },
  "goalsEmpty": {
   "en": "Saving for something? Add a goal and track it here.",
-  "current": "ለአንድ ነገር እየቆጠቡ ነው? ግብ ጨምረው እዚህ ይከታተሉት።"
+  "current": "ለአንድ ጉዳይ ገንዘብ እያጠራቀሙ ነው? የቁጠባ ግብ አስቀምጠው እዚህ ይከታተሉ።"
  },
  "addGoal": {
   "en": "Add goal",
-  "current": "ግብ ጨምር"
+  "current": "የቁጠባ ግብ ይጨምሩ"
  },
  "goalName": {
   "en": "What are you saving for?",
-  "current": "ለምን እየቆጠቡ ነው?"
+  "current": "ገንዘቡን ለምን ጉዳይ ነው የሚቆጥቡት?"
  },
  "target": {
   "en": "Target amount",
-  "current": "የሚፈለገው መጠን"
+  "current": "የሚፈለገው ጠቅላላ መጠን"
  },
  "savedSoFar": {
   "en": "Saved so far",
@@ -369,7 +369,7 @@
  },
  "addMoney": {
   "en": "Add money",
-  "current": "ገንዘብ ጨምር"
+  "current": "ገንዘብ ይጨምሩ"
  },
  "deadlineOptional": {
   "en": "By date (optional)",
@@ -389,15 +389,15 @@
  },
  "feesExplain": {
   "en": "Service charges, levies and VAT taken by banks and wallets.",
-  "current": "ባንኮችና ዋሌቶች የቆረጡት የአገልግሎት ክፍያ፣ ቀረጥና ቫት።"
+  "current": "ባንኮችና ቴሌብር የቆረጧቸው የአገልግሎት ክፍያዎች፣ ቀረጥና ቫት።"
  },
  "recurring": {
   "en": "Repeating payments",
-  "current": "የሚደጋገሙ ክፍያዎች"
+  "current": "ቋሚ/ተደጋጋሚ ክፍያዎች"
  },
  "recurringEmpty": {
   "en": "Payments that repeat every week or month will appear here.",
-  "current": "በየሳምንቱ ወይም በየወሩ የሚደጋገሙ ክፍያዎች እዚህ ይታያሉ።"
+  "current": "በየሳምንቱ ወይም በየወሩ የሚከፈሉ መደበኛ ክፍያዎች እዚህ ዝርዝራቸው ይቀመጣል።"
  },
  "everyWeek": {
   "en": "every week",
@@ -425,11 +425,11 @@
  },
  "appLockBody": {
   "en": "Ask for fingerprint or screen lock when opening",
-  "current": "ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ"
+  "current": "መተግበሪያው ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ"
  },
  "hideContent": {
   "en": "Hide in recent apps and block screenshots",
-  "current": "በቅርብ መተግበሪያዎች ዝርዝር ውስጥ ደብቅ፣ ስክሪንሾት ከልክል"
+  "current": "ከቅርብ መተግበሪያዎች ዝርዝር ይደብቁ፤ ስክሪንሾት ይከልክሉ"
  },
  "protection": {
   "en": "Protection",
@@ -437,15 +437,15 @@
  },
  "changePassphrase": {
   "en": "Change passphrase",
-  "current": "የይለፍ ሐረግ ቀይር"
+  "current": "የይለፍ ሐረግ ይቀይሩ"
  },
  "switchToPassphrase": {
   "en": "Switch to passphrase",
-  "current": "ወደ የይለፍ ሐረግ ቀይር"
+  "current": "ወደ ይለፍ ሐረግ ይቀይሩ"
  },
  "switchToDevice": {
   "en": "Switch to phone security",
-  "current": "ወደ የስልክ ደህንነት ቀይር"
+  "current": "ወደ ስልክ ደህንነት ይቀይሩ"
  },
  "backup": {
   "en": "Backup",
@@ -457,7 +457,7 @@
  },
  "backupNowBody": {
   "en": "Save an encrypted backup to your phone, Google Drive, Nextcloud or any storage app",
-  "current": "የተቆለፈ ባክአፕ በስልክዎ፣ በጉግል ድራይቭ፣ በNextcloud ወይም በሌላ ማከማቻ ያስቀምጡ"
+  "current": "የተቆለፈ የባክአፕ ቅጂ በስልክዎ፣ በGoogle Drive ወይም በሌላ ፋይል ማከማቻ ያስቀምጡ"
  },
  "restore": {
   "en": "Restore from backup",
@@ -465,11 +465,11 @@
  },
  "restoreBody": {
   "en": "Replaces everything in Kise with the backup",
-  "current": "በኪሴ ያለው ሁሉ በባክአፑ ይተካል"
+  "current": "በኪሴ ውስጥ ያለውን መረጃ በሙሉ በባክአፕ ቅጂው ይተካዋል"
  },
  "restoreConfirm": {
   "en": "Restore the backup from {date}? Everything currently in Kise will be replaced.",
-  "current": "የ{date} ባክአፕ ይመለስ? አሁን በኪሴ ያለው ሁሉ ይተካል።"
+  "current": "የ{date} ባክአፕ ይመለስ? አሁን በስልክዎ ያለው የኪሴ መረጃ በሙሉ በባክአፑ ይተካል።"
  },
  "restored": {
   "en": "Backup restored",
@@ -485,11 +485,11 @@
  },
  "backupPassphraseBody": {
   "en": "The backup is encrypted with this passphrase. Without it nobody, including you, can open the backup. Write it down.",
-  "current": "ባክአፑ በዚህ የይለፍ ሐረግ ይቆለፋል። ያለ እሱ ማንም፣ እርስዎም ቢሆኑ፣ ሊከፍቱት አይችሉም። ጽፈው ያስቀምጡት።"
+  "current": "ይህ የባክአፕ ቅጂ በዚህ የይለፍ ሐረግ ብቻ ነው የሚቆለፈው። ያለዚህ ሐረግ እርስዎም ሆኑ ማንም ሰው ሊከፍተው አይችልም። እባክዎን የሆነ ቦታ ጽፈው ያስቀምጡት።"
  },
  "generate": {
   "en": "Generate one for me",
-  "current": "ኪሴ ይፍጠርልኝ"
+  "current": "ኪሴ በራሱ ይፍጠርልኝ"
  },
  "copied": {
   "en": "Copied",
@@ -513,7 +513,7 @@
  },
  "turnOff": {
   "en": "Turn off",
-  "current": "አጥፋ"
+  "current": "ያጥፉ"
  },
  "daily": {
   "en": "Daily",
@@ -541,11 +541,11 @@
  },
  "exportCsv": {
   "en": "Export as spreadsheet (CSV)",
-  "current": "እንደ ኤክሴል ሰንጠረዥ (CSV) ያውጡ"
+  "current": "በኤክሴል ሰንጠረዥ መልክ (CSV) ያውጡ"
  },
  "exportCsvBody": {
   "en": "Not encrypted. Anyone with the file can read it.",
-  "current": "አልተቆለፈም። ፋይሉን ያገኘ ሁሉ ማንበብ ይችላል።"
+  "current": "ይህ ፋይል ሚስጥሩ ያልተቆለፈ በመሆኑ ማንኛውም ፋይሉን ያገኘ ሰው ሊያነበው ይችላል።"
  },
  "categories": {
   "en": "Categories and rules",
@@ -577,19 +577,19 @@
  },
  "rename": {
   "en": "Rename",
-  "current": "ስም ቀይር"
+  "current": "ስም ይቀይሩ"
  },
  "hide": {
   "en": "Hide",
-  "current": "ደብቅ"
+  "current": "ይደብቁ"
  },
  "show": {
   "en": "Show",
-  "current": "አሳይ"
+  "current": "ያሳዩ"
  },
  "unrecognised": {
   "en": "Unrecognised messages",
-  "current": "ያልተነበቡ መልዕክቶች"
+  "current": "ያልተለዩ መልዕክቶች"
  },
  "unrecognisedEmpty": {
   "en": "Every bank message was understood.",
@@ -597,19 +597,19 @@
  },
  "unrecognisedHelp": {
   "en": "These messages look like bank alerts but Kise could not read them. You can add them by hand.",
-  "current": "እነዚህ መልዕክቶች የባንክ ማሳወቂያ ይመስላሉ፤ ኪሴ ግን ሊያነባቸው አልቻለም። በእጅ መጨመር ይችላሉ።"
+  "current": "እነዚህ መልዕክቶች የባንክ ማሳወቂያዎች ይመስላሉ፤ ነገር ግን ኪሴ በደንብ ሊያነባቸው አልቻለም። በእጅዎ መመዝገብ ይችላሉ።"
  },
  "addByHand": {
   "en": "Add by hand",
-  "current": "በእጅ ጨምር"
+  "current": "በእጅ ይጨምሩ"
  },
  "dismiss": {
   "en": "Dismiss",
-  "current": "ተው"
+  "current": "ይተዉ"
  },
  "rescan": {
   "en": "Check for new messages",
-  "current": "አዲስ መልዕክቶችን ፈልግ"
+  "current": "አዲስ የባንክ መልዕክቶችን ይፈልጉ"
  },
  "rescanDone": {
   "en": "{count} new transactions",
@@ -617,15 +617,15 @@
  },
  "eraseAll": {
   "en": "Erase all data",
-  "current": "ሁሉንም መረጃ አጥፋ"
+  "current": "ሁሉንም መረጃ ያጥፉ"
  },
  "eraseConfirm": {
   "en": "Erase every transaction, budget and goal on this phone? This cannot be undone. Make a backup first if you may need it.",
-  "current": "በዚህ ስልክ ያሉ ሁሉም ግብይቶች፣ በጀቶችና ግቦች ይሰረዙ? ይህ አይመለስም። ሊያስፈልግዎ ከቻለ መጀመሪያ ባክአፕ ያድርጉ።"
+  "current": "በዚህ ስልክ ላይ ያሉ ሁሉም ግብይቶች፣ በጀቶችና የቁጠባ ግቦች ይሰረዙ? ይህ እርምጃ ፈጽሞ አይመለስም። አስፈላጊ ከሆነ አስቀድመው ባክአፕ ያድርጉ።"
  },
  "erase": {
   "en": "Erase",
-  "current": "አጥፋ"
+  "current": "ያጥፉ"
  },
  "about": {
   "en": "About and privacy",
@@ -661,15 +661,15 @@
  },
  "restoreAction": {
   "en": "Restore",
-  "current": "መልስ"
+  "current": "ይመልሱ"
  },
  "copy": {
   "en": "Copy",
-  "current": "ቅዳ"
+  "current": "ይቅዱ"
  },
  "writeItDown": {
   "en": "Write this down and keep it somewhere safe. Kise cannot show it again.",
-  "current": "ይህን ጽፈው በጥንቃቄ ያስቀምጡ። ኪሴ ዳግም ሊያሳየው አይችልም።"
+  "current": "ይህንን ጽፈው አስተማማኝ ቦታ ያስቀምጡት። ኪሴ ዳግመኛ ሊያሳየዎት አይችልም።"
  },
  "appLockNeedsScreenLock": {
   "en": "Set a screen lock in your phone's settings first.",
@@ -677,7 +677,7 @@
  },
  "accountsCount": {
   "en": "{count, plural, =1{1 account} other{{count} accounts}}",
-  "current": "{count} ሂሳብ"
+  "current": "{count, plural, =1{1 ሂሳብ} other{{count} ሂሳቦች}}"
  },
  "achievedCount": {
   "en": "{count} achieved",
@@ -689,7 +689,7 @@
  },
  "addRecurring": {
   "en": "Add a recurring payment",
-  "current": "ተደጋጋሚ ክፍያ ጨምር"
+  "current": "ተደጋጋሚ ክፍያ ይጨምሩ"
  },
  "balanceOf": {
   "en": "Balance of",
@@ -701,11 +701,11 @@
  },
  "capExplain": {
   "en": "A ceiling for everything you spend in a month. Home then shows what you can spend today.",
-  "current": "በወር ለሚያወጡት ሁሉ ገደብ። ከዚያ መነሻ ገጹ ዛሬ ምን ያህል ማውጣት እንደሚችሉ ያሳያል።"
+  "current": "በአንድ ወር ውስጥ ለማውጣት የሚፈልጉት ጠቅላላ የወጪ ገደብ። መነሻ ገጹ ዛሬ ምን ያህል ማውጣት እንደሚችሉ ያሰላልዎታል።"
  },
  "capSuggestionBody": {
   "en": "You spend about {amount} a month. Set a ceiling on it.",
-  "current": "በወር ወደ {amount} ያህል ያወጣሉ። ገደብ ያስቀምጡለት።"
+  "current": "በወር በአማካይ ወደ {amount} ያወጣሉ። ገደብ ቢያስቀምጡለት ይሻላል።"
  },
  "capSuggestionNoData": {
   "en": "Set a ceiling for a month of spending.",
@@ -737,15 +737,15 @@
  },
  "countCash": {
   "en": "Count cash",
-  "current": "ጥሬ ገንዘብ ቁጠር"
+  "current": "የኪስ ጥሬ ገንዘብ ይቁጠሩ"
  },
  "countCashBody": {
   "en": "Count the notes in your pocket and Kise keeps the cash balance.",
-  "current": "በኪስዎ ያለውን ብር ይቁጠሩ፤ ኪሴ የጥሬ ገንዘብ ቀሪውን ይይዛል።"
+  "current": "በኪስዎ ያለውን ጥሬ ብር ይቁጠሩ፤ ኪሴ የቀረውን የጥሬ ገንዘብ ሂሳብ ይይዝልዎታል።"
  },
  "createGoal": {
   "en": "Create goal",
-  "current": "ግብ ፍጠር"
+  "current": "የቁጠባ ግብ ይፍጠሩ"
  },
  "day": {
   "en": "Day",
@@ -769,15 +769,15 @@
  },
  "editGoal": {
   "en": "Edit goal",
-  "current": "ግብ አስተካክል"
+  "current": "ግብ ያስተካክሉ"
  },
  "emergencyFund": {
   "en": "Emergency fund",
-  "current": "የአደጋ ጊዜ ገንዘብ"
+  "current": "የአደጋ ጊዜ መጠባበቂያ"
  },
  "emergencySuggestion": {
   "en": "Three months of expenses, about {amount}, kept across your wallets.",
-  "current": "የሶስት ወር ወጪ፣ ወደ {amount} ያህል፣ በሂሳቦችዎ ውስጥ።"
+  "current": "የ3 ወር መደበኛ ወጪዎ (ወደ {amount} ገደማ) በመጠባበቂያ ሂሳብዎ ውስጥ ቢቀመጥ ይመረጣል።"
  },
  "ethiopian": {
   "en": "Ethiopian",
@@ -829,7 +829,7 @@
  },
  "hideAmounts": {
   "en": "Hide amounts",
-  "current": "መጠኖችን ደብቅ"
+  "current": "መጠኖችን ይደብቁ"
  },
  "hideAmountsBody": {
   "en": "Mask every amount until you tap the eye on Home",
@@ -865,15 +865,15 @@
  },
  "nDays": {
   "en": "{count, plural, =1{1 day} other{{count} days}}",
-  "current": "{count} ቀን"
+  "current": "{count, plural, =1{1 ቀን} other{{count} ቀናት}}"
  },
  "nMonths": {
   "en": "{count, plural, =1{1 month} other{{count} months}}",
-  "current": "{count} ወር"
+  "current": "{count, plural, =1{1 ወር} other{{count} ወራት}}"
  },
  "nWeeks": {
   "en": "{count, plural, =1{1 week} other{{count} weeks}}",
-  "current": "{count} ሳምንት"
+  "current": "{count, plural, =1{1 ሳምንት} other{{count} ሳምንታት}}"
  },
  "nearLimitCount": {
   "en": "{count} near limit",
@@ -957,7 +957,7 @@
  },
  "showAmounts": {
   "en": "Show amounts",
-  "current": "መጠኖችን አሳይ"
+  "current": "መጠኖችን ያሳዩ"
  },
  "showMore": {
   "en": "Show all ({count} more)",
@@ -973,7 +973,7 @@
  },
  "stopTracking": {
   "en": "Stop tracking",
-  "current": "መከታተል አቁም"
+  "current": "መከታተል ያቁሙ"
  },
  "toGo": {
   "en": "{amount} to go",
@@ -993,7 +993,7 @@
  },
  "txnCount": {
   "en": "{count, plural, =1{1 transaction} other{{count} transactions}}",
-  "current": "{count} ግብይት"
+  "current": "{count, plural, =1{1 ግብይት} other{{count} ግብይቶች}}"
  },
  "wallets": {
   "en": "Wallets",
@@ -1069,15 +1069,15 @@
  },
  "addGroup": {
   "en": "Add group",
-  "current": "ቡድን ጨምር"
+  "current": "ማህበር/ቡድን ይጨምሩ"
  },
  "editGroup": {
   "en": "Edit group",
-  "current": "ቡድን አስተካክል"
+  "current": "ማህበር ያስተካክሉ"
  },
  "groupsEmpty": {
   "en": "Track your Equb rounds and Idir fees here.",
-  "current": "የእቁብ ዙሮችንና የእድር መዋጮዎችን እዚህ ይከታተሉ።"
+  "current": "የእቁብ ዙርያዎችንና የእድር መዋጮዎችን እዚህ ይከታተሉ።"
  },
  "equb": {
   "en": "Equb",
@@ -1089,7 +1089,7 @@
  },
  "eachPayment": {
   "en": "Each payment",
-  "current": "የእያንዳንዱ ክፍያ መጠን"
+  "current": "በየተራው የሚከፈል መጠን"
  },
  "members": {
   "en": "Members",
@@ -1101,7 +1101,7 @@
  },
  "myTurnOptional": {
   "en": "My turn to collect (optional)",
-  "current": "የእኔ የመውሰጃ ተራ (አማራጭ)"
+  "current": "የእኔ የዕጣ መውሰጃ ተራ (አማራጭ)"
  },
  "roundsPaid": {
   "en": "Rounds paid",
@@ -1133,23 +1133,23 @@
  },
  "addLoan": {
   "en": "Add loan",
-  "current": "ብድር ጨምር"
+  "current": "የብድር መዝገብ ይጨምሩ"
  },
  "editLoan": {
   "en": "Edit loan",
-  "current": "ብድር አስተካክል"
+  "current": "ብድር ያስተካክሉ"
  },
  "loansEmpty": {
   "en": "Money you lent or borrowed, with due dates.",
-  "current": "ያበደሩት ወይም የተበደሩት ገንዘብ ከመመለሻ ቀኑ ጋር።"
+  "current": "ያበደሩት ወይም የተበደሩት ገንዘብ ከመመለሻ ቀኑ ጋር እዚህ ይመዘገባል።"
  },
  "iLent": {
   "en": "I lent",
-  "current": "አበደርኩ"
+  "current": "ያበደርኩት"
  },
  "iBorrowed": {
   "en": "I borrowed",
-  "current": "ተበደርኩ"
+  "current": "የተበደርኩት"
  },
  "personName": {
   "en": "Person",
@@ -1169,7 +1169,7 @@
  },
  "addRepayment": {
   "en": "Add repayment",
-  "current": "ተመላሽ ጨምር"
+  "current": "የተመለሰ ገንዘብ ይመዝግቡ"
  },
  "dueDateOptional": {
   "en": "Due date (optional)",
@@ -1189,7 +1189,7 @@
  },
  "carriedOver": {
   "en": "+{amount} from last month",
-  "current": "+{amount} ከባለፈው ወር"
+  "current": "+{amount} ካለፈው ወር የተሸጋገረ"
  },
  "savedOfIncome": {
   "en": "Saved {pct}%",
@@ -1241,7 +1241,7 @@
  },
  "clearFilters": {
   "en": "Clear",
-  "current": "አጽዳ"
+  "current": "ሁሉንም አጽዳ"
  },
  "summary": {
   "en": "Summary",
@@ -1349,11 +1349,11 @@
  },
  "popupCard": {
   "en": "Pop-up card",
-  "current": "በስክሪን ላይ የሚወጣ ካርድ"
+  "current": "ብቅ የሚል ፈጣን ማስታወቂያ (Pop-up)"
  },
  "popupCardBody": {
   "en": "Kise card over the screen when money moves",
-  "current": "ገንዘብ ሲንቀሳቀስ በስክሪኑ ላይ የኪሴ ካርድ ይወጣል"
+  "current": "ገንዘብ ወጪ ወይም ገቢ ሲሆን የስክሪኑ ላይ ፈጣን የኪሴ ማስታወቂያ ይውጣ"
  },
  "general": {
   "en": "General",
@@ -1429,7 +1429,7 @@
  },
  "turnOn": {
   "en": "Turn on",
-  "current": "አብራ"
+  "current": "ያብሩ"
  },
  "popupAsk": {
   "en": "Show a Kise card when money moves?",
@@ -1453,7 +1453,7 @@
  },
  "syncNow": {
   "en": "Back up now to Google",
-  "current": "አሁን ወደ ጉግል አስቀምጥ"
+  "current": "አሁን ወደ ጉግል ባክአፕ ያድርጉ"
  },
  "syncQueued": {
   "en": "Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.",
@@ -1521,10 +1521,10 @@
  },
  "pairTransfers": {
   "en": "Spot moves between my accounts",
-  "current": "በሂሳቦቼ መካከል የሚደረግ ዝውውርን ለይ"
+  "current": "በሂሳቦቼ መካከል የሚደረጉ ዝውውሮችን ለይ"
  },
  "pairTransfersBody": {
   "en": "Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income",
-  "current": "ከአንዱ ሂሳብዎ ተልኮ በ15 ደቂቃ ውስጥ ሌላው ሂሳብዎ የገባ ገንዘብ በወጪም በገቢም አይቆጠርም"
+  "current": "ከአንዱ ሂሳብዎ ተልኮ በ15 ደቂቃ ውስጥ ወደ ሌላው የገዛ ሂሳብዎ የገባ ገንዘብ እንደ አላስፈላጊ ወጪ ወይም ገቢ እንዳይቆጠር ይደረጋል"
  }
 }

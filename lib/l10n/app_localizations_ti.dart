@@ -12,21 +12,21 @@ class LTi extends L {
   String get appName => 'ኪሴ';
 
   @override
-  String get welcomeTitle => 'ገንዘብካ ብሱቕታ ዝከታተል';
+  String get welcomeTitle => 'ወጻኢን ኣታውን ብሱቕታ ዝከታተል';
 
   @override
   String get welcomeBody =>
-      'ኪሴ ባንክኻን ቴሌብርን ዝሰዱልካ መልእኽቲ ምንቅስቓስ ገንዘብ ኣንቢቡ ናብ ዝተረፈ ሕሳብ፡ በጀትን ጸብጻብን ይቕይሮ።';
+      'ኪሴ ባንክኻን ቴሌብርን ዝሰዱልካ ናይ ሓሳብ ምንቅስቓስ መልእኽቲ ብምንባብ ናብ ዝተረፈ ሒሳብ፡ በጀትን ጸብጻብን ይቕይሮ።';
 
   @override
   String get promiseNoInternet =>
       'ፍቓድ ኢንተርነት የብሉን። ኪሴ ዋላ ሓንቲ ነገር ናብ ደገ ክሰድድ ኣይክእልን።';
 
   @override
-  String get promiseNoAccount => 'ኣካውንት ምኽፋት፡ ምምዝጋብ ወይ ምክትታል የለን።';
+  String get promiseNoAccount => 'ሒሳብ ምኽፋት ይኹን ምምዝጋብ የለን፤ ዝከታተለካ እውን የለን።';
 
   @override
-  String get promiseEncrypted => 'ኩሉ ነገር ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ።';
+  String get promiseEncrypted => 'ኩሉ ሓበሬታ ኣብዚ ስልክኻ ጥራይ ብምስጢር ተዓጽዩ ይቕመጥ።';
 
   @override
   String get promiseBackups => 'ባክኣፕ ካብዚ ኣፕ ቅድሚ ምውጽኡ ብመሕለፊ ቃልካ ይዕጾ።';
@@ -116,7 +116,7 @@ class LTi extends L {
   String get home => 'መበገሲ';
 
   @override
-  String get activity => 'ምንቅስቓስ';
+  String get activity => 'ምንቅስቓስ ሒሳብ';
 
   @override
   String get plan => 'መደብ';
@@ -128,7 +128,7 @@ class LTi extends L {
   String get settings => 'ምድላዋት';
 
   @override
-  String get balanceUnknown => 'ክሳብ ሕጂ ዝተረፈ ሕሳብ የለን';
+  String get balanceUnknown => 'ክሳብ ሕጂ ዝተፈልጠ ዝተረፈ ሒሳብ የለን';
 
   @override
   String get moneyIn => 'ዝኣተወ';
@@ -149,11 +149,11 @@ class LTi extends L {
   String get seeAll => 'ኩሉ ርአ';
 
   @override
-  String get noTransactions => 'ክሳብ ሕጂ ምንቅስቓስ የለን';
+  String get noTransactions => 'ክሳብ ሕጂ ምንም ናይ ሒሳብ ምንቅስቓስ የለን';
 
   @override
   String get noTransactionsBody =>
-      'ባንክኻ መልእኽቲ ምስ ሰደደ ኣብዚ ይርአ። ብ + ዝብል መልጎም ናይ ጥረ ገንዘብ ወጻኢ ክትውስኽ ትኽእል።';
+      'ካብ ባንክኻ ወይ ቴሌብር መልእኽቲ ምስ መጸ ኣብዚ ይርአ። ናይ ጥረ ገንዘብ ወጻኢታትካ ድማ ብመልጎም + ክትውስኽ ትኽእል።';
 
   @override
   String get upcoming => 'ዝመጽእ';
@@ -165,7 +165,7 @@ class LTi extends L {
 
   @override
   String unrecognisedBanner(int count) {
-    return '$count መልእኽቲ ባንኪ ክንበብ ኣይከኣለን';
+    return '$count ናይ ባንኪ መልእኽትታት ክንበቡ ኣይከኣሉን';
   }
 
   @override
@@ -232,7 +232,7 @@ class LTi extends L {
   String get account => 'ሕሳብ';
 
   @override
-  String get reference => 'ቁጽሪ ምንቅስቓስ';
+  String get reference => 'ናይ መወከሲ ቁጽሪ';
 
   @override
   String get serviceCharge => 'ክፍሊት ኣገልግሎት';
@@ -241,16 +241,16 @@ class LTi extends L {
   String get vat => 'ቫት';
 
   @override
-  String get balanceAfter => 'ድሕሪኡ ዝተረፈ';
+  String get balanceAfter => 'ድሕሪ ምንቅስቓስ ዝተረፈ ሒሳብ';
 
   @override
-  String get originalMessage => 'ዝመጸ መልእኽቲ';
+  String get originalMessage => 'ዝመጸ ናይ ባንኪ መልእኽቲ';
 
   @override
-  String get excludeFromTotals => 'ኣብ ድምርን በጀትን ኣይቑጸር';
+  String get excludeFromTotals => 'ኣብ ሓፈሻዊ ወጻኢን እቶትን ከምኡ’ውን በጀት ኣይተእትዎ';
 
   @override
-  String get excludeHint => 'ኣብ መንጎ ናይ ገዛእ ርእስኻ ሕሳባት ገንዘብ ከተንቀሳቕስ ከለኻ';
+  String get excludeHint => 'ኣብ መንጎ ናይ ገዛእ ርእስኻ ዝተፈላለዩ ሒሳባት ንዝግበር ዝውውር';
 
   @override
   String alwaysUseCategory(String name) {
@@ -348,7 +348,7 @@ class LTi extends L {
   String get appLockBody => 'ክኽፈት ከሎ ኣሻራ ወይ መዕጸዊ ስልኪ ይሕተት';
 
   @override
-  String get hideContent => 'ኣብ ናይ ቀረባ ኣፕታት ሕባእ፡ ስክሪንሾት ክልክል';
+  String get hideContent => 'ኣብ ዝቐረቡ ኣፕታት ሕባእ፤ ስክሪንሾት ምክልኻል';
 
   @override
   String get protection => 'ሓለዋ';
@@ -413,7 +413,7 @@ class LTi extends L {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'ኣብ ነፍሲ ወከፍ $days መዓልቲ',
+      other: 'ኣብ ነፍሲ ወከፍ $days መዓልታት',
       one: 'መዓልታዊ',
     );
     return '$_temp0 ናብ $folder';
@@ -489,7 +489,7 @@ class LTi extends L {
 
   @override
   String get unrecognisedHelp =>
-      'እዚኦም መልእኽቲ ባንኪ ይመስሉ፡ ኪሴ ግን ከንብቦም ኣይከኣለን። ብኢድካ ክትውስኾም ትኽእል።';
+      'እዚኦም ናይ ባንኪ መልእኽትታት ይመስሉ፡ ኪሴ ግን ከንብቦም ኣይከኣለን። ብኢድካ ክትውስኾም ትኽእል።';
 
   @override
   String get addByHand => 'ብኢድ ወስኽ';
@@ -615,10 +615,11 @@ class LTi extends L {
   String get confirmDetected => 'ኪሴ ዝደጋገሙ ክፍሊታት ረኺቡ። ነቶም ሓቀኛታት ኣብ ታሕቲ ኣረጋግጽ።';
 
   @override
-  String get countCash => 'ጥረ ገንዘብ ቑጸር';
+  String get countCash => 'ኣብ ጁባኻ ዘሎ ጥረ ገንዘብ ቑጸር';
 
   @override
-  String get countCashBody => 'ኣብ ጁባኻ ዘሎ ገንዘብ ቑጸር፡ ኪሴ ዝተረፈ ጥረ ገንዘብ ይሕዘልካ።';
+  String get countCashBody =>
+      'ኣብ ጁባኻ ዘሎ ገንዘብ ቑጸር፤ ኪሴ ዝተረፈ ናይ ጥረ ገንዘብ ሒሳብካ ይሕዘልካ።';
 
   @override
   String get createGoal => 'ዕላማ ፍጠር';
@@ -949,7 +950,7 @@ class LTi extends L {
   String get editGroup => 'ጉጅለ ኣስተኻኽል';
 
   @override
-  String get groupsEmpty => 'ዙርያታት ዕቁብን ክፍሊት ዕድርን ኣብዚ ተኸታተል።';
+  String get groupsEmpty => 'ናይ ዕቁብ ዙርያታትን ክፍሊት ዕድርን ኣብዚ ተኸታተል።';
 
   @override
   String get equb => 'ዕቁብ';
@@ -958,7 +959,7 @@ class LTi extends L {
   String get idir => 'ዕድር';
 
   @override
-  String get eachPayment => 'ነፍሲ ወከፍ ክፍሊት';
+  String get eachPayment => 'ኣብ ነፍሲ ወከፍ ዙር ዝኽፈል መጠን';
 
   @override
   String get members => 'ኣባላት';
@@ -976,7 +977,7 @@ class LTi extends L {
   String get paidThisRound => 'ናይዚ ዙርያ ከፊለ';
 
   @override
-  String get potReceivedLabel => 'ዕጫይ ወሲደ';
+  String get potReceivedLabel => 'ዕጫይ ወሲደ ኣለኹ';
 
   @override
   String paidSoFar(String amount) {
@@ -1003,13 +1004,13 @@ class LTi extends L {
   String get editLoan => 'ልቓሕ ኣስተኻኽል';
 
   @override
-  String get loansEmpty => 'ዘለቓሕካዮ ወይ ዝተለቓሕካዮ ገንዘብ፡ ምስ ዕለት ምምላስ።';
+  String get loansEmpty => 'ዘለቓሕካዮ ወይ ዝተለቓሕካዮ ገንዘብ ምስ መዓልቲ ምምላሱ ኣብዚ ሓዞ።';
 
   @override
-  String get iLent => 'ኣለቒሐ';
+  String get iLent => 'ዘለቓሕክዎ';
 
   @override
-  String get iBorrowed => 'ተለቒሐ';
+  String get iBorrowed => 'ዝተለቓሕክዎ';
 
   @override
   String get personName => 'ሰብ';
@@ -1044,7 +1045,7 @@ class LTi extends L {
 
   @override
   String carriedOver(String amount) {
-    return '+$amount ካብ ዝሓለፈ ወርሒ';
+    return '+$amount ካብ ዝሓለፈ ወርሒ ዝተሰጋገረ';
   }
 
   @override
@@ -1335,9 +1336,9 @@ class LTi extends L {
   String get homePeriod => 'መበገሲ ዘርእዮ';
 
   @override
-  String get pairTransfers => 'ኣብ መንጎ ሕሳባተይ ዝግበር ምንቅስቓስ ፍለ';
+  String get pairTransfers => 'ኣብ መንጎ ሒሳባተይ ዝግበር ዝውውር ፍለ';
 
   @override
   String get pairTransfersBody =>
-      'ካብ ሓደ ሕሳብካ ተላኢኹ ኣብ 15 ደቒቕ ናብ ካልእ ሕሳብካ ዝኣተወ ገንዘብ ኣብ ወጻኢን እቶትን ኣይቑጸርን';
+      'ካብ ሓደ ሒሳብካ ተላኢኹ ኣብ ውሽጢ 15 ደቒቕ ናብ ካልእ ናትካ ሒሳብ ዝኣተወ ገንዘብ ከም ዘየድሊ ወጻኢ ወይ እቶት ኣይቑጸርን';
 }

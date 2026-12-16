@@ -5,11 +5,11 @@
  },
  "welcomeTitle": {
   "en": "A money tracker that keeps quiet",
-  "current": "ገንዘብካ ብሱቕታ ዝከታተል"
+  "current": "ወጻኢን ኣታውን ብሱቕታ ዝከታተል"
  },
  "welcomeBody": {
   "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
-  "current": "ኪሴ ባንክኻን ቴሌብርን ዝሰዱልካ መልእኽቲ ምንቅስቓስ ገንዘብ ኣንቢቡ ናብ ዝተረፈ ሕሳብ፡ በጀትን ጸብጻብን ይቕይሮ።"
+  "current": "ኪሴ ባንክኻን ቴሌብርን ዝሰዱልካ ናይ ሓሳብ ምንቅስቓስ መልእኽቲ ብምንባብ ናብ ዝተረፈ ሒሳብ፡ በጀትን ጸብጻብን ይቕይሮ።"
  },
  "promiseNoInternet": {
   "en": "No internet permission. Kise cannot send anything anywhere.",
@@ -17,11 +17,11 @@
  },
  "promiseNoAccount": {
   "en": "No account, no sign-up, no tracking.",
-  "current": "ኣካውንት ምኽፋት፡ ምምዝጋብ ወይ ምክትታል የለን።"
+  "current": "ሒሳብ ምኽፋት ይኹን ምምዝጋብ የለን፤ ዝከታተለካ እውን የለን።"
  },
  "promiseEncrypted": {
   "en": "Everything is stored encrypted on this phone.",
-  "current": "ኩሉ ነገር ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ።"
+  "current": "ኩሉ ሓበሬታ ኣብዚ ስልክኻ ጥራይ ብምስጢር ተዓጽዩ ይቕመጥ።"
  },
  "promiseBackups": {
   "en": "Backups are locked with your passphrase before they leave the app.",
@@ -137,7 +137,7 @@
  },
  "activity": {
   "en": "Activity",
-  "current": "ምንቅስቓስ"
+  "current": "ምንቅስቓስ ሒሳብ"
  },
  "plan": {
   "en": "Plan",
@@ -153,7 +153,7 @@
  },
  "balanceUnknown": {
   "en": "No balance yet",
-  "current": "ክሳብ ሕጂ ዝተረፈ ሕሳብ የለን"
+  "current": "ክሳብ ሕጂ ዝተፈልጠ ዝተረፈ ሒሳብ የለን"
  },
  "moneyIn": {
   "en": "In",
@@ -181,11 +181,11 @@
  },
  "noTransactions": {
   "en": "No transactions yet",
-  "current": "ክሳብ ሕጂ ምንቅስቓስ የለን"
+  "current": "ክሳብ ሕጂ ምንም ናይ ሒሳብ ምንቅስቓስ የለን"
  },
  "noTransactionsBody": {
   "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
-  "current": "ባንክኻ መልእኽቲ ምስ ሰደደ ኣብዚ ይርአ። ብ + ዝብል መልጎም ናይ ጥረ ገንዘብ ወጻኢ ክትውስኽ ትኽእል።"
+  "current": "ካብ ባንክኻ ወይ ቴሌብር መልእኽቲ ምስ መጸ ኣብዚ ይርአ። ናይ ጥረ ገንዘብ ወጻኢታትካ ድማ ብመልጎም + ክትውስኽ ትኽእል።"
  },
  "upcoming": {
   "en": "Coming up",
@@ -197,7 +197,7 @@
  },
  "unrecognisedBanner": {
   "en": "{count} bank messages could not be read",
-  "current": "{count} መልእኽቲ ባንኪ ክንበብ ኣይከኣለን"
+  "current": "{count} ናይ ባንኪ መልእኽትታት ክንበቡ ኣይከኣሉን"
  },
  "search": {
   "en": "Search name, note or amount",
@@ -285,7 +285,7 @@
  },
  "reference": {
   "en": "Reference",
-  "current": "ቁጽሪ ምንቅስቓስ"
+  "current": "ናይ መወከሲ ቁጽሪ"
  },
  "serviceCharge": {
   "en": "Service charge",
@@ -297,19 +297,19 @@
  },
  "balanceAfter": {
   "en": "Balance after",
-  "current": "ድሕሪኡ ዝተረፈ"
+  "current": "ድሕሪ ምንቅስቓስ ዝተረፈ ሒሳብ"
  },
  "originalMessage": {
   "en": "Original message",
-  "current": "ዝመጸ መልእኽቲ"
+  "current": "ዝመጸ ናይ ባንኪ መልእኽቲ"
  },
  "excludeFromTotals": {
   "en": "Leave out of totals and budgets",
-  "current": "ኣብ ድምርን በጀትን ኣይቑጸር"
+  "current": "ኣብ ሓፈሻዊ ወጻኢን እቶትን ከምኡ’ውን በጀት ኣይተእትዎ"
  },
  "excludeHint": {
   "en": "For moves between your own accounts",
-  "current": "ኣብ መንጎ ናይ ገዛእ ርእስኻ ሕሳባት ገንዘብ ከተንቀሳቕስ ከለኻ"
+  "current": "ኣብ መንጎ ናይ ገዛእ ርእስኻ ዝተፈላለዩ ሒሳባት ንዝግበር ዝውውር"
  },
  "alwaysUseCategory": {
   "en": "Use this category for everything with \"{name}\"?",
@@ -429,7 +429,7 @@
  },
  "hideContent": {
   "en": "Hide in recent apps and block screenshots",
-  "current": "ኣብ ናይ ቀረባ ኣፕታት ሕባእ፡ ስክሪንሾት ክልክል"
+  "current": "ኣብ ዝቐረቡ ኣፕታት ሕባእ፤ ስክሪንሾት ምክልኻል"
  },
  "protection": {
   "en": "Protection",
@@ -505,7 +505,7 @@
  },
  "autoBackupOn": {
   "en": "{days, plural, =1{Every day} other{Every {days} days}} to {folder}",
-  "current": "{days, plural, =1{መዓልታዊ} other{ኣብ ነፍሲ ወከፍ {days} መዓልቲ}} ናብ {folder}"
+  "current": "{days, plural, =1{መዓልታዊ} other{ኣብ ነፍሲ ወከፍ {days} መዓልታት}} ናብ {folder}"
  },
  "chooseFolder": {
   "en": "Choose folder",
@@ -597,7 +597,7 @@
  },
  "unrecognisedHelp": {
   "en": "These messages look like bank alerts but Kise could not read them. You can add them by hand.",
-  "current": "እዚኦም መልእኽቲ ባንኪ ይመስሉ፡ ኪሴ ግን ከንብቦም ኣይከኣለን። ብኢድካ ክትውስኾም ትኽእል።"
+  "current": "እዚኦም ናይ ባንኪ መልእኽትታት ይመስሉ፡ ኪሴ ግን ከንብቦም ኣይከኣለን። ብኢድካ ክትውስኾም ትኽእል።"
  },
  "addByHand": {
   "en": "Add by hand",
@@ -737,11 +737,11 @@
  },
  "countCash": {
   "en": "Count cash",
-  "current": "ጥረ ገንዘብ ቑጸር"
+  "current": "ኣብ ጁባኻ ዘሎ ጥረ ገንዘብ ቑጸር"
  },
  "countCashBody": {
   "en": "Count the notes in your pocket and Kise keeps the cash balance.",
-  "current": "ኣብ ጁባኻ ዘሎ ገንዘብ ቑጸር፡ ኪሴ ዝተረፈ ጥረ ገንዘብ ይሕዘልካ።"
+  "current": "ኣብ ጁባኻ ዘሎ ገንዘብ ቑጸር፤ ኪሴ ዝተረፈ ናይ ጥረ ገንዘብ ሒሳብካ ይሕዘልካ።"
  },
  "createGoal": {
   "en": "Create goal",
@@ -1077,7 +1077,7 @@
  },
  "groupsEmpty": {
   "en": "Track your Equb rounds and Idir fees here.",
-  "current": "ዙርያታት ዕቁብን ክፍሊት ዕድርን ኣብዚ ተኸታተል።"
+  "current": "ናይ ዕቁብ ዙርያታትን ክፍሊት ዕድርን ኣብዚ ተኸታተል።"
  },
  "equb": {
   "en": "Equb",
@@ -1089,7 +1089,7 @@
  },
  "eachPayment": {
   "en": "Each payment",
-  "current": "ነፍሲ ወከፍ ክፍሊት"
+  "current": "ኣብ ነፍሲ ወከፍ ዙር ዝኽፈል መጠን"
  },
  "members": {
   "en": "Members",
@@ -1113,7 +1113,7 @@
  },
  "potReceivedLabel": {
   "en": "I received the pot",
-  "current": "ዕጫይ ወሲደ"
+  "current": "ዕጫይ ወሲደ ኣለኹ"
  },
  "paidSoFar": {
   "en": "{amount} paid so far",
@@ -1141,15 +1141,15 @@
  },
  "loansEmpty": {
   "en": "Money you lent or borrowed, with due dates.",
-  "current": "ዘለቓሕካዮ ወይ ዝተለቓሕካዮ ገንዘብ፡ ምስ ዕለት ምምላስ።"
+  "current": "ዘለቓሕካዮ ወይ ዝተለቓሕካዮ ገንዘብ ምስ መዓልቲ ምምላሱ ኣብዚ ሓዞ።"
  },
  "iLent": {
   "en": "I lent",
-  "current": "ኣለቒሐ"
+  "current": "ዘለቓሕክዎ"
  },
  "iBorrowed": {
   "en": "I borrowed",
-  "current": "ተለቒሐ"
+  "current": "ዝተለቓሕክዎ"
  },
  "personName": {
   "en": "Person",
@@ -1189,7 +1189,7 @@
  },
  "carriedOver": {
   "en": "+{amount} from last month",
-  "current": "+{amount} ካብ ዝሓለፈ ወርሒ"
+  "current": "+{amount} ካብ ዝሓለፈ ወርሒ ዝተሰጋገረ"
  },
  "savedOfIncome": {
   "en": "Saved {pct}%",
@@ -1521,10 +1521,10 @@
  },
  "pairTransfers": {
   "en": "Spot moves between my accounts",
-  "current": "ኣብ መንጎ ሕሳባተይ ዝግበር ምንቅስቓስ ፍለ"
+  "current": "ኣብ መንጎ ሒሳባተይ ዝግበር ዝውውር ፍለ"
  },
  "pairTransfersBody": {
   "en": "Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income",
-  "current": "ካብ ሓደ ሕሳብካ ተላኢኹ ኣብ 15 ደቒቕ ናብ ካልእ ሕሳብካ ዝኣተወ ገንዘብ ኣብ ወጻኢን እቶትን ኣይቑጸርን"
+  "current": "ካብ ሓደ ሒሳብካ ተላኢኹ ኣብ ውሽጢ 15 ደቒቕ ናብ ካልእ ናትካ ሒሳብ ዝኣተወ ገንዘብ ከም ዘየድሊ ወጻኢ ወይ እቶት ኣይቑጸርን"
  }
 }

@@ -12,24 +12,25 @@ class LAm extends L {
   String get appName => 'ኪሴ';
 
   @override
-  String get welcomeTitle => 'ገንዘብዎን በጸጥታ የሚከታተል';
+  String get welcomeTitle => 'ወጪና ገቢዎን በጸጥታ የሚከታተል';
 
   @override
   String get welcomeBody =>
-      'ኪሴ ባንክዎና ቴሌብር የሚልኩልዎትን የግብይት መልዕክቶች አንብቦ ወደ ቀሪ ሂሳብ፣ በጀትና ሪፖርት ይቀይራቸዋል።';
+      'ኪሴ ባንክዎና ቴሌብር የሚልኩልዎትን የግብይት የጽሑፍ መልዕክቶች በማንበብ ወጪዎን፣ ቀሪ ሂሳብዎንና በጀትዎን በግልጽ ያሳውቅዎታል።';
 
   @override
   String get promiseNoInternet =>
       'ኢንተርኔት የመጠቀም ፈቃድ የለውም። ኪሴ ምንም ነገር ወደ ውጭ መላክ አይችልም።';
 
   @override
-  String get promiseNoAccount => 'መለያ መክፈትም መመዝገብም የለም፤ ማንም አይከታተልዎትም።';
+  String get promiseNoAccount => 'መለያ መክፈትም ሆነ መመዝገብ አያስፈልግም፤ ማንም አይከታተልዎትም።';
 
   @override
-  String get promiseEncrypted => 'ሁሉም ነገር በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል።';
+  String get promiseEncrypted => 'ማንኛውም መረጃ በዚህ ስልክዎ ላይ ብቻ በሚስጥር ተቆልፎ ይቀመጣል።';
 
   @override
-  String get promiseBackups => 'ባክአፖች ከመተግበሪያው ከመውጣታቸው በፊት በይለፍ ሐረግዎ ይቆለፋሉ።';
+  String get promiseBackups =>
+      'የባክአፕ ቅጂዎች ከስልክዎ ከመውጣታቸው በፊት በእርስዎ የይለፍ ሐረግ ይቆለፋሉ።';
 
   @override
   String get getStarted => 'እንጀምር';
@@ -38,24 +39,24 @@ class LAm extends L {
   String get next => 'ቀጣይ';
 
   @override
-  String get back => 'ተመለስ';
+  String get back => 'ይመለሱ';
 
   @override
-  String get protectTitle => 'ኪሴ መረጃዎን እንዴት ይጠብቅ?';
+  String get protectTitle => 'ኪሴ መረጃዎን እንዴት እንዲጠብቅልዎት ይፈልጋሉ?';
 
   @override
-  String get modeDevice => 'የስልክ ደህንነት';
+  String get modeDevice => 'የስልክ መቆለፊያ (ባዮሜትሪክ)';
 
   @override
   String get modeDeviceBody =>
-      'ቁልፉን የስልክዎ የደህንነት ክፍል ይይዘዋል። በአሻራ ወይም በስልኩ መቆለፊያ ይከፈታል።';
+      'የመክፈቻው ቁልፍ በስልክዎ የደህንነት ቺፕ ውስጥ ይቀመጣል። በአሻራ፣ በጣት ወይም በስክሪን መቆለፊያ ይከፈታል።';
 
   @override
   String get modePassphrase => 'የይለፍ ሐረግ';
 
   @override
   String get modePassphraseBody =>
-      'መረጃው የሚከፈተው እርስዎ በሚጽፉት የይለፍ ሐረግ ብቻ ነው። በጣም ጠንካራ ነው፤ ቢረሱት ግን በዚህ ስልክ ያለው መረጃ ይጠፋል።';
+      'መረጃው እርስዎ በሚመርጡት የይለፍ ሐረግ ብቻ ይከፈታል። በጣም አስተማማኝ ነው፤ ነገር ግን ቢረሱት በዚህ ስልክ ላይ ያለው መረጃ ሊመለስ አይችልም።';
 
   @override
   String get passphrase => 'የይለፍ ሐረግ';
@@ -64,10 +65,10 @@ class LAm extends L {
   String get confirmPassphrase => 'የይለፍ ሐረጉን ይድገሙ';
 
   @override
-  String get passphraseTooShort => 'ቢያንስ 10 ፊደላት ይጠቀሙ።';
+  String get passphraseTooShort => 'እባክዎን ቢያንስ 10 ፊደላት ይጠቀሙ።';
 
   @override
-  String get passphraseMismatch => 'የይለፍ ሐረጎቹ አይመሳሰሉም።';
+  String get passphraseMismatch => 'ያስገቧቸው የይለፍ ሐረጎች አልተመሳሰሉም።';
 
   @override
   String get strengthWeak => 'ደካማ';
@@ -79,35 +80,35 @@ class LAm extends L {
   String get strengthStrong => 'ጠንካራ';
 
   @override
-  String get useAppLock => 'ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
+  String get useAppLock => 'መተግበሪያው ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
 
   @override
-  String get smsTitle => 'የባንክ መልዕክቶችን ማንበብ';
+  String get smsTitle => 'የባንክ የጽሑፍ መልዕክቶች';
 
   @override
   String get smsBody =>
-      'ኪሴ የሚያየው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከሚያውቃቸው ባንኮችና ዋሌቶች የመጡ መልዕክቶችን ብቻ ነው። ከሰዎች የመጡ መልዕክቶች በፍጹም አይነበቡም።';
+      'ኪሴ መልዕክት የሚያነበው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከታወቁ ባንኮች ብቻ ነው። ከግለሰቦች የሚላኩ መልዕክቶች በፍጹም አይነበቡም።';
 
   @override
-  String get allowSms => 'መልዕክቶችን እንዲያነብ ፍቀድ';
+  String get allowSms => 'መልዕክቶችን እንዲያነብ ይፍቀዱ';
 
   @override
-  String get skipSms => 'አሁን አይደለም፤ ግብይቶችን በእጅ እጨምራለሁ';
+  String get skipSms => 'ለጊዜው ይቆየኝ፤ ግብይቶችን በእጄ አስገባለሁ';
 
   @override
-  String get smsDenied => 'የመልዕክት ፈቃድ አልሰጡም። በኋላ ከቅንብሮች መፍቀድ ይችላሉ።';
+  String get smsDenied => 'የመልዕክት ፈቃድ አልተሰጠም። በኋላ ላይ ከቅንብሮች ውስጥ መፍቀድ ይችላሉ።';
 
   @override
-  String get settingUp => 'ቁልፍ እየተዘጋጀ ነው…';
+  String get settingUp => 'የምስጠራ ቁልፉ እየተዘጋጀ ነው…';
 
   @override
-  String get unlock => 'ክፈት';
+  String get unlock => 'ይክፈቱ';
 
   @override
   String get unlockTitle => 'ኪሴ ተቆልፏል';
 
   @override
-  String get unlockReason => 'ገንዘብዎን ለማየት ይክፈቱ';
+  String get unlockReason => 'የሂሳብዎን እንቅስቃሴ ለማየት ይክፈቱ';
 
   @override
   String get wrongPassphrase => 'የይለፍ ሐረጉ ትክክል አይደለም።';
@@ -116,7 +117,7 @@ class LAm extends L {
   String get home => 'መነሻ';
 
   @override
-  String get activity => 'ግብይቶች';
+  String get activity => 'የሂሳብ እንቅስቃሴ';
 
   @override
   String get plan => 'ዕቅድ';
@@ -128,7 +129,7 @@ class LAm extends L {
   String get settings => 'ቅንብሮች';
 
   @override
-  String get balanceUnknown => 'እስካሁን ቀሪ ሂሳብ የለም';
+  String get balanceUnknown => 'እስካሁን የታወቀ ቀሪ ሂሳብ የለም';
 
   @override
   String get moneyIn => 'ገቢ';
@@ -149,11 +150,11 @@ class LAm extends L {
   String get seeAll => 'ሁሉንም ይዩ';
 
   @override
-  String get noTransactions => 'እስካሁን ግብይት የለም';
+  String get noTransactions => 'እስካሁን ምንም የሂሳብ እንቅስቃሴ የለም';
 
   @override
   String get noTransactionsBody =>
-      'ባንክዎ መልዕክት ሲልክ እዚህ ይታያል። የጥሬ ገንዘብ ወጪን በ + ቁልፍ መጨመርም ይችላሉ።';
+      'ከባንክዎ የግብይት መልዕክት ሲደርስዎ እዚህ ዝርዝሩ ይታያል። እንዲሁም የጥሬ ገንዘብ ወጪዎችዎን በ + ቁልፍ ማስገባት ይችላሉ።';
 
   @override
   String get upcoming => 'የሚመጡ';
@@ -165,11 +166,11 @@ class LAm extends L {
 
   @override
   String unrecognisedBanner(int count) {
-    return '$count የባንክ መልዕክቶችን ማንበብ አልተቻለም';
+    return '$count የባንክ መልዕክቶችን ለይቶ ማንበብ አልተቻለም';
   }
 
   @override
-  String get search => 'ስም፣ ማስታወሻ ወይም መጠን ይፈልጉ';
+  String get search => 'በስም፣ በማስታወሻ ወይም በብር መጠን ይፈልጉ';
 
   @override
   String get filterAll => 'ሁሉም';
@@ -190,7 +191,7 @@ class LAm extends L {
   String get yesterday => 'ትናንት';
 
   @override
-  String get addTransaction => 'ግብይት ጨምር';
+  String get addTransaction => 'ግብይት ይጨምሩ';
 
   @override
   String get amount => 'መጠን';
@@ -202,7 +203,7 @@ class LAm extends L {
   String get received => 'ገቢ';
 
   @override
-  String get payee => 'ለማን / ከማን';
+  String get payee => 'ለማን ተከፈለ / ከማን ተላከ';
 
   @override
   String get note => 'ማስታወሻ';
@@ -217,13 +218,13 @@ class LAm extends L {
   String get noCategory => 'ምድብ የለም';
 
   @override
-  String get save => 'አስቀምጥ';
+  String get save => 'ያስቀምጡ';
 
   @override
   String get cancel => 'ይቅር';
 
   @override
-  String get delete => 'ሰርዝ';
+  String get delete => 'ይሰርዙ';
 
   @override
   String get deleteConfirm => 'ይህ ግብይት ይሰረዝ?';
@@ -232,7 +233,7 @@ class LAm extends L {
   String get account => 'ሂሳብ';
 
   @override
-  String get reference => 'የግብይት ቁጥር';
+  String get reference => 'የግብይት መለያ ቁጥር (Txn ID)';
 
   @override
   String get serviceCharge => 'የአገልግሎት ክፍያ';
@@ -241,20 +242,20 @@ class LAm extends L {
   String get vat => 'ቫት';
 
   @override
-  String get balanceAfter => 'ከግብይቱ በኋላ የቀረው';
+  String get balanceAfter => 'ከግብይቱ በኋላ የቀረ ሂሳብ';
 
   @override
-  String get originalMessage => 'የመጣው መልዕክት';
+  String get originalMessage => 'የደረሰው የባንክ መልዕክት';
 
   @override
-  String get excludeFromTotals => 'በድምሩና በበጀት ውስጥ አይቆጠር';
+  String get excludeFromTotals => 'በወጪና ገቢ ድምር እንዲሁም በበጀት ውስጥ አይካተት';
 
   @override
-  String get excludeHint => 'በራስዎ ሂሳቦች መካከል ለሚደረግ ዝውውር';
+  String get excludeHint => 'በራስዎ የተለያዩ የባንክ ሂሳቦች መካከል ለተደረገ ዝውውር';
 
   @override
   String alwaysUseCategory(String name) {
-    return '\"$name\" ላለባቸው ሁሉ ይህ ምድብ ይሁን?';
+    return '\"$name\" ላለባቸው ግብይቶች ሁልጊዜ ይህ ምድብ ይሁን?';
   }
 
   @override
@@ -266,10 +267,10 @@ class LAm extends L {
   String get budgets => 'ወርሃዊ በጀቶች';
 
   @override
-  String get budgetsEmpty => 'ምን ያህል እንደቀረ ለማየት ለአንድ ምድብ ወርሃዊ ገደብ ያስቀምጡ።';
+  String get budgetsEmpty => 'የወር ወጪዎን ለመቆጣጠር ለአንድ ምድብ ወርሃዊ የገንዘብ ገደብ ያስቀምጡ።';
 
   @override
-  String get addBudget => 'በጀት ጨምር';
+  String get addBudget => 'በጀት ይጨምሩ';
 
   @override
   String get limit => 'ወርሃዊ ገደብ';
@@ -285,25 +286,25 @@ class LAm extends L {
   }
 
   @override
-  String get goals => 'የቁጠባ ግቦች';
+  String get goals => 'የቁጠባ ዕቅዶች';
 
   @override
-  String get goalsEmpty => 'ለአንድ ነገር እየቆጠቡ ነው? ግብ ጨምረው እዚህ ይከታተሉት።';
+  String get goalsEmpty => 'ለአንድ ጉዳይ ገንዘብ እያጠራቀሙ ነው? የቁጠባ ግብ አስቀምጠው እዚህ ይከታተሉ።';
 
   @override
-  String get addGoal => 'ግብ ጨምር';
+  String get addGoal => 'የቁጠባ ግብ ይጨምሩ';
 
   @override
-  String get goalName => 'ለምን እየቆጠቡ ነው?';
+  String get goalName => 'ገንዘቡን ለምን ጉዳይ ነው የሚቆጥቡት?';
 
   @override
-  String get target => 'የሚፈለገው መጠን';
+  String get target => 'የሚፈለገው ጠቅላላ መጠን';
 
   @override
   String get savedSoFar => 'እስካሁን የተቆጠበ';
 
   @override
-  String get addMoney => 'ገንዘብ ጨምር';
+  String get addMoney => 'ገንዘብ ይጨምሩ';
 
   @override
   String get deadlineOptional => 'የመጨረሻ ቀን (ካስፈለገ)';
@@ -318,13 +319,14 @@ class LAm extends L {
   String get feesByBank => 'ክፍያዎች በባንክ';
 
   @override
-  String get feesExplain => 'ባንኮችና ዋሌቶች የቆረጡት የአገልግሎት ክፍያ፣ ቀረጥና ቫት።';
+  String get feesExplain => 'ባንኮችና ቴሌብር የቆረጧቸው የአገልግሎት ክፍያዎች፣ ቀረጥና ቫት።';
 
   @override
-  String get recurring => 'የሚደጋገሙ ክፍያዎች';
+  String get recurring => 'ቋሚ/ተደጋጋሚ ክፍያዎች';
 
   @override
-  String get recurringEmpty => 'በየሳምንቱ ወይም በየወሩ የሚደጋገሙ ክፍያዎች እዚህ ይታያሉ።';
+  String get recurringEmpty =>
+      'በየሳምንቱ ወይም በየወሩ የሚከፈሉ መደበኛ ክፍያዎች እዚህ ዝርዝራቸው ይቀመጣል።';
 
   @override
   String get everyWeek => 'በየሳምንቱ';
@@ -345,22 +347,22 @@ class LAm extends L {
   String get appLock => 'የመተግበሪያ መቆለፊያ';
 
   @override
-  String get appLockBody => 'ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
+  String get appLockBody => 'መተግበሪያው ሲከፈት አሻራ ወይም የስክሪን መቆለፊያ ይጠይቅ';
 
   @override
-  String get hideContent => 'በቅርብ መተግበሪያዎች ዝርዝር ውስጥ ደብቅ፣ ስክሪንሾት ከልክል';
+  String get hideContent => 'ከቅርብ መተግበሪያዎች ዝርዝር ይደብቁ፤ ስክሪንሾት ይከልክሉ';
 
   @override
   String get protection => 'ጥበቃ';
 
   @override
-  String get changePassphrase => 'የይለፍ ሐረግ ቀይር';
+  String get changePassphrase => 'የይለፍ ሐረግ ይቀይሩ';
 
   @override
-  String get switchToPassphrase => 'ወደ የይለፍ ሐረግ ቀይር';
+  String get switchToPassphrase => 'ወደ ይለፍ ሐረግ ይቀይሩ';
 
   @override
-  String get switchToDevice => 'ወደ የስልክ ደህንነት ቀይር';
+  String get switchToDevice => 'ወደ ስልክ ደህንነት ይቀይሩ';
 
   @override
   String get backup => 'ባክአፕ';
@@ -370,17 +372,17 @@ class LAm extends L {
 
   @override
   String get backupNowBody =>
-      'የተቆለፈ ባክአፕ በስልክዎ፣ በጉግል ድራይቭ፣ በNextcloud ወይም በሌላ ማከማቻ ያስቀምጡ';
+      'የተቆለፈ የባክአፕ ቅጂ በስልክዎ፣ በGoogle Drive ወይም በሌላ ፋይል ማከማቻ ያስቀምጡ';
 
   @override
   String get restore => 'ከባክአፕ ይመልሱ';
 
   @override
-  String get restoreBody => 'በኪሴ ያለው ሁሉ በባክአፑ ይተካል';
+  String get restoreBody => 'በኪሴ ውስጥ ያለውን መረጃ በሙሉ በባክአፕ ቅጂው ይተካዋል';
 
   @override
   String restoreConfirm(String date) {
-    return 'የ$date ባክአፕ ይመለስ? አሁን በኪሴ ያለው ሁሉ ይተካል።';
+    return 'የ$date ባክአፕ ይመለስ? አሁን በስልክዎ ያለው የኪሴ መረጃ በሙሉ በባክአፑ ይተካል።';
   }
 
   @override
@@ -394,10 +396,10 @@ class LAm extends L {
 
   @override
   String get backupPassphraseBody =>
-      'ባክአፑ በዚህ የይለፍ ሐረግ ይቆለፋል። ያለ እሱ ማንም፣ እርስዎም ቢሆኑ፣ ሊከፍቱት አይችሉም። ጽፈው ያስቀምጡት።';
+      'ይህ የባክአፕ ቅጂ በዚህ የይለፍ ሐረግ ብቻ ነው የሚቆለፈው። ያለዚህ ሐረግ እርስዎም ሆኑ ማንም ሰው ሊከፍተው አይችልም። እባክዎን የሆነ ቦታ ጽፈው ያስቀምጡት።';
 
   @override
-  String get generate => 'ኪሴ ይፍጠርልኝ';
+  String get generate => 'ኪሴ በራሱ ይፍጠርልኝ';
 
   @override
   String get copied => 'ተቀድቷል';
@@ -423,7 +425,7 @@ class LAm extends L {
   String get chooseFolder => 'ፎልደር ይምረጡ';
 
   @override
-  String get turnOff => 'አጥፋ';
+  String get turnOff => 'ያጥፉ';
 
   @override
   String get daily => 'በየቀኑ';
@@ -446,10 +448,11 @@ class LAm extends L {
   String get backupNewer => 'ይህ ባክአፕ የተሰራው በአዲስ የኪሴ ስሪት ነው።';
 
   @override
-  String get exportCsv => 'እንደ ኤክሴል ሰንጠረዥ (CSV) ያውጡ';
+  String get exportCsv => 'በኤክሴል ሰንጠረዥ መልክ (CSV) ያውጡ';
 
   @override
-  String get exportCsvBody => 'አልተቆለፈም። ፋይሉን ያገኘ ሁሉ ማንበብ ይችላል።';
+  String get exportCsvBody =>
+      'ይህ ፋይል ሚስጥሩ ያልተቆለፈ በመሆኑ ማንኛውም ፋይሉን ያገኘ ሰው ሊያነበው ይችላል።';
 
   @override
   String get categories => 'ምድቦችና ደንቦች';
@@ -473,32 +476,32 @@ class LAm extends L {
   String get manageAccounts => 'ሂሳቦች';
 
   @override
-  String get rename => 'ስም ቀይር';
+  String get rename => 'ስም ይቀይሩ';
 
   @override
-  String get hide => 'ደብቅ';
+  String get hide => 'ይደብቁ';
 
   @override
-  String get show => 'አሳይ';
+  String get show => 'ያሳዩ';
 
   @override
-  String get unrecognised => 'ያልተነበቡ መልዕክቶች';
+  String get unrecognised => 'ያልተለዩ መልዕክቶች';
 
   @override
   String get unrecognisedEmpty => 'ሁሉም የባንክ መልዕክቶች ተነብበዋል።';
 
   @override
   String get unrecognisedHelp =>
-      'እነዚህ መልዕክቶች የባንክ ማሳወቂያ ይመስላሉ፤ ኪሴ ግን ሊያነባቸው አልቻለም። በእጅ መጨመር ይችላሉ።';
+      'እነዚህ መልዕክቶች የባንክ ማሳወቂያዎች ይመስላሉ፤ ነገር ግን ኪሴ በደንብ ሊያነባቸው አልቻለም። በእጅዎ መመዝገብ ይችላሉ።';
 
   @override
-  String get addByHand => 'በእጅ ጨምር';
+  String get addByHand => 'በእጅ ይጨምሩ';
 
   @override
-  String get dismiss => 'ተው';
+  String get dismiss => 'ይተዉ';
 
   @override
-  String get rescan => 'አዲስ መልዕክቶችን ፈልግ';
+  String get rescan => 'አዲስ የባንክ መልዕክቶችን ይፈልጉ';
 
   @override
   String rescanDone(int count) {
@@ -506,14 +509,14 @@ class LAm extends L {
   }
 
   @override
-  String get eraseAll => 'ሁሉንም መረጃ አጥፋ';
+  String get eraseAll => 'ሁሉንም መረጃ ያጥፉ';
 
   @override
   String get eraseConfirm =>
-      'በዚህ ስልክ ያሉ ሁሉም ግብይቶች፣ በጀቶችና ግቦች ይሰረዙ? ይህ አይመለስም። ሊያስፈልግዎ ከቻለ መጀመሪያ ባክአፕ ያድርጉ።';
+      'በዚህ ስልክ ላይ ያሉ ሁሉም ግብይቶች፣ በጀቶችና የቁጠባ ግቦች ይሰረዙ? ይህ እርምጃ ፈጽሞ አይመለስም። አስፈላጊ ከሆነ አስቀድመው ባክአፕ ያድርጉ።';
 
   @override
-  String get erase => 'አጥፋ';
+  String get erase => 'ያጥፉ';
 
   @override
   String get about => 'ስለ ኪሴና ግላዊነት';
@@ -543,20 +546,26 @@ class LAm extends L {
   String get always => 'ሁልጊዜ';
 
   @override
-  String get restoreAction => 'መልስ';
+  String get restoreAction => 'ይመልሱ';
 
   @override
-  String get copy => 'ቅዳ';
+  String get copy => 'ይቅዱ';
 
   @override
-  String get writeItDown => 'ይህን ጽፈው በጥንቃቄ ያስቀምጡ። ኪሴ ዳግም ሊያሳየው አይችልም።';
+  String get writeItDown => 'ይህንን ጽፈው አስተማማኝ ቦታ ያስቀምጡት። ኪሴ ዳግመኛ ሊያሳየዎት አይችልም።';
 
   @override
   String get appLockNeedsScreenLock => 'መጀመሪያ በስልክዎ ቅንብሮች ውስጥ የስክሪን መቆለፊያ ያብሩ።';
 
   @override
   String accountsCount(int count) {
-    return '$count ሂሳብ';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሂሳቦች',
+      one: '1 ሂሳብ',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -568,7 +577,7 @@ class LAm extends L {
   String get active => 'በሥራ ላይ';
 
   @override
-  String get addRecurring => 'ተደጋጋሚ ክፍያ ጨምር';
+  String get addRecurring => 'ተደጋጋሚ ክፍያ ይጨምሩ';
 
   @override
   String get balanceOf => 'የሂሳብ ቀሪ፦';
@@ -578,11 +587,11 @@ class LAm extends L {
 
   @override
   String get capExplain =>
-      'በወር ለሚያወጡት ሁሉ ገደብ። ከዚያ መነሻ ገጹ ዛሬ ምን ያህል ማውጣት እንደሚችሉ ያሳያል።';
+      'በአንድ ወር ውስጥ ለማውጣት የሚፈልጉት ጠቅላላ የወጪ ገደብ። መነሻ ገጹ ዛሬ ምን ያህል ማውጣት እንደሚችሉ ያሰላልዎታል።';
 
   @override
   String capSuggestionBody(String amount) {
-    return 'በወር ወደ $amount ያህል ያወጣሉ። ገደብ ያስቀምጡለት።';
+    return 'በወር በአማካይ ወደ $amount ያወጣሉ። ገደብ ቢያስቀምጡለት ይሻላል።';
   }
 
   @override
@@ -609,13 +618,14 @@ class LAm extends L {
   String get confirmDetected => 'ኪሴ የሚደጋገሙ ክፍያዎችን አግኝቷል። ትክክለኞቹን ከታች ያረጋግጡ።';
 
   @override
-  String get countCash => 'ጥሬ ገንዘብ ቁጠር';
+  String get countCash => 'የኪስ ጥሬ ገንዘብ ይቁጠሩ';
 
   @override
-  String get countCashBody => 'በኪስዎ ያለውን ብር ይቁጠሩ፤ ኪሴ የጥሬ ገንዘብ ቀሪውን ይይዛል።';
+  String get countCashBody =>
+      'በኪስዎ ያለውን ጥሬ ብር ይቁጠሩ፤ ኪሴ የቀረውን የጥሬ ገንዘብ ሂሳብ ይይዝልዎታል።';
 
   @override
-  String get createGoal => 'ግብ ፍጠር';
+  String get createGoal => 'የቁጠባ ግብ ይፍጠሩ';
 
   @override
   String get day => 'ቀን';
@@ -635,14 +645,14 @@ class LAm extends L {
   String get dueTomorrow => 'ነገ የሚከፈል';
 
   @override
-  String get editGoal => 'ግብ አስተካክል';
+  String get editGoal => 'ግብ ያስተካክሉ';
 
   @override
-  String get emergencyFund => 'የአደጋ ጊዜ ገንዘብ';
+  String get emergencyFund => 'የአደጋ ጊዜ መጠባበቂያ';
 
   @override
   String emergencySuggestion(String amount) {
-    return 'የሶስት ወር ወጪ፣ ወደ $amount ያህል፣ በሂሳቦችዎ ውስጥ።';
+    return 'የ3 ወር መደበኛ ወጪዎ (ወደ $amount ገደማ) በመጠባበቂያ ሂሳብዎ ውስጥ ቢቀመጥ ይመረጣል።';
   }
 
   @override
@@ -684,7 +694,7 @@ class LAm extends L {
   String get gregorian => 'የፈረንጆች';
 
   @override
-  String get hideAmounts => 'መጠኖችን ደብቅ';
+  String get hideAmounts => 'መጠኖችን ይደብቁ';
 
   @override
   String get hideAmountsBody => 'በመነሻ ገጹ ዓይኑን እስኪነኩ ድረስ መጠኖች ይደበቃሉ';
@@ -718,17 +728,35 @@ class LAm extends L {
 
   @override
   String nDays(int count) {
-    return '$count ቀን';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ቀናት',
+      one: '1 ቀን',
+    );
+    return '$_temp0';
   }
 
   @override
   String nMonths(int count) {
-    return '$count ወር';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ወራት',
+      one: '1 ወር',
+    );
+    return '$_temp0';
   }
 
   @override
   String nWeeks(int count) {
-    return '$count ሳምንት';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሳምንታት',
+      one: '1 ሳምንት',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -805,7 +833,7 @@ class LAm extends L {
   String get sent => 'የተላከ';
 
   @override
-  String get showAmounts => 'መጠኖችን አሳይ';
+  String get showAmounts => 'መጠኖችን ያሳዩ';
 
   @override
   String showMore(int count) {
@@ -819,7 +847,7 @@ class LAm extends L {
   String get spentWithoutBudget => 'በዚህ ወር ያለ በጀት የወጣ';
 
   @override
-  String get stopTracking => 'መከታተል አቁም';
+  String get stopTracking => 'መከታተል ያቁሙ';
 
   @override
   String toGo(String amount) {
@@ -837,7 +865,13 @@ class LAm extends L {
 
   @override
   String txnCount(int count) {
-    return '$count ግብይት';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ግብይቶች',
+      one: '1 ግብይት',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -900,13 +934,13 @@ class LAm extends L {
   String get equbIdir => 'እቁብ እና እድር';
 
   @override
-  String get addGroup => 'ቡድን ጨምር';
+  String get addGroup => 'ማህበር/ቡድን ይጨምሩ';
 
   @override
-  String get editGroup => 'ቡድን አስተካክል';
+  String get editGroup => 'ማህበር ያስተካክሉ';
 
   @override
-  String get groupsEmpty => 'የእቁብ ዙሮችንና የእድር መዋጮዎችን እዚህ ይከታተሉ።';
+  String get groupsEmpty => 'የእቁብ ዙርያዎችንና የእድር መዋጮዎችን እዚህ ይከታተሉ።';
 
   @override
   String get equb => 'እቁብ';
@@ -915,7 +949,7 @@ class LAm extends L {
   String get idir => 'እድር';
 
   @override
-  String get eachPayment => 'የእያንዳንዱ ክፍያ መጠን';
+  String get eachPayment => 'በየተራው የሚከፈል መጠን';
 
   @override
   String get members => 'አባላት';
@@ -924,7 +958,7 @@ class LAm extends L {
   String get firstPayment => 'የመጀመሪያ ክፍያ';
 
   @override
-  String get myTurnOptional => 'የእኔ የመውሰጃ ተራ (አማራጭ)';
+  String get myTurnOptional => 'የእኔ የዕጣ መውሰጃ ተራ (አማራጭ)';
 
   @override
   String get roundsPaid => 'የተከፈሉ ዙሮች';
@@ -954,19 +988,19 @@ class LAm extends L {
   String get loans => 'ብድሮች';
 
   @override
-  String get addLoan => 'ብድር ጨምር';
+  String get addLoan => 'የብድር መዝገብ ይጨምሩ';
 
   @override
-  String get editLoan => 'ብድር አስተካክል';
+  String get editLoan => 'ብድር ያስተካክሉ';
 
   @override
-  String get loansEmpty => 'ያበደሩት ወይም የተበደሩት ገንዘብ ከመመለሻ ቀኑ ጋር።';
+  String get loansEmpty => 'ያበደሩት ወይም የተበደሩት ገንዘብ ከመመለሻ ቀኑ ጋር እዚህ ይመዘገባል።';
 
   @override
-  String get iLent => 'አበደርኩ';
+  String get iLent => 'ያበደርኩት';
 
   @override
-  String get iBorrowed => 'ተበደርኩ';
+  String get iBorrowed => 'የተበደርኩት';
 
   @override
   String get personName => 'ሰው';
@@ -985,7 +1019,7 @@ class LAm extends L {
   String get repaidSoFar => 'እስካሁን የተመለሰ';
 
   @override
-  String get addRepayment => 'ተመላሽ ጨምር';
+  String get addRepayment => 'የተመለሰ ገንዘብ ይመዝግቡ';
 
   @override
   String get dueDateOptional => 'የመመለሻ ቀን (አማራጭ)';
@@ -1001,7 +1035,7 @@ class LAm extends L {
 
   @override
   String carriedOver(String amount) {
-    return '+$amount ከባለፈው ወር';
+    return '+$amount ካለፈው ወር የተሸጋገረ';
   }
 
   @override
@@ -1049,7 +1083,7 @@ class LAm extends L {
   String get maxAmount => 'ቢበዛ';
 
   @override
-  String get clearFilters => 'አጽዳ';
+  String get clearFilters => 'ሁሉንም አጽዳ';
 
   @override
   String get summary => 'ማጠቃለያ';
@@ -1148,10 +1182,10 @@ class LAm extends L {
   String get popupStop => 'አቁም';
 
   @override
-  String get popupCard => 'በስክሪን ላይ የሚወጣ ካርድ';
+  String get popupCard => 'ብቅ የሚል ፈጣን ማስታወቂያ (Pop-up)';
 
   @override
-  String get popupCardBody => 'ገንዘብ ሲንቀሳቀስ በስክሪኑ ላይ የኪሴ ካርድ ይወጣል';
+  String get popupCardBody => 'ገንዘብ ወጪ ወይም ገቢ ሲሆን የስክሪኑ ላይ ፈጣን የኪሴ ማስታወቂያ ይውጣ';
 
   @override
   String get general => 'አጠቃላይ';
@@ -1211,7 +1245,7 @@ class LAm extends L {
       'የባንክ መልዕክት ሲመጣ ኪሴ ማሳወቂያና በስክሪኑ ላይ ካርድ ያሳያል። አንድሮይድ ለኪሴ ማሳወቂያና \"በሌሎች መተግበሪያዎች ላይ አሳይ\" እንዲፈቅዱ ይጠይቅዎታል።';
 
   @override
-  String get turnOn => 'አብራ';
+  String get turnOn => 'ያብሩ';
 
   @override
   String get popupAsk => 'ገንዘብ ሲንቀሳቀስ የኪሴ ካርድ ይውጣ?';
@@ -1231,7 +1265,7 @@ class LAm extends L {
       'የባክአፕ የይለፍ ሐረግ ይምረጡና ይጻፉት። አዲስ ስልክ ላይ ያስፈልግዎታል።';
 
   @override
-  String get syncNow => 'አሁን ወደ ጉግል አስቀምጥ';
+  String get syncNow => 'አሁን ወደ ጉግል ባክአፕ ያድርጉ';
 
   @override
   String get syncQueued =>
@@ -1289,9 +1323,9 @@ class LAm extends L {
   String get homePeriod => 'መነሻ ገጹ የሚያሳየው';
 
   @override
-  String get pairTransfers => 'በሂሳቦቼ መካከል የሚደረግ ዝውውርን ለይ';
+  String get pairTransfers => 'በሂሳቦቼ መካከል የሚደረጉ ዝውውሮችን ለይ';
 
   @override
   String get pairTransfersBody =>
-      'ከአንዱ ሂሳብዎ ተልኮ በ15 ደቂቃ ውስጥ ሌላው ሂሳብዎ የገባ ገንዘብ በወጪም በገቢም አይቆጠርም';
+      'ከአንዱ ሂሳብዎ ተልኮ በ15 ደቂቃ ውስጥ ወደ ሌላው የገዛ ሂሳብዎ የገባ ገንዘብ እንደ አላስፈላጊ ወጪ ወይም ገቢ እንዳይቆጠር ይደረጋል';
 }

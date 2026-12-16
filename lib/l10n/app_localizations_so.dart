@@ -12,11 +12,11 @@ class LSo extends L {
   String get appName => 'Kise';
 
   @override
-  String get welcomeTitle => 'Lacagtaada si aamusan ula soconaya';
+  String get welcomeTitle => 'La-socodka dakhliga iyo kharashkaaga si aamusan';
 
   @override
   String get welcomeBody =>
-      'Kise wuxuu akhriyaa fariimaha lacag-dhaqaaqa ee bangigaagu iyo Telebirr kuu soo diraan, wuxuuna u beddelaa haraaga, miisaaniyad iyo warbixinno.';
+      'Kise wuxuu akhriyaa fariimaha dhaqdhaqaaqa lacagta ee bangigaaga iyo Telebirr kuu soo diraan, wuxuuna kuu beddelaa haraa, miisaaniyad iyo warbixinno cad.';
 
   @override
   String get promiseNoInternet =>
@@ -24,18 +24,18 @@ class LSo extends L {
 
   @override
   String get promiseNoAccount =>
-      'Akoon furasho, isdiiwaangelin iyo raad-raac midna ma jiro.';
+      'Akoon furasho, isdiiwaangelin iyo raad-raac midna uma baahna.';
 
   @override
   String get promiseEncrypted =>
-      'Wax walba waxay ku kaydsan yihiin taleefankan iyagoo quful.';
+      'Wax walba waxay ku kaydsan yihiin taleefankan iyagoo qufulan.';
 
   @override
   String get promiseBackups =>
       'Kaydka (backup) waxaa lagu xiraa ereygaaga sirta ah ka hor inta uusan app-ka ka bixin.';
 
   @override
-  String get getStarted => 'Aan bilowno';
+  String get getStarted => 'Bilow';
 
   @override
   String get next => 'Xiga';
@@ -95,7 +95,7 @@ class LSo extends L {
   String get allowSms => 'U ogolow inuu akhriyo fariimaha';
 
   @override
-  String get skipSms => 'Hadda maya, gacanta ayaan ku dari doonaa';
+  String get skipSms => 'Hadda maya, anigaa gacanta ku gelinaya';
 
   @override
   String get smsDenied =>
@@ -117,7 +117,7 @@ class LSo extends L {
   String get wrongPassphrase => 'Ereyga sirta ah ma saxna.';
 
   @override
-  String get home => 'Guriga';
+  String get home => 'Hoyga';
 
   @override
   String get activity => 'Dhaqdhaqaaq';
@@ -157,7 +157,7 @@ class LSo extends L {
 
   @override
   String get noTransactionsBody =>
-      'Marka bangigaagu fariin soo diro halkan ayuu ka muuqdaa. Kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +.';
+      'Marka bangigaaga ama Telebirr fariin kuu soo diraan halkan ayay ka muuqanayaan. Sidoo kale kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +.';
 
   @override
   String get upcoming => 'Soo socda';
@@ -169,7 +169,7 @@ class LSo extends L {
 
   @override
   String unrecognisedBanner(int count) {
-    return '$count fariimood oo bangi ah lama akhriyi karin';
+    return '$count fariimaha bangiga ah lama fahmin';
   }
 
   @override
@@ -218,7 +218,7 @@ class LSo extends L {
   String get category => 'Qayb';
 
   @override
-  String get noCategory => 'Qayb ma leh';
+  String get noCategory => 'Qayb la\'aan';
 
   @override
   String get save => 'Kaydi';
@@ -380,7 +380,7 @@ class LSo extends L {
 
   @override
   String get backupNowBody =>
-      'Kayd quful ku kaydi taleefankaaga, Google Drive, Nextcloud ama app kasta oo kaydin ah';
+      'Kayd qufulan ku kaydi taleefankaaga, Google Drive ama app kasta oo kaydin ah';
 
   @override
   String get restore => 'Kayd ka soo celi';
@@ -423,14 +423,14 @@ class LSo extends L {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '${days}dii maalmood kasta',
+      other: '$days-kii maalmoodba',
       one: 'Maalin kasta',
     );
-    return '$_temp0 una dir $folder';
+    return '$_temp0 galka $folder';
   }
 
   @override
-  String get chooseFolder => 'Dooro gal (folder)';
+  String get chooseFolder => 'Dooro gal';
 
   @override
   String get turnOff => 'Dami';
@@ -574,7 +574,7 @@ class LSo extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count akoon',
+      other: '$count akoonno',
       one: '1 akoon',
     );
     return '$_temp0';
@@ -599,7 +599,7 @@ class LSo extends L {
 
   @override
   String get capExplain =>
-      'Xad dhammaan waxa aad bil ku bixiso. Kadib Guriga wuxuu tusaa inta aad maanta bixin karto.';
+      'Xadka guud ee waxa aad bil ku bixin karto. Kadib Hoyga wuxuu ku tusayaa inta aad maanta bixin karto.';
 
   @override
   String capSuggestionBody(String amount) {
@@ -631,11 +631,11 @@ class LSo extends L {
       'Kise wuxuu helay lacag-bixinno soo noqnoqda. Hoos ka xaqiiji kuwa dhabta ah.';
 
   @override
-  String get countCash => 'Tiri lacagta caddaanka';
+  String get countCash => 'Tiri lacagta caddaanka ah ee jeebkaaga';
 
   @override
   String get countCashBody =>
-      'Tiri lacagta jeebkaaga ku jirta, Kise ayaa kuu haya haraaga lacagta caddaanka ah.';
+      'Tiri lacagta caddaanka ah ee jeebkaaga ku jirta; Kise ayaa kuu xisaabinaya haraaga lacagtaada caddaanka ah.';
 
   @override
   String get createGoal => 'Samee yool';
@@ -712,7 +712,7 @@ class LSo extends L {
 
   @override
   String get hideAmountsBody =>
-      'Qadar kasta wuu qarsoonaanayaa ilaa aad riixdo isha ku taal Guriga';
+      'Qadar kasta wuu qarsoonaanayaa ilaa aad ka taabato astaanta isha ee ku taal Hoyga';
 
   @override
   String leftThisMonth(String amount) {
@@ -812,7 +812,7 @@ class LSo extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kuwo kale ($count akoon)',
+      other: 'Kuwo kale ($count akoonno)',
       one: 'Kuwo kale (1 akoon)',
     );
     return '$_temp0';
@@ -896,7 +896,7 @@ class LSo extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count dhaqdhaqaaq',
+      other: '$count dhaqdhaqaaqyo',
       one: '1 dhaqdhaqaaq',
     );
     return '$_temp0';
@@ -924,7 +924,7 @@ class LSo extends L {
 
   @override
   String get googleBackupBody =>
-      'Quful, akoonkaaga Google. Wuxuu ku soo laabtaa taleefan cusub.';
+      'Waa qufulan yahay, waxaana lagu hayaa akoonkaaga Google. Taleefan cusub ayuu kuugu soo noqonayaa.';
 
   @override
   String get googleBackupHelp =>
@@ -970,7 +970,7 @@ class LSo extends L {
 
   @override
   String get groupsEmpty =>
-      'Halkan kala soco wareegyada hagbadda iyo lacagta Idir-ka.';
+      'Kala soco wareegyada hagbadda (equb) iyo lacagta idir-ka halkan.';
 
   @override
   String get equb => 'Hagbad';
@@ -979,7 +979,7 @@ class LSo extends L {
   String get idir => 'Idir';
 
   @override
-  String get eachPayment => 'Lacag-bixin kasta';
+  String get eachPayment => 'Qadarka wareeg kasta la bixinayo';
 
   @override
   String get members => 'Xubnaha';
@@ -997,7 +997,7 @@ class LSo extends L {
   String get paidThisRound => 'Wareeggan waan bixiyay';
 
   @override
-  String get potReceivedLabel => 'Qaybtaydii waan qaatay';
+  String get potReceivedLabel => 'Qaybtaydii hagbadda waan qaatay';
 
   @override
   String paidSoFar(String amount) {
@@ -1066,7 +1066,7 @@ class LSo extends L {
 
   @override
   String carriedOver(String amount) {
-    return '+$amount bishii hore';
+    return '+$amount bishii hore ka soo wareegtay';
   }
 
   @override
@@ -1146,7 +1146,7 @@ class LSo extends L {
       'Dooro akoonkaaga Google iyo gal ku jira Drive. Kise wuxuu halkaas ku cusbooneysiiyaa hal fayl oo quful, app-ka Drive ayaana kor u qaada.';
 
   @override
-  String get backupToFolder => 'Gal (folder)';
+  String get backupToFolder => 'Gal';
 
   @override
   String get backupToFolderBody =>
@@ -1360,7 +1360,7 @@ class LSo extends L {
       'Wax walba waxay ku sugan yihiin taleefankan. Kise ma laha akoon iyo server midna.';
 
   @override
-  String get homePeriod => 'Guriga wuxuu ku furmaa';
+  String get homePeriod => 'Hoyga wuxuu ku furmaa';
 
   @override
   String get pairTransfers => 'Garo lacagta u dhaxaysa akoonnadayda';

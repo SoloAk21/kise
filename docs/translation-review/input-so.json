@@ -5,11 +5,11 @@
  },
  "welcomeTitle": {
   "en": "A money tracker that keeps quiet",
-  "current": "Lacagtaada si aamusan ula soconaya"
+  "current": "La-socodka dakhliga iyo kharashkaaga si aamusan"
  },
  "welcomeBody": {
   "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
-  "current": "Kise wuxuu akhriyaa fariimaha lacag-dhaqaaqa ee bangigaagu iyo Telebirr kuu soo diraan, wuxuuna u beddelaa haraaga, miisaaniyad iyo warbixinno."
+  "current": "Kise wuxuu akhriyaa fariimaha dhaqdhaqaaqa lacagta ee bangigaaga iyo Telebirr kuu soo diraan, wuxuuna kuu beddelaa haraa, miisaaniyad iyo warbixinno cad."
  },
  "promiseNoInternet": {
   "en": "No internet permission. Kise cannot send anything anywhere.",
@@ -17,11 +17,11 @@
  },
  "promiseNoAccount": {
   "en": "No account, no sign-up, no tracking.",
-  "current": "Akoon furasho, isdiiwaangelin iyo raad-raac midna ma jiro."
+  "current": "Akoon furasho, isdiiwaangelin iyo raad-raac midna uma baahna."
  },
  "promiseEncrypted": {
   "en": "Everything is stored encrypted on this phone.",
-  "current": "Wax walba waxay ku kaydsan yihiin taleefankan iyagoo quful."
+  "current": "Wax walba waxay ku kaydsan yihiin taleefankan iyagoo qufulan."
  },
  "promiseBackups": {
   "en": "Backups are locked with your passphrase before they leave the app.",
@@ -29,7 +29,7 @@
  },
  "getStarted": {
   "en": "Get started",
-  "current": "Aan bilowno"
+  "current": "Bilow"
  },
  "next": {
   "en": "Next",
@@ -105,7 +105,7 @@
  },
  "skipSms": {
   "en": "Not now, I'll add transactions by hand",
-  "current": "Hadda maya, gacanta ayaan ku dari doonaa"
+  "current": "Hadda maya, anigaa gacanta ku gelinaya"
  },
  "smsDenied": {
   "en": "Message access was not given. You can allow it later in Settings.",
@@ -133,7 +133,7 @@
  },
  "home": {
   "en": "Home",
-  "current": "Guriga"
+  "current": "Hoyga"
  },
  "activity": {
   "en": "Activity",
@@ -185,7 +185,7 @@
  },
  "noTransactionsBody": {
   "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
-  "current": "Marka bangigaagu fariin soo diro halkan ayuu ka muuqdaa. Kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +."
+  "current": "Marka bangigaaga ama Telebirr fariin kuu soo diraan halkan ayay ka muuqanayaan. Sidoo kale kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +."
  },
  "upcoming": {
   "en": "Coming up",
@@ -197,7 +197,7 @@
  },
  "unrecognisedBanner": {
   "en": "{count} bank messages could not be read",
-  "current": "{count} fariimood oo bangi ah lama akhriyi karin"
+  "current": "{count} fariimaha bangiga ah lama fahmin"
  },
  "search": {
   "en": "Search name, note or amount",
@@ -261,7 +261,7 @@
  },
  "noCategory": {
   "en": "No category",
-  "current": "Qayb ma leh"
+  "current": "Qayb la'aan"
  },
  "save": {
   "en": "Save",
@@ -457,7 +457,7 @@
  },
  "backupNowBody": {
   "en": "Save an encrypted backup to your phone, Google Drive, Nextcloud or any storage app",
-  "current": "Kayd quful ku kaydi taleefankaaga, Google Drive, Nextcloud ama app kasta oo kaydin ah"
+  "current": "Kayd qufulan ku kaydi taleefankaaga, Google Drive ama app kasta oo kaydin ah"
  },
  "restore": {
   "en": "Restore from backup",
@@ -505,11 +505,11 @@
  },
  "autoBackupOn": {
   "en": "{days, plural, =1{Every day} other{Every {days} days}} to {folder}",
-  "current": "{days, plural, =1{Maalin kasta} other{{days}dii maalmood kasta}} una dir {folder}"
+  "current": "{days, plural, =1{Maalin kasta} other{{days}-kii maalmoodba}} galka {folder}"
  },
  "chooseFolder": {
   "en": "Choose folder",
-  "current": "Dooro gal (folder)"
+  "current": "Dooro gal"
  },
  "turnOff": {
   "en": "Turn off",
@@ -677,7 +677,7 @@
  },
  "accountsCount": {
   "en": "{count, plural, =1{1 account} other{{count} accounts}}",
-  "current": "{count, plural, =1{1 akoon} other{{count} akoon}}"
+  "current": "{count, plural, =1{1 akoon} other{{count} akoonno}}"
  },
  "achievedCount": {
   "en": "{count} achieved",
@@ -701,7 +701,7 @@
  },
  "capExplain": {
   "en": "A ceiling for everything you spend in a month. Home then shows what you can spend today.",
-  "current": "Xad dhammaan waxa aad bil ku bixiso. Kadib Guriga wuxuu tusaa inta aad maanta bixin karto."
+  "current": "Xadka guud ee waxa aad bil ku bixin karto. Kadib Hoyga wuxuu ku tusayaa inta aad maanta bixin karto."
  },
  "capSuggestionBody": {
   "en": "You spend about {amount} a month. Set a ceiling on it.",
@@ -737,11 +737,11 @@
  },
  "countCash": {
   "en": "Count cash",
-  "current": "Tiri lacagta caddaanka"
+  "current": "Tiri lacagta caddaanka ah ee jeebkaaga"
  },
  "countCashBody": {
   "en": "Count the notes in your pocket and Kise keeps the cash balance.",
-  "current": "Tiri lacagta jeebkaaga ku jirta, Kise ayaa kuu haya haraaga lacagta caddaanka ah."
+  "current": "Tiri lacagta caddaanka ah ee jeebkaaga ku jirta; Kise ayaa kuu xisaabinaya haraaga lacagtaada caddaanka ah."
  },
  "createGoal": {
   "en": "Create goal",
@@ -833,7 +833,7 @@
  },
  "hideAmountsBody": {
   "en": "Mask every amount until you tap the eye on Home",
-  "current": "Qadar kasta wuu qarsoonaanayaa ilaa aad riixdo isha ku taal Guriga"
+  "current": "Qadar kasta wuu qarsoonaanayaa ilaa aad ka taabato astaanta isha ee ku taal Hoyga"
  },
  "leftThisMonth": {
   "en": "{amount} left this month",
@@ -913,7 +913,7 @@
  },
  "otherAccounts": {
   "en": "{count, plural, =1{Other (1 account)} other{Other ({count} accounts)}}",
-  "current": "{count, plural, =1{Kuwo kale (1 akoon)} other{Kuwo kale ({count} akoon)}}"
+  "current": "{count, plural, =1{Kuwo kale (1 akoon)} other{Kuwo kale ({count} akoonno)}}"
  },
  "people": {
   "en": "People",
@@ -993,7 +993,7 @@
  },
  "txnCount": {
   "en": "{count, plural, =1{1 transaction} other{{count} transactions}}",
-  "current": "{count, plural, =1{1 dhaqdhaqaaq} other{{count} dhaqdhaqaaq}}"
+  "current": "{count, plural, =1{1 dhaqdhaqaaq} other{{count} dhaqdhaqaaqyo}}"
  },
  "wallets": {
   "en": "Wallets",
@@ -1021,7 +1021,7 @@
  },
  "googleBackupBody": {
   "en": "Encrypted, in your own Google account. Comes back on a new phone.",
-  "current": "Quful, akoonkaaga Google. Wuxuu ku soo laabtaa taleefan cusub."
+  "current": "Waa qufulan yahay, waxaana lagu hayaa akoonkaaga Google. Taleefan cusub ayuu kuugu soo noqonayaa."
  },
  "googleBackupHelp": {
   "en": "Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.",
@@ -1077,7 +1077,7 @@
  },
  "groupsEmpty": {
   "en": "Track your Equb rounds and Idir fees here.",
-  "current": "Halkan kala soco wareegyada hagbadda iyo lacagta Idir-ka."
+  "current": "Kala soco wareegyada hagbadda (equb) iyo lacagta idir-ka halkan."
  },
  "equb": {
   "en": "Equb",
@@ -1089,7 +1089,7 @@
  },
  "eachPayment": {
   "en": "Each payment",
-  "current": "Lacag-bixin kasta"
+  "current": "Qadarka wareeg kasta la bixinayo"
  },
  "members": {
   "en": "Members",
@@ -1113,7 +1113,7 @@
  },
  "potReceivedLabel": {
   "en": "I received the pot",
-  "current": "Qaybtaydii waan qaatay"
+  "current": "Qaybtaydii hagbadda waan qaatay"
  },
  "paidSoFar": {
   "en": "{amount} paid so far",
@@ -1189,7 +1189,7 @@
  },
  "carriedOver": {
   "en": "+{amount} from last month",
-  "current": "+{amount} bishii hore"
+  "current": "+{amount} bishii hore ka soo wareegtay"
  },
  "savedOfIncome": {
   "en": "Saved {pct}%",
@@ -1269,7 +1269,7 @@
  },
  "backupToFolder": {
   "en": "A folder",
-  "current": "Gal (folder)"
+  "current": "Gal"
  },
  "backupToFolderBody": {
   "en": "On this phone, a memory card, or another storage app. Keeps the last 5 copies.",
@@ -1517,7 +1517,7 @@
  },
  "homePeriod": {
   "en": "Home opens on",
-  "current": "Guriga wuxuu ku furmaa"
+  "current": "Hoyga wuxuu ku furmaa"
  },
  "pairTransfers": {
   "en": "Spot moves between my accounts",

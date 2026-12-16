@@ -5,11 +5,11 @@
  },
  "welcomeTitle": {
   "en": "A money tracker that keeps quiet",
-  "current": "Maallaqa kee callisee hordofa"
+  "current": "Sochii maallaqa keetii callisee kan hordofu"
  },
  "welcomeBody": {
   "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
-  "current": "Kiseen ergaa daldalaa baankiin keessanii fi Telebirr isinitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira."
+  "current": "Kiseen ergaa sochii herregaa baankii fi Telebirr sitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira."
  },
  "promiseNoInternet": {
   "en": "No internet permission. Kise cannot send anything anywhere.",
@@ -17,15 +17,15 @@
  },
  "promiseNoAccount": {
   "en": "No account, no sign-up, no tracking.",
-  "current": "Herrega banuun, galmaa'uun, hordoffiinis hin jiru."
+  "current": "Herrega banuun, galmaa'uun ykn namni si hordofu hin jiru."
  },
  "promiseEncrypted": {
   "en": "Everything is stored encrypted on this phone.",
-  "current": "Wanti hundi bilbila kana irratti cufamee kuufama."
+  "current": "Wanti hundi bilbila kee kana irratti qofa cufamee kuufama."
  },
  "promiseBackups": {
   "en": "Backups are locked with your passphrase before they leave the app.",
-  "current": "Kuusaan (backup) osoo appii kana hin keessa ba'in jecha icciitii keessaniin cufama."
+  "current": "Kuusaan osoo appii kana keessaa hin ba'in jecha icciitii keetiin cufama."
  },
  "getStarted": {
   "en": "Get started",
@@ -105,7 +105,7 @@
  },
  "skipSms": {
   "en": "Not now, I'll add transactions by hand",
-  "current": "Amma miti, daldala harkaan nan galcha"
+  "current": "Amma miti, sochiilee harkaan nan galcha"
  },
  "smsDenied": {
   "en": "Message access was not given. You can allow it later in Settings.",
@@ -133,11 +133,11 @@
  },
  "home": {
   "en": "Home",
-  "current": "Mana"
+  "current": "Fuula duraa"
  },
  "activity": {
   "en": "Activity",
-  "current": "Daldala"
+  "current": "Sochii"
  },
  "plan": {
   "en": "Plan",
@@ -181,11 +181,11 @@
  },
  "noTransactions": {
   "en": "No transactions yet",
-  "current": "Hanga ammaatti daldalli hin jiru"
+  "current": "Hanga ammaatti sochiin herregaa hin jiru"
  },
  "noTransactionsBody": {
   "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
-  "current": "Yeroo baankiin kee ergaa ergu asitti mul'ata. Baasii maallaqa harkaa mallattoo + tiin dabaluu ni dandeessa."
+  "current": "Baankiin ykn Telebirr ergaa yeroo siif ergan asitti mul'ata. Akkasumas baasii maallaqa harkaa mallattoo + tuquun dabaluu dandeessa."
  },
  "upcoming": {
   "en": "Coming up",
@@ -229,7 +229,7 @@
  },
  "addTransaction": {
   "en": "Add transaction",
-  "current": "Daldala dabaluu"
+  "current": "Sochii dabali"
  },
  "amount": {
   "en": "Amount",
@@ -277,7 +277,7 @@
  },
  "deleteConfirm": {
   "en": "Delete this transaction?",
-  "current": "Daldalli kun haa haqamu?"
+  "current": "Sochiin kun haa haqamu?"
  },
  "account": {
   "en": "Account",
@@ -285,7 +285,7 @@
  },
  "reference": {
   "en": "Reference",
-  "current": "Lakkoofsa daldalaa"
+  "current": "Lakkoofsa sochii"
  },
  "serviceCharge": {
   "en": "Service charge",
@@ -313,11 +313,11 @@
  },
  "alwaysUseCategory": {
   "en": "Use this category for everything with \"{name}\"?",
-  "current": "Kanneen \"{name}\" qaban hundaaf ramaddii kana fayyadamaa?"
+  "current": "Kanneen \"{name}\" qaban hundaaf ramaddii kanatti haa fayyadamu?"
  },
  "updatedSimilar": {
   "en": "Updated {count} similar transactions",
-  "current": "Daldalli wal fakkaatu {count} jijjiirame"
+  "current": "Sochiiwwan wal fakkaatan {count} jijjiiraman"
  },
  "budgets": {
   "en": "Monthly budgets",
@@ -329,7 +329,7 @@
  },
  "addBudget": {
   "en": "Add budget",
-  "current": "Baajata dabaluu"
+  "current": "Baajata dabali"
  },
  "limit": {
   "en": "Monthly limit",
@@ -353,7 +353,7 @@
  },
  "addGoal": {
   "en": "Add goal",
-  "current": "Kaayyoo dabaluu"
+  "current": "Kaayyoo dabali"
  },
  "goalName": {
   "en": "What are you saving for?",
@@ -369,7 +369,7 @@
  },
  "addMoney": {
   "en": "Add money",
-  "current": "Maallaqa dabaluu"
+  "current": "Maallaqa dabali"
  },
  "deadlineOptional": {
   "en": "By date (optional)",
@@ -485,7 +485,7 @@
  },
  "backupPassphraseBody": {
   "en": "The backup is encrypted with this passphrase. Without it nobody, including you, can open the backup. Write it down.",
-  "current": "Kuusaan jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, isin dabalatee, kuusaa sana banuu hin danda'u. Barreessaatii kaa'aa."
+  "current": "Kuusaan kun jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, si dabalatee, banuu hin danda'u. Bakka amansiisaatti barreessii kaa'i."
  },
  "generate": {
   "en": "Generate one for me",
@@ -505,11 +505,11 @@
  },
  "autoBackupOn": {
   "en": "{days, plural, =1{Every day} other{Every {days} days}} to {folder}",
-  "current": "{days, plural, =1{Guyyaa guyyaan} other{Guyyaa {days} {days}n}} gara {folder}"
+  "current": "{days, plural, =1{Guyyaa guyyaan} other{Guyyoota {days} hundaatti}} gara {folder}"
  },
  "chooseFolder": {
   "en": "Choose folder",
-  "current": "Kuusaa (folder) filadhu"
+  "current": "Folder filadhu"
  },
  "turnOff": {
   "en": "Turn off",
@@ -613,7 +613,7 @@
  },
  "rescanDone": {
   "en": "{count} new transactions",
-  "current": "Daldala haaraa {count}"
+  "current": "Sochii haaraa {count}"
  },
  "eraseAll": {
   "en": "Erase all data",
@@ -621,7 +621,7 @@
  },
  "eraseConfirm": {
   "en": "Erase every transaction, budget and goal on this phone? This cannot be undone. Make a backup first if you may need it.",
-  "current": "Daldala, baajataa fi kaayyoo bilbila kana irra jiran hunda haquu? Kun deebi'uu hin danda'u. Yoo si barbaachisuu danda'e dura kuusi."
+  "current": "Sochiiwwan, baajataa fi kaayyoowwan bilbila kana irra jiran hunda haquu? Kun deebi'uu hin danda'u. Yoo si barbaachise dura backup godhadhu."
  },
  "erase": {
   "en": "Erase",
@@ -701,7 +701,7 @@
  },
  "capExplain": {
   "en": "A ceiling for everything you spend in a month. Home then shows what you can spend today.",
-  "current": "Daangaa waan ji'a tokkotti baastu hundaaf. Achiis Manni har'a hangam baasuu akka dandeessu agarsiisa."
+  "current": "Daangaa waan ji'a tokkotti baastu hundaaf. Fuulli duraa har'a hangam baasuu akka dandeessu agarsiisa."
  },
  "capSuggestionBody": {
   "en": "You spend about {amount} a month. Set a ceiling on it.",
@@ -741,7 +741,7 @@
  },
  "countCashBody": {
   "en": "Count the notes in your pocket and Kise keeps the cash balance.",
-  "current": "Maallaqa kiisii kee keessa jiru lakkaa'i, Kiseen haftee maallaqa harkaa siif qabata."
+  "current": "Maallaqa kiisii kee keessa jiru lakkaa'i; Kiseen haftee maallaqa harkaa siif qabata."
  },
  "createGoal": {
   "en": "Create goal",
@@ -801,7 +801,7 @@
  },
  "exportJsonWarning": {
   "en": "This file is not encrypted. Anyone who gets it can read every transaction and message. Use an encrypted backup to keep a copy.",
-  "current": "Faayilli kun hin cufamne. Namni argate kamiyyuu daldalaa fi ergaa hunda dubbisuu danda'a. Garagalcha qabachuuf kuusaa cufame fayyadami."
+  "current": "Faayilli kun hin cufamne. Namni argate kamiyyuu sochii fi ergaa hunda dubbisuu danda'a. Garagalcha qabachuuf kuusaa cufame fayyadami."
  },
  "goalBalance": {
   "en": "Wallet balance",
@@ -833,7 +833,7 @@
  },
  "hideAmountsBody": {
   "en": "Mask every amount until you tap the eye on Home",
-  "current": "Hanga ija Mana irra jiru tuqxutti hangi hundi dhokata"
+  "current": "Hanga ija Fuula duraa irra jiru tuqxutti hangi hundi ni dhokata"
  },
  "leftThisMonth": {
   "en": "{amount} left this month",
@@ -989,11 +989,11 @@
  },
  "transactions": {
   "en": "Transactions",
-  "current": "Daldala"
+  "current": "Sochiiwwan"
  },
  "txnCount": {
   "en": "{count, plural, =1{1 transaction} other{{count} transactions}}",
-  "current": "{count, plural, =1{Daldala 1} other{Daldala {count}}}"
+  "current": "{count, plural, =1{Sochii 1} other{Sochiiwwan {count}}}"
  },
  "wallets": {
   "en": "Wallets",
@@ -1021,11 +1021,11 @@
  },
  "googleBackupBody": {
   "en": "Encrypted, in your own Google account. Comes back on a new phone.",
-  "current": "Cufamee, herrega Google keessan keessa. Bilbila haaraa irratti deebi'a."
+  "current": "Cufamee, herrega Google kee keessatti olkaa'ama. Bilbila haaraa irratti ni deebi'a."
  },
  "googleBackupHelp": {
   "en": "Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.",
-  "current": "Kiseen garagalcha jecha icciitii kanaan cufa. Androyidiin kuusaa bilbilaa keessan waliin herrega Google keessan keessatti qabatee, yeroo Kise bilbila haaraa ykn haaromfame irratti galchitan deebisa. Kan banu jecha icciitii kana qofa."
+  "current": "Kiseen garagalcha jecha icciitii kanaan cufa. Android kuusaa bilbila kee waliin herrega Google kee keessatti qabata; yeroo Kise bilbila haaraa irratti feetu deebisa. Kan banu jecha icciitii kana qofa."
  },
  "backupFound": {
   "en": "Backup found",
@@ -1033,7 +1033,7 @@
  },
  "backupFoundBody": {
   "en": "Your Google backup from {date} is on this phone. Bring back all your history?",
-  "current": "Kuusaan Google keessan kan {date} bilbila kana irra jira. Seenaa keessan hunda deebisuu?"
+  "current": "Kuusaan Google kee kan {date} bilbila kana irra jira. Seenaa kee hunda haa deebisuu?"
  },
  "notNow": {
   "en": "Not now",
@@ -1045,7 +1045,7 @@
  },
  "alerts": {
   "en": "Transaction alerts",
-  "current": "Beeksisa daldalaa"
+  "current": "Beeksisa sochii herregaa"
  },
  "alertsBody": {
   "en": "Notify me when a bank message arrives",
@@ -1057,19 +1057,19 @@
  },
  "alertPublic": {
   "en": "New transaction",
-  "current": "Daldala haaraa"
+  "current": "Sochii haaraa"
  },
  "alertChannel": {
   "en": "Transactions",
-  "current": "Daldala"
+  "current": "Sochiiwwan"
  },
  "equbIdir": {
   "en": "Equb & Idir",
-  "current": "Iquba fi Iddira"
+  "current": "Iqubii fi Iddirii"
  },
  "addGroup": {
   "en": "Add group",
-  "current": "Garee dabaluu"
+  "current": "Garee dabali"
  },
  "editGroup": {
   "en": "Edit group",
@@ -1077,15 +1077,15 @@
  },
  "groupsEmpty": {
   "en": "Track your Equb rounds and Idir fees here.",
-  "current": "Marsaa Iqubaa fi kaffaltii Iddiraa asitti hordofi."
+  "current": "Marsaa Iqubii fi kaffaltii Iddirii asitti hordofi."
  },
  "equb": {
   "en": "Equb",
-  "current": "Iquba"
+  "current": "Iqubii"
  },
  "idir": {
   "en": "Idir",
-  "current": "Iddira"
+  "current": "Iddirii"
  },
  "eachPayment": {
   "en": "Each payment",
@@ -1133,7 +1133,7 @@
  },
  "addLoan": {
   "en": "Add loan",
-  "current": "Liqii dabaluu"
+  "current": "Liqii dabali"
  },
  "editLoan": {
   "en": "Edit loan",
@@ -1141,7 +1141,7 @@
  },
  "loansEmpty": {
   "en": "Money you lent or borrowed, with due dates.",
-  "current": "Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin."
+  "current": "Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin asitti qabadhu."
  },
  "iLent": {
   "en": "I lent",
@@ -1169,7 +1169,7 @@
  },
  "addRepayment": {
   "en": "Add repayment",
-  "current": "Deebii dabaluu"
+  "current": "Deebii dabali"
  },
  "dueDateOptional": {
   "en": "Due date (optional)",
@@ -1265,11 +1265,11 @@
  },
  "backupToDriveBody": {
   "en": "Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.",
-  "current": "Herrega Google keessanii fi kuusaa (folder) Drive keessaa filadhaa. Kiseen faayila cufame tokko achitti haaromsa, appiin Drive immoo ol ergaa."
+  "current": "Herrega Google kee fi folder Drive keessaa filadhu. Kiseen faayila cufame achitti haaromsa, appiin Drive immoo ol erga."
  },
  "backupToFolder": {
   "en": "A folder",
-  "current": "Kuusaa (folder)"
+  "current": "Folder"
  },
  "backupToFolderBody": {
   "en": "On this phone, a memory card, or another storage app. Keeps the last 5 copies.",
@@ -1517,7 +1517,7 @@
  },
  "homePeriod": {
   "en": "Home opens on",
-  "current": "Manni kan banu"
+  "current": "Fuulli duraa kan banu"
  },
  "pairTransfers": {
   "en": "Spot moves between my accounts",

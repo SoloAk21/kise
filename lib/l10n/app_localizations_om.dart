@@ -12,11 +12,11 @@ class LOm extends L {
   String get appName => 'Kise';
 
   @override
-  String get welcomeTitle => 'Maallaqa kee callisee hordofa';
+  String get welcomeTitle => 'Sochii maallaqa keetii callisee kan hordofu';
 
   @override
   String get welcomeBody =>
-      'Kiseen ergaa daldalaa baankiin keessanii fi Telebirr isinitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira.';
+      'Kiseen ergaa sochii herregaa baankii fi Telebirr sitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira.';
 
   @override
   String get promiseNoInternet =>
@@ -24,15 +24,15 @@ class LOm extends L {
 
   @override
   String get promiseNoAccount =>
-      'Herrega banuun, galmaa\'uun, hordoffiinis hin jiru.';
+      'Herrega banuun, galmaa\'uun ykn namni si hordofu hin jiru.';
 
   @override
   String get promiseEncrypted =>
-      'Wanti hundi bilbila kana irratti cufamee kuufama.';
+      'Wanti hundi bilbila kee kana irratti qofa cufamee kuufama.';
 
   @override
   String get promiseBackups =>
-      'Kuusaan (backup) osoo appii kana hin keessa ba\'in jecha icciitii keessaniin cufama.';
+      'Kuusaan osoo appii kana keessaa hin ba\'in jecha icciitii keetiin cufama.';
 
   @override
   String get getStarted => 'Haa jalqabnu';
@@ -95,7 +95,7 @@ class LOm extends L {
   String get allowSms => 'Ergaa akka dubbisu hayyami';
 
   @override
-  String get skipSms => 'Amma miti, daldala harkaan nan galcha';
+  String get skipSms => 'Amma miti, sochiilee harkaan nan galcha';
 
   @override
   String get smsDenied =>
@@ -117,10 +117,10 @@ class LOm extends L {
   String get wrongPassphrase => 'Jechi icciitii sun sirrii miti.';
 
   @override
-  String get home => 'Mana';
+  String get home => 'Fuula duraa';
 
   @override
-  String get activity => 'Daldala';
+  String get activity => 'Sochii';
 
   @override
   String get plan => 'Karoora';
@@ -153,11 +153,11 @@ class LOm extends L {
   String get seeAll => 'Hunda ilaali';
 
   @override
-  String get noTransactions => 'Hanga ammaatti daldalli hin jiru';
+  String get noTransactions => 'Hanga ammaatti sochiin herregaa hin jiru';
 
   @override
   String get noTransactionsBody =>
-      'Yeroo baankiin kee ergaa ergu asitti mul\'ata. Baasii maallaqa harkaa mallattoo + tiin dabaluu ni dandeessa.';
+      'Baankiin ykn Telebirr ergaa yeroo siif ergan asitti mul\'ata. Akkasumas baasii maallaqa harkaa mallattoo + tuquun dabaluu dandeessa.';
 
   @override
   String get upcoming => 'Kan dhufu';
@@ -194,7 +194,7 @@ class LOm extends L {
   String get yesterday => 'Kaleessa';
 
   @override
-  String get addTransaction => 'Daldala dabaluu';
+  String get addTransaction => 'Sochii dabali';
 
   @override
   String get amount => 'Hanga';
@@ -230,13 +230,13 @@ class LOm extends L {
   String get delete => 'Haqi';
 
   @override
-  String get deleteConfirm => 'Daldalli kun haa haqamu?';
+  String get deleteConfirm => 'Sochiin kun haa haqamu?';
 
   @override
   String get account => 'Herrega';
 
   @override
-  String get reference => 'Lakkoofsa daldalaa';
+  String get reference => 'Lakkoofsa sochii';
 
   @override
   String get serviceCharge => 'Kaffaltii tajaajilaa';
@@ -260,12 +260,12 @@ class LOm extends L {
 
   @override
   String alwaysUseCategory(String name) {
-    return 'Kanneen \"$name\" qaban hundaaf ramaddii kana fayyadamaa?';
+    return 'Kanneen \"$name\" qaban hundaaf ramaddii kanatti haa fayyadamu?';
   }
 
   @override
   String updatedSimilar(int count) {
-    return 'Daldalli wal fakkaatu $count jijjiirame';
+    return 'Sochiiwwan wal fakkaatan $count jijjiiraman';
   }
 
   @override
@@ -276,7 +276,7 @@ class LOm extends L {
       'Hangam akka hafe ilaaluuf ramaddii tokkoof daangaa ji\'aa kaa\'i.';
 
   @override
-  String get addBudget => 'Baajata dabaluu';
+  String get addBudget => 'Baajata dabali';
 
   @override
   String get limit => 'Daangaa ji\'aa';
@@ -299,7 +299,7 @@ class LOm extends L {
       'Waan tokkoof qusachaa jirtaa? Kaayyoo dabaliitii asitti hordofi.';
 
   @override
-  String get addGoal => 'Kaayyoo dabaluu';
+  String get addGoal => 'Kaayyoo dabali';
 
   @override
   String get goalName => 'Maaliif qusachaa jirta?';
@@ -311,7 +311,7 @@ class LOm extends L {
   String get savedSoFar => 'Hanga ammaatti kan qusatame';
 
   @override
-  String get addMoney => 'Maallaqa dabaluu';
+  String get addMoney => 'Maallaqa dabali';
 
   @override
   String get deadlineOptional => 'Guyyaa dhumaa (yoo barbaachise)';
@@ -406,7 +406,7 @@ class LOm extends L {
 
   @override
   String get backupPassphraseBody =>
-      'Kuusaan jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, isin dabalatee, kuusaa sana banuu hin danda\'u. Barreessaatii kaa\'aa.';
+      'Kuusaan kun jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, si dabalatee, banuu hin danda\'u. Bakka amansiisaatti barreessii kaa\'i.';
 
   @override
   String get generate => 'Kiseen naaf haa uumu';
@@ -425,14 +425,14 @@ class LOm extends L {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Guyyaa $days ${days}n',
+      other: 'Guyyoota $days hundaatti',
       one: 'Guyyaa guyyaan',
     );
     return '$_temp0 gara $folder';
   }
 
   @override
-  String get chooseFolder => 'Kuusaa (folder) filadhu';
+  String get chooseFolder => 'Folder filadhu';
 
   @override
   String get turnOff => 'Dhaami';
@@ -517,7 +517,7 @@ class LOm extends L {
 
   @override
   String rescanDone(int count) {
-    return 'Daldala haaraa $count';
+    return 'Sochii haaraa $count';
   }
 
   @override
@@ -525,7 +525,7 @@ class LOm extends L {
 
   @override
   String get eraseConfirm =>
-      'Daldala, baajataa fi kaayyoo bilbila kana irra jiran hunda haquu? Kun deebi\'uu hin danda\'u. Yoo si barbaachisuu danda\'e dura kuusi.';
+      'Sochiiwwan, baajataa fi kaayyoowwan bilbila kana irra jiran hunda haquu? Kun deebi\'uu hin danda\'u. Yoo si barbaachise dura backup godhadhu.';
 
   @override
   String get erase => 'Haqi';
@@ -601,7 +601,7 @@ class LOm extends L {
 
   @override
   String get capExplain =>
-      'Daangaa waan ji\'a tokkotti baastu hundaaf. Achiis Manni har\'a hangam baasuu akka dandeessu agarsiisa.';
+      'Daangaa waan ji\'a tokkotti baastu hundaaf. Fuulli duraa har\'a hangam baasuu akka dandeessu agarsiisa.';
 
   @override
   String capSuggestionBody(String amount) {
@@ -637,7 +637,7 @@ class LOm extends L {
 
   @override
   String get countCashBody =>
-      'Maallaqa kiisii kee keessa jiru lakkaa\'i, Kiseen haftee maallaqa harkaa siif qabata.';
+      'Maallaqa kiisii kee keessa jiru lakkaa\'i; Kiseen haftee maallaqa harkaa siif qabata.';
 
   @override
   String get createGoal => 'Kaayyoo uumi';
@@ -687,7 +687,7 @@ class LOm extends L {
 
   @override
   String get exportJsonWarning =>
-      'Faayilli kun hin cufamne. Namni argate kamiyyuu daldalaa fi ergaa hunda dubbisuu danda\'a. Garagalcha qabachuuf kuusaa cufame fayyadami.';
+      'Faayilli kun hin cufamne. Namni argate kamiyyuu sochii fi ergaa hunda dubbisuu danda\'a. Garagalcha qabachuuf kuusaa cufame fayyadami.';
 
   @override
   String get goalBalance => 'Haftee waalleetii';
@@ -713,7 +713,7 @@ class LOm extends L {
 
   @override
   String get hideAmountsBody =>
-      'Hanga ija Mana irra jiru tuqxutti hangi hundi dhokata';
+      'Hanga ija Fuula duraa irra jiru tuqxutti hangi hundi ni dhokata';
 
   @override
   String leftThisMonth(String amount) {
@@ -890,15 +890,15 @@ class LOm extends L {
   String get total => 'Waliigala';
 
   @override
-  String get transactions => 'Daldala';
+  String get transactions => 'Sochiiwwan';
 
   @override
   String txnCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Daldala $count',
-      one: 'Daldala 1',
+      other: 'Sochiiwwan $count',
+      one: 'Sochii 1',
     );
     return '$_temp0';
   }
@@ -925,18 +925,18 @@ class LOm extends L {
 
   @override
   String get googleBackupBody =>
-      'Cufamee, herrega Google keessan keessa. Bilbila haaraa irratti deebi\'a.';
+      'Cufamee, herrega Google kee keessatti olkaa\'ama. Bilbila haaraa irratti ni deebi\'a.';
 
   @override
   String get googleBackupHelp =>
-      'Kiseen garagalcha jecha icciitii kanaan cufa. Androyidiin kuusaa bilbilaa keessan waliin herrega Google keessan keessatti qabatee, yeroo Kise bilbila haaraa ykn haaromfame irratti galchitan deebisa. Kan banu jecha icciitii kana qofa.';
+      'Kiseen garagalcha jecha icciitii kanaan cufa. Android kuusaa bilbila kee waliin herrega Google kee keessatti qabata; yeroo Kise bilbila haaraa irratti feetu deebisa. Kan banu jecha icciitii kana qofa.';
 
   @override
   String get backupFound => 'Kuusaan argameera';
 
   @override
   String backupFoundBody(String date) {
-    return 'Kuusaan Google keessan kan $date bilbila kana irra jira. Seenaa keessan hunda deebisuu?';
+    return 'Kuusaan Google kee kan $date bilbila kana irra jira. Seenaa kee hunda haa deebisuu?';
   }
 
   @override
@@ -946,7 +946,7 @@ class LOm extends L {
   String get chooseFile => 'Faayila filadhu';
 
   @override
-  String get alerts => 'Beeksisa daldalaa';
+  String get alerts => 'Beeksisa sochii herregaa';
 
   @override
   String get alertsBody => 'Yeroo ergaan baankii dhufu natti himi';
@@ -956,29 +956,29 @@ class LOm extends L {
       'Qindaa\'ina Androyidii keessatti Kiseef beeksisa hayyami';
 
   @override
-  String get alertPublic => 'Daldala haaraa';
+  String get alertPublic => 'Sochii haaraa';
 
   @override
-  String get alertChannel => 'Daldala';
+  String get alertChannel => 'Sochiiwwan';
 
   @override
-  String get equbIdir => 'Iquba fi Iddira';
+  String get equbIdir => 'Iqubii fi Iddirii';
 
   @override
-  String get addGroup => 'Garee dabaluu';
+  String get addGroup => 'Garee dabali';
 
   @override
   String get editGroup => 'Garee sirreessi';
 
   @override
   String get groupsEmpty =>
-      'Marsaa Iqubaa fi kaffaltii Iddiraa asitti hordofi.';
+      'Marsaa Iqubii fi kaffaltii Iddirii asitti hordofi.';
 
   @override
-  String get equb => 'Iquba';
+  String get equb => 'Iqubii';
 
   @override
-  String get idir => 'Iddira';
+  String get idir => 'Iddirii';
 
   @override
   String get eachPayment => 'Kaffaltii tokkoon tokkoon';
@@ -1020,14 +1020,14 @@ class LOm extends L {
   String get loans => 'Liqii';
 
   @override
-  String get addLoan => 'Liqii dabaluu';
+  String get addLoan => 'Liqii dabali';
 
   @override
   String get editLoan => 'Liqii sirreessi';
 
   @override
   String get loansEmpty =>
-      'Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin.';
+      'Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin asitti qabadhu.';
 
   @override
   String get iLent => 'Nan liqeesse';
@@ -1052,7 +1052,7 @@ class LOm extends L {
   String get repaidSoFar => 'Hanga ammaatti kan deebi\'e';
 
   @override
-  String get addRepayment => 'Deebii dabaluu';
+  String get addRepayment => 'Deebii dabali';
 
   @override
   String get dueDateOptional => 'Guyyaa deebii (yoo barbaachise)';
@@ -1145,10 +1145,10 @@ class LOm extends L {
 
   @override
   String get backupToDriveBody =>
-      'Herrega Google keessanii fi kuusaa (folder) Drive keessaa filadhaa. Kiseen faayila cufame tokko achitti haaromsa, appiin Drive immoo ol ergaa.';
+      'Herrega Google kee fi folder Drive keessaa filadhu. Kiseen faayila cufame achitti haaromsa, appiin Drive immoo ol erga.';
 
   @override
-  String get backupToFolder => 'Kuusaa (folder)';
+  String get backupToFolder => 'Folder';
 
   @override
   String get backupToFolderBody =>
@@ -1363,7 +1363,7 @@ class LOm extends L {
       'Wanti hundi bilbila kana irra tura. Kiseen herregas tajaajilaa (server) hin qabu.';
 
   @override
-  String get homePeriod => 'Manni kan banu';
+  String get homePeriod => 'Fuulli duraa kan banu';
 
   @override
   String get pairTransfers => 'Sochii herregoota koo gidduu adda baasi';

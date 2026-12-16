@@ -13,7 +13,7 @@ version: bump `pubspec.yaml`, run `tool/build_release.ps1`, tag `vX.Y.Z`, then
 ## Google Play (needs the owner)
 1. Create a Play Console developer account (one-time US$25, identity check):
    https://play.google.com/console/signup
-2. Create the app "Kise", free, category Finance. Upload `dist/1.0.0/kise-1.0.0.aab`.
+2. Create the app "Kise", free, category Finance. Upload `dist/<version>/kise-<version>.aab`.
    Use Play App Signing; keep the upload key (the current release key) safe.
 3. Store listing: copy `title.txt`, `short_description.txt`, `full_description.txt`, the icon and
    `phoneScreenshots/` from `fastlane/metadata/android/en-US/`. A 1024x500 feature graphic is
