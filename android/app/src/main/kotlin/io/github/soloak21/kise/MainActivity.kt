@@ -175,6 +175,35 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     result.success(null)
                 }
+                "battery.ok" -> {
+                    val pm = getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                    result.success(Build.VERSION.SDK_INT < Build.VERSION_CODES.M || pm.isIgnoringBatteryOptimizations(packageName))
+                }
+                "battery.open" -> {
+                    // The phone's own battery list (no extra permission); app details as a fallback.
+                    try {
+                        startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                    } catch (_: Exception) {
+                        startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:$packageName")))
+                    }
+                    result.success(null)
+                }
+                "share.text" -> {
+                    // The person picks where it goes (Telegram, email...); Kise itself sends nothing.
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_SUBJECT, call.argument<String>("subject"))
+                        .putExtra(Intent.EXTRA_TEXT, call.argument<String>("text"))
+                    startActivity(Intent.createChooser(send, call.argument<String>("subject")))
+                    result.success(null)
+                }
+                "open.url" -> {
+                    val url = call.argument<String>("url") ?: ""
+                    if (url.startsWith("https://github.com/SoloAk21/kise")) {
+                        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {}
+                    }
+                    result.success(null)
+                }
                 "app.version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName ?: "")
                 "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
                 "popup.set" -> {

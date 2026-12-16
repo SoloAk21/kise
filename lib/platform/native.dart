@@ -118,6 +118,12 @@ class Native {
   /// What the SMS receiver needs while the app is closed: no financial data.
   /// Brand-green pop-up card over other apps: on only when switched on and "display over apps" is granted.
   static Future<void> openBackupSettings() => _ch.invokeMethod('backup.settings');
+  static Future<bool> batteryOk() async => await _ch.invokeMethod<bool>('battery.ok') ?? true;
+  static Future<void> openBatterySettings() => _ch.invokeMethod('battery.open');
+  static Future<void> shareText(String subject, String text) =>
+      _ch.invokeMethod('share.text', {'subject': subject, 'text': text});
+  /// Only Kise's own GitHub pages; opens in the browser, Kise itself stays offline.
+  static Future<void> openUrl(String url) => _ch.invokeMethod('open.url', {'url': url});
   static Future<String> appVersion() async => await _ch.invokeMethod<String>('app.version') ?? '';
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
   static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;

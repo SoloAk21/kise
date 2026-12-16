@@ -1341,4 +1341,89 @@ class LTi extends L {
   @override
   String get pairTransfersBody =>
       'ካብ ሓደ ሒሳብካ ተላኢኹ ኣብ ውሽጢ 15 ደቒቕ ናብ ካልእ ናትካ ሒሳብ ዝኣተወ ገንዘብ ከም ዘየድሊ ወጻኢ ወይ እቶት ኣይቑጸርን';
+
+  @override
+  String get help => 'ሓገዝ';
+
+  @override
+  String get helpBody => 'መልስታት ንተደጋገምቲ ሕቶታት';
+
+  @override
+  String get faq1Q => 'ዝተረፈ ሒሳበይ ስለምንታይ ካብ ናይ ባንኪ ይፈላለ?';
+
+  @override
+  String get faq1A =>
+      'ኪሴ ዝተረፈ ሒሳብ ካብ ዘንበቦም መልእኽትታት እዩ ዝቖጽሮ። ሓደ መልእኽቲ እንተጠፊኡ ወይ እንተተደምሲሱ ፍልልይ ክፍጠር ይኽእል። መብዛሕትኦም ናይ ባንኪ መልእኽትታት ሓድሽ ዝተረፈ ሒሳብ ስለ ዝሕዙ፡ ኪሴ ብዝቕጽል መልእኽቲ ባዕሉ የስተኻኽሎ።';
+
+  @override
+  String get faq2Q => 'ሓደ ምንቅስቓስ ግጉይ ምድብ ሒዙ ኣሎ';
+
+  @override
+  String get faq2A =>
+      'ነቲ ምንቅስቓስ ከፊትካ ቅኑዕ ምድብ ምረጽ። ኪሴ ንኹሎም ካብ ተመሳሳሊ ሽም ዝመጹ ምንቅስቓሳት ክጥቀመሉ ይሓተካ።';
+
+  @override
+  String get faq3Q => 'መልእኽትታት ባንከይ ኣይረኣዩን';
+
+  @override
+  String get faq3A =>
+      'ኪሴ ዝፈልጦም ባንክታትን ዋሌታትን ጥራይ እዩ ዘንብብ። ኣብ ምድላዋት > ሓበሬታን መልእኽትን > ዘይተነበቡ መልእኽቲ ርአ። ባንክኻ እንተዘየሎ፡ ቁጽሪ ሒሳብ ደምሲስካ ሓደ መልእኽቲ ብታሕቲ ዘሎ መላግቦ ስደደልና።';
+
+  @override
+  String get faq4Q => 'ሓበሬታታት ደንጉዮም ወይ ፈጺሞም ኣይመጹን';
+
+  @override
+  String get faq4A =>
+      'ገለ ስልኪታት (ቴክኖ፡ ኢንፊኒክስ፡ ኣይተል፡ ሻውሚ ካልኦትን) ባተሪ ንምቑጣብ ኣፕታት ካብ ድሕሪት የቋርጹ። ኣብ ምድላዋት > ሓበሬታን መልእኽትን > ሓበሬታታት ክሰርሑ ኣቲኻ ንኪሴ ፍቐድ።';
+
+  @override
+  String get faq5Q => 'ስልከይ እንተጠፊኡ ሓበሬታይ ብኸመይ እሕሉ?';
+
+  @override
+  String get faq5A =>
+      'ኣብ ምድላዋት > ባክኣፕ ባክኣፕ Google ወሊዕካ ናይ ባክኣፕ መሕለፊ ቃልካ ጽሒፍካ ሓዞ። ንተወሳኺ ቅዳሕ፡ ባክኣፕ ብባዕሉ ዝቕመጠሉ ፎልደር ምረጽ።';
+
+  @override
+  String get faq6Q => 'ናብ ሓድሽ ስልኪ ብኸመይ እሰጋገር?';
+
+  @override
+  String get faq6A =>
+      'ኣብቲ ኣረጊት ስልኪ \"ሕጂ ባክኣፕ ግበር\" ጠውቕ፡ ነቲ ፋይል እቲ ሓድሽ ስልኪ ክበጽሖ ኣብ ዝኽእል ቦታ (Google Drive ወይ Telegram Saved Messages) ኣቐምጦ። ኣብቲ ሓድሽ ስልኪ ኪሴ ጽዒንካ ምድላዋት > ባክኣፕ > ካብ ባክኣፕ መልስ ምረጽ። መሕለፊ ቃል ባክኣፕካ የድልየካ።';
+
+  @override
+  String get faq7Q => 'ካልእ ሰብ ገንዘበይ ክርኢ ይኽእልዶ?';
+
+  @override
+  String get faq7A =>
+      'ኣይክእልን። ኪሴ ፍቓድ ኢንተርነትን ሕሳብን የብሉን። ሓበሬታኻ ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ፤ ባክኣፕካ ክኸፍቶ ዝኽእል ንስኻ ጥራይ ኢኻ፡ ብመሕለፊ ቃልካ።';
+
+  @override
+  String get faq8Q => 'መሕለፊ ቃለይ ረሲዐዮ';
+
+  @override
+  String get faq8A =>
+      'ዝኾነ ሰብ ክመልሶ ኣይክእልን፡ ሰራሒ ኣፕ እውን። ድሕንነት ስልኪ እንተመሪጽካ፡ ኪሴ ሕጂ እውን ብኣሻራ ወይ ብመዕጸዊ ስክሪን ይኽፈት፤ ባክኣፕ Google ኣጥፊእካ ዳግማይ ብምውላዕ ሓድሽ መሕለፊ ቃል ባክኣፕ ኣቐምጥ። እቲ ሓበሬታ ባዕሉ ብዝረሳዕካዮ ቃል እንተተዓጽዩ ግን ክኽፈት ኣይክእልን።';
+
+  @override
+  String get reportProblem => 'ጸገም ወይ ዝጎደለ ባንኪ ሓብር';
+
+  @override
+  String get reportProblemBody =>
+      'ናይ ኪሴ ገጽ GitHub ብብራውዘርካ ይኸፍት። ቁጽሪ ሒሳብ ፈጺምካ ኣይተእቱ።';
+
+  @override
+  String get shareToDeveloper => 'ናብ ሰራሒ ኣፕ ስደድ';
+
+  @override
+  String get shareSubject => 'ኪሴ ከንብቦ ዘይከኣለ መልእኽቲ';
+
+  @override
+  String get batteryTitle => 'ሓበሬታታት ክሰርሑ';
+
+  @override
+  String get batteryOff =>
+      'ስልክኻ ንኪሴ ካብ ድሕሪት ከቋርጾ ይኽእል። ጠውቕ እሞ ንኪሴ \"ፍቐድ\" ወይ \"ኣይተመሓይሽ\" ምረጽ።';
+
+  @override
+  String get batteryOn => 'ኪሴ ካብ ድሕሪት ክሰርሕ ይኽእል።';
 }

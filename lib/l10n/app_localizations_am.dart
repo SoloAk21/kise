@@ -1328,4 +1328,89 @@ class LAm extends L {
   @override
   String get pairTransfersBody =>
       'ከአንዱ ሂሳብዎ ተልኮ በ15 ደቂቃ ውስጥ ወደ ሌላው የገዛ ሂሳብዎ የገባ ገንዘብ እንደ አላስፈላጊ ወጪ ወይም ገቢ እንዳይቆጠር ይደረጋል';
+
+  @override
+  String get help => 'እገዛ';
+
+  @override
+  String get helpBody => 'ለተለመዱ ጥያቄዎች መልሶች';
+
+  @override
+  String get faq1Q => 'ቀሪ ሂሳቤ ከባንኩ ጋር ለምን አይመሳሰልም?';
+
+  @override
+  String get faq1A =>
+      'ኪሴ ቀሪ ሂሳብን የሚያሰላው ካነበባቸው መልዕክቶች ነው። አንድ መልዕክት ከጠፋ ወይም ከተሰረዘ ልዩነት ሊፈጠር ይችላል። አብዛኞቹ የባንክ መልዕክቶች አዲሱን ቀሪ ሂሳብ ስለሚይዙ ኪሴ በሚቀጥለው መልዕክት ራሱን ያስተካክላል።';
+
+  @override
+  String get faq2Q => 'አንድ ግብይት የተሳሳተ ምድብ ይዟል';
+
+  @override
+  String get faq2A =>
+      'ግብይቱን ከፍተው ትክክለኛውን ምድብ ይምረጡ። ኪሴ ከተመሳሳይ ስም ለሚመጡ ግብይቶች ሁሉ እንዲጠቀምበት ይጠይቅዎታል።';
+
+  @override
+  String get faq3Q => 'የባንኬ መልዕክቶች አይታዩም';
+
+  @override
+  String get faq3A =>
+      'ኪሴ የሚያነበው የሚያውቃቸውን ባንኮችና ዋሌቶች ብቻ ነው። ቅንብሮች > ማሳወቂያዎች እና መልዕክቶች > ያልተለዩ መልዕክቶች ውስጥ ይመልከቱ። ባንክዎ ከሌለ የሂሳብ ቁጥሮችን አጥፍተው አንድ መልዕክት ከታች ባለው ማስፈንጠሪያ ይላኩልን።';
+
+  @override
+  String get faq4Q => 'ማሳወቂያዎች ዘግይተው ወይም ጭራሽ አይመጡም';
+
+  @override
+  String get faq4A =>
+      'አንዳንድ ስልኮች (ቴክኖ፣ ኢንፊኒክስ፣ አይቴል፣ ሻዎሚ እና ሌሎች) ባትሪ ለመቆጠብ መተግበሪያዎችን ከጀርባ ያቆማሉ። ቅንብሮች > ማሳወቂያዎች እና መልዕክቶች > ማሳወቂያዎች እንዲሠሩ ውስጥ ገብተው ለኪሴ ይፍቀዱ።';
+
+  @override
+  String get faq5Q => 'ስልኬ ቢጠፋ መረጃዬን እንዴት እጠብቃለሁ?';
+
+  @override
+  String get faq5A =>
+      'ቅንብሮች > ባክአፕ ውስጥ የጉግል ባክአፕን ያብሩና የባክአፕ የይለፍ ሐረግዎን ጽፈው ያስቀምጡ። ለተጨማሪ ቅጂ ደግሞ ራስ-ሰር ባክአፕ የሚቀመጥበት ፎልደር ይምረጡ።';
+
+  @override
+  String get faq6Q => 'ወደ አዲስ ስልክ እንዴት እዛወራለሁ?';
+
+  @override
+  String get faq6A =>
+      'በድሮው ስልክ \"አሁን ባክአፕ ያድርጉ\" ይጫኑና ፋይሉን አዲሱ ስልክ ሊደርስበት በሚችል ቦታ (ጉግል ድራይቭ ወይም የቴሌግራም Saved Messages) ያስቀምጡ። በአዲሱ ስልክ ኪሴን ጭነው ቅንብሮች > ባክአፕ > ከባክአፕ ይመልሱ ይምረጡ። የባክአፕ የይለፍ ሐረግዎ ያስፈልጋል።';
+
+  @override
+  String get faq7Q => 'የገንዘብ መረጃዬን ሌላ ሰው ማየት ይችላል?';
+
+  @override
+  String get faq7A =>
+      'አይችልም። ኪሴ የኢንተርኔት ፈቃድም ሆነ መለያ የለውም። መረጃዎ በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል፤ ባክአፕዎን መክፈት የሚችሉት እርስዎ ብቻ ነዎት፣ በይለፍ ሐረግዎ።';
+
+  @override
+  String get faq8Q => 'የይለፍ ሐረጌን ረሳሁ';
+
+  @override
+  String get faq8A =>
+      'ማንም ሊመልሰው አይችልም፤ ገንቢውም ጭምር። የስልክ መቆለፊያን ከመረጡ ኪሴ አሁንም በአሻራ ወይም በስክሪን መቆለፊያ ይከፈታል፤ የጉግል ባክአፕን አጥፍተው እንደገና በማብራት አዲስ የባክአፕ ሐረግ ያስቀምጡ። መረጃው ራሱ በረሱት ሐረግ ከተቆለፈ ግን ሊከፈት አይችልም።';
+
+  @override
+  String get reportProblem => 'ችግር ወይም የጎደለ ባንክ ያሳውቁ';
+
+  @override
+  String get reportProblemBody =>
+      'የኪሴን የGitHub ገጽ በብራውዘርዎ ይከፍታል። የሂሳብ ቁጥሮችን በፍጹም አያካትቱ።';
+
+  @override
+  String get shareToDeveloper => 'ለገንቢው ይላኩ';
+
+  @override
+  String get shareSubject => 'ኪሴ ማንበብ ያልቻለው መልዕክት';
+
+  @override
+  String get batteryTitle => 'ማሳወቂያዎች እንዲሠሩ';
+
+  @override
+  String get batteryOff =>
+      'ስልክዎ ኪሴን ከጀርባ ሊያቆመው ይችላል። ይጫኑና ለኪሴ \"ፍቀድ\" ወይም \"አታመቻች\" ይምረጡ።';
+
+  @override
+  String get batteryOn => 'ኪሴ ከጀርባ መሥራት ይችላል።';
 }

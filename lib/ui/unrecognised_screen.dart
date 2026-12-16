@@ -5,6 +5,7 @@ import '../core/sms/providers.dart';
 import '../core/sms/redact.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import '../platform/native.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
@@ -48,6 +49,15 @@ class UnrecognisedScreen extends StatelessWidget {
                             onPressed: () {
                               Clipboard.setData(ClipboardData(text: redactSms(body)));
                               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.copied)));
+                            },
+                          ),
+                          IconButton(
+                            tooltip: l.shareToDeveloper,
+                            icon: const Icon(Icons.share_outlined),
+                            onPressed: () async {
+                              final v = await Native.appVersion();
+                              await Native.shareText(l.shareSubject,
+                                  'Kise $v · ${providerName(provider, 'en')}\n\n${redactSms(body)}');
                             },
                           ),
                           const Spacer(),

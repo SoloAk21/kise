@@ -1368,4 +1368,89 @@ class LSo extends L {
   @override
   String get pairTransfersBody =>
       'Lacag laga diray mid ka mid ah akoonnadaada oo 15 daqiiqo gudahood lagu helay mid kale laguma xisaabiyo kharashka iyo dakhliga';
+
+  @override
+  String get help => 'Caawimaad';
+
+  @override
+  String get helpBody => 'Jawaabaha su\'aalaha inta badan la is weydiiyo';
+
+  @override
+  String get faq1Q => 'Maxay haraagaygu uga duwan yahay kan bangiga?';
+
+  @override
+  String get faq1A =>
+      'Kise wuxuu haraaga ka xisaabiyaa fariimaha uu akhriyay. Haddii fariin maqan tahay ama la tirtiray, farqi ayaa iman kara. Fariimaha bangiga badankoodu waxay sitaan haraaga cusub, sidaas darteed Kise wuxuu isku saxaa fariinta xigta.';
+
+  @override
+  String get faq2Q => 'Dhaqdhaqaaq ayaa qayb khaldan leh';
+
+  @override
+  String get faq2A =>
+      'Fur dhaqdhaqaaqa oo dooro qaybta saxda ah. Kise wuxuu ku weydiinayaa inuu u isticmaalo dhammaan dhaqdhaqaaqyada magaca la mid ah.';
+
+  @override
+  String get faq3Q => 'Fariimaha bangigayga ma muuqdaan';
+
+  @override
+  String get faq3A =>
+      'Kise wuxuu akhriyaa oo keliya bangiyada iyo boorsooyinka uu yaqaan. Eeg Dejinta > Ogeysiisyo iyo fariimo > Fariimo aan la akhriyin. Haddii bangigaagu ka maqan yahay, tirtir lambarrada akoonka oo noogu soo dir hal fariin xiriirka hoose.';
+
+  @override
+  String get faq4Q => 'Ogeysiisyadu way soo daahaan ama ma yimaadaan';
+
+  @override
+  String get faq4A =>
+      'Taleefannada qaar (Tecno, Infinix, Itel, Xiaomi iyo kuwo kale) waxay gadaasha ka joojiyaan apps-ka si ay batariga u badbaadiyaan. Tag Dejinta > Ogeysiisyo iyo fariimo > Ogeysiisyadu ha shaqeeyaan, oo u oggolow Kise.';
+
+  @override
+  String get faq5Q => 'Sideen u ilaaliyaa xogtayda haddii taleefanku iga lumo?';
+
+  @override
+  String get faq5A =>
+      'Dejinta > Kayd, shid Kaydka Google oo qor erayga sirta ah ee kaydka. Nuqul labaad, dooro gal uu kaydku si toos ah ugu kaydsamo.';
+
+  @override
+  String get faq6Q => 'Sideen ugu wareegaa taleefan cusub?';
+
+  @override
+  String get faq6A =>
+      'Taleefanka hore riix \"Hadda kaydi\" oo faylka dhig meel uu taleefanka cusub ka heli karo (Google Drive ama Telegram Saved Messages). Taleefanka cusub ku rakib Kise oo dooro Dejinta > Kayd > Kayd ka soo celi. Waxaad u baahan doontaa erayga sirta ah ee kaydka.';
+
+  @override
+  String get faq7Q => 'Qof kale ma arki karaa lacagtayda?';
+
+  @override
+  String get faq7A =>
+      'Maya. Kise ma laha ogolaansho internet iyo akoon midna. Xogtaadu waxay ku qufulan tahay taleefankan; kaydkaaga adiga keliya ayaa furi kara, adigoo isticmaalaya erayga sirta ah.';
+
+  @override
+  String get faq8Q => 'Waan illoobay erayga sirta ah';
+
+  @override
+  String get faq8A =>
+      'Cidna ma soo celin karto, xataa horumariyaha. Haddii aad dooratay amniga taleefanka, Kise weli wuu ku furmaa faraha ama qufulka shaashadda; dami Kaydka Google oo dib u shid si aad u dooratid eray sir ah oo cusub. Haddii xogta lafteedu ku qufulan tahay erayga aad illowday, lama furi karo.';
+
+  @override
+  String get reportProblem => 'Soo sheeg dhibaato ama bangi maqan';
+
+  @override
+  String get reportProblemBody =>
+      'Wuxuu browser-kaaga ka furayaa bogga Kise ee GitHub. Weligaa ha ku darin lambarrada akoonka.';
+
+  @override
+  String get shareToDeveloper => 'U dir horumariyaha';
+
+  @override
+  String get shareSubject => 'Kise: fariin uusan akhrin karin';
+
+  @override
+  String get batteryTitle => 'Ogeysiisyadu ha shaqeeyaan';
+
+  @override
+  String get batteryOff =>
+      'Taleefankaagu wuxuu Kise ka joojin karaa gadaasha. Riix, kadibna u dooro Kise \"Allow\" ama \"Don\'t optimise\".';
+
+  @override
+  String get batteryOn => 'Kise wuu ka shaqayn karaa gadaasha.';
 }

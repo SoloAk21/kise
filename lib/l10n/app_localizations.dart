@@ -2391,6 +2391,156 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income'**
   String get pairTransfersBody;
+
+  /// No description provided for @help.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help;
+
+  /// No description provided for @helpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to common questions'**
+  String get helpBody;
+
+  /// No description provided for @faq1Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is my balance different from the bank\'s?'**
+  String get faq1Q;
+
+  /// No description provided for @faq1A.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise works out balances from the messages it has read. If a message was missed or deleted, the balance can drift. Most bank messages include the new balance, so Kise corrects itself with the next one.'**
+  String get faq1A;
+
+  /// No description provided for @faq2Q.
+  ///
+  /// In en, this message translates to:
+  /// **'A transaction has the wrong category'**
+  String get faq2Q;
+
+  /// No description provided for @faq2A.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it and pick the right category. Kise offers to use it for every transaction from the same name.'**
+  String get faq2A;
+
+  /// No description provided for @faq3Q.
+  ///
+  /// In en, this message translates to:
+  /// **'My bank\'s messages don\'t show up'**
+  String get faq3Q;
+
+  /// No description provided for @faq3A.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise only reads banks and wallets it knows. Look in Settings > Alerts and messages > Unrecognised messages. If your bank is missing, send us one message with the account numbers removed, using the link below.'**
+  String get faq3A;
+
+  /// No description provided for @faq4Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts arrive late or not at all'**
+  String get faq4Q;
+
+  /// No description provided for @faq4A.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts and messages > Keep alerts working, and allow Kise.'**
+  String get faq4A;
+
+  /// No description provided for @faq5Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I keep my data if I lose my phone?'**
+  String get faq5Q;
+
+  /// No description provided for @faq5A.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Google backup in Settings > Backup and write down your backup passphrase. For a second copy, choose a folder for automatic backups.'**
+  String get faq5A;
+
+  /// No description provided for @faq6Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I move to a new phone?'**
+  String get faq6Q;
+
+  /// No description provided for @faq6A.
+  ///
+  /// In en, this message translates to:
+  /// **'On the old phone, tap \"Back up now\" and save the file somewhere the new phone can reach (Google Drive or Telegram Saved Messages). Install Kise on the new phone and choose Settings > Backup > Restore from backup. You\'ll need your backup passphrase.'**
+  String get faq6A;
+
+  /// No description provided for @faq7Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Can anyone else see my money?'**
+  String get faq7Q;
+
+  /// No description provided for @faq7A.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Kise has no internet permission and no account. Your data is encrypted on this phone, and only you can open your backups, with your passphrase.'**
+  String get faq7A;
+
+  /// No description provided for @faq8Q.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot my passphrase'**
+  String get faq8Q;
+
+  /// No description provided for @faq8A.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can recover it, not even the developer. If you chose phone security, Kise still opens with your fingerprint or screen lock; turn Google backup off and on again to set a new backup passphrase. If the data itself is locked with the forgotten passphrase, it can\'t be opened.'**
+  String get faq8A;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem or a missing bank'**
+  String get reportProblem;
+
+  /// No description provided for @reportProblemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Kise\'s page on GitHub in your browser. Never include account numbers.'**
+  String get reportProblemBody;
+
+  /// No description provided for @shareToDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the developer'**
+  String get shareToDeveloper;
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise: a message it couldn\'t read'**
+  String get shareSubject;
+
+  /// No description provided for @batteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep alerts working'**
+  String get batteryTitle;
+
+  /// No description provided for @batteryOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone may stop Kise in the background. Tap, then choose Allow or Don\'t optimise for Kise.'**
+  String get batteryOff;
+
+  /// No description provided for @batteryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise can run in the background.'**
+  String get batteryOn;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

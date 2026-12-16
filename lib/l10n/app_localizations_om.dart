@@ -1371,4 +1371,89 @@ class LOm extends L {
   @override
   String get pairTransfersBody =>
       'Maallaqni herrega kee tokko irraa ergamee daqiiqaa 15 keessatti kan biraatti galu baasii fi galii keessatti hin lakkaa\'amu';
+
+  @override
+  String get help => 'Gargaarsa';
+
+  @override
+  String get helpBody => 'Deebii gaaffilee yeroo baay\'ee gaafataman';
+
+  @override
+  String get faq1Q => 'Hafteen koo maaliif kan baankii irraa adda ta\'e?';
+
+  @override
+  String get faq1A =>
+      'Kiseen haftee ergaawwan dubbise irraa herrega. Ergaan tokko yoo dhabame ykn haqame garaagarummaan uumamuu danda\'a. Ergaawwan baankii baay\'een haftee haaraa waan qabaniif, Kiseen ergaa itti aanuun of sirreessa.';
+
+  @override
+  String get faq2Q => 'Sochiin tokko ramaddii dogoggoraa qaba';
+
+  @override
+  String get faq2A =>
+      'Sochicha banii ramaddii sirrii filadhu. Kiseen sochiiwwan maqaa wal fakkaataa qaban hundaaf akka fayyadamu si gaafata.';
+
+  @override
+  String get faq3Q => 'Ergaan baankii koo hin mul\'atu';
+
+  @override
+  String get faq3A =>
+      'Kiseen baankiiwwanii fi waalleetii beeku qofa dubbisa. Qindaa\'ina > Beeksisaa fi ergaa > Ergaa hin dubbifamne ilaali. Baankiin kee yoo hin jirre, lakkoofsa herregaa haqiitii ergaa tokko geessituu armaan gadiitiin nuuf ergi.';
+
+  @override
+  String get faq4Q => 'Beeksisni turee dhufa ykn gonkumaa hin dhufu';
+
+  @override
+  String get faq4A =>
+      'Bilbilli tokko tokko (Tecno, Infinix, Itel, Xiaomi fi kan biroo) baatirii qusachuuf appiiwwan duubaan dhaabu. Qindaa\'ina > Beeksisaa fi ergaa > Beeksisni akka hojjetu seenii Kiseedhaaf hayyami.';
+
+  @override
+  String get faq5Q => 'Bilbilli koo yoo bade, odeeffannoo koo akkamittan eega?';
+
+  @override
+  String get faq5A =>
+      'Qindaa\'ina > Kuusaa keessatti Kuusaa Google banii jecha icciitii kuusaa kee barreessii kaa\'i. Garagalcha dabalataaf, folder kuusaan ofumaan itti kaa\'amu filadhu.';
+
+  @override
+  String get faq6Q => 'Gara bilbila haaraatti akkamittan jijjiira?';
+
+  @override
+  String get faq6A =>
+      'Bilbila moofaa irratti \"Amma kuusi\" tuqiitii faayilicha bakka bilbilli haaraan argachuu danda\'u (Google Drive ykn Telegram Saved Messages) kaa\'i. Bilbila haaraa irratti Kise fe\'iitii Qindaa\'ina > Kuusaa > Kuusaa irraa deebisi filadhu. Jecha icciitii kuusaa kee si barbaachisa.';
+
+  @override
+  String get faq7Q => 'Namni biraa maallaqa koo arguu danda\'aa?';
+
+  @override
+  String get faq7A =>
+      'Hin danda\'u. Kiseen hayyama interneetii fi herrega hin qabu. Odeeffannoon kee bilbila kana irratti cufamee jira; kuusaa kee kan banuu danda\'u si qofa, jecha icciitii keetiin.';
+
+  @override
+  String get faq8Q => 'Jecha icciitii koo irraanfadheera';
+
+  @override
+  String get faq8A =>
+      'Namni kamiyyuu deebisuu hin danda\'u, hojjetaan appichaas hin danda\'u. Nageenya bilbilaa yoo filatte, Kiseen ammayyuu quba ykn cufaa iskiriiniitiin banama; Kuusaa Google cufiitii deebisii banuun jecha icciitii kuusaa haaraa kaa\'i. Odeeffannoon ofii isaa jecha irraanfatteen yoo cufame garuu banamuu hin danda\'u.';
+
+  @override
+  String get reportProblem => 'Rakkoo ykn baankii hin jirre beeksisi';
+
+  @override
+  String get reportProblemBody =>
+      'Fuula GitHub Kise browser keetiin bana. Lakkoofsa herregaa gonkumaa hin galchin.';
+
+  @override
+  String get shareToDeveloper => 'Hojjetaa appichaatti ergi';
+
+  @override
+  String get shareSubject => 'Kise: ergaa dubbisuu hin dandeenye';
+
+  @override
+  String get batteryTitle => 'Beeksisni akka hojjetu';
+
+  @override
+  String get batteryOff =>
+      'Bilbilli kee Kise duubaan dhaabuu danda\'a. Tuqiitii Kiseedhaaf \"Allow\" ykn \"Don\'t optimise\" filadhu.';
+
+  @override
+  String get batteryOn => 'Kiseen duubaan hojjechuu danda\'a.';
 }

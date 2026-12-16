@@ -1358,4 +1358,89 @@ class LEn extends L {
   @override
   String get pairTransfersBody =>
       'Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income';
+
+  @override
+  String get help => 'Help';
+
+  @override
+  String get helpBody => 'Answers to common questions';
+
+  @override
+  String get faq1Q => 'Why is my balance different from the bank\'s?';
+
+  @override
+  String get faq1A =>
+      'Kise works out balances from the messages it has read. If a message was missed or deleted, the balance can drift. Most bank messages include the new balance, so Kise corrects itself with the next one.';
+
+  @override
+  String get faq2Q => 'A transaction has the wrong category';
+
+  @override
+  String get faq2A =>
+      'Open it and pick the right category. Kise offers to use it for every transaction from the same name.';
+
+  @override
+  String get faq3Q => 'My bank\'s messages don\'t show up';
+
+  @override
+  String get faq3A =>
+      'Kise only reads banks and wallets it knows. Look in Settings > Alerts and messages > Unrecognised messages. If your bank is missing, send us one message with the account numbers removed, using the link below.';
+
+  @override
+  String get faq4Q => 'Alerts arrive late or not at all';
+
+  @override
+  String get faq4A =>
+      'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts and messages > Keep alerts working, and allow Kise.';
+
+  @override
+  String get faq5Q => 'How do I keep my data if I lose my phone?';
+
+  @override
+  String get faq5A =>
+      'Turn on Google backup in Settings > Backup and write down your backup passphrase. For a second copy, choose a folder for automatic backups.';
+
+  @override
+  String get faq6Q => 'How do I move to a new phone?';
+
+  @override
+  String get faq6A =>
+      'On the old phone, tap \"Back up now\" and save the file somewhere the new phone can reach (Google Drive or Telegram Saved Messages). Install Kise on the new phone and choose Settings > Backup > Restore from backup. You\'ll need your backup passphrase.';
+
+  @override
+  String get faq7Q => 'Can anyone else see my money?';
+
+  @override
+  String get faq7A =>
+      'No. Kise has no internet permission and no account. Your data is encrypted on this phone, and only you can open your backups, with your passphrase.';
+
+  @override
+  String get faq8Q => 'I forgot my passphrase';
+
+  @override
+  String get faq8A =>
+      'Nobody can recover it, not even the developer. If you chose phone security, Kise still opens with your fingerprint or screen lock; turn Google backup off and on again to set a new backup passphrase. If the data itself is locked with the forgotten passphrase, it can\'t be opened.';
+
+  @override
+  String get reportProblem => 'Report a problem or a missing bank';
+
+  @override
+  String get reportProblemBody =>
+      'Opens Kise\'s page on GitHub in your browser. Never include account numbers.';
+
+  @override
+  String get shareToDeveloper => 'Send to the developer';
+
+  @override
+  String get shareSubject => 'Kise: a message it couldn\'t read';
+
+  @override
+  String get batteryTitle => 'Keep alerts working';
+
+  @override
+  String get batteryOff =>
+      'Your phone may stop Kise in the background. Tap, then choose Allow or Don\'t optimise for Kise.';
+
+  @override
+  String get batteryOn => 'Kise can run in the background.';
 }

@@ -1,0 +1,3 @@
+• Help page with answers to common questions, in all five languages
+• "Keep alerts working" setting for phones that stop apps in the background
+• Send a message Kise couldn't read to the developer, with numbers blanked out

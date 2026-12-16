@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
 import '../security/key_manager.dart';
+import 'help_screen.dart';
 import 'manage_screens.dart';
 import 'passphrase_field.dart';
 import 'theme.dart';
@@ -33,11 +34,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _folder;
   bool _working = false;
   bool _popup = false;
+  bool _battery = true;
   String? _version;
   // Back from Android's "display over other apps" screen: show whether it was granted.
   late final _life = AppLifecycleListener(onResume: _refreshPopup);
 
-  void _refreshPopup() => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
+  void _refreshPopup() {
+    Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
+    Native.batteryOk().then((v) => mounted ? setState(() => _battery = v) : null);
+  }
 
   @override
   void dispose() {
@@ -167,6 +172,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: l.accountsAndData,
           subtitle: '${l.manageAccounts} · ${l.categories}',
           onTap: () => go(SettingsPage.data),
+        ),
+        _AreaTile(
+          icon: Icons.help_outline,
+          title: l.help,
+          subtitle: l.helpBody,
+          onTap: () => openPage(context, const HelpScreen()),
         ),
         _AreaTile(
           icon: Icons.info_outline,
@@ -320,6 +331,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               setState(() => _popup = on);
             },
           ),
+        ListTile(
+          leading: Icon(_battery ? Icons.battery_full_outlined : Icons.battery_alert_outlined,
+              color: _battery ? null : negativeOf(context)),
+          title: Text(l.batteryTitle),
+          subtitle: Text(_battery ? l.batteryOn : l.batteryOff),
+          trailing: _battery ? null : const Icon(Icons.open_in_new),
+          onTap: Native.openBatterySettings,
+        ),
       ]),
       const SizedBox(height: 12),
       Group(children: [
