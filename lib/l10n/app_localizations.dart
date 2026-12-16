@@ -2437,7 +2437,7 @@ abstract class L {
   /// No description provided for @faq3A.
   ///
   /// In en, this message translates to:
-  /// **'Kise only reads banks and wallets it knows. Look in Settings > Alerts and messages > Unrecognised messages. If your bank is missing, send us one message with the account numbers removed, using the link below.'**
+  /// **'Kise reads the banks and wallets it knows, and any sender you mark as your bank. Go to Settings > Banks and wallets: senders on your phone that send amounts are listed there. Tap yours and pick the bank, or Another bank. Its old messages are read too.'**
   String get faq3A;
 
   /// No description provided for @faq4Q.
@@ -2449,7 +2449,7 @@ abstract class L {
   /// No description provided for @faq4A.
   ///
   /// In en, this message translates to:
-  /// **'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts and messages > Keep alerts working, and allow Kise.'**
+  /// **'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts > Keep alerts working, and allow Kise.'**
   String get faq4A;
 
   /// No description provided for @faq5Q.
@@ -2655,6 +2655,150 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Balance set to {amount}'**
   String balanceSet(String amount);
+
+  /// No description provided for @secBanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks and wallets'**
+  String get secBanks;
+
+  /// No description provided for @secBanksSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} supported · add yours'**
+  String secBanksSub(int n);
+
+  /// No description provided for @secMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get secMessages;
+
+  /// No description provided for @secAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get secAlerts;
+
+  /// No description provided for @secFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files and export'**
+  String get secFiles;
+
+  /// No description provided for @banksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise reads only messages from these senders. If your bank is missing, pick it from the list below or add its sender.'**
+  String get banksBody;
+
+  /// No description provided for @foundOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on your phone'**
+  String get foundOnPhone;
+
+  /// No description provided for @foundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These senders sent messages with amounts in birr. Tap the one that is your bank.'**
+  String get foundBody;
+
+  /// No description provided for @foundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other senders with money messages on this phone.'**
+  String get foundNone;
+
+  /// No description provided for @moneyMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} messages with amounts'**
+  String moneyMessages(int n);
+
+  /// No description provided for @whichBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Which bank sends these?'**
+  String get whichBank;
+
+  /// No description provided for @otherBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Another bank'**
+  String get otherBank;
+
+  /// No description provided for @bankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get bankName;
+
+  /// No description provided for @yourSenders.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get yourSenders;
+
+  /// No description provided for @addSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sender by name'**
+  String get addSender;
+
+  /// No description provided for @senderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender name, as Messages shows it'**
+  String get senderHint;
+
+  /// No description provided for @senderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise now reads {name}'**
+  String senderAdded(String name);
+
+  /// No description provided for @supportedBanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported banks and wallets ({n})'**
+  String supportedBanks(int n);
+
+  /// No description provided for @removeSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeSender;
+
+  /// No description provided for @countInTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Count in net worth'**
+  String get countInTotal;
+
+  /// No description provided for @countInTotalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off for someone else\'s SIM or an account you don\'t use'**
+  String get countInTotalBody;
+
+  /// No description provided for @notCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get notCounted;
+
+  /// No description provided for @findBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank not read?'**
+  String get findBank;
+
+  /// No description provided for @findBankBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the sender as your bank and Kise reads it from now on, old messages too.'**
+  String get findBankBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

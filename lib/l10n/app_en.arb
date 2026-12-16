@@ -781,9 +781,9 @@
   "faq2Q": "A transaction has the wrong category",
   "faq2A": "Open it and pick the right category. Kise offers to use it for every transaction from the same name.",
   "faq3Q": "My bank's messages don't show up",
-  "faq3A": "Kise only reads banks and wallets it knows. Look in Settings > Alerts and messages > Unrecognised messages. If your bank is missing, send us one message with the account numbers removed, using the link below.",
+  "faq3A": "Kise reads the banks and wallets it knows, and any sender you mark as your bank. Go to Settings > Banks and wallets: senders on your phone that send amounts are listed there. Tap yours and pick the bank, or Another bank. Its old messages are read too.",
   "faq4Q": "Alerts arrive late or not at all",
-  "faq4A": "Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts and messages > Keep alerts working, and allow Kise.",
+  "faq4A": "Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts > Keep alerts working, and allow Kise.",
   "faq5Q": "How do I keep my data if I lose my phone?",
   "faq5A": "Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.",
   "faq6Q": "How do I move to a new phone?",
@@ -824,5 +824,57 @@
         "type": "String"
       }
     }
-  }
+  },
+  "secBanks": "Banks and wallets",
+  "secBanksSub": "{n} supported · add yours",
+  "@secBanksSub": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "secMessages": "Messages",
+  "secAlerts": "Alerts",
+  "secFiles": "Files and export",
+  "banksBody": "Kise reads only messages from these senders. If your bank is missing, pick it from the list below or add its sender.",
+  "foundOnPhone": "Found on your phone",
+  "foundBody": "These senders sent messages with amounts in birr. Tap the one that is your bank.",
+  "foundNone": "No other senders with money messages on this phone.",
+  "moneyMessages": "{n} messages with amounts",
+  "@moneyMessages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "whichBank": "Which bank sends these?",
+  "otherBank": "Another bank",
+  "bankName": "Bank name",
+  "yourSenders": "Added by you",
+  "addSender": "Add a sender by name",
+  "senderHint": "Sender name, as Messages shows it",
+  "senderAdded": "Kise now reads {name}",
+  "@senderAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supportedBanks": "Supported banks and wallets ({n})",
+  "@supportedBanks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removeSender": "Remove",
+  "countInTotal": "Count in net worth",
+  "countInTotalBody": "Turn off for someone else's SIM or an account you don't use",
+  "notCounted": "Not counted",
+  "findBank": "Bank not read?",
+  "findBankBody": "Mark the sender as your bank and Kise reads it from now on, old messages too."
 }

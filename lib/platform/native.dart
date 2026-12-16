@@ -18,6 +18,21 @@ class Native {
   /// Inbox messages with id > [sinceId] whose sender matches one of [senders]
   /// (normalised aliases). Filtering happens in Kotlin so personal messages are
   /// never copied into the Dart side.
+  /// Senders Kise does not know whose messages look like money alerts, busiest first.
+  static Future<List<SenderHint>> findSenders(List<String> known) async {
+    final list = await _ch.invokeListMethod<Map<Object?, Object?>>('sms.senders', {'known': known}) ?? const [];
+    return [
+      for (final m in list)
+        SenderHint(
+          address: m['address'] as String? ?? '',
+          count: (m['count'] as num?)?.toInt() ?? 0,
+          money: (m['money'] as num?)?.toInt() ?? 0,
+          sample: m['sample'] as String? ?? '',
+          last: DateTime.fromMillisecondsSinceEpoch((m['date'] as num?)?.toInt() ?? 0),
+        ),
+    ];
+  }
+
   static Future<List<RawSms>> readSms({required int sinceId, required List<String> senders}) async {
     final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
             'sms.read', {'sinceId': sinceId, 'senders': senders}) ??
@@ -142,4 +157,14 @@ class Native {
         'balance': balanceLabel,
         'labels': labels,
       });
+}
+
+/// A sender on the phone that may be a bank Kise doesn't know yet.
+class SenderHint {
+  const SenderHint({required this.address, required this.count, required this.money, required this.sample, required this.last});
+  final String address;
+  final int count;
+  final int money;
+  final String sample;
+  final DateTime last;
 }

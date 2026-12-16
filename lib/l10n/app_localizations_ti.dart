@@ -1367,14 +1367,14 @@ class LTi extends L {
 
   @override
   String get faq3A =>
-      'ኪሴ ዝፈልጦም ባንክታትን ዋሌታትን ጥራይ እዩ ዘንብብ። ኣብ ምድላዋት > ሓበሬታን መልእኽትን > ዘይተነበቡ መልእኽቲ ርአ። ባንክኻ እንተዘየሎ፡ ቁጽሪ ሒሳብ ደምሲስካ ሓደ መልእኽቲ ብታሕቲ ዘሎ መላግቦ ስደደልና።';
+      'ኪሴ ዝፈልጦም ባንክታትን ዋሌታትን፡ ከምኡ\'ውን ንስኻ ባንከይ ዝበልካዮ ዝኾነ ለኣኺ የንብብ። ኣብ ምድላዋት > ባንክታትን ዋሌታትን እቶ፤ ኣብ ስልክኻ ናይ ገንዘብ መልእኽቲ ዝሰደዱ ለኣኽቲ ኣብኡ ይርኣዩ። ናትካ ጠውቕ እሞ ነቲ ባንኪ ወይ \'ካልእ ባንኪ\' ምረጽ። ናይ ቀደም መልእኽትታቱ\'ውን ይንበቡ።';
 
   @override
   String get faq4Q => 'ሓበሬታታት ደንጉዮም ወይ ፈጺሞም ኣይመጹን';
 
   @override
   String get faq4A =>
-      'ገለ ስልኪታት (ቴክኖ፡ ኢንፊኒክስ፡ ኣይተል፡ ሻውሚ ካልኦትን) ባተሪ ንምቑጣብ ኣፕታት ካብ ድሕሪት የቋርጹ። ኣብ ምድላዋት > ሓበሬታን መልእኽትን > ሓበሬታታት ክሰርሑ ኣቲኻ ንኪሴ ፍቐድ።';
+      'ገለ ስልኪታት (ቴክኖ፡ ኢንፊኒክስ፡ ኣይተል፡ ሻውሚ ካልኦትን) ባተሪ ንምቑጣብ ኣፕታት ካብ ድሕሪት የቋርጹ። ኣብ ምድላዋት > መጠንቀቕታታት > ሓበሬታታት ክሰርሑ ኣቲኻ ንኪሴ ፍቐድ።';
 
   @override
   String get faq5Q => 'ስልከይ እንተጠፊኡ ሓበሬታይ ብኸመይ እሕሉ?';
@@ -1488,4 +1488,86 @@ class LTi extends L {
   String balanceSet(String amount) {
     return 'ተረፍ $amount ኮይኑ';
   }
+
+  @override
+  String get secBanks => 'ባንክታትን ዋሌታትን';
+
+  @override
+  String secBanksSub(int n) {
+    return '$n ዝድገፉ · ናትካ ወስኽ';
+  }
+
+  @override
+  String get secMessages => 'መልእኽትታት';
+
+  @override
+  String get secAlerts => 'መጠንቀቕታታት';
+
+  @override
+  String get secFiles => 'ፋይላትን ምውጻእን';
+
+  @override
+  String get banksBody =>
+      'ኪሴ ካብዞም ለኣኽቲ ጥራይ ዝመጽእ መልእኽቲ የንብብ። ባንክኻ እንተዘየልቦ ካብቲ ኣብ ታሕቲ ዘሎ ዝርዝር ምረጽ ወይ ለኣኺኡ ወስኽ።';
+
+  @override
+  String get foundOnPhone => 'ኣብ ስልክኻ ዝተረኽቡ';
+
+  @override
+  String get foundBody => 'እዞም ለኣኽቲ መጠን ብር ዘለዎ መልእኽቲ ልኢኾም። እቲ ባንክኻ ዝኾነ ጠውቕ።';
+
+  @override
+  String get foundNone => 'ኣብዚ ስልኪ ካልእ ናይ ገንዘብ መልእኽቲ ዝለኣኸ የለን።';
+
+  @override
+  String moneyMessages(int n) {
+    return 'መጠን ዘለዎም $n መልእኽትታት';
+  }
+
+  @override
+  String get whichBank => 'እዚኦም ዝሰድድ ኣየናይ ባንኪ እዩ?';
+
+  @override
+  String get otherBank => 'ካልእ ባንኪ';
+
+  @override
+  String get bankName => 'ስም ባንኪ';
+
+  @override
+  String get yourSenders => 'ባዕልኻ ዝወሰኽካዮም';
+
+  @override
+  String get addSender => 'ለኣኺ ብስም ወስኽ';
+
+  @override
+  String get senderHint => 'ስም ለኣኺ፡ ከምቲ ኣብ መልእኽትታት ዝርአ';
+
+  @override
+  String senderAdded(String name) {
+    return 'ኪሴ ሕጂ $name የንብብ';
+  }
+
+  @override
+  String supportedBanks(int n) {
+    return 'ዝድገፉ ባንክታትን ዋሌታትን ($n)';
+  }
+
+  @override
+  String get removeSender => 'ኣልግስ';
+
+  @override
+  String get countInTotal => 'ኣብ ጠቕላላ ሃብቲ ይቑጸር';
+
+  @override
+  String get countInTotalBody => 'ናይ ካልእ ሰብ ሲም ወይ ዘይትጥቀመሉ ሕሳብ እንተኾይኑ ኣጥፍኦ';
+
+  @override
+  String get notCounted => 'ኣይቁጸርን';
+
+  @override
+  String get findBank => 'ባንክኻ ኣይተነበን?';
+
+  @override
+  String get findBankBody =>
+      'ነቲ ለኣኺ ባንከይ ኢልካ ምረጽ፤ ኪሴ ካብ ሕጂ ጀሚሩ የንብቦ፡ ነቶም ዝቐደሙ እውን።';
 }

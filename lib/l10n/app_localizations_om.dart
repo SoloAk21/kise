@@ -1396,14 +1396,14 @@ class LOm extends L {
 
   @override
   String get faq3A =>
-      'Kiseen baankiiwwanii fi waalleetii beeku qofa dubbisa. Qindaa\'ina > Beeksisaa fi ergaa > Ergaa hin dubbifamne ilaali. Baankiin kee yoo hin jirre, lakkoofsa herregaa haqiitii ergaa tokko geessituu armaan gadiitiin nuuf ergi.';
+      'Kiseen baankiiwwanii fi waalleetii beeku, akkasumas ergaa namni ati baankii kee jettee mallattoofte dubbisa. Qindaa\'ina > Baankii fi waalleetii seeni: ergitoonni bilbila kee irratti maallaqa ergan achitti mul\'atu. Kan kee tuqiitii baankicha ykn \'Baankii biraa\' filadhu. Ergaan isaa duraaniis ni dubbifama.';
 
   @override
   String get faq4Q => 'Beeksisni turee dhufa ykn gonkumaa hin dhufu';
 
   @override
   String get faq4A =>
-      'Bilbilli tokko tokko (Tecno, Infinix, Itel, Xiaomi fi kan biroo) baatirii qusachuuf appiiwwan duubaan dhaabu. Qindaa\'ina > Beeksisaa fi ergaa > Beeksisni akka hojjetu seenii Kiseedhaaf hayyami.';
+      'Bilbilli tokko tokko (Tecno, Infinix, Itel, Xiaomi fi kan biroo) baatirii qusachuuf appiiwwan duubaan dhaabu. Qindaa\'ina > Beeksisa > Beeksisni akka hojjetu seenii Kiseedhaaf hayyami.';
 
   @override
   String get faq5Q => 'Bilbilli koo yoo bade, odeeffannoo koo akkamittan eega?';
@@ -1519,4 +1519,89 @@ class LOm extends L {
   String balanceSet(String amount) {
     return 'Hafteen $amount ta\'eera';
   }
+
+  @override
+  String get secBanks => 'Baankii fi waalleetii';
+
+  @override
+  String secBanksSub(int n) {
+    return '$n ni deeggaramu · kan keessan dabalaa';
+  }
+
+  @override
+  String get secMessages => 'Ergaawwan';
+
+  @override
+  String get secAlerts => 'Beeksisa';
+
+  @override
+  String get secFiles => 'Faayilii fi baasuu';
+
+  @override
+  String get banksBody =>
+      'Kiseen ergaa ergitoota kanneen irraa qofa dubbisa. Baankiin keessan yoo hin jirre, tarree armaan gadii irraa filadhaa ykn ergaa isaa dabalaa.';
+
+  @override
+  String get foundOnPhone => 'Bilbila keessan irratti kan argame';
+
+  @override
+  String get foundBody =>
+      'Ergitoonni kun ergaa maallaqa birrii qabu erganiiru. Kan baankii keessanii tuqaa.';
+
+  @override
+  String get foundNone =>
+      'Bilbila kana irratti ergitoonni ergaa maallaqaa biraa hin jiran.';
+
+  @override
+  String moneyMessages(int n) {
+    return 'Ergaa maallaqa qabu $n';
+  }
+
+  @override
+  String get whichBank => 'Kana kan ergu baankii kami?';
+
+  @override
+  String get otherBank => 'Baankii biraa';
+
+  @override
+  String get bankName => 'Maqaa baankii';
+
+  @override
+  String get yourSenders => 'Kan isin dabaltan';
+
+  @override
+  String get addSender => 'Ergaa maqaan dabalaa';
+
+  @override
+  String get senderHint => 'Maqaa ergaa, akkuma Ergaawwan irratti mul\'atu';
+
+  @override
+  String senderAdded(String name) {
+    return 'Kiseen amma $name dubbisa';
+  }
+
+  @override
+  String supportedBanks(int n) {
+    return 'Baankii fi waalleetii deeggaraman ($n)';
+  }
+
+  @override
+  String get removeSender => 'Haqi';
+
+  @override
+  String get countInTotal => 'Qabeenya waliigalaa keessatti lakkaa\'i';
+
+  @override
+  String get countInTotalBody =>
+      'Sim nama biraa ykn herrega hin fayyadamne yoo ta\'e cufaa';
+
+  @override
+  String get notCounted => 'Hin lakkaa\'amu';
+
+  @override
+  String get findBank => 'Baankiin hin dubbifamne?';
+
+  @override
+  String get findBankBody =>
+      'Ergaa sana baankii keessan jedhaatii filadhaa; Kiseen amma irraa kaasee ni dubbisa, kan duraanii illee.';
 }

@@ -32,10 +32,10 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 ## If something looks wrong
 | Problem | Fix |
 |---|---|
-| Balance or net worth differs from the bank | Wallets > tap the account > pencil > type what your bank app shows. New messages carry on from it. |
+| Balance or net worth differs from the bank | Wallets > tap the account > pencil > type what your bank app shows. New messages carry on from it. An account that isn't yours (a shared SIM)? Turn off **Count in net worth** on the same page. |
 | Wrong category | Open the transaction, pick the right one. Kise remembers. |
-| Alerts are late or missing | Settings > Alerts and messages > **Keep alerts working**. |
-| A bank isn't read | Settings > Alerts and messages > Unrecognised messages > **Send to the developer** (share icon). |
+| Alerts are late or missing | Settings > Alerts > **Keep alerts working**. |
+| My bank isn't read | Settings > **Banks and wallets** > tap your bank's sender under *Found on your phone* and pick the bank (or *Another bank*). Its old messages are read at once. |
 
 More answers: **Settings > Help**. Report a problem: https://github.com/SoloAk21/kise/issues
 

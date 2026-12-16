@@ -59,6 +59,7 @@ class Account {
     this.balance,
     this.balanceAt,
     this.hidden = false,
+    this.inTotal = true,
   });
   final int id;
   final String providerId;
@@ -67,6 +68,9 @@ class Account {
   final double? balance;
   final DateTime? balanceAt;
   final bool hidden;
+
+  /// Counted in net worth. Off for an account that isn't the person's own money.
+  final bool inTotal;
 }
 
 class Category {
@@ -377,6 +381,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Salary': 'Mindaa',
     'Money received': 'Maallaqa galee',
     'Other income': 'Galii biraa',
+    'Car & fuel': "Konkolaataa fi boba'aa",
+    'Charity & faith': 'Arjummaa fi amantaa',
   },
   'ti': {
     'Food & groceries': 'መግብን ሸቐጥን',
@@ -394,6 +400,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Salary': 'ደሞዝ',
     'Money received': 'ዝኣተወ ገንዘብ',
     'Other income': 'ካልእ እቶት',
+    'Car & fuel': 'መኪናን ነዳዲን',
+    'Charity & faith': 'ምጽዋትን እምነትን',
   },
   'so': {
     'Food & groceries': 'Cunto iyo raashin',
@@ -411,5 +419,7 @@ const _builtinNames = <String, Map<String, String>>{
     'Salary': 'Mushahar',
     'Money received': 'Lacag la helay',
     'Other income': 'Dakhli kale',
+    'Car & fuel': 'Baabuur iyo shidaal',
+    'Charity & faith': 'Sadaqo iyo diin',
   },
 };

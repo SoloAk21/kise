@@ -5,11 +5,11 @@ import 'dart:typed_data';
 
 import 'package:sqlite3/sqlite3.dart';
 
-const schemaVersion = 3;
+const schemaVersion = 4;
 
 /// Columns of every table. Backups are restored through this whitelist only.
 const tableColumns = <String, List<String>>{
-  'accounts': ['id', 'provider', 'label', 'number_hint', 'balance', 'balance_at', 'is_hidden'],
+  'accounts': ['id', 'provider', 'label', 'number_hint', 'balance', 'balance_at', 'is_hidden', 'in_total'],
   'categories': ['id', 'name', 'name_am', 'icon', 'color', 'is_income', 'is_builtin'],
   'transactions': [
     'id', 'account_id', 'sms_id', 'provider', 'direction', 'kind', 'amount', 'fee', 'vat',
@@ -27,12 +27,12 @@ const tableColumns = <String, List<String>>{
 };
 
 /// Values for columns added after schema 1, used when restoring an older backup.
-const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0};
+const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0, 'in_total': 1};
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS accounts(
   id INTEGER PRIMARY KEY, provider TEXT NOT NULL, label TEXT NOT NULL, number_hint TEXT NOT NULL DEFAULT '',
-  balance REAL, balance_at INTEGER, is_hidden INTEGER NOT NULL DEFAULT 0,
+  balance REAL, balance_at INTEGER, is_hidden INTEGER NOT NULL DEFAULT 0, in_total INTEGER NOT NULL DEFAULT 1,
   UNIQUE(provider, number_hint));
 CREATE TABLE IF NOT EXISTS categories(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, name_am TEXT NOT NULL DEFAULT '', icon TEXT NOT NULL,
@@ -158,5 +158,9 @@ CREATE TABLE IF NOT EXISTS recurring(
   if (from < 3) {
     db.execute('ALTER TABLE budgets ADD COLUMN rollover INTEGER NOT NULL DEFAULT 0;');
     db.execute(_v3Tables);
+  }
+  if (from < 4) {
+    // An account can stay visible but out of net worth (someone else's SIM, an old account).
+    db.execute('ALTER TABLE accounts ADD COLUMN in_total INTEGER NOT NULL DEFAULT 1;');
   }
 }

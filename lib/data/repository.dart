@@ -138,10 +138,12 @@ class Repository {
             balance: (r['balance'] as num?)?.toDouble(),
             balanceAt: _date(r['balance_at']),
             hidden: r['is_hidden'] == 1,
+            inTotal: r['in_total'] != 0,
           ))
       .toList();
 
-  void updateAccount(int id, {String? label, bool? hidden, double? balance}) {
+  void updateAccount(int id, {String? label, bool? hidden, double? balance, bool? inTotal}) {
+    if (inTotal != null) db.execute('UPDATE accounts SET in_total = ? WHERE id = ?', [inTotal ? 1 : 0, id]);
     if (label != null) db.execute('UPDATE accounts SET label = ? WHERE id = ?', [label, id]);
     if (hidden != null) db.execute('UPDATE accounts SET is_hidden = ? WHERE id = ?', [hidden ? 1 : 0, id]);
     if (balance != null) {
@@ -336,7 +338,37 @@ class Repository {
         _refileCategories();
         setSetting('categories_v2', '1');
       }
+      if (getSetting('categories_v3') == null) {
+        _addNewCategories();
+        setSetting('categories_v3', '1');
+      }
     });
+  }
+
+  /// Adds built-in categories that came with an update (Car & fuel, Charity & faith), then moves
+  /// the transactions Kise had filed under the broader one: fuel out of Transport, gifts to a
+  /// church out of Transfers out.
+  void _addNewCategories() {
+    final have = {for (final r in db.select('SELECT name FROM categories')) r['name'] as String};
+    final st = db.prepare(
+        'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)');
+    for (final c in builtinCategories) {
+      if (!have.contains(c.$1)) st.execute([c.$1, c.$2, c.$3, c.$4, c.$5 ? 1 : 0]);
+    }
+    st.close();
+    final ids = {for (final c in categories()) c.name: c.id};
+    final from = {ids['Transport'], ids['Transfers out'], null};
+    final cz = categorizer();
+    for (final r in db.select('SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+        "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'")) {
+      if (!from.contains(r['category_id'])) continue;
+      final now = cz.categorize(
+          counterparty: r['counterparty'] as String?, text: r['raw'] as String, direction: Direction.debit,
+          kind: TxKind.values.byName(r['kind'] as String));
+      if (now != null && (now == ids['Car & fuel'] || now == ids['Charity & faith'])) {
+        db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
+      }
+    }
   }
 
   /// Files again, with the better rules, the transactions whose category Kise chose. One the
@@ -400,10 +432,7 @@ class Repository {
     return n;
   }
 
-  static bool _looksFinancial(String body) =>
-      RegExp(r'(ETB|birr|ብር)', caseSensitive: false).hasMatch(body) &&
-      RegExp(r'\d').hasMatch(body) &&
-      !RegExp(r'\b(otp|password|verification code)\b', caseSensitive: false).hasMatch(body);
+  static bool _looksFinancial(String body) => looksFinancial(body);
 
   List<(int, String, String, DateTime)> unparsed() => db
       .select('SELECT * FROM unparsed ORDER BY received_at DESC')

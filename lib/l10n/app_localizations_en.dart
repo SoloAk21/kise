@@ -1383,14 +1383,14 @@ class LEn extends L {
 
   @override
   String get faq3A =>
-      'Kise only reads banks and wallets it knows. Look in Settings > Alerts and messages > Unrecognised messages. If your bank is missing, send us one message with the account numbers removed, using the link below.';
+      'Kise reads the banks and wallets it knows, and any sender you mark as your bank. Go to Settings > Banks and wallets: senders on your phone that send amounts are listed there. Tap yours and pick the bank, or Another bank. Its old messages are read too.';
 
   @override
   String get faq4Q => 'Alerts arrive late or not at all';
 
   @override
   String get faq4A =>
-      'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts and messages > Keep alerts working, and allow Kise.';
+      'Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts > Keep alerts working, and allow Kise.';
 
   @override
   String get faq5Q => 'How do I keep my data if I lose my phone?';
@@ -1506,4 +1506,88 @@ class LEn extends L {
   String balanceSet(String amount) {
     return 'Balance set to $amount';
   }
+
+  @override
+  String get secBanks => 'Banks and wallets';
+
+  @override
+  String secBanksSub(int n) {
+    return '$n supported · add yours';
+  }
+
+  @override
+  String get secMessages => 'Messages';
+
+  @override
+  String get secAlerts => 'Alerts';
+
+  @override
+  String get secFiles => 'Files and export';
+
+  @override
+  String get banksBody =>
+      'Kise reads only messages from these senders. If your bank is missing, pick it from the list below or add its sender.';
+
+  @override
+  String get foundOnPhone => 'Found on your phone';
+
+  @override
+  String get foundBody =>
+      'These senders sent messages with amounts in birr. Tap the one that is your bank.';
+
+  @override
+  String get foundNone => 'No other senders with money messages on this phone.';
+
+  @override
+  String moneyMessages(int n) {
+    return '$n messages with amounts';
+  }
+
+  @override
+  String get whichBank => 'Which bank sends these?';
+
+  @override
+  String get otherBank => 'Another bank';
+
+  @override
+  String get bankName => 'Bank name';
+
+  @override
+  String get yourSenders => 'Added by you';
+
+  @override
+  String get addSender => 'Add a sender by name';
+
+  @override
+  String get senderHint => 'Sender name, as Messages shows it';
+
+  @override
+  String senderAdded(String name) {
+    return 'Kise now reads $name';
+  }
+
+  @override
+  String supportedBanks(int n) {
+    return 'Supported banks and wallets ($n)';
+  }
+
+  @override
+  String get removeSender => 'Remove';
+
+  @override
+  String get countInTotal => 'Count in net worth';
+
+  @override
+  String get countInTotalBody =>
+      'Turn off for someone else\'s SIM or an account you don\'t use';
+
+  @override
+  String get notCounted => 'Not counted';
+
+  @override
+  String get findBank => 'Bank not read?';
+
+  @override
+  String get findBankBody =>
+      'Mark the sender as your bank and Kise reads it from now on, old messages too.';
 }

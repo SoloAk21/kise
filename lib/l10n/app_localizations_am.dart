@@ -1353,14 +1353,14 @@ class LAm extends L {
 
   @override
   String get faq3A =>
-      'ኪሴ የሚያነበው የሚያውቃቸውን ባንኮችና ዋሌቶች ብቻ ነው። ቅንብሮች > ማሳወቂያዎች እና መልዕክቶች > ያልተለዩ መልዕክቶች ውስጥ ይመልከቱ። ባንክዎ ከሌለ የሂሳብ ቁጥሮችን አጥፍተው አንድ መልዕክት ከታች ባለው ማስፈንጠሪያ ይላኩልን።';
+      'ኪሴ የሚያውቃቸውን ባንኮችና ዋሌቶች፣ እንዲሁም እርስዎ ባንኬ ያሉትን ማንኛውንም ላኪ ያነባል። ቅንብሮች > ባንኮችና ዋሌቶች ውስጥ ይግቡ፤ በስልክዎ ላይ የገንዘብ መልዕክት የላኩ ላኪዎች እዚያ ይታያሉ። የእርስዎን ነክተው ባንኩን ወይም «ሌላ ባንክ» ይምረጡ። የቆዩ መልዕክቶቹም ይነበባሉ።';
 
   @override
   String get faq4Q => 'ማሳወቂያዎች ዘግይተው ወይም ጭራሽ አይመጡም';
 
   @override
   String get faq4A =>
-      'አንዳንድ ስልኮች (ቴክኖ፣ ኢንፊኒክስ፣ አይቴል፣ ሻዎሚ እና ሌሎች) ባትሪ ለመቆጠብ መተግበሪያዎችን ከጀርባ ያቆማሉ። ቅንብሮች > ማሳወቂያዎች እና መልዕክቶች > ማሳወቂያዎች እንዲሠሩ ውስጥ ገብተው ለኪሴ ይፍቀዱ።';
+      'አንዳንድ ስልኮች (ቴክኖ፣ ኢንፊኒክስ፣ አይቴል፣ ሻዎሚ እና ሌሎች) ባትሪ ለመቆጠብ መተግበሪያዎችን ከጀርባ ያቆማሉ። ቅንብሮች > ማሳወቂያዎች > ማሳወቂያዎች እንዲሠሩ ውስጥ ገብተው ለኪሴ ይፍቀዱ።';
 
   @override
   String get faq5Q => 'ስልኬ ቢጠፋ መረጃዬን እንዴት እጠብቃለሁ?';
@@ -1475,4 +1475,86 @@ class LAm extends L {
   String balanceSet(String amount) {
     return 'ቀሪ ሂሳብ $amount ሆኗል';
   }
+
+  @override
+  String get secBanks => 'ባንኮችና ዋሌቶች';
+
+  @override
+  String secBanksSub(int n) {
+    return '$n የሚደገፉ · የእርስዎን ያክሉ';
+  }
+
+  @override
+  String get secMessages => 'መልዕክቶች';
+
+  @override
+  String get secAlerts => 'ማሳወቂያዎች';
+
+  @override
+  String get secFiles => 'ፋይሎችና ማውጫ';
+
+  @override
+  String get banksBody =>
+      'ኪሴ የሚያነበው ከእነዚህ ላኪዎች የሚመጡ መልዕክቶችን ብቻ ነው። ባንክዎ ከሌለ ከታች ካለው ዝርዝር ይምረጡ ወይም ላኪውን ያክሉ።';
+
+  @override
+  String get foundOnPhone => 'በስልክዎ ላይ የተገኙ';
+
+  @override
+  String get foundBody => 'እነዚህ ላኪዎች የብር መጠን ያለው መልዕክት ልከዋል። ባንክዎ የሆነውን ይንኩ።';
+
+  @override
+  String get foundNone => 'በዚህ ስልክ ላይ ሌላ የገንዘብ መልዕክት የላከ የለም።';
+
+  @override
+  String moneyMessages(int n) {
+    return 'መጠን ያላቸው $n መልዕክቶች';
+  }
+
+  @override
+  String get whichBank => 'እነዚህን የሚልከው የትኛው ባንክ ነው?';
+
+  @override
+  String get otherBank => 'ሌላ ባንክ';
+
+  @override
+  String get bankName => 'የባንኩ ስም';
+
+  @override
+  String get yourSenders => 'እርስዎ ያከሏቸው';
+
+  @override
+  String get addSender => 'ላኪን በስም ያክሉ';
+
+  @override
+  String get senderHint => 'የላኪው ስም፣ መልዕክቶች ላይ እንደሚታየው';
+
+  @override
+  String senderAdded(String name) {
+    return 'ኪሴ አሁን $nameን ያነባል';
+  }
+
+  @override
+  String supportedBanks(int n) {
+    return 'የሚደገፉ ባንኮችና ዋሌቶች ($n)';
+  }
+
+  @override
+  String get removeSender => 'አስወግድ';
+
+  @override
+  String get countInTotal => 'በጠቅላላ ሀብት ውስጥ ይቆጠር';
+
+  @override
+  String get countInTotalBody => 'የሌላ ሰው ሲም ወይም የማይጠቀሙበት ሂሳብ ከሆነ ያጥፉት';
+
+  @override
+  String get notCounted => 'አይቆጠርም';
+
+  @override
+  String get findBank => 'ባንክዎ አልተነበበም?';
+
+  @override
+  String get findBankBody =>
+      'ላኪውን ባንክዎ ብለው ይምረጡ፤ ኪሴ ከአሁን ጀምሮ ያነበዋል፣ የቆዩትንም ጭምር።';
 }

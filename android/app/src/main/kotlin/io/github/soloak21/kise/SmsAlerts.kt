@@ -21,8 +21,9 @@ object BankSenders {
     /** The alias of [aliases] that [address] belongs to, or null for personal numbers and other senders. */
     fun match(address: String, aliases: Collection<String>): String? {
         val s = normalize(address)
-        if (s.isEmpty() || phoneNumber.matches(s)) return null
-        if (s in aliases) return s
+        if (s.isEmpty()) return null
+        if (s in aliases) return s // Includes senders the person marked as their bank.
+        if (phoneNumber.matches(s)) return null
         return aliases.firstOrNull { it.length >= 4 && !it.all(Char::isDigit) && s.startsWith(it) }
     }
 }

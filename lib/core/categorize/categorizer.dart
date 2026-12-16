@@ -21,6 +21,8 @@ const builtinCategories = <(String, String, String, int, bool)>[
   ('Salary', 'ደመወዝ', 'work', 0xFF2E7D32, true),
   ('Money received', 'የተቀበሉት ገንዘብ', 'call_received', 0xFF00897B, true),
   ('Other income', 'ሌላ ገቢ', 'savings', 0xFF558B2F, true),
+  ('Car & fuel', 'መኪናና ነዳጅ', 'local_gas_station', 0xFF455A64, false),
+  ('Charity & faith', 'ምጽዋትና እምነት', 'church', 0xFF7B1FA2, false),
 ];
 
 /// Keyword hints mapped to built-in category names. Matched case-insensitively as whole
@@ -28,8 +30,13 @@ const builtinCategories = <(String, String, String, int, bool)>[
 const _hints = <String, List<String>>{
   'Airtime & internet': ['ethio telecom', 'ethiotelecom', 'safaricom', 'airtime', 'data package', 'recharg',
     'packages', 'wifi', 'internet', 'የአየር ሰዓት'],
-  'Transport': ['ride', 'feres', 'zayride', 'taxi', 'fuel', 'total energies', 'noc ', 'yango', 'ethiopian airlines',
-    'airline', 'bus ticket', 'selam bus', 'sky bus', 'parking', 'oil libya', 'ola energy', 'petrol'],
+  'Car & fuel': ['fuel', 'petrol', 'benzine', 'benzene', 'diesel', 'total energies', 'totalenergies', 'oil libya',
+    'ola energy', 'noc', 'nile petroleum', 'yetebaberut', 'gas station', 'parking', 'car wash', 'garage', 'spare parts',
+    'tyre', 'tire', 'ቤንዚን', 'ነዳጅ', 'ናፍጣ'],
+  'Transport': ['ride', 'feres', 'zayride', 'taxi', 'yango', 'ethiopian airlines', 'airline', 'bus ticket',
+    'selam bus', 'sky bus', 'golden bus', 'abay bus', 'light rail', 'ትራንስፖርት', 'ታክሲ'],
+  'Charity & faith': ['church', 'mosque', 'masjid', 'monastery', 'charity', 'donation', 'donate', 'tithe', 'zakat',
+    'sadaqa', 'orphanage', 'mekedonia', 'ቤተ ክርስቲያን', 'ቤተክርስቲያን', 'ገዳም', 'መስጊድ', 'ስዕለት', 'አስራት', 'ምጽዋት'],
   'Bills & utilities': ['electric', 'eelpa', 'eeu', 'water', 'aawsa', 'dstv', 'gotv', 'startimes', 'canal+',
     'pay bill', 'bill payment', 'utility', 'tax', 'eras', 'ministry of revenue', 'traffic', 'insurance'],
   'Food & groceries': ['supermarket', 'shoa', 'queens', 'restaurant', 'cafe', 'bakery', 'kaldis', 'tomoca',

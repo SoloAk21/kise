@@ -241,7 +241,12 @@ class MainActivity : FlutterFragmentActivity() {
                     )
                     result.success(null)
                 }
+                "sms.senders" -> {
+                    val known = call.argument<List<String>>("known") ?: emptyList()
+                    background({ findSenders(known.toSet()) }, result)
+                }
                 "sms.read" -> {
+
                     val since = (call.argument<Number>("sinceId") ?: 0).toLong()
                     val senders = call.argument<List<String>>("senders") ?: emptyList()
                     background({ readSms(since, senders.toSet()) }, result)
@@ -365,6 +370,43 @@ class MainActivity : FlutterFragmentActivity() {
         ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
 
     private fun alertsAllowed() = hasReceive() && androidx.core.app.NotificationManagerCompat.from(this).areNotificationsEnabled()
+
+    /**
+     * Senders Kise does not know whose messages look like money alerts (a currency and a figure),
+     * so the person can say "this is my bank". Personal phone numbers are never listed. Only the
+     * newest 4,000 messages are looked at, and nothing leaves the phone.
+     */
+    private fun findSenders(known: Set<String>): List<Map<String, Any>> {
+        if (!hasSms()) return emptyList()
+        val money = Regex("(ETB|birr|ብር)", RegexOption.IGNORE_CASE)
+        val code = Regex("\\b(otp|password|verification code)\\b", RegexOption.IGNORE_CASE)
+        val digit = Regex("\\d")
+        class Seen(val address: String) { var all = 0; var money = 0; var sample = ""; var last = 0L }
+        val seen = LinkedHashMap<String, Seen>()
+        contentResolver.query(
+            Telephony.Sms.Inbox.CONTENT_URI,
+            arrayOf(Telephony.Sms.ADDRESS, Telephony.Sms.BODY, Telephony.Sms.DATE),
+            null, null, "${Telephony.Sms.DATE} DESC"
+        )?.use { c ->
+            var n = 0
+            while (c.moveToNext() && n++ < 4000) {
+                val address = c.getString(0) ?: continue
+                val norm = BankSenders.normalize(address)
+                if (norm.isEmpty() || Regex("^\\+?\\d{9,}$").matches(norm)) continue
+                if (BankSenders.match(address, known) != null) continue
+                val body = c.getString(1) ?: ""
+                val s = seen.getOrPut(norm) { Seen(address) }
+                s.all++
+                if (money.containsMatchIn(body) && digit.containsMatchIn(body) && !code.containsMatchIn(body)) {
+                    if (s.money == 0) { s.sample = body.take(300); s.last = c.getLong(2) }
+                    s.money++
+                }
+            }
+        }
+        return seen.values.filter { it.money > 0 }.sortedByDescending { it.money }.take(30).map {
+            mapOf("address" to it.address, "count" to it.all, "money" to it.money, "sample" to it.sample, "date" to it.last)
+        }
+    }
 
     private fun readSms(sinceId: Long, aliases: Set<String>): List<Map<String, Any>> {
         val out = ArrayList<Map<String, Any>>()

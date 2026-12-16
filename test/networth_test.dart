@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kise/core/categorize/categorizer.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/core/sms/parser.dart';
+import 'package:kise/core/sms/providers.dart';
 import 'package:kise/data/database.dart';
 import 'package:kise/data/repository.dart';
 
@@ -138,6 +139,56 @@ void main() {
       final after = {for (final t in r.transactions()) t.id: cat(r, t)};
       expect(after[txs.first.id], 'Family & gifts');
       expect(after[txs.last.id], 'Family & gifts', reason: 'filed like the person filed Selam Awoke before');
+      r.close();
+    });
+  });
+
+  group('any bank', () {
+    tearDown(() => setCustomSenders(const []));
+    test('a sender the person marks as their bank is read, even one Kise has never seen', () {
+      setCustomSenders([('KebeleBank', 'custom:Kebele Bank'), ('8899', 'amhara')]);
+      expect(providerForSender('Kebele Bank')!.name, 'Kebele Bank');
+      expect(providerForSender('8899')!.id, 'amhara');
+      expect(allSenderAliases(), contains('kebelebank'));
+      final r = open();
+      r.importSms([sms(1, 'KebeleBank', cbe('1*****7777', 'credited', '2,000.00', '12,000.00'))]);
+      expect(r.accounts().single.providerId, 'custom:Kebele Bank');
+      expect(r.accounts().single.balance, 12000);
+      r.close();
+    });
+    test('newly listed banks are recognised by their sender names', () {
+      expect(providerForSender('AnbesaBank')!.id, 'anbesa');
+      expect(providerForSender('GOH BANK')!.id, 'gohbetoch');
+      expect(providerForSender('889')!.id, 'cbe');
+      expect(providerForSender('0911223344'), isNull);
+    });
+  });
+
+  group('net worth switch', () {
+    test('an account left out of net worth keeps its balance but is not summed', () {
+      final r = open();
+      r.importSms([sms(1, 'CBE', cbe('1*****4449', 'credited', '100.00', '1,000.00'))]);
+      final id = r.accounts().single.id;
+      r.updateAccount(id, inTotal: false);
+      final a = r.accounts().single;
+      expect(a.inTotal, isFalse);
+      expect(a.balance, 1000);
+      r.close();
+    });
+  });
+
+  group('detailed categories', () {
+    test('fuel goes to Car & fuel and a church gift to Charity & faith', () {
+      final r = open();
+      r.importSms([
+        sms(1, '127', 'Dear Abebe You have paid ETB 1,500.00 to TotalEnergies Bole on 10/12/2026 08:00:00. '
+            'Your transaction number is DQ11FUEL01. Your current E-Money Account balance is ETB 900.00.'),
+        sms(2, '127', 'Dear Abebe You have transferred ETB 200.00 to Kidist Mariam Church (2519****1111) on '
+            '10/12/2026 09:00:00. Your transaction number is DQ11CHUR02. Your current E-Money Account balance is ETB 700.00.'),
+      ]);
+      final byRef = {for (final t in r.transactions()) t.reference: cat(r, t)};
+      expect(byRef['DQ11FUEL01'], 'Car & fuel');
+      expect(byRef['DQ11CHUR02'], 'Charity & faith');
       r.close();
     });
   });

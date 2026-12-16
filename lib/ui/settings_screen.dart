@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
 import '../security/key_manager.dart';
+import 'banks_screen.dart';
 import 'help_screen.dart';
 import 'manage_screens.dart';
 import 'passphrase_field.dart';
@@ -19,7 +20,7 @@ import 'unrecognised_screen.dart';
 import 'widgets.dart';
 
 /// The areas of Settings. [SettingsPage.home] lists them; each opens as its own page.
-enum SettingsPage { home, general, privacy, alerts, backup, data, about }
+enum SettingsPage { home, general, privacy, alerts, messages, backup, files, data, about }
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, this.page = SettingsPage.home});
@@ -94,8 +95,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       SettingsPage.home => l.settings,
       SettingsPage.general => l.general,
       SettingsPage.privacy => l.privacySecurity,
-      SettingsPage.alerts => l.alertsSection,
+      SettingsPage.alerts => l.secAlerts,
+      SettingsPage.messages => l.secMessages,
       SettingsPage.backup => l.backup,
+      SettingsPage.files => l.secFiles,
       SettingsPage.data => l.accountsAndData,
       SettingsPage.about => l.aboutKise,
     };
@@ -117,7 +120,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsPage.general => _general(context),
             SettingsPage.privacy => _privacy(context),
             SettingsPage.alerts => _alerts(context),
+            SettingsPage.messages => _messages(context),
             SettingsPage.backup => _backup(context),
+            SettingsPage.files => _files(context),
             SettingsPage.data => _data(context),
             SettingsPage.about => _about(context),
           },
@@ -137,6 +142,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final on = l.stateOn, off = l.stateOff;
     void go(SettingsPage p) => openPage(context, SettingsScreen(page: p));
     return [
+      // Grouped like a phone's own settings: money first, then how Kise reads and tells, then the
+      // app itself, then keeping data safe. Each row opens a short page with one topic.
+      Group(children: [
+        _AreaTile(
+          icon: Icons.account_balance_outlined,
+          title: l.secBanks,
+          subtitle: l.secBanksSub(providers.length),
+          onTap: () => openPage(context, const BanksScreen()),
+        ),
+        _AreaTile(
+          icon: Icons.account_balance_wallet_outlined,
+          title: l.manageAccounts,
+          subtitle: l.accountsCount(s.accounts.length),
+          onTap: () => openPage(context, const AccountsScreen()),
+        ),
+        _AreaTile(
+          icon: Icons.category_outlined,
+          title: l.categories,
+          subtitle: '${s.categories.length}',
+          onTap: () => openPage(context, const CategoriesScreen()),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        _AreaTile(
+          icon: Icons.sms_outlined,
+          title: l.secMessages,
+          subtitle: _sms == true ? l.allowed : l.notAllowed,
+          badge: s.unparsedCount,
+          onTap: () => go(SettingsPage.messages),
+        ),
+        _AreaTile(
+          icon: Icons.notifications_none,
+          title: l.secAlerts,
+          subtitle: s.alertsOn ? on : off,
+          onTap: () => go(SettingsPage.alerts),
+        ),
+      ]),
+      const SizedBox(height: 12),
       Group(children: [
         _AreaTile(
           icon: Icons.tune,
@@ -155,12 +199,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               .join(' · '),
           onTap: () => go(SettingsPage.privacy),
         ),
-        _AreaTile(
-          icon: Icons.notifications_none,
-          title: l.alertsSection,
-          subtitle: '${l.alerts}: ${s.alertsOn ? on : off}',
-          onTap: () => go(SettingsPage.alerts),
-        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
         _AreaTile(
           icon: Icons.cloud_outlined,
           title: l.backup,
@@ -170,11 +211,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: () => go(SettingsPage.backup),
         ),
         _AreaTile(
-          icon: Icons.account_balance_outlined,
-          title: l.accountsAndData,
-          subtitle: '${l.manageAccounts} · ${l.categories}',
-          onTap: () => go(SettingsPage.data),
+          icon: Icons.folder_outlined,
+          title: l.secFiles,
+          subtitle: '${l.exportCsv} · ${l.restore}',
+          onTap: () => go(SettingsPage.files),
         ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
         _AreaTile(
           icon: Icons.help_outline,
           title: l.help,
@@ -299,21 +343,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     return [
       Group(children: [
-        ListTile(
-          leading: const Icon(Icons.sms_outlined),
-          title: Text(l.messageAccess),
-          subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
-          trailing: _sms == true
-              ? null
-              : TextButton(
-                  onPressed: () async {
-                    final ok = await Native.requestSmsPermission();
-                    setState(() => _sms = ok);
-                    if (ok) await s.importNew();
-                  },
-                  child: Text(l.allowSms),
-                ),
-        ),
         SwitchListTile(
           secondary: const Icon(Icons.notifications_active_outlined),
           title: Text(l.alerts),
@@ -342,12 +371,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: Native.openBatterySettings,
         ),
       ]),
-      const SizedBox(height: 12),
+    ];
+  }
+
+  List<Widget> _messages(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    return [
       Group(children: [
+        ListTile(
+          leading: const Icon(Icons.sms_outlined),
+          title: Text(l.messageAccess),
+          subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
+          trailing: _sms == true
+              ? null
+              : TextButton(
+                  onPressed: () async {
+                    final ok = await Native.requestSmsPermission();
+                    setState(() => _sms = ok);
+                    if (ok) await s.importNew();
+                  },
+                  child: Text(l.allowSms),
+                ),
+        ),
         ListTile(
           leading: const Icon(Icons.refresh),
           title: Text(l.rescan),
           onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        ListTile(
+          leading: const Icon(Icons.add_business_outlined),
+          title: Text(l.findBank),
+          subtitle: Text(l.findBankBody),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openPage(context, const BanksScreen()),
         ),
         ListTile(
           leading: const Icon(Icons.help_outline),
@@ -421,6 +481,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           trailing: const Icon(Icons.open_in_new, size: 20),
           onTap: Native.openBackupSettings,
         ),
+      ]),
+    ];
+  }
+
+  /// Backups to a file or folder, restore, and exports: things done now and then, by hand.
+  List<Widget> _files(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    return [
+      Group(children: [
         ListTile(
           leading: const Icon(Icons.schedule),
           title: Text(l.autoBackup),
@@ -754,7 +825,8 @@ Future<void> _offerCloudRestore(BuildContext context, AppState s) async {
 
 /// A row on the first Settings page: a round tinted icon, the area's name and how it is set now.
 class _AreaTile extends StatelessWidget {
-  const _AreaTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  const _AreaTile({required this.icon, required this.title, required this.subtitle, required this.onTap, this.badge = 0});
+  final int badge;
   final IconData icon;
   final String title;
   final String subtitle;
@@ -772,7 +844,9 @@ class _AreaTile extends StatelessWidget {
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: badge > 0
+          ? Row(mainAxisSize: MainAxisSize.min, children: [Badge(label: Text('$badge')), const Icon(Icons.chevron_right)])
+          : const Icon(Icons.chevron_right),
       onTap: onTap,
     );
   }

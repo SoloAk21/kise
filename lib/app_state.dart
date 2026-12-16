@@ -216,6 +216,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void reload() {
     final r = _repo;
     if (r == null) return;
+    setCustomSenders(_customPairs(r));
     txs = r.transactions();
     accounts = r.accounts();
     categories = r.categories();
@@ -250,10 +251,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Accounts with a known balance, largest first.
   List<Account> get fundedAccounts =>
-      accounts.where((a) => a.balance != null).toList()..sort((a, b) => b.balance!.compareTo(a.balance!));
+      accounts.where((a) => a.balance != null && a.inTotal).toList()..sort((a, b) => b.balance!.compareTo(a.balance!));
 
   /// Sum of every known balance.
-  double get netWorth => accounts.fold(0, (t, a) => t + (a.balance ?? 0));
+  double get netWorth => accounts.fold(0, (t, a) => t + (a.inTotal ? a.balance ?? 0 : 0));
 
   /// Latest known balance per visible account.
   Map<int, double> get balances => {for (final a in accounts) if (a.balance != null) a.id: a.balance!};
@@ -347,6 +348,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       senders: {
         for (final p in providers)
           for (final alias in p.senders) alias: '${p.id}\u0001${providerName(p.id, lang)}',
+        for (final e in customSenders.entries) e.key: '${e.value}\u0001${providerName(e.value, lang)}',
       },
       publicText: l.alertPublic,
       channel: l.alertChannel,
@@ -441,6 +443,37 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     r.updateAccount(id, balance: amount, hidden: false);
     reload();
   }
+
+  static List<(String, String)> _customPairs(Repository r) => [
+        for (final line in (r.getSetting('custom_senders') ?? '').split('\n'))
+          if (line.contains('\t')) (line.split('\t')[0], line.split('\t')[1]),
+      ];
+
+  /// "This is my bank": messages from [sender] are read as [providerId] (a known bank's id, or
+  /// "custom:" and a name the person typed). Reads the inbox again from the start, which can't
+  /// double anything: stored messages are matched by text and time.
+  Future<void> addCustomSender(String sender, String providerId) async {
+    final r = _repo;
+    if (r == null) return;
+    final pairs = [..._customPairs(r).where((p) => normalizeSender(p.$1) != normalizeSender(sender)), (sender, providerId)];
+    r.setSetting('custom_senders', pairs.map((p) => '${p.$1}\t${p.$2}').join('\n'));
+    setCustomSenders(pairs);
+    r.lastSmsId = 0;
+    await syncAlerts();
+    await importNew();
+  }
+
+  void removeCustomSender(String sender) {
+    final r = _repo;
+    if (r == null) return;
+    final pairs = _customPairs(r).where((p) => normalizeSender(p.$1) != normalizeSender(sender)).toList();
+    r.setSetting('custom_senders', pairs.map((p) => '${p.$1}\t${p.$2}').join('\n'));
+    setCustomSenders(pairs);
+    syncAlerts();
+    reload();
+  }
+
+  List<(String, String)> get customSenderList => _repo == null ? const [] : _customPairs(_repo!);
 
   /// The person corrects an account's balance; later messages carry on from it.
   void setAccountBalance(int id, double amount) {

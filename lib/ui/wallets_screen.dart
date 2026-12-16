@@ -61,12 +61,13 @@ class WalletsScreen extends StatelessWidget {
                     [
                       if (a.numberHint.isNotEmpty) '•••${a.numberHint}',
                       if (a.balanceAt != null) shortDate(a.balanceAt!, lang),
+                      if (!a.inTotal) l.notCounted,
                     ].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
                 trailing: Text(a.balance == null ? '—' : money(a.balance!, lang),
-                    style: theme.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w600)),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600, color: a.inTotal ? null : mutedOf(context))),
                 onTap: () => openPage(context, AccountTxScreen(account: a)),
               ),
           ListTile(
@@ -102,17 +103,21 @@ class AccountTxScreen extends StatelessWidget {
             onPressed: () => correctBalance(context, account),
           ),
       ]),
-      body: list.isEmpty
-          ? ListView(children: [EmptyState(title: l.noTransactions, body: '')])
-          : ListView(padding: const EdgeInsets.only(bottom: 40), children: [
-              for (final t in list)
-                TxTile(
-                    tx: t,
-                    category: s.category(t.categoryId),
-                    lang: lang,
-                    showDate: true,
-                    onTap: () => openTx(context, t.id)),
-            ]),
+      body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
+        if (account.providerId != cashProvider.id)
+          Group(children: [
+            SwitchListTile(
+              secondary: const Icon(Icons.functions),
+              title: Text(l.countInTotal),
+              subtitle: Text(l.countInTotalBody),
+              value: (s.account(account.id) ?? account).inTotal,
+              onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+            ),
+          ]),
+        if (list.isEmpty) EmptyState(title: l.noTransactions, body: ''),
+        for (final t in list)
+          TxTile(tx: t, category: s.category(t.categoryId), lang: lang, showDate: true, onTap: () => openTx(context, t.id)),
+      ]),
     );
   }
 }

@@ -1394,14 +1394,14 @@ class LSo extends L {
 
   @override
   String get faq3A =>
-      'Kise wuxuu akhriyaa oo keliya bangiyada iyo boorsooyinka uu yaqaan. Eeg Dejinta > Ogeysiisyo iyo fariimo > Fariimo aan la akhriyin. Haddii bangigaagu ka maqan yahay, tirtir lambarrada akoonka oo noogu soo dir hal fariin xiriirka hoose.';
+      'Kise wuxuu akhriyaa bangiyada iyo boorsooyinka uu yaqaan, iyo dir kasta oo aad u calaamadiso bangigaaga. Tag Dejinta > Bangiyada iyo boorsooyinka: dirayaasha lacag ku soo diray taleefankaaga halkaas ayay ka muuqdaan. Taabo kaaga oo dooro bangiga, ama \'Bangi kale\'. Fariimihiisii hore sidoo kale waa la akhriyaa.';
 
   @override
   String get faq4Q => 'Ogeysiisyadu way soo daahaan ama ma yimaadaan';
 
   @override
   String get faq4A =>
-      'Taleefannada qaar (Tecno, Infinix, Itel, Xiaomi iyo kuwo kale) waxay gadaasha ka joojiyaan apps-ka si ay batariga u badbaadiyaan. Tag Dejinta > Ogeysiisyo iyo fariimo > Ogeysiisyadu ha shaqeeyaan, oo u oggolow Kise.';
+      'Taleefannada qaar (Tecno, Infinix, Itel, Xiaomi iyo kuwo kale) waxay gadaasha ka joojiyaan apps-ka si ay batariga u badbaadiyaan. Tag Dejinta > Ogeysiisyada > Ogeysiisyadu ha shaqeeyaan, oo u oggolow Kise.';
 
   @override
   String get faq5Q => 'Sideen u ilaaliyaa xogtayda haddii taleefanku iga lumo?';
@@ -1518,4 +1518,89 @@ class LSo extends L {
   String balanceSet(String amount) {
     return 'Haraaga waxaa la dhigay $amount';
   }
+
+  @override
+  String get secBanks => 'Bangiyada iyo boorsooyinka';
+
+  @override
+  String secBanksSub(int n) {
+    return '$n la taageeray · ku dar kaaga';
+  }
+
+  @override
+  String get secMessages => 'Fariimaha';
+
+  @override
+  String get secAlerts => 'Ogeysiisyada';
+
+  @override
+  String get secFiles => 'Faylasha iyo dhoofinta';
+
+  @override
+  String get banksBody =>
+      'Kise wuxuu akhriyaa oo keliya fariimaha diraha kuwan. Haddii bangigaagu ka maqan yahay, ka dooro liiska hoose ama ku dar diraha.';
+
+  @override
+  String get foundOnPhone => 'Laga helay taleefankaaga';
+
+  @override
+  String get foundBody =>
+      'Diraha kuwan waxay soo direen fariimo lacag birr ah ku jirto. Taabo kan bangigaaga ah.';
+
+  @override
+  String get foundNone =>
+      'Taleefankan kuma jiraan dirayaal kale oo fariimo lacag ah.';
+
+  @override
+  String moneyMessages(int n) {
+    return '$n fariimood oo lacag leh';
+  }
+
+  @override
+  String get whichBank => 'Bangigee ayaa soo dira kuwan?';
+
+  @override
+  String get otherBank => 'Bangi kale';
+
+  @override
+  String get bankName => 'Magaca bangiga';
+
+  @override
+  String get yourSenders => 'Kuwa aad ku dartay';
+
+  @override
+  String get addSender => 'Ku dar diraha magaciisa';
+
+  @override
+  String get senderHint => 'Magaca diraha, sida Fariimaha ugu muuqdo';
+
+  @override
+  String senderAdded(String name) {
+    return 'Kise hadda wuxuu akhriyaa $name';
+  }
+
+  @override
+  String supportedBanks(int n) {
+    return 'Bangiyada iyo boorsooyinka la taageeray ($n)';
+  }
+
+  @override
+  String get removeSender => 'Ka saar';
+
+  @override
+  String get countInTotal => 'Ku tiri hantida guud';
+
+  @override
+  String get countInTotalBody =>
+      'Dami haddii uu yahay SIM qof kale ama xisaab aadan isticmaalin';
+
+  @override
+  String get notCounted => 'Lama tiriyo';
+
+  @override
+  String get findBank => 'Bangigaaga lama akhriyin?';
+
+  @override
+  String get findBankBody =>
+      'Diraha u calaamadee bangigaaga; Kise hadda wuu akhrin doonaa, kuwii horena.';
 }
