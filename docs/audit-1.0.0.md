@@ -23,11 +23,12 @@ server. Two requests were adapted to keep that promise instead of breaking it:
 |---|---|
 | Money moved between two of your own accounts (CBE → Telebirr) counted twice: once as spending, once as income. The most common complaint about SMS money trackers. | **Done.** An out and an in of the same amount on two different accounts within 15 minutes are left out of totals automatically. Balances still move. There's a switch to turn it off, and each transaction can be included again. Two new tests. |
 | First Google backup could overwrite an older one that Android had just restored onto a new phone. | **Done.** The backup turned on during setup starts only after the "Backup found" offer has been answered. |
+| Flutter's own words (back button, text fields) crashed to a grey box in Oromo, Tigrinya and Somali. | **Done.** Fixed and covered by a test for all five languages. |
 | Languages were hard-coded as "am or en" in eight places. | **Done.** One language list (`lib/core/languages.dart`). Dates, currency word and month names come from it. Flutter's own system words fall back to a close language for Oromo, Somali (English) and Tigrinya (Amharic) instead of crashing. |
 | Startup time | **Already in place.** About 1.2 s to the first screen after the first launch (measured on the emulator). |
 | Long lists use `ListView.builder`; heavy crypto runs off the UI thread; totals are cached per data change. | **Already in place.** |
 | Errors in backup/restore show a clear message instead of a crash. | **Already in place.** |
-| 86 unit tests pass; `flutter analyze` is clean. | **Done** (2 tests added). |
+| 97 tests pass; `flutter analyze` is clean. | **Done** (11 added: own transfers, every language, back buttons and text fields in every language). |
 
 ## 2. Security and privacy
 
