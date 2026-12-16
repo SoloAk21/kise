@@ -1,0 +1,1530 @@
+{
+ "appName": {
+  "en": "Kise",
+  "current": "Kise"
+ },
+ "welcomeTitle": {
+  "en": "A money tracker that keeps quiet",
+  "current": "Lacagtaada si aamusan ula soconaya"
+ },
+ "welcomeBody": {
+  "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
+  "current": "Kise wuxuu akhriyaa fariimaha lacag-dhaqaaqa ee bangigaagu iyo Telebirr kuu soo diraan, wuxuuna u beddelaa haraaga, miisaaniyad iyo warbixinno."
+ },
+ "promiseNoInternet": {
+  "en": "No internet permission. Kise cannot send anything anywhere.",
+  "current": "Ma laha ogolaansho internet. Kise meelna waxba uma diri karo."
+ },
+ "promiseNoAccount": {
+  "en": "No account, no sign-up, no tracking.",
+  "current": "Akoon furasho, isdiiwaangelin iyo raad-raac midna ma jiro."
+ },
+ "promiseEncrypted": {
+  "en": "Everything is stored encrypted on this phone.",
+  "current": "Wax walba waxay ku kaydsan yihiin taleefankan iyagoo quful."
+ },
+ "promiseBackups": {
+  "en": "Backups are locked with your passphrase before they leave the app.",
+  "current": "Kaydka (backup) waxaa lagu xiraa ereygaaga sirta ah ka hor inta uusan app-ka ka bixin."
+ },
+ "getStarted": {
+  "en": "Get started",
+  "current": "Aan bilowno"
+ },
+ "next": {
+  "en": "Next",
+  "current": "Xiga"
+ },
+ "back": {
+  "en": "Back",
+  "current": "Dib u noqo"
+ },
+ "protectTitle": {
+  "en": "How should Kise protect your data?",
+  "current": "Kise sidee buu u ilaaliyaa xogtaada?"
+ },
+ "modeDevice": {
+  "en": "Phone security",
+  "current": "Amniga taleefanka"
+ },
+ "modeDeviceBody": {
+  "en": "The key is held by your phone's secure hardware. Opens with your fingerprint or screen lock.",
+  "current": "Furaha waxaa haya qaybta amniga ee taleefankaaga. Waxaa lagu furaa faraha ama quful-shaashadda."
+ },
+ "modePassphrase": {
+  "en": "Passphrase",
+  "current": "Erey sir ah"
+ },
+ "modePassphraseBody": {
+  "en": "The data can only be opened with a passphrase you type. Strongest, but if you forget it the data on this phone is lost.",
+  "current": "Xogta waxaa lagu furi karaa oo keliya ereyga sirta ah ee aad qorto. Waa tan ugu adag, laakiin haddii aad illowdo xogta taleefankan way lumaysaa."
+ },
+ "passphrase": {
+  "en": "Passphrase",
+  "current": "Erey sir ah"
+ },
+ "confirmPassphrase": {
+  "en": "Repeat passphrase",
+  "current": "Ku celi ereyga sirta ah"
+ },
+ "passphraseTooShort": {
+  "en": "Use at least 10 characters.",
+  "current": "Isticmaal ugu yaraan 10 xaraf."
+ },
+ "passphraseMismatch": {
+  "en": "The passphrases don't match.",
+  "current": "Ereyada sirta ahi isma laha."
+ },
+ "strengthWeak": {
+  "en": "Weak",
+  "current": "Daciif"
+ },
+ "strengthOk": {
+  "en": "Fair",
+  "current": "Dhexdhexaad"
+ },
+ "strengthStrong": {
+  "en": "Strong",
+  "current": "Adag"
+ },
+ "useAppLock": {
+  "en": "Ask for fingerprint or screen lock when opening",
+  "current": "Marka la furayo weydii faraha ama quful-shaashadda"
+ },
+ "smsTitle": {
+  "en": "Read bank messages",
+  "current": "Akhri fariimaha bangiga"
+ },
+ "smsBody": {
+  "en": "Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.",
+  "current": "Kise wuxuu eegaa oo keliya fariimaha bangiyada iyo boorsooyinka uu yaqaan, sida CBE, Telebirr, Awash ama Dashen. Fariimaha dadka laga helo marnaba lama akhriyo."
+ },
+ "allowSms": {
+  "en": "Allow access to messages",
+  "current": "U ogolow inuu akhriyo fariimaha"
+ },
+ "skipSms": {
+  "en": "Not now, I'll add transactions by hand",
+  "current": "Hadda maya, gacanta ayaan ku dari doonaa"
+ },
+ "smsDenied": {
+  "en": "Message access was not given. You can allow it later in Settings.",
+  "current": "Ogolaanshaha fariimaha lama bixin. Hadhow waxaad ka ogolaan kartaa Dejinta."
+ },
+ "settingUp": {
+  "en": "Setting up encryption…",
+  "current": "Furaha waa la diyaarinayaa…"
+ },
+ "unlock": {
+  "en": "Unlock",
+  "current": "Fur"
+ },
+ "unlockTitle": {
+  "en": "Kise is locked",
+  "current": "Kise waa xiran yahay"
+ },
+ "unlockReason": {
+  "en": "Unlock to see your money",
+  "current": "Fur si aad lacagtaada u aragto"
+ },
+ "wrongPassphrase": {
+  "en": "That passphrase is not right.",
+  "current": "Ereyga sirta ah ma saxna."
+ },
+ "home": {
+  "en": "Home",
+  "current": "Guriga"
+ },
+ "activity": {
+  "en": "Activity",
+  "current": "Dhaqdhaqaaq"
+ },
+ "plan": {
+  "en": "Plan",
+  "current": "Qorshe"
+ },
+ "reports": {
+  "en": "Reports",
+  "current": "Warbixin"
+ },
+ "settings": {
+  "en": "Settings",
+  "current": "Dejinta"
+ },
+ "balanceUnknown": {
+  "en": "No balance yet",
+  "current": "Weli haraa ma jiro"
+ },
+ "moneyIn": {
+  "en": "In",
+  "current": "Soo galay"
+ },
+ "moneyOut": {
+  "en": "Out",
+  "current": "Ka baxay"
+ },
+ "fees": {
+  "en": "Fees",
+  "current": "Khidmado"
+ },
+ "accounts": {
+  "en": "Accounts",
+  "current": "Akoonno"
+ },
+ "recent": {
+  "en": "Recent",
+  "current": "Dhowaan"
+ },
+ "seeAll": {
+  "en": "See all",
+  "current": "Dhammaan arag"
+ },
+ "noTransactions": {
+  "en": "No transactions yet",
+  "current": "Weli dhaqdhaqaaq ma jiro"
+ },
+ "noTransactionsBody": {
+  "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
+  "current": "Marka bangigaagu fariin soo diro halkan ayuu ka muuqdaa. Kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +."
+ },
+ "upcoming": {
+  "en": "Coming up",
+  "current": "Soo socda"
+ },
+ "dueOn": {
+  "en": "Due {date}",
+  "current": "La bixinayaa {date}"
+ },
+ "unrecognisedBanner": {
+  "en": "{count} bank messages could not be read",
+  "current": "{count} fariimood oo bangi ah lama akhriyi karin"
+ },
+ "search": {
+  "en": "Search name, note or amount",
+  "current": "Raadi magac, qoraal ama qadar"
+ },
+ "filterAll": {
+  "en": "All",
+  "current": "Dhammaan"
+ },
+ "filterIn": {
+  "en": "Money in",
+  "current": "Soo galay"
+ },
+ "filterOut": {
+  "en": "Money out",
+  "current": "Ka baxay"
+ },
+ "filterUncategorised": {
+  "en": "No category",
+  "current": "Qayb la'aan"
+ },
+ "today": {
+  "en": "Today",
+  "current": "Maanta"
+ },
+ "yesterday": {
+  "en": "Yesterday",
+  "current": "Shalay"
+ },
+ "addTransaction": {
+  "en": "Add transaction",
+  "current": "Ku dar dhaqdhaqaaq"
+ },
+ "amount": {
+  "en": "Amount",
+  "current": "Qadar"
+ },
+ "spent": {
+  "en": "Spent",
+  "current": "La kharash gareeyay"
+ },
+ "received": {
+  "en": "Received",
+  "current": "La helay"
+ },
+ "payee": {
+  "en": "Paid to / received from",
+  "current": "Yaa loo bixiyay / yaa laga helay"
+ },
+ "note": {
+  "en": "Note",
+  "current": "Qoraal"
+ },
+ "date": {
+  "en": "Date",
+  "current": "Taariikh"
+ },
+ "category": {
+  "en": "Category",
+  "current": "Qayb"
+ },
+ "noCategory": {
+  "en": "No category",
+  "current": "Qayb ma leh"
+ },
+ "save": {
+  "en": "Save",
+  "current": "Kaydi"
+ },
+ "cancel": {
+  "en": "Cancel",
+  "current": "Jooji"
+ },
+ "delete": {
+  "en": "Delete",
+  "current": "Tirtir"
+ },
+ "deleteConfirm": {
+  "en": "Delete this transaction?",
+  "current": "Dhaqdhaqaaqan ma la tirtiraa?"
+ },
+ "account": {
+  "en": "Account",
+  "current": "Akoon"
+ },
+ "reference": {
+  "en": "Reference",
+  "current": "Lambarka dhaqdhaqaaqa"
+ },
+ "serviceCharge": {
+  "en": "Service charge",
+  "current": "Khidmadda adeegga"
+ },
+ "vat": {
+  "en": "VAT",
+  "current": "VAT"
+ },
+ "balanceAfter": {
+  "en": "Balance after",
+  "current": "Haraaga kadib"
+ },
+ "originalMessage": {
+  "en": "Original message",
+  "current": "Fariintii timid"
+ },
+ "excludeFromTotals": {
+  "en": "Leave out of totals and budgets",
+  "current": "Ha lagu xisaabin wadarta iyo miisaaniyadda"
+ },
+ "excludeHint": {
+  "en": "For moves between your own accounts",
+  "current": "Marka lacag aad dhex dhigto akoonnadaada"
+ },
+ "alwaysUseCategory": {
+  "en": "Use this category for everything with \"{name}\"?",
+  "current": "Qaybtan ma loo isticmaalaa dhammaan kuwa \"{name}\" leh?"
+ },
+ "updatedSimilar": {
+  "en": "Updated {count} similar transactions",
+  "current": "{count} dhaqdhaqaaq oo la mid ah ayaa la beddelay"
+ },
+ "budgets": {
+  "en": "Monthly budgets",
+  "current": "Miisaaniyadda bisha"
+ },
+ "budgetsEmpty": {
+  "en": "Set a monthly limit for a category to see how much is left.",
+  "current": "Qayb u dhig xad bille ah si aad u aragto inta hartay."
+ },
+ "addBudget": {
+  "en": "Add budget",
+  "current": "Ku dar miisaaniyad"
+ },
+ "limit": {
+  "en": "Monthly limit",
+  "current": "Xadka bisha"
+ },
+ "leftOf": {
+  "en": "{left} left of {limit}",
+  "current": "{left} ayaa ka hartay {limit}"
+ },
+ "overBy": {
+  "en": "Over by {amount}",
+  "current": "Waa la dhaafay {amount}"
+ },
+ "goals": {
+  "en": "Saving goals",
+  "current": "Yoolalka kaydka"
+ },
+ "goalsEmpty": {
+  "en": "Saving for something? Add a goal and track it here.",
+  "current": "Wax ma u kaydsanaysaa? Ku dar yool oo halkan kala soco."
+ },
+ "addGoal": {
+  "en": "Add goal",
+  "current": "Ku dar yool"
+ },
+ "goalName": {
+  "en": "What are you saving for?",
+  "current": "Maxaad u kaydsanaysaa?"
+ },
+ "target": {
+  "en": "Target amount",
+  "current": "Qadarka la rabo"
+ },
+ "savedSoFar": {
+  "en": "Saved so far",
+  "current": "Inta hadda la kaydiyay"
+ },
+ "addMoney": {
+  "en": "Add money",
+  "current": "Ku dar lacag"
+ },
+ "deadlineOptional": {
+  "en": "By date (optional)",
+  "current": "Taariikhda ugu dambeysa (ikhtiyaari)"
+ },
+ "lastSixMonths": {
+  "en": "Last 6 months",
+  "current": "6dii bilood ee la soo dhaafay"
+ },
+ "byCategory": {
+  "en": "Spending by category",
+  "current": "Kharashka qayb ahaan"
+ },
+ "feesByBank": {
+  "en": "Fees by bank",
+  "current": "Khidmadaha bangi ahaan"
+ },
+ "feesExplain": {
+  "en": "Service charges, levies and VAT taken by banks and wallets.",
+  "current": "Khidmadaha adeegga, canshuuraha iyo VAT-ka ay goosteen bangiyada iyo boorsooyinku."
+ },
+ "recurring": {
+  "en": "Repeating payments",
+  "current": "Lacag-bixinno soo noqnoqda"
+ },
+ "recurringEmpty": {
+  "en": "Payments that repeat every week or month will appear here.",
+  "current": "Lacag-bixinnada toddobaad ama bil kasta soo noqnoqda halkan ayay ka muuqdaan."
+ },
+ "everyWeek": {
+  "en": "every week",
+  "current": "toddobaad kasta"
+ },
+ "everyMonth": {
+  "en": "every month",
+  "current": "bil kasta"
+ },
+ "nothingThisMonth": {
+  "en": "Nothing spent this month",
+  "current": "Bishan wax kharash ah ma jiro"
+ },
+ "language": {
+  "en": "Language",
+  "current": "Luqad"
+ },
+ "security": {
+  "en": "Security",
+  "current": "Amni"
+ },
+ "appLock": {
+  "en": "App lock",
+  "current": "Quful app"
+ },
+ "appLockBody": {
+  "en": "Ask for fingerprint or screen lock when opening",
+  "current": "Marka la furayo weydii faraha ama quful-shaashadda"
+ },
+ "hideContent": {
+  "en": "Hide in recent apps and block screenshots",
+  "current": "Ku qari app-yada dhowaan la isticmaalay, xannib sawir-shaashadeed"
+ },
+ "protection": {
+  "en": "Protection",
+  "current": "Ilaalin"
+ },
+ "changePassphrase": {
+  "en": "Change passphrase",
+  "current": "Beddel ereyga sirta ah"
+ },
+ "switchToPassphrase": {
+  "en": "Switch to passphrase",
+  "current": "U beddel erey sir ah"
+ },
+ "switchToDevice": {
+  "en": "Switch to phone security",
+  "current": "U beddel amniga taleefanka"
+ },
+ "backup": {
+  "en": "Backup",
+  "current": "Kayd"
+ },
+ "backupNow": {
+  "en": "Back up now",
+  "current": "Hadda kaydi"
+ },
+ "backupNowBody": {
+  "en": "Save an encrypted backup to your phone, Google Drive, Nextcloud or any storage app",
+  "current": "Kayd quful ku kaydi taleefankaaga, Google Drive, Nextcloud ama app kasta oo kaydin ah"
+ },
+ "restore": {
+  "en": "Restore from backup",
+  "current": "Kayd ka soo celi"
+ },
+ "restoreBody": {
+  "en": "Replaces everything in Kise with the backup",
+  "current": "Wax walba oo Kise ku jira waxaa beddelaya kaydka"
+ },
+ "restoreConfirm": {
+  "en": "Restore the backup from {date}? Everything currently in Kise will be replaced.",
+  "current": "Ma la soo celiyaa kaydka {date}? Wax walba oo hadda Kise ku jira waa la beddelayaa."
+ },
+ "restored": {
+  "en": "Backup restored",
+  "current": "Kaydka waa la soo celiyay"
+ },
+ "backupSaved": {
+  "en": "Backup saved",
+  "current": "Kaydka waa la keydiyay"
+ },
+ "backupPassphraseTitle": {
+  "en": "Backup passphrase",
+  "current": "Ereyga sirta ah ee kaydka"
+ },
+ "backupPassphraseBody": {
+  "en": "The backup is encrypted with this passphrase. Without it nobody, including you, can open the backup. Write it down.",
+  "current": "Kaydka waxaa lagu xiraa ereygan sirta ah. La'aantiis qofna, adiga ay ku jirto, ma furi karo. Qoro oo meel dhig."
+ },
+ "generate": {
+  "en": "Generate one for me",
+  "current": "Kise ha ii sameeyo"
+ },
+ "copied": {
+  "en": "Copied",
+  "current": "Waa la koobiyay"
+ },
+ "autoBackup": {
+  "en": "Automatic backup",
+  "current": "Kayd iskiis ah"
+ },
+ "autoBackupOff": {
+  "en": "Off",
+  "current": "Dansan"
+ },
+ "autoBackupOn": {
+  "en": "{days, plural, =1{Every day} other{Every {days} days}} to {folder}",
+  "current": "{days, plural, =1{Maalin kasta} other{{days}dii maalmood kasta}} una dir {folder}"
+ },
+ "chooseFolder": {
+  "en": "Choose folder",
+  "current": "Dooro gal (folder)"
+ },
+ "turnOff": {
+  "en": "Turn off",
+  "current": "Dami"
+ },
+ "daily": {
+  "en": "Daily",
+  "current": "Maalin kasta"
+ },
+ "weekly": {
+  "en": "Weekly",
+  "current": "Toddobaad kasta"
+ },
+ "lastBackup": {
+  "en": "Last backup: {date}",
+  "current": "Kaydkii ugu dambeeyay: {date}"
+ },
+ "notABackup": {
+  "en": "This file is not a Kise backup.",
+  "current": "Faylkani ma aha kayd Kise."
+ },
+ "backupDamaged": {
+  "en": "Wrong passphrase, or the file is damaged.",
+  "current": "Ereyga sirta ah waa khalad, ama faylka waa xumaaday."
+ },
+ "backupNewer": {
+  "en": "This backup was made by a newer version of Kise.",
+  "current": "Kaydkan waxaa sameeyay nooc ka cusub oo Kise ah."
+ },
+ "exportCsv": {
+  "en": "Export as spreadsheet (CSV)",
+  "current": "U dhoofi xaashi (CSV)"
+ },
+ "exportCsvBody": {
+  "en": "Not encrypted. Anyone with the file can read it.",
+  "current": "Ma xirna. Qof kasta oo faylka hela wuu akhriyi karaa."
+ },
+ "categories": {
+  "en": "Categories and rules",
+  "current": "Qaybaha iyo xeerarka"
+ },
+ "rules": {
+  "en": "Rules",
+  "current": "Xeerar"
+ },
+ "rulesEmpty": {
+  "en": "When you pick a category and tick \"always use\", a rule appears here.",
+  "current": "Marka aad qayb doorato oo aad riixdo \"had iyo jeer\", xeer ayaa halkan ka muuqda."
+ },
+ "newCategory": {
+  "en": "New category",
+  "current": "Qayb cusub"
+ },
+ "name": {
+  "en": "Name",
+  "current": "Magac"
+ },
+ "income": {
+  "en": "Income",
+  "current": "Dakhli"
+ },
+ "manageAccounts": {
+  "en": "Accounts",
+  "current": "Akoonno"
+ },
+ "rename": {
+  "en": "Rename",
+  "current": "Magac beddel"
+ },
+ "hide": {
+  "en": "Hide",
+  "current": "Qari"
+ },
+ "show": {
+  "en": "Show",
+  "current": "Muuji"
+ },
+ "unrecognised": {
+  "en": "Unrecognised messages",
+  "current": "Fariimo aan la akhriyin"
+ },
+ "unrecognisedEmpty": {
+  "en": "Every bank message was understood.",
+  "current": "Fariin kasta oo bangi waa la fahmay."
+ },
+ "unrecognisedHelp": {
+  "en": "These messages look like bank alerts but Kise could not read them. You can add them by hand.",
+  "current": "Fariimahan waxay u eg yihiin ogeysiisyo bangi, laakiin Kise ma akhriyi karin. Gacanta ayaad ku dari kartaa."
+ },
+ "addByHand": {
+  "en": "Add by hand",
+  "current": "Gacanta ku dar"
+ },
+ "dismiss": {
+  "en": "Dismiss",
+  "current": "Iska daa"
+ },
+ "rescan": {
+  "en": "Check for new messages",
+  "current": "Raadi fariimo cusub"
+ },
+ "rescanDone": {
+  "en": "{count} new transactions",
+  "current": "{count} dhaqdhaqaaq oo cusub"
+ },
+ "eraseAll": {
+  "en": "Erase all data",
+  "current": "Tirtir xogta oo dhan"
+ },
+ "eraseConfirm": {
+  "en": "Erase every transaction, budget and goal on this phone? This cannot be undone. Make a backup first if you may need it.",
+  "current": "Ma la tirtiraa dhammaan dhaqdhaqaaqa, miisaaniyadaha iyo yoolalka taleefankan? Dib looma soo celin karo. Hore u kaydi haddii aad u baahan karto."
+ },
+ "erase": {
+  "en": "Erase",
+  "current": "Tirtir"
+ },
+ "about": {
+  "en": "About and privacy",
+  "current": "Ku saabsan iyo arrimaha gaarka ah"
+ },
+ "aboutBody": {
+  "en": "Kise is free, open-source software (GPL-3.0). It has no internet permission, no analytics and no ads. Your data never leaves your phone unless you export or back it up yourself.",
+  "current": "Kise waa barnaamij bilaash ah oo il furan (GPL-3.0). Ma laha ogolaansho internet, raad-raac iyo xayeysiis. Xogtaadu taleefankaaga kama baxdo ilaa adigu aad dhoofiso ama kaydiso mooyee."
+ },
+ "messageAccess": {
+  "en": "Message access",
+  "current": "Ogolaanshaha fariimaha"
+ },
+ "allowed": {
+  "en": "Allowed",
+  "current": "Waa la ogolaaday"
+ },
+ "notAllowed": {
+  "en": "Not allowed",
+  "current": "Lama ogolaan"
+ },
+ "error": {
+  "en": "Something went wrong: {what}",
+  "current": "Wax baa khaldamay: {what}"
+ },
+ "onlyThisOne": {
+  "en": "Only this one",
+  "current": "Kan oo keliya"
+ },
+ "always": {
+  "en": "Always",
+  "current": "Had iyo jeer"
+ },
+ "restoreAction": {
+  "en": "Restore",
+  "current": "Soo celi"
+ },
+ "copy": {
+  "en": "Copy",
+  "current": "Koobi"
+ },
+ "writeItDown": {
+  "en": "Write this down and keep it somewhere safe. Kise cannot show it again.",
+  "current": "Tan qoro oo meel ammaan ah dhig. Kise mar dambe ma tusi karo."
+ },
+ "appLockNeedsScreenLock": {
+  "en": "Set a screen lock in your phone's settings first.",
+  "current": "Marka hore quful-shaashad ka deji dejinta taleefanka."
+ },
+ "accountsCount": {
+  "en": "{count, plural, =1{1 account} other{{count} accounts}}",
+  "current": "{count, plural, =1{1 akoon} other{{count} akoon}}"
+ },
+ "achievedCount": {
+  "en": "{count} achieved",
+  "current": "{count} la gaaray"
+ },
+ "active": {
+  "en": "Active",
+  "current": "Shaqeynaya"
+ },
+ "addRecurring": {
+  "en": "Add a recurring payment",
+  "current": "Ku dar lacag-bixin soo noqnoqota"
+ },
+ "balanceOf": {
+  "en": "Balance of",
+  "current": "Haraaga"
+ },
+ "calendar": {
+  "en": "Calendar",
+  "current": "Jadwalka taariikhda"
+ },
+ "capExplain": {
+  "en": "A ceiling for everything you spend in a month. Home then shows what you can spend today.",
+  "current": "Xad dhammaan waxa aad bil ku bixiso. Kadib Guriga wuxuu tusaa inta aad maanta bixin karto."
+ },
+ "capSuggestionBody": {
+  "en": "You spend about {amount} a month. Set a ceiling on it.",
+  "current": "Bishii waxaad bixisaa qiyaas {amount}. U dhig xad."
+ },
+ "capSuggestionNoData": {
+  "en": "Set a ceiling for a month of spending.",
+  "current": "U dhig xad kharashka bisha."
+ },
+ "capSuggestionTitle": {
+  "en": "Cap monthly spending",
+  "current": "Xaddid kharashka bisha"
+ },
+ "cashSaved": {
+  "en": "Cash balance set to {amount}",
+  "current": "Haraaga lacagta caddaanka ah waa {amount}"
+ },
+ "checkMessages": {
+  "en": "Check for new messages",
+  "current": "Raadi fariimo cusub"
+ },
+ "coinsAndOther": {
+  "en": "Coins and other",
+  "current": "Shilin iyo kuwo kale"
+ },
+ "confirm": {
+  "en": "Confirm",
+  "current": "Xaqiiji"
+ },
+ "confirmDetected": {
+  "en": "Kise found payments that repeat. Confirm the real ones below.",
+  "current": "Kise wuxuu helay lacag-bixinno soo noqnoqda. Hoos ka xaqiiji kuwa dhabta ah."
+ },
+ "countCash": {
+  "en": "Count cash",
+  "current": "Tiri lacagta caddaanka"
+ },
+ "countCashBody": {
+  "en": "Count the notes in your pocket and Kise keeps the cash balance.",
+  "current": "Tiri lacagta jeebkaaga ku jirta, Kise ayaa kuu haya haraaga lacagta caddaanka ah."
+ },
+ "createGoal": {
+  "en": "Create goal",
+  "current": "Samee yool"
+ },
+ "day": {
+  "en": "Day",
+  "current": "Maalin"
+ },
+ "detectedForYou": {
+  "en": "Detected for you ({count})",
+  "current": "Waxa Kise helay ({count})"
+ },
+ "dismissed": {
+  "en": "Dismissed",
+  "current": "La iska daayay"
+ },
+ "dueToday": {
+  "en": "Due today",
+  "current": "Maanta la bixinayaa"
+ },
+ "dueTomorrow": {
+  "en": "Due tomorrow",
+  "current": "Berri la bixinayaa"
+ },
+ "editGoal": {
+  "en": "Edit goal",
+  "current": "Wax ka beddel yoolka"
+ },
+ "emergencyFund": {
+  "en": "Emergency fund",
+  "current": "Lacag xaalad degdeg ah"
+ },
+ "emergencySuggestion": {
+  "en": "Three months of expenses, about {amount}, kept across your wallets.",
+  "current": "Kharashka saddex bilood, qiyaas {amount}, ee boorsooyinkaaga."
+ },
+ "ethiopian": {
+  "en": "Ethiopian",
+  "current": "Itoobiyaan"
+ },
+ "everyYear": {
+  "en": "Every year",
+  "current": "Sannad kasta"
+ },
+ "exportAction": {
+  "en": "Export",
+  "current": "Dhoofi"
+ },
+ "exportJson": {
+  "en": "Export JSON",
+  "current": "Dhoofi JSON"
+ },
+ "exportJsonBody": {
+  "en": "Everything as a readable file, for other apps",
+  "current": "Wax walba fayl la akhriyi karo ah, loogu talagalay app-yada kale"
+ },
+ "exportJsonWarning": {
+  "en": "This file is not encrypted. Anyone who gets it can read every transaction and message. Use an encrypted backup to keep a copy.",
+  "current": "Faylkani ma xirna. Qof kasta oo hela wuu akhriyi karaa dhaqdhaqaaq kasta iyo fariin kasta. Si aad koobi u haysato isticmaal kayd quful."
+ },
+ "goalBalance": {
+  "en": "Wallet balance",
+  "current": "Haraaga boorsada"
+ },
+ "goalBalanceBody": {
+  "en": "Progress follows the balance of the wallets you pick, for example an emergency fund.",
+  "current": "Horumarku wuxuu raacaa haraaga boorsooyinka aad doorato, tusaale lacag xaalad degdeg ah."
+ },
+ "goalManual": {
+  "en": "Saved by hand",
+  "current": "Gacanta lagu kaydiyo"
+ },
+ "goalManualBody": {
+  "en": "You add money to it yourself.",
+  "current": "Lacagta adigaa ku dara."
+ },
+ "goalReached": {
+  "en": "Goal reached",
+  "current": "Yoolka waa la gaaray"
+ },
+ "gregorian": {
+  "en": "Gregorian",
+  "current": "Miilaadi"
+ },
+ "hideAmounts": {
+  "en": "Hide amounts",
+  "current": "Qari qadarrada"
+ },
+ "hideAmountsBody": {
+  "en": "Mask every amount until you tap the eye on Home",
+  "current": "Qadar kasta wuu qarsoonaanayaa ilaa aad riixdo isha ku taal Guriga"
+ },
+ "leftThisMonth": {
+  "en": "{amount} left this month",
+  "current": "Bishan {amount} ayaa hartay"
+ },
+ "matchPercent": {
+  "en": "{percent}% match",
+  "current": "{percent}% isku mid"
+ },
+ "monthLabel": {
+  "en": "Month",
+  "current": "Bil"
+ },
+ "monthly": {
+  "en": "Monthly",
+  "current": "Bille"
+ },
+ "monthlyCap": {
+  "en": "Monthly cap",
+  "current": "Xadka bisha"
+ },
+ "monthsOfExpenses": {
+  "en": "About {months} months of expenses",
+  "current": "Qiyaas kharashka {months} bilood"
+ },
+ "mtd": {
+  "en": "this month",
+  "current": "bishan"
+ },
+ "nDays": {
+  "en": "{count, plural, =1{1 day} other{{count} days}}",
+  "current": "{count, plural, =1{1 maalin} other{{count} maalmood}}"
+ },
+ "nMonths": {
+  "en": "{count, plural, =1{1 month} other{{count} months}}",
+  "current": "{count, plural, =1{1 bil} other{{count} bilood}}"
+ },
+ "nWeeks": {
+  "en": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "current": "{count, plural, =1{1 toddobaad} other{{count} toddobaad}}"
+ },
+ "nearLimitCount": {
+  "en": "{count} near limit",
+  "current": "{count} ku dhow xadka"
+ },
+ "net": {
+  "en": "Net",
+  "current": "Saafi"
+ },
+ "netWorth": {
+  "en": "Net worth",
+  "current": "Hantida guud"
+ },
+ "nextPayment": {
+  "en": "Next payment",
+  "current": "Lacag-bixinta xigta"
+ },
+ "noPeople": {
+  "en": "No people yet",
+  "current": "Weli dad ma jiraan"
+ },
+ "noPeopleBody": {
+  "en": "People you send money to or get money from show up here.",
+  "current": "Dadka aad lacag u dirto ama ka hesho halkan ayay ka muuqdaan."
+ },
+ "nothingRecurring": {
+  "en": "Nothing recurring yet",
+  "current": "Weli wax soo noqnoqda ma jiraan"
+ },
+ "nothingRecurringBody": {
+  "en": "Rent, subscriptions and other regular payments appear here once they repeat, or add one yourself.",
+  "current": "Kirada, rukummada iyo lacag-bixinnada joogtada ah halkan ayay ka muuqdaan marka ay soo noqnoqdaan, ama adigu ku dar."
+ },
+ "onTrackCount": {
+  "en": "{count} on track",
+  "current": "{count} qorshaha ku socda"
+ },
+ "otherAccounts": {
+  "en": "{count, plural, =1{Other (1 account)} other{Other ({count} accounts)}}",
+  "current": "{count, plural, =1{Kuwo kale (1 akoon)} other{Kuwo kale ({count} akoon)}}"
+ },
+ "people": {
+  "en": "People",
+  "current": "Dad"
+ },
+ "perMonth": {
+  "en": "Recurring per month",
+  "current": "Bishii soo noqnoqda"
+ },
+ "recurringTab": {
+  "en": "Recurring",
+  "current": "Soo noqnoqda"
+ },
+ "resetsIn": {
+  "en": "{count, plural, =1{resets {date} · in 1 day} other{resets {date} · in {count} days}}",
+  "current": "{count, plural, =1{wuxuu dib u bilaabmaa {date} · 1 maalin kadib} other{wuxuu dib u bilaabmaa {date} · {count} maalmood kadib}}"
+ },
+ "restoreItem": {
+  "en": "Restore",
+  "current": "Soo celi"
+ },
+ "runway": {
+  "en": "Lasts {span} at {perDay} a day",
+  "current": "Haddii aad maalintii bixiso {perDay} wuxuu ku filnaanayaa {span}"
+ },
+ "saveCashBalance": {
+  "en": "Save as cash balance",
+  "current": "U kaydi haraaga lacagta caddaanka"
+ },
+ "savingsWallets": {
+  "en": "Savings wallets",
+  "current": "Boorsooyinka kaydka"
+ },
+ "seenTimes": {
+  "en": "seen {count}×",
+  "current": "La arkay {count} jeer"
+ },
+ "sent": {
+  "en": "Sent",
+  "current": "La diray"
+ },
+ "showAmounts": {
+  "en": "Show amounts",
+  "current": "Muuji qadarrada"
+ },
+ "showMore": {
+  "en": "Show all ({count} more)",
+  "current": "Dhammaan muuji ({count} kale)"
+ },
+ "spendingCap": {
+  "en": "Monthly spending cap",
+  "current": "Xadka kharashka bisha"
+ },
+ "spentWithoutBudget": {
+  "en": "Spent without a budget this month",
+  "current": "Bishan lagu bixiyay miisaaniyad la'aan"
+ },
+ "stopTracking": {
+  "en": "Stop tracking",
+  "current": "Jooji la socodka"
+ },
+ "toGo": {
+  "en": "{amount} to go",
+  "current": "{amount} ayaa hartay"
+ },
+ "todayYouCanSpend": {
+  "en": "Today you can spend",
+  "current": "Maanta waxaad bixin kartaa"
+ },
+ "total": {
+  "en": "Total",
+  "current": "Wadar"
+ },
+ "transactions": {
+  "en": "Transactions",
+  "current": "Dhaqdhaqaaqyo"
+ },
+ "txnCount": {
+  "en": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "current": "{count, plural, =1{1 dhaqdhaqaaq} other{{count} dhaqdhaqaaq}}"
+ },
+ "wallets": {
+  "en": "Wallets",
+  "current": "Boorsooyin"
+ },
+ "week": {
+  "en": "Week",
+  "current": "Toddobaad"
+ },
+ "yearly": {
+  "en": "Yearly",
+  "current": "Sannadle"
+ },
+ "yourAverage": {
+  "en": "Your monthly average: {amount}",
+  "current": "Celceliskaaga bishii: {amount}"
+ },
+ "yourRecurring": {
+  "en": "Your recurring payments",
+  "current": "Lacag-bixinnadaada soo noqnoqda"
+ },
+ "googleBackup": {
+  "en": "Google backup",
+  "current": "Kaydka Google"
+ },
+ "googleBackupBody": {
+  "en": "Encrypted, in your own Google account. Comes back on a new phone.",
+  "current": "Quful, akoonkaaga Google. Wuxuu ku soo laabtaa taleefan cusub."
+ },
+ "googleBackupHelp": {
+  "en": "Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.",
+  "current": "Kise wuxuu koobiga ku xiraa ereygan sirta ah. Android wuxuu ku hayaa akoonkaaga Google oo ay la socoto kaydka taleefankaaga, wuxuuna soo celiyaa marka aad Kise ku rakibto taleefan cusub ama dib loo dejiyay. Waxaa furi kara oo keliya ereygan sirta ah."
+ },
+ "backupFound": {
+  "en": "Backup found",
+  "current": "Kayd ayaa la helay"
+ },
+ "backupFoundBody": {
+  "en": "Your Google backup from {date} is on this phone. Bring back all your history?",
+  "current": "Kaydkaaga Google ee {date} wuxuu ku jiraa taleefankan. Ma la soo celiyaa taariikhdaada oo dhan?"
+ },
+ "notNow": {
+  "en": "Not now",
+  "current": "Hadda maya"
+ },
+ "chooseFile": {
+  "en": "Choose a file",
+  "current": "Dooro fayl"
+ },
+ "alerts": {
+  "en": "Transaction alerts",
+  "current": "Ogeysiisyada dhaqdhaqaaqa"
+ },
+ "alertsBody": {
+  "en": "Notify me when a bank message arrives",
+  "current": "I ogeysii marka fariin bangi timaado"
+ },
+ "alertsDenied": {
+  "en": "Allow notifications for Kise in Android settings",
+  "current": "Dejinta Android ka ogolow ogeysiisyada Kise"
+ },
+ "alertPublic": {
+  "en": "New transaction",
+  "current": "Dhaqdhaqaaq cusub"
+ },
+ "alertChannel": {
+  "en": "Transactions",
+  "current": "Dhaqdhaqaaqyo"
+ },
+ "equbIdir": {
+  "en": "Equb & Idir",
+  "current": "Hagbad iyo Idir"
+ },
+ "addGroup": {
+  "en": "Add group",
+  "current": "Ku dar koox"
+ },
+ "editGroup": {
+  "en": "Edit group",
+  "current": "Wax ka beddel kooxda"
+ },
+ "groupsEmpty": {
+  "en": "Track your Equb rounds and Idir fees here.",
+  "current": "Halkan kala soco wareegyada hagbadda iyo lacagta Idir-ka."
+ },
+ "equb": {
+  "en": "Equb",
+  "current": "Hagbad"
+ },
+ "idir": {
+  "en": "Idir",
+  "current": "Idir"
+ },
+ "eachPayment": {
+  "en": "Each payment",
+  "current": "Lacag-bixin kasta"
+ },
+ "members": {
+  "en": "Members",
+  "current": "Xubnaha"
+ },
+ "firstPayment": {
+  "en": "First payment",
+  "current": "Lacag-bixinta koowaad"
+ },
+ "myTurnOptional": {
+  "en": "My turn to collect (optional)",
+  "current": "Wareegayga qaadashada (ikhtiyaari)"
+ },
+ "roundsPaid": {
+  "en": "Rounds paid",
+  "current": "Wareegyada la bixiyay"
+ },
+ "paidThisRound": {
+  "en": "Paid this round",
+  "current": "Wareeggan waan bixiyay"
+ },
+ "potReceivedLabel": {
+  "en": "I received the pot",
+  "current": "Qaybtaydii waan qaatay"
+ },
+ "paidSoFar": {
+  "en": "{amount} paid so far",
+  "current": "{amount} ayaa ilaa hadda la bixiyay"
+ },
+ "potOn": {
+  "en": "Pot {amount} on {date}",
+  "current": "Qayb {amount} {date}"
+ },
+ "nextPaymentOn": {
+  "en": "Next payment {date}",
+  "current": "Lacag-bixinta xigta {date}"
+ },
+ "loans": {
+  "en": "Loans",
+  "current": "Deymo"
+ },
+ "addLoan": {
+  "en": "Add loan",
+  "current": "Ku dar deyn"
+ },
+ "editLoan": {
+  "en": "Edit loan",
+  "current": "Wax ka beddel deynta"
+ },
+ "loansEmpty": {
+  "en": "Money you lent or borrowed, with due dates.",
+  "current": "Lacag aad amaahisay ama amaahatay, iyo taariikhda la celinayo."
+ },
+ "iLent": {
+  "en": "I lent",
+  "current": "Waan amaahiyay"
+ },
+ "iBorrowed": {
+  "en": "I borrowed",
+  "current": "Waan amaahday"
+ },
+ "personName": {
+  "en": "Person",
+  "current": "Qof"
+ },
+ "owedToYou": {
+  "en": "Owed to you {amount}",
+  "current": "Laguu leeyahay {amount}"
+ },
+ "youOwe": {
+  "en": "You owe {amount}",
+  "current": "Waxaa lagugu leeyahay {amount}"
+ },
+ "repaidSoFar": {
+  "en": "Repaid so far",
+  "current": "Inta hadda la celiyay"
+ },
+ "addRepayment": {
+  "en": "Add repayment",
+  "current": "Ku dar celin"
+ },
+ "dueDateOptional": {
+  "en": "Due date (optional)",
+  "current": "Taariikhda celinta (ikhtiyaari)"
+ },
+ "overdue": {
+  "en": "Overdue",
+  "current": "Waqtigii waa dhaafay"
+ },
+ "settled": {
+  "en": "Settled",
+  "current": "Waa la dhammeeyay"
+ },
+ "rollover": {
+  "en": "Carry unspent money to next month",
+  "current": "Lacagta aan la isticmaalin u gudbi bisha xigta"
+ },
+ "carriedOver": {
+  "en": "+{amount} from last month",
+  "current": "+{amount} bishii hore"
+ },
+ "savedOfIncome": {
+  "en": "Saved {pct}%",
+  "current": "{pct}% ayaad kaydisay"
+ },
+ "spendingUp": {
+  "en": "+{pct}%",
+  "current": "+{pct}%"
+ },
+ "spendingDown": {
+  "en": "−{pct}%",
+  "current": "−{pct}%"
+ },
+ "monthEnd": {
+  "en": "Month-end estimate",
+  "current": "Qiyaasta dhammaadka bisha"
+ },
+ "monthEndBody": {
+  "en": "Today's balance, less your usual spending, plus usual income still to come",
+  "current": "Haraaga maanta, laga jaray kharashka caadiga ah, lagu daray dakhliga caadiga ah ee weli imanaya"
+ },
+ "feesThisYear": {
+  "en": "Fees this year",
+  "current": "Khidmadaha sannadkan"
+ },
+ "feesYearBody": {
+  "en": "{count} charges",
+  "current": "{count} khidmadood"
+ },
+ "backupStale": {
+  "en": "No backup in the last 7 days",
+  "current": "7dii maalmood ee la soo dhaafay kayd lama samayn"
+ },
+ "filters": {
+  "en": "Filters",
+  "current": "Sifeeyayaal"
+ },
+ "allAccounts": {
+  "en": "All accounts",
+  "current": "Dhammaan akoonnada"
+ },
+ "minAmount": {
+  "en": "From amount",
+  "current": "Ugu yaraan"
+ },
+ "maxAmount": {
+  "en": "To amount",
+  "current": "Ugu badnaan"
+ },
+ "clearFilters": {
+  "en": "Clear",
+  "current": "Nadiifi"
+ },
+ "summary": {
+  "en": "Summary",
+  "current": "Soo koobid"
+ },
+ "copyRedacted": {
+  "en": "Copy without private details",
+  "current": "Koobi adoon xog gaar ah lahayn"
+ },
+ "recurringCount": {
+  "en": "{count, plural, =0{None yet} =1{1 active} other{{count} active}}",
+  "current": "{count, plural, =0{Weli ma jiro} =1{1 shaqeynaya} other{{count} shaqeynaya}}"
+ },
+ "backupWhere": {
+  "en": "Where should backups go?",
+  "current": "Kaydka xaggee la dhigaa?"
+ },
+ "backupToDrive": {
+  "en": "Google Drive",
+  "current": "Google Drive"
+ },
+ "backupToDriveBody": {
+  "en": "Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.",
+  "current": "Dooro akoonkaaga Google iyo gal ku jira Drive. Kise wuxuu halkaas ku cusbooneysiiyaa hal fayl oo quful, app-ka Drive ayaana kor u qaada."
+ },
+ "backupToFolder": {
+  "en": "A folder",
+  "current": "Gal (folder)"
+ },
+ "backupToFolderBody": {
+  "en": "On this phone, a memory card, or another storage app. Keeps the last 5 copies.",
+  "current": "Taleefankan, kaarka xusuusta ama app kale oo kaydin ah. Wuxuu hayaa 5ta koobi ee ugu dambeeyay."
+ },
+ "chooseInDrive": {
+  "en": "Choose in Drive",
+  "current": "Ka dooro Drive"
+ },
+ "driveHint": {
+  "en": "In the next screen, open the menu, choose Drive and your account, then Save.",
+  "current": "Shaashadda xigta fur liiska, dooro Drive iyo akoonkaaga, kadibna riix Kaydi."
+ },
+ "alertBalance": {
+  "en": "Balance",
+  "current": "Haraa"
+ },
+ "budgetChannel": {
+  "en": "Budgets",
+  "current": "Miisaaniyado"
+ },
+ "budgetNearTitle": {
+  "en": "{name} · {pct}% used",
+  "current": "{name} · {pct}% la isticmaalay"
+ },
+ "budgetOverTitle": {
+  "en": "{name} · over budget",
+  "current": "{name} · miisaaniyadda waa la dhaafay"
+ },
+ "budgetSpentOf": {
+  "en": "{spent} of {limit}",
+  "current": "{spent} oo ka mid ah {limit}"
+ },
+ "spentTodayShort": {
+  "en": "Today −{amount}",
+  "current": "Maanta −{amount}"
+ },
+ "alertFrom": {
+  "en": "From",
+  "current": "Ka"
+ },
+ "alertTo": {
+  "en": "To",
+  "current": "Ku"
+ },
+ "alertAccount": {
+  "en": "Account",
+  "current": "Akoon"
+ },
+ "alertFee": {
+  "en": "Fee",
+  "current": "Khidmad"
+ },
+ "add": {
+  "en": "Add",
+  "current": "Ku dar"
+ },
+ "accountsShort": {
+  "en": "Accounts",
+  "current": "Akoonno"
+ },
+ "scamTitle": {
+  "en": "Possible scam message",
+  "current": "Waxay noqon kartaa fariin khiyaano ah"
+ },
+ "scamBody": {
+  "en": "Banks never ask for your PIN or code by SMS. Don't tap links or reply.",
+  "current": "Bangiyadu marnaba kuma weydiiyaan PIN ama koodh fariin. Ha riixin linkiyada, hana ka jawaabin."
+ },
+ "popupOpen": {
+  "en": "Open Kise",
+  "current": "Fur Kise"
+ },
+ "popupStop": {
+  "en": "Stop",
+  "current": "Jooji"
+ },
+ "popupCard": {
+  "en": "Pop-up card",
+  "current": "Kaar shaashadda ka soo baxa"
+ },
+ "popupCardBody": {
+  "en": "Kise card over the screen when money moves",
+  "current": "Kaarka Kise oo shaashadda ka soo baxa marka lacagi dhaqaaqdo"
+ },
+ "general": {
+  "en": "General",
+  "current": "Guud"
+ },
+ "privacySecurity": {
+  "en": "Privacy and security",
+  "current": "Arrimaha gaarka ah iyo amni"
+ },
+ "alertsSection": {
+  "en": "Alerts and messages",
+  "current": "Ogeysiisyo iyo fariimo"
+ },
+ "accountsAndData": {
+  "en": "Accounts and categories",
+  "current": "Akoonno iyo qaybo"
+ },
+ "aboutKise": {
+  "en": "About Kise",
+  "current": "Ku saabsan Kise"
+ },
+ "aboutShort": {
+  "en": "Private, offline, open source",
+  "current": "Gaar ah, internet la'aan, il furan"
+ },
+ "versionLabel": {
+  "en": "Version {version}",
+  "current": "Nooca {version}"
+ },
+ "appearance": {
+  "en": "Appearance",
+  "current": "Muuqaal"
+ },
+ "themeSystem": {
+  "en": "Same as phone",
+  "current": "Sida taleefanka"
+ },
+ "themeLight": {
+  "en": "Light",
+  "current": "Iftiin"
+ },
+ "themeDark": {
+  "en": "Dark",
+  "current": "Mugdi"
+ },
+ "stateOn": {
+  "en": "On",
+  "current": "Shidan"
+ },
+ "stateOff": {
+  "en": "Off",
+  "current": "Dansan"
+ },
+ "exportSection": {
+  "en": "Export",
+  "current": "Dhoofin"
+ },
+ "vsLastMonth": {
+  "en": "Spending vs last month",
+  "current": "Kharashka marka loo eego bishii hore"
+ },
+ "savedLabel": {
+  "en": "Saved",
+  "current": "La kaydiyay"
+ },
+ "alertsStepTitle": {
+  "en": "See money move at a glance",
+  "current": "Isla markiiba ogow dhaqdhaqaaqa lacagta"
+ },
+ "alertsStepBody": {
+  "en": "When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.",
+  "current": "Marka fariin bangi timaado, Kise wuxuu muujiyaa ogeysiis iyo kaar shaashadda ka soo baxa. Android wuxuu ku weydiin doonaa inaad Kise u ogolaato ogeysiisyada iyo \"Ka muuji app-yada kale dushooda\"."
+ },
+ "turnOn": {
+  "en": "Turn on",
+  "current": "Shid"
+ },
+ "popupAsk": {
+  "en": "Show a Kise card when money moves?",
+  "current": "Ma la muujiyaa kaarka Kise marka lacagi dhaqaaqdo?"
+ },
+ "backupStepTitle": {
+  "en": "Keep a copy in your Google account",
+  "current": "Koobi ku hay akoonkaaga Google"
+ },
+ "backupStepBody": {
+  "en": "If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android's own phone backup keeps it; Kise itself never goes online.",
+  "current": "Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celiyaa. Koobigu waa quful, waxaana furi kara oo keliya ereygaaga sirta ah. Waxaa haya kaydka taleefanka ee Android; Kise laftiisu internet ma isticmaalo."
+ },
+ "backupStepSamePass": {
+  "en": "Locked with the passphrase you just chose.",
+  "current": "Waxaa lagu xiray ereyga sirta ah ee aad hadda dooratay."
+ },
+ "backupStepNewPass": {
+  "en": "Pick a backup passphrase and write it down. You'll need it on a new phone.",
+  "current": "Dooro erey sir ah oo kayd ah oo qoro. Taleefan cusub ayaad ugu baahan doontaa."
+ },
+ "syncNow": {
+  "en": "Back up now to Google",
+  "current": "Hadda u kaydi Google"
+ },
+ "syncQueued": {
+  "en": "Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.",
+  "current": "Koobiga waa la cusbooneysiiyay. Android wuxuu u dirayaa kaydka taleefanka ee xiga, inta badan habeenkii Wi-Fi."
+ },
+ "manageGoogleBackup": {
+  "en": "Google account and phone backup",
+  "current": "Akoonka Google iyo kaydka taleefanka"
+ },
+ "manageGoogleBackupBody": {
+  "en": "Choose the account, or check that phone backup is on",
+  "current": "Dooro akoonka, ama hubi in kaydka taleefanku shidan yahay"
+ },
+ "profile": {
+  "en": "Profile",
+  "current": "Profile"
+ },
+ "addYourName": {
+  "en": "Add your name",
+  "current": "Ku dar magacaaga"
+ },
+ "nameOnlyHere": {
+  "en": "Only shown on this phone",
+  "current": "Waxaa lagu muujiyaa oo keliya taleefankan"
+ },
+ "usingSince": {
+  "en": "Using Kise since {date}",
+  "current": "Kise waxaad isticmaalaysay tan iyo {date}"
+ },
+ "preferences": {
+  "en": "Preferences",
+  "current": "Doorashooyin"
+ },
+ "savedItems": {
+  "en": "Saved",
+  "current": "La kaydiyay"
+ },
+ "backupStatus": {
+  "en": "Backup",
+  "current": "Kayd"
+ },
+ "backupOffAll": {
+  "en": "No backup yet",
+  "current": "Weli kayd ma jiro"
+ },
+ "googleBackupOnAt": {
+  "en": "Google backup on · {date}",
+  "current": "Kaydka Google waa shidan yahay · {date}"
+ },
+ "googleBackupWaiting": {
+  "en": "Google backup on · waiting for first copy",
+  "current": "Kaydka Google waa shidan yahay · wuxuu sugayaa koobiga koowaad"
+ },
+ "folderBackupAt": {
+  "en": "Folder backup · {date}",
+  "current": "Kaydka galka · {date}"
+ },
+ "onThisPhoneOnly": {
+  "en": "Everything stays on this phone. Kise has no account and no server.",
+  "current": "Wax walba waxay ku sugan yihiin taleefankan. Kise ma laha akoon iyo server midna."
+ },
+ "homePeriod": {
+  "en": "Home opens on",
+  "current": "Guriga wuxuu ku furmaa"
+ },
+ "pairTransfers": {
+  "en": "Spot moves between my accounts",
+  "current": "Garo lacagta u dhaxaysa akoonnadayda"
+ },
+ "pairTransfersBody": {
+  "en": "Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income",
+  "current": "Lacag laga diray mid ka mid ah akoonnadaada oo 15 daqiiqo gudahood lagu helay mid kale laguma xisaabiyo kharashka iyo dakhliga"
+ }
+}

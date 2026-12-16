@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
-import 'package:intl/date_symbol_data_local.dart';
 
 import 'app_state.dart';
 export 'core/languages.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/system_words.dart';
 import 'ui/lock_screen.dart';
 import 'ui/onboarding_screen.dart';
 import 'ui/provider_logos.dart';
@@ -18,7 +18,8 @@ Future<void> main() async {
     // Test builds only: full errors in logcat. Release builds never log app data.
     FlutterError.onError = (d) => debugPrint('kise.error ${d.exception}\n${d.stack}');
   }
-  await Future.wait([initializeDateFormatting('en'), initializeDateFormatting('am'), loadProviderLogos()]);
+  ensureKiseDates();
+  await loadProviderLogos();
   final state = AppState();
   runApp(KiseApp(state: state));
   await state.start();
@@ -93,13 +94,14 @@ String langOf(BuildContext context) => Localizations.localeOf(context).languageC
 const kiseLocalizationsDelegates = <LocalizationsDelegate<Object>>[
   L.delegate,
   // Type arguments matter: Localizations finds each delegate by the type it declares.
+  KiseMaterialDelegate(), // om, so, ti: our own words; must come before the fallback
   _Fallback<MaterialLocalizations>(GlobalMaterialLocalizations.delegate),
   _Fallback<WidgetsLocalizations>(GlobalWidgetsLocalizations.delegate),
   _Fallback<CupertinoLocalizations>(GlobalCupertinoLocalizations.delegate),
 ];
 
 /// Flutter ships its own button and date-picker words only for some languages. For Afaan Oromoo,
-/// Tigrinya and Somali those few system words come from a close language instead of failing.
+/// Tigrinya and Somali, Material words come from [KiseMaterialDelegate]; the rest from a close language.
 class _Fallback<T> extends LocalizationsDelegate<T> {
   const _Fallback(this.inner);
   final LocalizationsDelegate<T> inner;

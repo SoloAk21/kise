@@ -238,8 +238,8 @@ String compact(double v, String lang) {
   return '$sign$n';
 }
 
-// Date words: Tigrinya readers get the Amharic forms (same script); Oromo and Somali get English.
-String _loc(String lang) => lang == 'am' || lang == 'ti' ? 'am' : 'en';
+// Every app language has date words (om, so, ti come from l10n/system_words.dart).
+String _loc(String lang) => const {'am', 'om', 'so', 'ti'}.contains(lang) ? lang : 'en';
 bool get _eth => activeCalendar == CalendarKind.ethiopian;
 
 String shortDate(DateTime d, String lang) {

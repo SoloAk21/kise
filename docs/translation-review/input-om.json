@@ -1,0 +1,1530 @@
+{
+ "appName": {
+  "en": "Kise",
+  "current": "Kise"
+ },
+ "welcomeTitle": {
+  "en": "A money tracker that keeps quiet",
+  "current": "Maallaqa kee callisee hordofa"
+ },
+ "welcomeBody": {
+  "en": "Kise reads the transaction messages your bank and Telebirr already send you and turns them into balances, budgets and reports.",
+  "current": "Kiseen ergaa daldalaa baankiin keessanii fi Telebirr isinitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira."
+ },
+ "promiseNoInternet": {
+  "en": "No internet permission. Kise cannot send anything anywhere.",
+  "current": "Hayyama interneetii hin qabu. Kiseen waan tokkollee bakka kamittuu erguu hin danda'u."
+ },
+ "promiseNoAccount": {
+  "en": "No account, no sign-up, no tracking.",
+  "current": "Herrega banuun, galmaa'uun, hordoffiinis hin jiru."
+ },
+ "promiseEncrypted": {
+  "en": "Everything is stored encrypted on this phone.",
+  "current": "Wanti hundi bilbila kana irratti cufamee kuufama."
+ },
+ "promiseBackups": {
+  "en": "Backups are locked with your passphrase before they leave the app.",
+  "current": "Kuusaan (backup) osoo appii kana hin keessa ba'in jecha icciitii keessaniin cufama."
+ },
+ "getStarted": {
+  "en": "Get started",
+  "current": "Haa jalqabnu"
+ },
+ "next": {
+  "en": "Next",
+  "current": "Itti aanu"
+ },
+ "back": {
+  "en": "Back",
+  "current": "Deebi'i"
+ },
+ "protectTitle": {
+  "en": "How should Kise protect your data?",
+  "current": "Kiseen odeeffannoo kee akkamitti haa eegu?"
+ },
+ "modeDevice": {
+  "en": "Phone security",
+  "current": "Nageenya bilbilaa"
+ },
+ "modeDeviceBody": {
+  "en": "The key is held by your phone's secure hardware. Opens with your fingerprint or screen lock.",
+  "current": "Furtichi qaama nageenyaa bilbila keessanii keessa kuufama. Quba ykn cufaa bilbilaatiin bana."
+ },
+ "modePassphrase": {
+  "en": "Passphrase",
+  "current": "Jecha icciitii"
+ },
+ "modePassphraseBody": {
+  "en": "The data can only be opened with a passphrase you type. Strongest, but if you forget it the data on this phone is lost.",
+  "current": "Odeeffannoon kun jecha icciitii isin barreessitaniin qofa bana. Isa cimaa dha; garuu yoo irraanfattan odeeffannoon bilbila kana irra jiru ni bada."
+ },
+ "passphrase": {
+  "en": "Passphrase",
+  "current": "Jecha icciitii"
+ },
+ "confirmPassphrase": {
+  "en": "Repeat passphrase",
+  "current": "Jecha icciitii irra deebi'i"
+ },
+ "passphraseTooShort": {
+  "en": "Use at least 10 characters.",
+  "current": "Yoo xiqqaate qubee 10 fayyadami."
+ },
+ "passphraseMismatch": {
+  "en": "The passphrases don't match.",
+  "current": "Jechoonni icciitii wal hin simne."
+ },
+ "strengthWeak": {
+  "en": "Weak",
+  "current": "Laafaa"
+ },
+ "strengthOk": {
+  "en": "Fair",
+  "current": "Giddugaleessa"
+ },
+ "strengthStrong": {
+  "en": "Strong",
+  "current": "Cimaa"
+ },
+ "useAppLock": {
+  "en": "Ask for fingerprint or screen lock when opening",
+  "current": "Yeroo banamu quba ykn cufaa bilbilaa gaafadhu"
+ },
+ "smsTitle": {
+  "en": "Read bank messages",
+  "current": "Ergaa baankii dubbisuu"
+ },
+ "smsBody": {
+  "en": "Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.",
+  "current": "Kiseen ergaa baankiiwwanii fi waalleetota beeku qofa ilaala, kanneen akka CBE, Telebirr, Awaash ykn Daashin. Ergaan namoota irraa dhufe gonkumaa hin dubbifamu."
+ },
+ "allowSms": {
+  "en": "Allow access to messages",
+  "current": "Ergaa akka dubbisu hayyami"
+ },
+ "skipSms": {
+  "en": "Not now, I'll add transactions by hand",
+  "current": "Amma miti, daldala harkaan nan galcha"
+ },
+ "smsDenied": {
+  "en": "Message access was not given. You can allow it later in Settings.",
+  "current": "Hayyamni ergaa hin kennamne. Booda Qindaa'ina keessaa hayyamuu dandeessu."
+ },
+ "settingUp": {
+  "en": "Setting up encryption…",
+  "current": "Furtichi qophaa'aa jira…"
+ },
+ "unlock": {
+  "en": "Unlock",
+  "current": "Bani"
+ },
+ "unlockTitle": {
+  "en": "Kise is locked",
+  "current": "Kiseen cufamee jira"
+ },
+ "unlockReason": {
+  "en": "Unlock to see your money",
+  "current": "Maallaqa kee ilaaluuf bani"
+ },
+ "wrongPassphrase": {
+  "en": "That passphrase is not right.",
+  "current": "Jechi icciitii sun sirrii miti."
+ },
+ "home": {
+  "en": "Home",
+  "current": "Mana"
+ },
+ "activity": {
+  "en": "Activity",
+  "current": "Daldala"
+ },
+ "plan": {
+  "en": "Plan",
+  "current": "Karoora"
+ },
+ "reports": {
+  "en": "Reports",
+  "current": "Gabaasa"
+ },
+ "settings": {
+  "en": "Settings",
+  "current": "Qindaa'ina"
+ },
+ "balanceUnknown": {
+  "en": "No balance yet",
+  "current": "Hanga ammaatti haftee hin jiru"
+ },
+ "moneyIn": {
+  "en": "In",
+  "current": "Kan gale"
+ },
+ "moneyOut": {
+  "en": "Out",
+  "current": "Kan ba'e"
+ },
+ "fees": {
+  "en": "Fees",
+  "current": "Kaffaltii"
+ },
+ "accounts": {
+  "en": "Accounts",
+  "current": "Herregoota"
+ },
+ "recent": {
+  "en": "Recent",
+  "current": "Dhiyoo"
+ },
+ "seeAll": {
+  "en": "See all",
+  "current": "Hunda ilaali"
+ },
+ "noTransactions": {
+  "en": "No transactions yet",
+  "current": "Hanga ammaatti daldalli hin jiru"
+ },
+ "noTransactionsBody": {
+  "en": "When your bank sends a message, it shows up here. You can also add cash spending with the + button.",
+  "current": "Yeroo baankiin kee ergaa ergu asitti mul'ata. Baasii maallaqa harkaa mallattoo + tiin dabaluu ni dandeessa."
+ },
+ "upcoming": {
+  "en": "Coming up",
+  "current": "Kan dhufu"
+ },
+ "dueOn": {
+  "en": "Due {date}",
+  "current": "{date} kaffalama"
+ },
+ "unrecognisedBanner": {
+  "en": "{count} bank messages could not be read",
+  "current": "Ergaa baankii {count} dubbisuun hin danda'amne"
+ },
+ "search": {
+  "en": "Search name, note or amount",
+  "current": "Maqaa, yaadannoo ykn hanga barbaadi"
+ },
+ "filterAll": {
+  "en": "All",
+  "current": "Hunda"
+ },
+ "filterIn": {
+  "en": "Money in",
+  "current": "Kan gale"
+ },
+ "filterOut": {
+  "en": "Money out",
+  "current": "Kan ba'e"
+ },
+ "filterUncategorised": {
+  "en": "No category",
+  "current": "Ramaddii malee"
+ },
+ "today": {
+  "en": "Today",
+  "current": "Har'a"
+ },
+ "yesterday": {
+  "en": "Yesterday",
+  "current": "Kaleessa"
+ },
+ "addTransaction": {
+  "en": "Add transaction",
+  "current": "Daldala dabaluu"
+ },
+ "amount": {
+  "en": "Amount",
+  "current": "Hanga"
+ },
+ "spent": {
+  "en": "Spent",
+  "current": "Kan baase"
+ },
+ "received": {
+  "en": "Received",
+  "current": "Kan argame"
+ },
+ "payee": {
+  "en": "Paid to / received from",
+  "current": "Eenyuuf / Eenyu irraa"
+ },
+ "note": {
+  "en": "Note",
+  "current": "Yaadannoo"
+ },
+ "date": {
+  "en": "Date",
+  "current": "Guyyaa"
+ },
+ "category": {
+  "en": "Category",
+  "current": "Ramaddii"
+ },
+ "noCategory": {
+  "en": "No category",
+  "current": "Ramaddii hin qabu"
+ },
+ "save": {
+  "en": "Save",
+  "current": "Olkaa'i"
+ },
+ "cancel": {
+  "en": "Cancel",
+  "current": "Dhiisi"
+ },
+ "delete": {
+  "en": "Delete",
+  "current": "Haqi"
+ },
+ "deleteConfirm": {
+  "en": "Delete this transaction?",
+  "current": "Daldalli kun haa haqamu?"
+ },
+ "account": {
+  "en": "Account",
+  "current": "Herrega"
+ },
+ "reference": {
+  "en": "Reference",
+  "current": "Lakkoofsa daldalaa"
+ },
+ "serviceCharge": {
+  "en": "Service charge",
+  "current": "Kaffaltii tajaajilaa"
+ },
+ "vat": {
+  "en": "VAT",
+  "current": "VAT"
+ },
+ "balanceAfter": {
+  "en": "Balance after",
+  "current": "Haftee booda"
+ },
+ "originalMessage": {
+  "en": "Original message",
+  "current": "Ergaa dhufe"
+ },
+ "excludeFromTotals": {
+  "en": "Leave out of totals and budgets",
+  "current": "Ida'ama fi baajata keessatti hin lakkaa'amin"
+ },
+ "excludeHint": {
+  "en": "For moves between your own accounts",
+  "current": "Herregoota kee gidduutti maallaqa yeroo socharsitu"
+ },
+ "alwaysUseCategory": {
+  "en": "Use this category for everything with \"{name}\"?",
+  "current": "Kanneen \"{name}\" qaban hundaaf ramaddii kana fayyadamaa?"
+ },
+ "updatedSimilar": {
+  "en": "Updated {count} similar transactions",
+  "current": "Daldalli wal fakkaatu {count} jijjiirame"
+ },
+ "budgets": {
+  "en": "Monthly budgets",
+  "current": "Baajata ji'aa"
+ },
+ "budgetsEmpty": {
+  "en": "Set a monthly limit for a category to see how much is left.",
+  "current": "Hangam akka hafe ilaaluuf ramaddii tokkoof daangaa ji'aa kaa'i."
+ },
+ "addBudget": {
+  "en": "Add budget",
+  "current": "Baajata dabaluu"
+ },
+ "limit": {
+  "en": "Monthly limit",
+  "current": "Daangaa ji'aa"
+ },
+ "leftOf": {
+  "en": "{left} left of {limit}",
+  "current": "{limit} keessaa {left} hafe"
+ },
+ "overBy": {
+  "en": "Over by {amount}",
+  "current": "{amount}n darbe"
+ },
+ "goals": {
+  "en": "Saving goals",
+  "current": "Kaayyoo qusannaa"
+ },
+ "goalsEmpty": {
+  "en": "Saving for something? Add a goal and track it here.",
+  "current": "Waan tokkoof qusachaa jirtaa? Kaayyoo dabaliitii asitti hordofi."
+ },
+ "addGoal": {
+  "en": "Add goal",
+  "current": "Kaayyoo dabaluu"
+ },
+ "goalName": {
+  "en": "What are you saving for?",
+  "current": "Maaliif qusachaa jirta?"
+ },
+ "target": {
+  "en": "Target amount",
+  "current": "Hanga barbaadamu"
+ },
+ "savedSoFar": {
+  "en": "Saved so far",
+  "current": "Hanga ammaatti kan qusatame"
+ },
+ "addMoney": {
+  "en": "Add money",
+  "current": "Maallaqa dabaluu"
+ },
+ "deadlineOptional": {
+  "en": "By date (optional)",
+  "current": "Guyyaa dhumaa (yoo barbaachise)"
+ },
+ "lastSixMonths": {
+  "en": "Last 6 months",
+  "current": "Ji'oota 6 darban"
+ },
+ "byCategory": {
+  "en": "Spending by category",
+  "current": "Baasii ramaddiin"
+ },
+ "feesByBank": {
+  "en": "Fees by bank",
+  "current": "Kaffaltii baankiidhaan"
+ },
+ "feesExplain": {
+  "en": "Service charges, levies and VAT taken by banks and wallets.",
+  "current": "Kaffaltii tajaajilaa, gibiraa fi VAT baankiiwwanii fi waalleetonni muran."
+ },
+ "recurring": {
+  "en": "Repeating payments",
+  "current": "Kaffaltii irra deddeebi'u"
+ },
+ "recurringEmpty": {
+  "en": "Payments that repeat every week or month will appear here.",
+  "current": "Kaffaltiiwwan torbanitti ykn ji'atti irra deddeebi'an asitti mul'atu."
+ },
+ "everyWeek": {
+  "en": "every week",
+  "current": "torban torbaniin"
+ },
+ "everyMonth": {
+  "en": "every month",
+  "current": "ji'a ji'aan"
+ },
+ "nothingThisMonth": {
+  "en": "Nothing spent this month",
+  "current": "Ji'a kana baasiin hin jiru"
+ },
+ "language": {
+  "en": "Language",
+  "current": "Afaan"
+ },
+ "security": {
+  "en": "Security",
+  "current": "Nageenya"
+ },
+ "appLock": {
+  "en": "App lock",
+  "current": "Cufaa appii"
+ },
+ "appLockBody": {
+  "en": "Ask for fingerprint or screen lock when opening",
+  "current": "Yeroo banamu quba ykn cufaa bilbilaa gaafadhu"
+ },
+ "hideContent": {
+  "en": "Hide in recent apps and block screenshots",
+  "current": "Appii dhiyoo keessatti dhoksi, suuraa iskiriinii dhorki"
+ },
+ "protection": {
+  "en": "Protection",
+  "current": "Eegumsa"
+ },
+ "changePassphrase": {
+  "en": "Change passphrase",
+  "current": "Jecha icciitii jijjiiri"
+ },
+ "switchToPassphrase": {
+  "en": "Switch to passphrase",
+  "current": "Gara jecha icciitiitti jijjiiri"
+ },
+ "switchToDevice": {
+  "en": "Switch to phone security",
+  "current": "Gara nageenya bilbilaatti jijjiiri"
+ },
+ "backup": {
+  "en": "Backup",
+  "current": "Kuusaa"
+ },
+ "backupNow": {
+  "en": "Back up now",
+  "current": "Amma kuusi"
+ },
+ "backupNowBody": {
+  "en": "Save an encrypted backup to your phone, Google Drive, Nextcloud or any storage app",
+  "current": "Kuusaa cufame bilbila keessan, Google Drive, Nextcloud ykn appii kuusaa kamiyyuu irratti olkaa'aa"
+ },
+ "restore": {
+  "en": "Restore from backup",
+  "current": "Kuusaa irraa deebisi"
+ },
+ "restoreBody": {
+  "en": "Replaces everything in Kise with the backup",
+  "current": "Wanta Kise keessa jiru hunda kuusaa sanaan bakka buusa"
+ },
+ "restoreConfirm": {
+  "en": "Restore the backup from {date}? Everything currently in Kise will be replaced.",
+  "current": "Kuusaan {date} haa deebi'u? Wanti amma Kise keessa jiru hundi bakka bu'ama."
+ },
+ "restored": {
+  "en": "Backup restored",
+  "current": "Kuusaan deebi'eera"
+ },
+ "backupSaved": {
+  "en": "Backup saved",
+  "current": "Kuusaan olkaa'ameera"
+ },
+ "backupPassphraseTitle": {
+  "en": "Backup passphrase",
+  "current": "Jecha icciitii kuusaa"
+ },
+ "backupPassphraseBody": {
+  "en": "The backup is encrypted with this passphrase. Without it nobody, including you, can open the backup. Write it down.",
+  "current": "Kuusaan jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, isin dabalatee, kuusaa sana banuu hin danda'u. Barreessaatii kaa'aa."
+ },
+ "generate": {
+  "en": "Generate one for me",
+  "current": "Kiseen naaf haa uumu"
+ },
+ "copied": {
+  "en": "Copied",
+  "current": "Garagalfameera"
+ },
+ "autoBackup": {
+  "en": "Automatic backup",
+  "current": "Kuusaa ofumaan"
+ },
+ "autoBackupOff": {
+  "en": "Off",
+  "current": "Dhaameera"
+ },
+ "autoBackupOn": {
+  "en": "{days, plural, =1{Every day} other{Every {days} days}} to {folder}",
+  "current": "{days, plural, =1{Guyyaa guyyaan} other{Guyyaa {days} {days}n}} gara {folder}"
+ },
+ "chooseFolder": {
+  "en": "Choose folder",
+  "current": "Kuusaa (folder) filadhu"
+ },
+ "turnOff": {
+  "en": "Turn off",
+  "current": "Dhaami"
+ },
+ "daily": {
+  "en": "Daily",
+  "current": "Guyyaa guyyaan"
+ },
+ "weekly": {
+  "en": "Weekly",
+  "current": "Torban torbaniin"
+ },
+ "lastBackup": {
+  "en": "Last backup: {date}",
+  "current": "Kuusaa dhumaa: {date}"
+ },
+ "notABackup": {
+  "en": "This file is not a Kise backup.",
+  "current": "Faayilli kun kuusaa Kise miti."
+ },
+ "backupDamaged": {
+  "en": "Wrong passphrase, or the file is damaged.",
+  "current": "Jechi icciitii dogoggora, ykn faayilli miidhameera."
+ },
+ "backupNewer": {
+  "en": "This backup was made by a newer version of Kise.",
+  "current": "Kuusaan kun Kise haaraadhaan hojjetame."
+ },
+ "exportCsv": {
+  "en": "Export as spreadsheet (CSV)",
+  "current": "Akka gabatee (CSV) baasi"
+ },
+ "exportCsvBody": {
+  "en": "Not encrypted. Anyone with the file can read it.",
+  "current": "Hin cufamne. Namni faayila argate kamiyyuu dubbisuu danda'a."
+ },
+ "categories": {
+  "en": "Categories and rules",
+  "current": "Ramaddii fi seerota"
+ },
+ "rules": {
+  "en": "Rules",
+  "current": "Seerota"
+ },
+ "rulesEmpty": {
+  "en": "When you pick a category and tick \"always use\", a rule appears here.",
+  "current": "Yeroo ramaddii filattee \"yeroo hunda\" tuqxu, seerri asitti mul'ata."
+ },
+ "newCategory": {
+  "en": "New category",
+  "current": "Ramaddii haaraa"
+ },
+ "name": {
+  "en": "Name",
+  "current": "Maqaa"
+ },
+ "income": {
+  "en": "Income",
+  "current": "Galii"
+ },
+ "manageAccounts": {
+  "en": "Accounts",
+  "current": "Herregoota"
+ },
+ "rename": {
+  "en": "Rename",
+  "current": "Maqaa jijjiiri"
+ },
+ "hide": {
+  "en": "Hide",
+  "current": "Dhoksi"
+ },
+ "show": {
+  "en": "Show",
+  "current": "Agarsiisi"
+ },
+ "unrecognised": {
+  "en": "Unrecognised messages",
+  "current": "Ergaa hin dubbifamne"
+ },
+ "unrecognisedEmpty": {
+  "en": "Every bank message was understood.",
+  "current": "Ergaan baankii hundi dubbifameera."
+ },
+ "unrecognisedHelp": {
+  "en": "These messages look like bank alerts but Kise could not read them. You can add them by hand.",
+  "current": "Ergaan kun beeksisa baankii fakkaata, garuu Kiseen dubbisuu hin dandeenye. Harkaan dabaluu dandeessa."
+ },
+ "addByHand": {
+  "en": "Add by hand",
+  "current": "Harkaan dabali"
+ },
+ "dismiss": {
+  "en": "Dismiss",
+  "current": "Dhiisi"
+ },
+ "rescan": {
+  "en": "Check for new messages",
+  "current": "Ergaa haaraa barbaadi"
+ },
+ "rescanDone": {
+  "en": "{count} new transactions",
+  "current": "Daldala haaraa {count}"
+ },
+ "eraseAll": {
+  "en": "Erase all data",
+  "current": "Odeeffannoo hunda haqi"
+ },
+ "eraseConfirm": {
+  "en": "Erase every transaction, budget and goal on this phone? This cannot be undone. Make a backup first if you may need it.",
+  "current": "Daldala, baajataa fi kaayyoo bilbila kana irra jiran hunda haquu? Kun deebi'uu hin danda'u. Yoo si barbaachisuu danda'e dura kuusi."
+ },
+ "erase": {
+  "en": "Erase",
+  "current": "Haqi"
+ },
+ "about": {
+  "en": "About and privacy",
+  "current": "Waa'ee fi dhuunfaa"
+ },
+ "aboutBody": {
+  "en": "Kise is free, open-source software (GPL-3.0). It has no internet permission, no analytics and no ads. Your data never leaves your phone unless you export or back it up yourself.",
+  "current": "Kiseen sooftiweerii bilisaa fi madda banaa (GPL-3.0) ti. Hayyama interneetii, hordoffii fi beeksisa hin qabu. Odeeffannoon kee yoo ati ofii keetii hin baasin ykn hin kuusin bilbila kee keessaa hin ba'u."
+ },
+ "messageAccess": {
+  "en": "Message access",
+  "current": "Hayyama ergaa"
+ },
+ "allowed": {
+  "en": "Allowed",
+  "current": "Hayyamameera"
+ },
+ "notAllowed": {
+  "en": "Not allowed",
+  "current": "Hin hayyamamne"
+ },
+ "error": {
+  "en": "Something went wrong: {what}",
+  "current": "Rakkoon uumame: {what}"
+ },
+ "onlyThisOne": {
+  "en": "Only this one",
+  "current": "Kana qofa"
+ },
+ "always": {
+  "en": "Always",
+  "current": "Yeroo hunda"
+ },
+ "restoreAction": {
+  "en": "Restore",
+  "current": "Deebisi"
+ },
+ "copy": {
+  "en": "Copy",
+  "current": "Garagalchi"
+ },
+ "writeItDown": {
+  "en": "Write this down and keep it somewhere safe. Kise cannot show it again.",
+  "current": "Kana barreessiitii bakka nagaa kaa'i. Kiseen irra deebi'ee agarsiisuu hin danda'u."
+ },
+ "appLockNeedsScreenLock": {
+  "en": "Set a screen lock in your phone's settings first.",
+  "current": "Dura qindaa'ina bilbilaa keessatti cufaa iskiriinii kaa'i."
+ },
+ "accountsCount": {
+  "en": "{count, plural, =1{1 account} other{{count} accounts}}",
+  "current": "{count, plural, =1{Herrega 1} other{Herrega {count}}}"
+ },
+ "achievedCount": {
+  "en": "{count} achieved",
+  "current": "{count} milkaa'eera"
+ },
+ "active": {
+  "en": "Active",
+  "current": "Hojii irra"
+ },
+ "addRecurring": {
+  "en": "Add a recurring payment",
+  "current": "Kaffaltii irra deddeebi'u dabaluu"
+ },
+ "balanceOf": {
+  "en": "Balance of",
+  "current": "Haftee"
+ },
+ "calendar": {
+  "en": "Calendar",
+  "current": "Dhaha guyyaa"
+ },
+ "capExplain": {
+  "en": "A ceiling for everything you spend in a month. Home then shows what you can spend today.",
+  "current": "Daangaa waan ji'a tokkotti baastu hundaaf. Achiis Manni har'a hangam baasuu akka dandeessu agarsiisa."
+ },
+ "capSuggestionBody": {
+  "en": "You spend about {amount} a month. Set a ceiling on it.",
+  "current": "Ji'atti gara {amount} baasta. Daangaa itti kaa'i."
+ },
+ "capSuggestionNoData": {
+  "en": "Set a ceiling for a month of spending.",
+  "current": "Baasii ji'aaf daangaa kaa'i."
+ },
+ "capSuggestionTitle": {
+  "en": "Cap monthly spending",
+  "current": "Baasii ji'aa daangessi"
+ },
+ "cashSaved": {
+  "en": "Cash balance set to {amount}",
+  "current": "Hafteen maallaqa harkaa {amount} ta'eera"
+ },
+ "checkMessages": {
+  "en": "Check for new messages",
+  "current": "Ergaa haaraa barbaadi"
+ },
+ "coinsAndOther": {
+  "en": "Coins and other",
+  "current": "Saantima fi kan biraa"
+ },
+ "confirm": {
+  "en": "Confirm",
+  "current": "Mirkaneessi"
+ },
+ "confirmDetected": {
+  "en": "Kise found payments that repeat. Confirm the real ones below.",
+  "current": "Kiseen kaffaltii irra deddeebi'an argeera. Kanneen dhugaa gadii mirkaneessi."
+ },
+ "countCash": {
+  "en": "Count cash",
+  "current": "Maallaqa harkaa lakkaa'i"
+ },
+ "countCashBody": {
+  "en": "Count the notes in your pocket and Kise keeps the cash balance.",
+  "current": "Maallaqa kiisii kee keessa jiru lakkaa'i, Kiseen haftee maallaqa harkaa siif qabata."
+ },
+ "createGoal": {
+  "en": "Create goal",
+  "current": "Kaayyoo uumi"
+ },
+ "day": {
+  "en": "Day",
+  "current": "Guyyaa"
+ },
+ "detectedForYou": {
+  "en": "Detected for you ({count})",
+  "current": "Kan Kiseen argate ({count})"
+ },
+ "dismissed": {
+  "en": "Dismissed",
+  "current": "Kan dhiifame"
+ },
+ "dueToday": {
+  "en": "Due today",
+  "current": "Har'a kaffalama"
+ },
+ "dueTomorrow": {
+  "en": "Due tomorrow",
+  "current": "Boru kaffalama"
+ },
+ "editGoal": {
+  "en": "Edit goal",
+  "current": "Kaayyoo sirreessi"
+ },
+ "emergencyFund": {
+  "en": "Emergency fund",
+  "current": "Maallaqa rakkoo tasaa"
+ },
+ "emergencySuggestion": {
+  "en": "Three months of expenses, about {amount}, kept across your wallets.",
+  "current": "Baasii ji'a sadii, gara {amount}, waalleetota kee keessatti."
+ },
+ "ethiopian": {
+  "en": "Ethiopian",
+  "current": "Itoophiyaa"
+ },
+ "everyYear": {
+  "en": "Every year",
+  "current": "Waggaa waggaan"
+ },
+ "exportAction": {
+  "en": "Export",
+  "current": "Baasi"
+ },
+ "exportJson": {
+  "en": "Export JSON",
+  "current": "JSON baasi"
+ },
+ "exportJsonBody": {
+  "en": "Everything as a readable file, for other apps",
+  "current": "Hunda akka faayila dubbifamuutti, appii biraaf"
+ },
+ "exportJsonWarning": {
+  "en": "This file is not encrypted. Anyone who gets it can read every transaction and message. Use an encrypted backup to keep a copy.",
+  "current": "Faayilli kun hin cufamne. Namni argate kamiyyuu daldalaa fi ergaa hunda dubbisuu danda'a. Garagalcha qabachuuf kuusaa cufame fayyadami."
+ },
+ "goalBalance": {
+  "en": "Wallet balance",
+  "current": "Haftee waalleetii"
+ },
+ "goalBalanceBody": {
+  "en": "Progress follows the balance of the wallets you pick, for example an emergency fund.",
+  "current": "Guddinni haftee waalleetota ati filattu hordofa, fakkeenyaaf maallaqa rakkoo tasaa."
+ },
+ "goalManual": {
+  "en": "Saved by hand",
+  "current": "Harkaan kan qusatamu"
+ },
+ "goalManualBody": {
+  "en": "You add money to it yourself.",
+  "current": "Maallaqa ofii keetiin itti dabalta."
+ },
+ "goalReached": {
+  "en": "Goal reached",
+  "current": "Kaayyoon milkaa'eera"
+ },
+ "gregorian": {
+  "en": "Gregorian",
+  "current": "Faranjii"
+ },
+ "hideAmounts": {
+  "en": "Hide amounts",
+  "current": "Hanga dhoksi"
+ },
+ "hideAmountsBody": {
+  "en": "Mask every amount until you tap the eye on Home",
+  "current": "Hanga ija Mana irra jiru tuqxutti hangi hundi dhokata"
+ },
+ "leftThisMonth": {
+  "en": "{amount} left this month",
+  "current": "Ji'a kana {amount} hafe"
+ },
+ "matchPercent": {
+  "en": "{percent}% match",
+  "current": "{percent}% wal fakkaata"
+ },
+ "monthLabel": {
+  "en": "Month",
+  "current": "Ji'a"
+ },
+ "monthly": {
+  "en": "Monthly",
+  "current": "Ji'aan"
+ },
+ "monthlyCap": {
+  "en": "Monthly cap",
+  "current": "Daangaa ji'aa"
+ },
+ "monthsOfExpenses": {
+  "en": "About {months} months of expenses",
+  "current": "Gara baasii ji'a {months}"
+ },
+ "mtd": {
+  "en": "this month",
+  "current": "ji'a kana"
+ },
+ "nDays": {
+  "en": "{count, plural, =1{1 day} other{{count} days}}",
+  "current": "{count, plural, =1{guyyaa 1} other{guyyaa {count}}}"
+ },
+ "nMonths": {
+  "en": "{count, plural, =1{1 month} other{{count} months}}",
+  "current": "{count, plural, =1{ji'a 1} other{ji'a {count}}}"
+ },
+ "nWeeks": {
+  "en": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "current": "{count, plural, =1{torban 1} other{torban {count}}}"
+ },
+ "nearLimitCount": {
+  "en": "{count} near limit",
+  "current": "{count} daangaatti dhiyaataniiru"
+ },
+ "net": {
+  "en": "Net",
+  "current": "Qulqulluu"
+ },
+ "netWorth": {
+  "en": "Net worth",
+  "current": "Qabeenya waliigalaa"
+ },
+ "nextPayment": {
+  "en": "Next payment",
+  "current": "Kaffaltii itti aanu"
+ },
+ "noPeople": {
+  "en": "No people yet",
+  "current": "Hanga ammaatti namni hin jiru"
+ },
+ "noPeopleBody": {
+  "en": "People you send money to or get money from show up here.",
+  "current": "Namoonni ati maallaqa itti ergitu ykn irraa argattu asitti mul'atu."
+ },
+ "nothingRecurring": {
+  "en": "Nothing recurring yet",
+  "current": "Hanga ammaatti kan irra deddeebi'u hin jiru"
+ },
+ "nothingRecurringBody": {
+  "en": "Rent, subscriptions and other regular payments appear here once they repeat, or add one yourself.",
+  "current": "Kiraan, kaffaltiin ji'aa fi kaffaltiiwwan idilee biroo yeroo irra deddeebi'an asitti mul'atu, ykn ofii keetii dabali."
+ },
+ "onTrackCount": {
+  "en": "{count} on track",
+  "current": "{count} karoora irra jiru"
+ },
+ "otherAccounts": {
+  "en": "{count, plural, =1{Other (1 account)} other{Other ({count} accounts)}}",
+  "current": "{count, plural, =1{Kan biraa (herrega 1)} other{Kan biraa (herrega {count})}}"
+ },
+ "people": {
+  "en": "People",
+  "current": "Namoota"
+ },
+ "perMonth": {
+  "en": "Recurring per month",
+  "current": "Ji'atti kan irra deddeebi'u"
+ },
+ "recurringTab": {
+  "en": "Recurring",
+  "current": "Irra deddeebi'u"
+ },
+ "resetsIn": {
+  "en": "{count, plural, =1{resets {date} · in 1 day} other{resets {date} · in {count} days}}",
+  "current": "{count, plural, =1{{date} haaromfama · guyyaa 1 keessatti} other{{date} haaromfama · guyyaa {count} keessatti}}"
+ },
+ "restoreItem": {
+  "en": "Restore",
+  "current": "Deebisi"
+ },
+ "runway": {
+  "en": "Lasts {span} at {perDay} a day",
+  "current": "Guyyaatti {perDay} yoo baasite {span} si ga'a"
+ },
+ "saveCashBalance": {
+  "en": "Save as cash balance",
+  "current": "Akka haftee maallaqa harkaa olkaa'i"
+ },
+ "savingsWallets": {
+  "en": "Savings wallets",
+  "current": "Waalleetota qusannaa"
+ },
+ "seenTimes": {
+  "en": "seen {count}×",
+  "current": "Al {count} mul'ate"
+ },
+ "sent": {
+  "en": "Sent",
+  "current": "Kan ergame"
+ },
+ "showAmounts": {
+  "en": "Show amounts",
+  "current": "Hanga agarsiisi"
+ },
+ "showMore": {
+  "en": "Show all ({count} more)",
+  "current": "Hunda agarsiisi ({count} dabalataa)"
+ },
+ "spendingCap": {
+  "en": "Monthly spending cap",
+  "current": "Daangaa baasii ji'aa"
+ },
+ "spentWithoutBudget": {
+  "en": "Spent without a budget this month",
+  "current": "Ji'a kana baajata malee kan ba'e"
+ },
+ "stopTracking": {
+  "en": "Stop tracking",
+  "current": "Hordofuu dhaabi"
+ },
+ "toGo": {
+  "en": "{amount} to go",
+  "current": "{amount} hafe"
+ },
+ "todayYouCanSpend": {
+  "en": "Today you can spend",
+  "current": "Har'a baasuu kan dandeessu"
+ },
+ "total": {
+  "en": "Total",
+  "current": "Waliigala"
+ },
+ "transactions": {
+  "en": "Transactions",
+  "current": "Daldala"
+ },
+ "txnCount": {
+  "en": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "current": "{count, plural, =1{Daldala 1} other{Daldala {count}}}"
+ },
+ "wallets": {
+  "en": "Wallets",
+  "current": "Waalleetota"
+ },
+ "week": {
+  "en": "Week",
+  "current": "Torban"
+ },
+ "yearly": {
+  "en": "Yearly",
+  "current": "Waggaan"
+ },
+ "yourAverage": {
+  "en": "Your monthly average: {amount}",
+  "current": "Giddugaleessi ji'aa kee: {amount}"
+ },
+ "yourRecurring": {
+  "en": "Your recurring payments",
+  "current": "Kaffaltiiwwan kee irra deddeebi'an"
+ },
+ "googleBackup": {
+  "en": "Google backup",
+  "current": "Kuusaa Google"
+ },
+ "googleBackupBody": {
+  "en": "Encrypted, in your own Google account. Comes back on a new phone.",
+  "current": "Cufamee, herrega Google keessan keessa. Bilbila haaraa irratti deebi'a."
+ },
+ "googleBackupHelp": {
+  "en": "Kise encrypts a copy with this passphrase. Android keeps it in your Google account with your phone backup and puts it back when you install Kise on a new or reset phone. Only this passphrase opens it.",
+  "current": "Kiseen garagalcha jecha icciitii kanaan cufa. Androyidiin kuusaa bilbilaa keessan waliin herrega Google keessan keessatti qabatee, yeroo Kise bilbila haaraa ykn haaromfame irratti galchitan deebisa. Kan banu jecha icciitii kana qofa."
+ },
+ "backupFound": {
+  "en": "Backup found",
+  "current": "Kuusaan argameera"
+ },
+ "backupFoundBody": {
+  "en": "Your Google backup from {date} is on this phone. Bring back all your history?",
+  "current": "Kuusaan Google keessan kan {date} bilbila kana irra jira. Seenaa keessan hunda deebisuu?"
+ },
+ "notNow": {
+  "en": "Not now",
+  "current": "Amma miti"
+ },
+ "chooseFile": {
+  "en": "Choose a file",
+  "current": "Faayila filadhu"
+ },
+ "alerts": {
+  "en": "Transaction alerts",
+  "current": "Beeksisa daldalaa"
+ },
+ "alertsBody": {
+  "en": "Notify me when a bank message arrives",
+  "current": "Yeroo ergaan baankii dhufu natti himi"
+ },
+ "alertsDenied": {
+  "en": "Allow notifications for Kise in Android settings",
+  "current": "Qindaa'ina Androyidii keessatti Kiseef beeksisa hayyami"
+ },
+ "alertPublic": {
+  "en": "New transaction",
+  "current": "Daldala haaraa"
+ },
+ "alertChannel": {
+  "en": "Transactions",
+  "current": "Daldala"
+ },
+ "equbIdir": {
+  "en": "Equb & Idir",
+  "current": "Iquba fi Iddira"
+ },
+ "addGroup": {
+  "en": "Add group",
+  "current": "Garee dabaluu"
+ },
+ "editGroup": {
+  "en": "Edit group",
+  "current": "Garee sirreessi"
+ },
+ "groupsEmpty": {
+  "en": "Track your Equb rounds and Idir fees here.",
+  "current": "Marsaa Iqubaa fi kaffaltii Iddiraa asitti hordofi."
+ },
+ "equb": {
+  "en": "Equb",
+  "current": "Iquba"
+ },
+ "idir": {
+  "en": "Idir",
+  "current": "Iddira"
+ },
+ "eachPayment": {
+  "en": "Each payment",
+  "current": "Kaffaltii tokkoon tokkoon"
+ },
+ "members": {
+  "en": "Members",
+  "current": "Miseensota"
+ },
+ "firstPayment": {
+  "en": "First payment",
+  "current": "Kaffaltii jalqabaa"
+ },
+ "myTurnOptional": {
+  "en": "My turn to collect (optional)",
+  "current": "Yeroon ani fudhadhu (yoo barbaachise)"
+ },
+ "roundsPaid": {
+  "en": "Rounds paid",
+  "current": "Marsaa kaffalame"
+ },
+ "paidThisRound": {
+  "en": "Paid this round",
+  "current": "Marsaa kana kaffaleera"
+ },
+ "potReceivedLabel": {
+  "en": "I received the pot",
+  "current": "Carraa koo fudhadheera"
+ },
+ "paidSoFar": {
+  "en": "{amount} paid so far",
+  "current": "Hanga ammaatti {amount} kaffalame"
+ },
+ "potOn": {
+  "en": "Pot {amount} on {date}",
+  "current": "Carraa {amount} {date}"
+ },
+ "nextPaymentOn": {
+  "en": "Next payment {date}",
+  "current": "Kaffaltii itti aanu {date}"
+ },
+ "loans": {
+  "en": "Loans",
+  "current": "Liqii"
+ },
+ "addLoan": {
+  "en": "Add loan",
+  "current": "Liqii dabaluu"
+ },
+ "editLoan": {
+  "en": "Edit loan",
+  "current": "Liqii sirreessi"
+ },
+ "loansEmpty": {
+  "en": "Money you lent or borrowed, with due dates.",
+  "current": "Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin."
+ },
+ "iLent": {
+  "en": "I lent",
+  "current": "Nan liqeesse"
+ },
+ "iBorrowed": {
+  "en": "I borrowed",
+  "current": "Nan liqeeffadhe"
+ },
+ "personName": {
+  "en": "Person",
+  "current": "Nama"
+ },
+ "owedToYou": {
+  "en": "Owed to you {amount}",
+  "current": "Kan siif deebi'u {amount}"
+ },
+ "youOwe": {
+  "en": "You owe {amount}",
+  "current": "Idaa si irra jiru {amount}"
+ },
+ "repaidSoFar": {
+  "en": "Repaid so far",
+  "current": "Hanga ammaatti kan deebi'e"
+ },
+ "addRepayment": {
+  "en": "Add repayment",
+  "current": "Deebii dabaluu"
+ },
+ "dueDateOptional": {
+  "en": "Due date (optional)",
+  "current": "Guyyaa deebii (yoo barbaachise)"
+ },
+ "overdue": {
+  "en": "Overdue",
+  "current": "Yeroon darbeera"
+ },
+ "settled": {
+  "en": "Settled",
+  "current": "Xumurameera"
+ },
+ "rollover": {
+  "en": "Carry unspent money to next month",
+  "current": "Maallaqa hin baane ji'a itti aanutti dabarsi"
+ },
+ "carriedOver": {
+  "en": "+{amount} from last month",
+  "current": "+{amount} ji'a darbe irraa"
+ },
+ "savedOfIncome": {
+  "en": "Saved {pct}%",
+  "current": "{pct}% qusatte"
+ },
+ "spendingUp": {
+  "en": "+{pct}%",
+  "current": "+{pct}%"
+ },
+ "spendingDown": {
+  "en": "−{pct}%",
+  "current": "−{pct}%"
+ },
+ "monthEnd": {
+  "en": "Month-end estimate",
+  "current": "Tilmaama dhuma ji'aa"
+ },
+ "monthEndBody": {
+  "en": "Today's balance, less your usual spending, plus usual income still to come",
+  "current": "Haftee har'aa, baasii idilee hir'isee, galii idilee hanga ammaa hin dhufin ida'ee"
+ },
+ "feesThisYear": {
+  "en": "Fees this year",
+  "current": "Kaffaltii bara kanaa"
+ },
+ "feesYearBody": {
+  "en": "{count} charges",
+  "current": "Kaffaltii {count}"
+ },
+ "backupStale": {
+  "en": "No backup in the last 7 days",
+  "current": "Guyyoota 7 darban keessa kuusaan hin jiru"
+ },
+ "filters": {
+  "en": "Filters",
+  "current": "Calaltuu"
+ },
+ "allAccounts": {
+  "en": "All accounts",
+  "current": "Herregoota hunda"
+ },
+ "minAmount": {
+  "en": "From amount",
+  "current": "Yoo xiqqaate"
+ },
+ "maxAmount": {
+  "en": "To amount",
+  "current": "Yoo baay'ate"
+ },
+ "clearFilters": {
+  "en": "Clear",
+  "current": "Qulqulleessi"
+ },
+ "summary": {
+  "en": "Summary",
+  "current": "Cuunfaa"
+ },
+ "copyRedacted": {
+  "en": "Copy without private details",
+  "current": "Odeeffannoo dhuunfaa malee garagalchi"
+ },
+ "recurringCount": {
+  "en": "{count, plural, =0{None yet} =1{1 active} other{{count} active}}",
+  "current": "{count, plural, =0{Hanga ammaatti hin jiru} =1{1 hojii irra} other{{count} hojii irra}}"
+ },
+ "backupWhere": {
+  "en": "Where should backups go?",
+  "current": "Kuusaan eessa haa ta'u?"
+ },
+ "backupToDrive": {
+  "en": "Google Drive",
+  "current": "Google Drive"
+ },
+ "backupToDriveBody": {
+  "en": "Choose your Google account and a folder in Drive. Kise keeps one encrypted file there up to date, and the Drive app uploads it.",
+  "current": "Herrega Google keessanii fi kuusaa (folder) Drive keessaa filadhaa. Kiseen faayila cufame tokko achitti haaromsa, appiin Drive immoo ol ergaa."
+ },
+ "backupToFolder": {
+  "en": "A folder",
+  "current": "Kuusaa (folder)"
+ },
+ "backupToFolderBody": {
+  "en": "On this phone, a memory card, or another storage app. Keeps the last 5 copies.",
+  "current": "Bilbila kana, kaardii yaadannoo ykn appii kuusaa biraa irratti. Garagalcha 5 dhumaa qabata."
+ },
+ "chooseInDrive": {
+  "en": "Choose in Drive",
+  "current": "Drive keessaa filadhu"
+ },
+ "driveHint": {
+  "en": "In the next screen, open the menu, choose Drive and your account, then Save.",
+  "current": "Fuula itti aanu irratti baafata bani, Drive fi herrega kee filadhu, achiis Olkaa'i tuqi."
+ },
+ "alertBalance": {
+  "en": "Balance",
+  "current": "Haftee"
+ },
+ "budgetChannel": {
+  "en": "Budgets",
+  "current": "Baajata"
+ },
+ "budgetNearTitle": {
+  "en": "{name} · {pct}% used",
+  "current": "{name} · {pct}% fayyadamte"
+ },
+ "budgetOverTitle": {
+  "en": "{name} · over budget",
+  "current": "{name} · baajata darbe"
+ },
+ "budgetSpentOf": {
+  "en": "{spent} of {limit}",
+  "current": "{limit} keessaa {spent}"
+ },
+ "spentTodayShort": {
+  "en": "Today −{amount}",
+  "current": "Har'a −{amount}"
+ },
+ "alertFrom": {
+  "en": "From",
+  "current": "Irraa"
+ },
+ "alertTo": {
+  "en": "To",
+  "current": "Gara"
+ },
+ "alertAccount": {
+  "en": "Account",
+  "current": "Herrega"
+ },
+ "alertFee": {
+  "en": "Fee",
+  "current": "Kaffaltii"
+ },
+ "add": {
+  "en": "Add",
+  "current": "Dabali"
+ },
+ "accountsShort": {
+  "en": "Accounts",
+  "current": "Herregoota"
+ },
+ "scamTitle": {
+  "en": "Possible scam message",
+  "current": "Ergaa gowwoomsaa ta'uu danda'a"
+ },
+ "scamBody": {
+  "en": "Banks never ask for your PIN or code by SMS. Don't tap links or reply.",
+  "current": "Baankiin gonkumaa PIN ykn koodii kee ergaan hin gaafatu. Liinkii hin tuqin, deebiis hin kennin."
+ },
+ "popupOpen": {
+  "en": "Open Kise",
+  "current": "Kise bani"
+ },
+ "popupStop": {
+  "en": "Stop",
+  "current": "Dhaabi"
+ },
+ "popupCard": {
+  "en": "Pop-up card",
+  "current": "Kaardii iskiriinii irratti ba'u"
+ },
+ "popupCardBody": {
+  "en": "Kise card over the screen when money moves",
+  "current": "Yeroo maallaqni sochoo'u kaardii Kise iskiriinii irratti"
+ },
+ "general": {
+  "en": "General",
+  "current": "Waliigala"
+ },
+ "privacySecurity": {
+  "en": "Privacy and security",
+  "current": "Dhuunfaa fi nageenya"
+ },
+ "alertsSection": {
+  "en": "Alerts and messages",
+  "current": "Beeksisaa fi ergaa"
+ },
+ "accountsAndData": {
+  "en": "Accounts and categories",
+  "current": "Herregootaa fi ramaddii"
+ },
+ "aboutKise": {
+  "en": "About Kise",
+  "current": "Waa'ee Kise"
+ },
+ "aboutShort": {
+  "en": "Private, offline, open source",
+  "current": "Dhuunfaa, interneetii malee, madda banaa"
+ },
+ "versionLabel": {
+  "en": "Version {version}",
+  "current": "Gosa {version}"
+ },
+ "appearance": {
+  "en": "Appearance",
+  "current": "Bifa"
+ },
+ "themeSystem": {
+  "en": "Same as phone",
+  "current": "Akka bilbilaa"
+ },
+ "themeLight": {
+  "en": "Light",
+  "current": "Ifaa"
+ },
+ "themeDark": {
+  "en": "Dark",
+  "current": "Dukkana"
+ },
+ "stateOn": {
+  "en": "On",
+  "current": "Ibsameera"
+ },
+ "stateOff": {
+  "en": "Off",
+  "current": "Dhaameera"
+ },
+ "exportSection": {
+  "en": "Export",
+  "current": "Baasuu"
+ },
+ "vsLastMonth": {
+  "en": "Spending vs last month",
+  "current": "Baasii ji'a darbe waliin"
+ },
+ "savedLabel": {
+  "en": "Saved",
+  "current": "Qusatame"
+ },
+ "alertsStepTitle": {
+  "en": "See money move at a glance",
+  "current": "Sochii maallaqaa battaluma beeki"
+ },
+ "alertsStepBody": {
+  "en": "When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.",
+  "current": "Yeroo ergaan baankii dhufu, Kiseen beeksisaa fi kaardii iskiriinii irratti agarsiisa. Androyidiin beeksisaa fi \"Appii biroo irratti agarsiisi\" akka Kiseef hayyamtu si gaafata."
+ },
+ "turnOn": {
+  "en": "Turn on",
+  "current": "Ibsi"
+ },
+ "popupAsk": {
+  "en": "Show a Kise card when money moves?",
+  "current": "Yeroo maallaqni sochoo'u kaardiin Kise haa mul'atu?"
+ },
+ "backupStepTitle": {
+  "en": "Keep a copy in your Google account",
+  "current": "Garagalcha herrega Google kee keessatti qabadhu"
+ },
+ "backupStepBody": {
+  "en": "If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android's own phone backup keeps it; Kise itself never goes online.",
+  "current": "Yoo bilbilli kun bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi cufamaadha, kan banu jecha icciitii kee qofa. Kuusaa bilbilaa Androyidii mataa isaatu qabata; Kiseen ofiin interneetii hin fayyadamu."
+ },
+ "backupStepSamePass": {
+  "en": "Locked with the passphrase you just chose.",
+  "current": "Jecha icciitii amma filatteen cufame."
+ },
+ "backupStepNewPass": {
+  "en": "Pick a backup passphrase and write it down. You'll need it on a new phone.",
+  "current": "Jecha icciitii kuusaa filadhuu barreessi. Bilbila haaraa irratti si barbaachisa."
+ },
+ "syncNow": {
+  "en": "Back up now to Google",
+  "current": "Amma gara Google kuusi"
+ },
+ "syncQueued": {
+  "en": "Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.",
+  "current": "Garagalchi haaromfameera. Androyidiin kuusaa bilbilaa itti aanu waliin ol erga, yeroo baay'ee halkan Wi-Fi irratti."
+ },
+ "manageGoogleBackup": {
+  "en": "Google account and phone backup",
+  "current": "Herrega Google fi kuusaa bilbilaa"
+ },
+ "manageGoogleBackupBody": {
+  "en": "Choose the account, or check that phone backup is on",
+  "current": "Herrega filadhu, ykn kuusaan bilbilaa ibsamuu isaa mirkaneessi"
+ },
+ "profile": {
+  "en": "Profile",
+  "current": "Piroofaayilii"
+ },
+ "addYourName": {
+  "en": "Add your name",
+  "current": "Maqaa kee galchi"
+ },
+ "nameOnlyHere": {
+  "en": "Only shown on this phone",
+  "current": "Bilbila kana irratti qofa mul'ata"
+ },
+ "usingSince": {
+  "en": "Using Kise since {date}",
+  "current": "Kise {date} irraa kaasee fayyadamaa jirta"
+ },
+ "preferences": {
+  "en": "Preferences",
+  "current": "Filannoo"
+ },
+ "savedItems": {
+  "en": "Saved",
+  "current": "Kan olkaa'ame"
+ },
+ "backupStatus": {
+  "en": "Backup",
+  "current": "Kuusaa"
+ },
+ "backupOffAll": {
+  "en": "No backup yet",
+  "current": "Hanga ammaatti kuusaan hin jiru"
+ },
+ "googleBackupOnAt": {
+  "en": "Google backup on · {date}",
+  "current": "Kuusaa Google ibsameera · {date}"
+ },
+ "googleBackupWaiting": {
+  "en": "Google backup on · waiting for first copy",
+  "current": "Kuusaa Google ibsameera · garagalcha jalqabaa eegaa jira"
+ },
+ "folderBackupAt": {
+  "en": "Folder backup · {date}",
+  "current": "Kuusaa folder · {date}"
+ },
+ "onThisPhoneOnly": {
+  "en": "Everything stays on this phone. Kise has no account and no server.",
+  "current": "Wanti hundi bilbila kana irra tura. Kiseen herregas tajaajilaa (server) hin qabu."
+ },
+ "homePeriod": {
+  "en": "Home opens on",
+  "current": "Manni kan banu"
+ },
+ "pairTransfers": {
+  "en": "Spot moves between my accounts",
+  "current": "Sochii herregoota koo gidduu adda baasi"
+ },
+ "pairTransfersBody": {
+  "en": "Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income",
+  "current": "Maallaqni herrega kee tokko irraa ergamee daqiiqaa 15 keessatti kan biraatti galu baasii fi galii keessatti hin lakkaa'amu"
+ }
+}

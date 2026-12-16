@@ -366,14 +366,14 @@ class LAm extends L {
   String get backup => 'ባክአፕ';
 
   @override
-  String get backupNow => 'አሁን ባክአፕ አድርግ';
+  String get backupNow => 'አሁን ባክአፕ ያድርጉ';
 
   @override
   String get backupNowBody =>
       'የተቆለፈ ባክአፕ በስልክዎ፣ በጉግል ድራይቭ፣ በNextcloud ወይም በሌላ ማከማቻ ያስቀምጡ';
 
   @override
-  String get restore => 'ከባክአፕ መልስ';
+  String get restore => 'ከባክአፕ ይመልሱ';
 
   @override
   String get restoreBody => 'በኪሴ ያለው ሁሉ በባክአፑ ይተካል';
@@ -446,7 +446,7 @@ class LAm extends L {
   String get backupNewer => 'ይህ ባክአፕ የተሰራው በአዲስ የኪሴ ስሪት ነው።';
 
   @override
-  String get exportCsv => 'እንደ ኤክሴል ሰንጠረዥ (CSV) ላክ';
+  String get exportCsv => 'እንደ ኤክሴል ሰንጠረዥ (CSV) ያውጡ';
 
   @override
   String get exportCsvBody => 'አልተቆለፈም። ፋይሉን ያገኘ ሁሉ ማንበብ ይችላል።';
@@ -652,10 +652,10 @@ class LAm extends L {
   String get everyYear => 'በየዓመቱ';
 
   @override
-  String get exportAction => 'ላክ';
+  String get exportAction => 'ያውጡ';
 
   @override
-  String get exportJson => 'JSON ላክ';
+  String get exportJson => 'እንደ JSON ያውጡ';
 
   @override
   String get exportJsonBody => 'ሁሉም መረጃ ሊነበብ በሚችል ፋይል፣ ለሌሎች መተግበሪያዎች';
@@ -1195,7 +1195,7 @@ class LAm extends L {
   String get stateOff => 'ጠፍቷል';
 
   @override
-  String get exportSection => 'ወደ ውጭ ላክ';
+  String get exportSection => 'ወደ ውጭ ማውጣት';
 
   @override
   String get vsLastMonth => 'ወጪ ካለፈው ወር ጋር';
