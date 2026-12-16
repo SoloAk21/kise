@@ -26,10 +26,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _popup = false;
   bool _cloud = true; // Google backup is on unless the person turns it off.
   String? _cloudPass;
-  bool _autoOk = false; // Google's phone backup is end-to-end encrypted here: no passphrase needed.
+  bool _autoOk = false;
+  bool _battery = true; // Google's phone backup is end-to-end encrypted here: no passphrase needed.
   // Back from Android's "display over other apps" page: show whether it was allowed.
   late final _life = AppLifecycleListener(
-      onResume: () => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null));
+      onResume: () {
+        Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
+        Native.batteryOk().then((v) => mounted ? setState(() => _battery = v) : null);
+      });
 
   @override
   void initState() {
@@ -37,6 +41,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _life;
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
     Native.autoBackupOk().then((v) => mounted ? setState(() => _autoOk = v) : null);
+    Native.batteryOk().then((v) => mounted ? setState(() => _battery = v) : null);
   }
 
   @override
@@ -226,6 +231,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
           ]),
         );
+    Widget todo(String text, Future<void> Function() onTap) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(children: [
+            Icon(Icons.radio_button_unchecked, color: mutedOf(context)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+            TextButton(
+              onPressed: onTap,
+              child: Text(l.turnOn),
+            ),
+          ]),
+        );
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 24),
       const Avatar(icon: Icons.notifications_active_outlined, size: 56),
@@ -236,7 +253,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       const SizedBox(height: 32),
       if (_alerts == true) ...[
         done(l.alerts),
-        if (_popup) done(l.popupCard),
+        // Every recommended setting in one place: a tick when done, a button when not.
+        if (_popup) done(l.popupCard) else todo(l.popupCard, () async {
+          final on = await Native.setPopup(true);
+          if (mounted) setState(() => _popup = on);
+        }),
+        if (_battery) done(l.batteryTitle) else todo(l.batteryTitle, Native.openBatterySettings),
       ] else if (_alerts == null)
         Align(alignment: Alignment.centerLeft, child: TextButton(
           style: TextButton.styleFrom(padding: EdgeInsets.zero),

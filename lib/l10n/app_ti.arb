@@ -415,5 +415,12 @@
   "bkPassTitle": "ብመሕለፊ ቃል ባክኣፕካ ተዓጽዩ",
   "bkPassBody": "ኣብ ሓድሽ ስልኪ ኪሴ ጽዒንካ እዚ ቃል ኣእቱ። ኣብ ውሑስ ቦታ ጽሒፍካ ሓዞ።",
   "bkOffTitle": "ባክኣፕ ኣይተገብረን",
-  "bkOffBody": "ስልኪ እንተጠፊኡ መዝገብ ገንዘብካ ከይጠፍእ ባክኣፕ Google ወልዕ።"
+  "bkOffBody": "ስልኪ እንተጠፊኡ መዝገብ ገንዘብካ ከይጠፍእ ባክኣፕ Google ወልዕ።",
+  "nkReceived": "ኣታዊ",
+  "nkSent": "ዝተላእከ",
+  "nkPaid": "ክፍሊት",
+  "nkAirtime": "ካርድ ስልኪ",
+  "nkCash": "ጥረ ገንዘብ ምውጻእ",
+  "nkRefund": "ዝተመልሰ",
+  "nkReason": "ምኽንያት"
 }

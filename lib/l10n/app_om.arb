@@ -415,5 +415,12 @@
   "bkPassTitle": "Jecha icciitii kuusaa keetiin cufameera",
   "bkPassBody": "Bilbila haaraa irratti Kise fe'iitii jecha kana barreessi. Bakka nagaa qabu barreessii kaa'i.",
   "bkOffTitle": "Hin kuufamne",
-  "bkOffBody": "Bilbilli yoo bade galmeen maallaqaa akka hin badneef Kuusaa Google bani."
+  "bkOffBody": "Bilbilli yoo bade galmeen maallaqaa akka hin badneef Kuusaa Google bani.",
+  "nkReceived": "Kan galee",
+  "nkSent": "Kan ergame",
+  "nkPaid": "Kaffaltii",
+  "nkAirtime": "Kaardii bilbilaa",
+  "nkCash": "Maallaqa baasuu",
+  "nkRefund": "Deebii",
+  "nkReason": "Sababa"
 }

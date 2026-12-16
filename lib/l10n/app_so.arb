@@ -415,5 +415,12 @@
   "bkPassTitle": "Waxaa lagu qufulay erayga sirta ah ee kaydka",
   "bkPassBody": "Taleefan cusub ku rakib Kise oo qor eraygan. Meel ammaan ah ku qor.",
   "bkOffTitle": "Lama kaydin",
-  "bkOffBody": "Daar Kaydka Google si haddii taleefanku lumo aysan diiwaannada lacagtu u lumin."
+  "bkOffBody": "Daar Kaydka Google si haddii taleefanku lumo aysan diiwaannada lacagtu u lumin.",
+  "nkReceived": "La helay",
+  "nkSent": "La diray",
+  "nkPaid": "Lacag bixin",
+  "nkAirtime": "Kaarka hadalka",
+  "nkCash": "Lacag la qaatay",
+  "nkRefund": "Celin",
+  "nkReason": "Sababta"
 }

@@ -1473,4 +1473,25 @@ class LEn extends L {
   @override
   String get bkOffBody =>
       'Turn on Google backup so a lost phone doesn\'t mean lost money records.';
+
+  @override
+  String get nkReceived => 'Received';
+
+  @override
+  String get nkSent => 'Sent';
+
+  @override
+  String get nkPaid => 'Payment';
+
+  @override
+  String get nkAirtime => 'Airtime';
+
+  @override
+  String get nkCash => 'Cash withdrawal';
+
+  @override
+  String get nkRefund => 'Refund';
+
+  @override
+  String get nkReason => 'For';
 }

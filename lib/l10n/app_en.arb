@@ -807,5 +807,12 @@
   "bkPassTitle": "Locked with your backup passphrase",
   "bkPassBody": "On a new phone, install Kise and type this passphrase. Keep it written down somewhere safe.",
   "bkOffTitle": "Not backed up",
-  "bkOffBody": "Turn on Google backup so a lost phone doesn't mean lost money records."
+  "bkOffBody": "Turn on Google backup so a lost phone doesn't mean lost money records.",
+  "nkReceived": "Received",
+  "nkSent": "Sent",
+  "nkPaid": "Payment",
+  "nkAirtime": "Airtime",
+  "nkCash": "Cash withdrawal",
+  "nkRefund": "Refund",
+  "nkReason": "For"
 }

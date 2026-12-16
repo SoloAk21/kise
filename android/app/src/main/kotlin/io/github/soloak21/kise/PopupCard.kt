@@ -19,7 +19,7 @@ import android.widget.TextView
 
 /**
  * A brand-green card drawn over other apps the moment a bank SMS arrives, like a caller-ID card: bank
- * logo, amount, who, account and balance, with shortcuts into Kise. Needs the "display over
+ * logo, amount, kind, who, reason and account (never the balance), with shortcuts into Kise. Needs the "display over
  * other apps" permission. Never shown on the lock screen, with the screen off, or when amounts
  * are hidden. Swipe it sideways or wait 10 seconds to dismiss it.
  */
@@ -61,7 +61,7 @@ object PopupCard {
         v.findViewById<TextView>(R.id.pop_meta).text = "$time  ·  $provider"
         v.findViewById<TextView>(R.id.pop_amount).text = "${if (tx.credit) "+" else "−"} ${tx.amount}"
         v.findViewById<TextView>(R.id.pop_kind).apply {
-            text = label(cfg, if (tx.credit) 4 else 5, if (tx.credit) "In" else "Out")
+            text = label(cfg, tx.kind, label(cfg, if (tx.credit) 4 else 5, if (tx.credit) "In" else "Out"))
             setTextColor(if (tx.credit) 0xFFBBF7D0.toInt() else 0xFFFFC9C9.toInt())
         }
         if (logo != null) v.findViewById<ImageView>(R.id.pop_logo).setImageBitmap(logo)
@@ -73,8 +73,8 @@ object PopupCard {
         v.findViewById<TextView>(R.id.pop_detail).text = listOfNotNull(
             if (tx.party != null) provider else null,
             tx.account,
+            tx.reason,
             tx.fee?.let { "${label(cfg, 3, "Fee")} $it" },
-            tx.balance?.let { "${cfg.balanceLabel} $it" },
         ).joinToString("  ·  ")
 
         fun open(action: String?) {

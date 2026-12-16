@@ -2595,6 +2595,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Turn on Google backup so a lost phone doesn\'t mean lost money records.'**
   String get bkOffBody;
+
+  /// No description provided for @nkReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get nkReceived;
+
+  /// No description provided for @nkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get nkSent;
+
+  /// No description provided for @nkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get nkPaid;
+
+  /// No description provided for @nkAirtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime'**
+  String get nkAirtime;
+
+  /// No description provided for @nkCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash withdrawal'**
+  String get nkCash;
+
+  /// No description provided for @nkRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get nkRefund;
+
+  /// No description provided for @nkReason.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get nkReason;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

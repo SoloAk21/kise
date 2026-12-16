@@ -1442,4 +1442,25 @@ class LAm extends L {
 
   @override
   String get bkOffBody => 'ስልክዎ ቢጠፋ የገንዘብ መዝገብዎ እንዳይጠፋ የጉግል ባክአፕን ያብሩ።';
+
+  @override
+  String get nkReceived => 'ገቢ';
+
+  @override
+  String get nkSent => 'የተላከ';
+
+  @override
+  String get nkPaid => 'ክፍያ';
+
+  @override
+  String get nkAirtime => 'የአየር ሰዓት';
+
+  @override
+  String get nkCash => 'ጥሬ ገንዘብ ማውጣት';
+
+  @override
+  String get nkRefund => 'ተመላሽ';
+
+  @override
+  String get nkReason => 'ምክንያት';
 }

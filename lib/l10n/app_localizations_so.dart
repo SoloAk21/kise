@@ -1485,4 +1485,25 @@ class LSo extends L {
   @override
   String get bkOffBody =>
       'Daar Kaydka Google si haddii taleefanku lumo aysan diiwaannada lacagtu u lumin.';
+
+  @override
+  String get nkReceived => 'La helay';
+
+  @override
+  String get nkSent => 'La diray';
+
+  @override
+  String get nkPaid => 'Lacag bixin';
+
+  @override
+  String get nkAirtime => 'Kaarka hadalka';
+
+  @override
+  String get nkCash => 'Lacag la qaatay';
+
+  @override
+  String get nkRefund => 'Celin';
+
+  @override
+  String get nkReason => 'Sababta';
 }

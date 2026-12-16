@@ -1,0 +1,3 @@
+• Clearer alerts: amount, what it was (received, payment, airtime...), who and the reason; no balance shown
+• Open Kise and Plan buttons on every alert
+• Setup lists every recommended setting with a Turn on button

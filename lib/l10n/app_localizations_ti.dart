@@ -1455,4 +1455,25 @@ class LTi extends L {
 
   @override
   String get bkOffBody => 'ስልኪ እንተጠፊኡ መዝገብ ገንዘብካ ከይጠፍእ ባክኣፕ Google ወልዕ።';
+
+  @override
+  String get nkReceived => 'ኣታዊ';
+
+  @override
+  String get nkSent => 'ዝተላእከ';
+
+  @override
+  String get nkPaid => 'ክፍሊት';
+
+  @override
+  String get nkAirtime => 'ካርድ ስልኪ';
+
+  @override
+  String get nkCash => 'ጥረ ገንዘብ ምውጻእ';
+
+  @override
+  String get nkRefund => 'ዝተመልሰ';
+
+  @override
+  String get nkReason => 'ምኽንያት';
 }

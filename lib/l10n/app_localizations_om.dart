@@ -1486,4 +1486,25 @@ class LOm extends L {
   @override
   String get bkOffBody =>
       'Bilbilli yoo bade galmeen maallaqaa akka hin badneef Kuusaa Google bani.';
+
+  @override
+  String get nkReceived => 'Kan galee';
+
+  @override
+  String get nkSent => 'Kan ergame';
+
+  @override
+  String get nkPaid => 'Kaffaltii';
+
+  @override
+  String get nkAirtime => 'Kaardii bilbilaa';
+
+  @override
+  String get nkCash => 'Maallaqa baasuu';
+
+  @override
+  String get nkRefund => 'Deebii';
+
+  @override
+  String get nkReason => 'Sababa';
 }

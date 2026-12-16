@@ -170,7 +170,36 @@ object Alerts {
     class Parsed(
         val credit: Boolean, val amount: String, val balance: String?,
         val party: String? = null, val account: String? = null, val fee: String? = null,
+        /** What kind of movement, as an index into the alert labels (see [KIND_LABEL]). */
+        val kind: Int = if (credit) K_RECEIVED else K_SENT,
+        /** The reason the sender typed, when the bank includes one. */
+        val reason: String? = null,
     )
+
+    // Label indexes sent by AppState.syncAlerts (13 onwards).
+    const val K_RECEIVED = 13; const val K_SENT = 14; const val K_PAID = 15
+    const val K_AIRTIME = 16; const val K_CASH = 17; const val K_REFUND = 18
+    private const val L_REASON = 19; private const val L_BUDGETS = 11; private const val L_OPEN = 8
+    private val KIND_FALLBACK = mapOf(
+        K_RECEIVED to "Received", K_SENT to "Sent", K_PAID to "Payment",
+        K_AIRTIME to "Airtime", K_CASH to "Cash withdrawal", K_REFUND to "Refund",
+    )
+    private val reasonRef = Regex(
+        "(?:reason|remark|narration|narrative|purpose|description)\\s*[:\\-]?\\s*([^.\\n;,]{2,40})",
+        RegexOption.IGNORE_CASE
+    )
+
+    private fun kindOf(body: String, credit: Boolean): Int {
+        val b = body.lowercase()
+        return when {
+            Regex("refund|reversed|reversal").containsMatchIn(b) -> K_REFUND
+            credit -> K_RECEIVED
+            Regex("airtime|recharge|ጥቅል|package").containsMatchIn(b) -> K_AIRTIME
+            Regex("withdraw|atm|cash out").containsMatchIn(b) -> K_CASH
+            Regex("paid|payment|purchase|merchant|bill|ከፍለዋል").containsMatchIn(b) -> K_PAID
+            else -> K_SENT
+        }
+    }
 
     private fun etb(v: String): String? =
         v.replace(",", "").toDoubleOrNull()?.let { "ETB ${String.format(java.util.Locale.US, "%,.2f", it)}" }
@@ -199,7 +228,10 @@ object Alerts {
             ?.takeIf { it.length >= 2 }?.let { "••$it" }
         val fee = feeFigure.find(body)?.groupValues?.get(1)
             ?.takeIf { (it.replace(",", "").toDoubleOrNull() ?: 0.0) > 0 }?.let(::etb)
-        return Parsed(credit, value, balance, who, acct, fee)
+        val reason = reasonRef.find(body)?.groupValues?.get(1)?.trim()?.takeIf { r ->
+            r.none(Char::isDigit) || r.count(Char::isDigit) < 5 // never an account or reference number
+        }
+        return Parsed(credit, value, balance, who, acct, fee, kindOf(body, credit), reason)
     }
 
     /** The bank's own logo, round, for the notification's large icon. Bundled with the app. */
@@ -261,7 +293,14 @@ object Alerts {
             .setContentTitle("Kise")
             .setContentText(cfg.publicText)
             .build()
-        val balance = if (cfg.hide || tx.balance == null) null else "${cfg.balanceLabel} ${tx.balance}"
+        val kind = label(cfg, tx.kind) ?: KIND_FALLBACK[tx.kind]
+        fun action(code: Int, action: String) = PendingIntent.getActivity(
+            context, code,
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(MainActivity.EXTRA_ACTION, action),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         val bitmap = logo(context, providerId)
         PopupCard.show(context, cfg, provider, providerId, tx, bitmap)
         val n = NotificationCompat.Builder(context, CHANNEL)
@@ -270,18 +309,21 @@ object Alerts {
             .setColor(if (tx.credit) 0xFF0E7A5A.toInt() else 0xFFC93C37.toInt())
             .setColorized(false)
             .setLargeIcon(bitmap)
-            // The amount is the headline; who and what is left go underneath.
+            // The amount is the headline; what it was and who, underneath. Never the balance:
+            // the shade is seen by anyone near the phone.
             .setContentTitle(if (cfg.hide) provider else text)
-            .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(tx.party ?: provider, balance).joinToString("  ·  "))
-            .setSubText(if (cfg.hide) null else label(cfg, if (tx.credit) 4 else 5))
+            // Collapsed: "+ ETB 2,500.00" over "Received · Meron Haile · December rent".
+            .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(kind, tx.party ?: provider, tx.reason).joinToString(" · "))
             .setGroup(GROUP)
             .setShowWhen(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(public)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
-            .setContentIntent(open)
-            .apply { if (!cfg.hide) setStyle(details(cfg, provider, tx, text)) }
+            .setContentIntent(action(1, "activity"))
+            .addAction(0, label(cfg, L_OPEN) ?: "Open", action(1, "activity"))
+            .addAction(0, label(cfg, L_BUDGETS) ?: "Budgets", action(2, "plan"))
+            .apply { if (!cfg.hide) setStyle(details(cfg, provider, tx, text, kind)) }
             .build()
         // Several messages stack under one "Kise" summary instead of filling the shade.
         val summary = NotificationCompat.Builder(context, CHANNEL)
@@ -308,12 +350,12 @@ object Alerts {
     private fun label(cfg: Config, i: Int) = cfg.labels.getOrNull(i)?.takeIf { it.isNotEmpty() }
 
     /** Expanded view: every detail the message carries, one per line. */
-    private fun details(cfg: Config, provider: String, tx: Parsed, text: String): NotificationCompat.InboxStyle {
-        val s = NotificationCompat.InboxStyle().setBigContentTitle(text)
+    private fun details(cfg: Config, provider: String, tx: Parsed, text: String, kind: String?): NotificationCompat.InboxStyle {
+        val s = NotificationCompat.InboxStyle().setBigContentTitle("$text  ·  ${kind ?: ""}".trimEnd(' ', '·'))
         tx.party?.let { s.addLine("${label(cfg, if (tx.credit) 0 else 1) ?: ""}  $it".trim()) }
+        tx.reason?.let { s.addLine("${label(cfg, L_REASON) ?: "For"}  $it") }
         s.addLine(listOfNotNull(provider, tx.account).joinToString("  "))
         tx.fee?.let { s.addLine("${label(cfg, 3) ?: "Fee"}  $it") }
-        tx.balance?.let { s.addLine("${cfg.balanceLabel}  $it") }
         return s
     }
 
