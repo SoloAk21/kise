@@ -20,7 +20,9 @@ Flutter, Android only. GPL-3.0-or-later.
   amount, fee and warning; the logo's green gradient (`Kc.brand`, white text `Kc.onBrand`) only on the Home balance
   card and the pop-up card. No gold or metallic gradients. Bottom bar: icon in a
   green-tinted pill + label. Sentence-case section titles. No shadows.
-  Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
+  Every user-facing string goes in all five ARB files: `lib/l10n/app_en.arb`, `app_am.arb`, `app_om.arb`,
+  `app_ti.arb`, `app_so.arb` (a test checks). Write each language as people speak it, never word for word;
+  Amharic uses the polite እርስዎ. Language list: `lib/core/languages.dart`. Brand guide: `brand/BRAND.md`.
 - Publishing (Play Store, F-Droid, public GitHub) needs the owner's explicit go-ahead.
 
 ## Facts

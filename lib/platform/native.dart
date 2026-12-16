@@ -117,6 +117,7 @@ class Native {
 
   /// What the SMS receiver needs while the app is closed: no financial data.
   /// Brand-green pop-up card over other apps: on only when switched on and "display over apps" is granted.
+  static Future<void> openBackupSettings() => _ch.invokeMethod('backup.settings');
   static Future<String> appVersion() async => await _ch.invokeMethod<String>('app.version') ?? '';
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
   static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;

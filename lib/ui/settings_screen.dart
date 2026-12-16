@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app_state.dart';
 import '../core/backup/backup_codec.dart';
 import '../core/calendar/calendar.dart';
 import '../core/csv/csv_export.dart';
@@ -134,7 +135,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           icon: Icons.tune,
           title: l.general,
           subtitle: [
-            lang == 'am' ? 'አማርኛ' : 'English',
+            languageName(lang),
             s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
             _themeName(l, s.themeMode),
           ].join(' · '),
@@ -186,8 +187,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _ChoiceTile<String>(
           icon: Icons.translate,
           title: l.language,
-          value: lang == 'am' ? 'am' : 'en',
-          options: const [('en', 'English'), ('am', 'አማርኛ')],
+          value: lang,
+          options: kLanguages,
           onChanged: s.setLanguage,
         ),
         _ChoiceTile<CalendarKind>(
@@ -204,6 +205,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           options: [(ThemeMode.system, l.themeSystem), (ThemeMode.light, l.themeLight), (ThemeMode.dark, l.themeDark)],
           onChanged: s.setThemeMode,
         ),
+        _ChoiceTile<int>(
+          icon: Icons.today_outlined,
+          title: l.homePeriod,
+          value: s.homePeriod,
+          options: [(0, l.day), (1, l.week), (2, l.monthLabel)],
+          onChanged: s.setHomePeriod,
+        ),
       ]),
       const SizedBox(height: 12),
       Group(children: [
@@ -212,6 +220,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: Text(l.hideAmounts),
           value: s.hideAmounts,
           onChanged: (_) => s.toggleHideAmounts(),
+        ),
+        SwitchListTile(
+          secondary: const Icon(Icons.swap_horiz),
+          title: Text(l.pairTransfers),
+          subtitle: Text(l.pairTransfersBody),
+          value: s.pairTransfers,
+          onChanged: s.setPairTransfers,
         ),
       ]),
     ];
@@ -339,6 +354,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
             final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
             if (p != null) await _run(() => s.enableCloudBackup(p));
           },
+        ),
+        if (s.cloudBackupOn)
+          ListTile(
+            leading: const Icon(Icons.sync),
+            title: Text(l.syncNow),
+            onTap: () => _run(() async {
+              await s.runAutoBackupIfDue(force: true);
+              _snack(l.syncQueued);
+            }),
+          ),
+        ListTile(
+          leading: const Icon(Icons.manage_accounts_outlined),
+          title: Text(l.manageGoogleBackup),
+          subtitle: Text(l.manageGoogleBackupBody),
+          trailing: const Icon(Icons.open_in_new, size: 20),
+          onTap: Native.openBackupSettings,
         ),
         ListTile(
           leading: const Icon(Icons.schedule),
@@ -614,6 +645,14 @@ Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool 
 /// After setup on a new or reset phone: offers the Google backup Android put back, once.
 Future<void> offerCloudRestore(BuildContext context) async {
   final s = AppScope.read(context);
+  try {
+    await _offerCloudRestore(context, s);
+  } finally {
+    await s.startPendingCloudBackup();
+  }
+}
+
+Future<void> _offerCloudRestore(BuildContext context, AppState s) async {
   final found = await s.cloudBackupToOffer();
   if (found == null || !context.mounted) return;
   final l = L.of(context);

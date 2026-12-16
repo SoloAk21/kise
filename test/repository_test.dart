@@ -372,4 +372,21 @@ void main() {
       r.close();
     });
   });
+
+  group('own transfers', () {
+    final t0 = DateTime(2026, 12, 1, 10);
+    final teleIn400 = teleIn.replaceAll('150.00', '400.00');
+    test('an out and an in of the same amount on two accounts minutes apart are left out of totals', () {
+      final r = openRepo();
+      r.importSms([sms(1, 'CBE', cbeOut, t0), sms(2, '127', teleIn400, t0.add(const Duration(minutes: 2)))]);
+      expect(r.transactions().every((t) => t.excluded), isTrue);
+      r.close();
+    });
+    test('the same amounts hours apart stay counted', () {
+      final r = openRepo();
+      r.importSms([sms(1, 'CBE', cbeOut, t0), sms(2, '127', teleIn400, t0.add(const Duration(hours: 3)))]);
+      expect(r.transactions().any((t) => t.excluded), isFalse);
+      r.close();
+    });
+  });
 }

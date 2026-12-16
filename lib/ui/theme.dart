@@ -213,11 +213,14 @@ ThemeData buildTheme(Brightness b) {
 bool amountsHidden = false;
 
 String money(double v, String lang, {bool signed = false}) {
-  if (amountsHidden) return lang == 'am' ? '•••• ብር' : '•••• ETB';
+  if (amountsHidden) return '•••• ${currencyWord(lang)}';
   final s = NumberFormat('#,##0.00', 'en').format(v.abs());
   final sign = signed ? (v < 0 ? '−' : '+') : (v < 0 ? '−' : '');
-  return lang == 'am' ? '$sign$s ብር' : '$sign$s ETB';
+  return '$sign$s ${currencyWord(lang)}';
 }
+
+/// "ብር" in the Ge'ez-script languages, "ETB" in the Latin-script ones, as bank messages write it.
+String currencyWord(String lang) => lang == 'am' || lang == 'ti' ? 'ብር' : 'ETB';
 
 /// Short amount for tight spaces: 1.2K, 3.4M. Respects [amountsHidden].
 String compact(double v, String lang) {
@@ -235,7 +238,8 @@ String compact(double v, String lang) {
   return '$sign$n';
 }
 
-String _loc(String lang) => lang == 'am' ? 'am' : 'en';
+// Date words: Tigrinya readers get the Amharic forms (same script); Oromo and Somali get English.
+String _loc(String lang) => lang == 'am' || lang == 'ti' ? 'am' : 'en';
 bool get _eth => activeCalendar == CalendarKind.ethiopian;
 
 String shortDate(DateTime d, String lang) {

@@ -62,9 +62,19 @@ const ethMonthsEn = [
 ];
 const ethMonthsAm = ['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜ'];
 
+const ethMonthsTi = ['መስከረም', 'ጥቅምቲ', 'ሕዳር', 'ታሕሳስ', 'ጥሪ', 'ለካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰነ', 'ሓምለ', 'ነሓሰ', 'ጳጉሜን'];
+// The Ethiopian months as they are named in Oromia (Fulbaana is Meskerem, and so on).
+const ethMonthsOm = ['Fulbaana', 'Onkoloolessa', 'Sadaasa', 'Muddee', 'Amajjii', 'Guraandhala', 'Bitootessa',
+  'Eebila', 'Caamsaa', 'Waxabajjii', 'Adoolessa', 'Hagayya', 'Qaammee'];
+
 String ethMonthName(int month, String lang, {bool short = false}) {
-  final name = (lang == 'am' ? ethMonthsAm : ethMonthsEn)[month - 1];
-  return short && lang != 'am' ? name.substring(0, 3) : name;
+  final name = switch (lang) {
+    'am' => ethMonthsAm,
+    'ti' => ethMonthsTi,
+    'om' => ethMonthsOm,
+    _ => ethMonthsEn,
+  }[month - 1];
+  return short && lang != 'am' && lang != 'ti' ? name.substring(0, 3) : name;
 }
 
 /// Start of the month containing [d] in [cal] (defaults to [activeCalendar]).

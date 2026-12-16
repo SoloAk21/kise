@@ -1,0 +1,1374 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Oromo (`om`).
+class LOm extends L {
+  LOm([String locale = 'om']) : super(locale);
+
+  @override
+  String get appName => 'Kise';
+
+  @override
+  String get welcomeTitle => 'Maallaqa kee callisee hordofa';
+
+  @override
+  String get welcomeBody =>
+      'Kiseen ergaa daldalaa baankiin keessanii fi Telebirr isinitti ergan dubbisee gara haftee herregaa, baajataa fi gabaasaatti jijjiira.';
+
+  @override
+  String get promiseNoInternet =>
+      'Hayyama interneetii hin qabu. Kiseen waan tokkollee bakka kamittuu erguu hin danda\'u.';
+
+  @override
+  String get promiseNoAccount =>
+      'Herrega banuun, galmaa\'uun, hordoffiinis hin jiru.';
+
+  @override
+  String get promiseEncrypted =>
+      'Wanti hundi bilbila kana irratti cufamee kuufama.';
+
+  @override
+  String get promiseBackups =>
+      'Kuusaan (backup) osoo appii kana hin keessa ba\'in jecha icciitii keessaniin cufama.';
+
+  @override
+  String get getStarted => 'Haa jalqabnu';
+
+  @override
+  String get next => 'Itti aanu';
+
+  @override
+  String get back => 'Deebi\'i';
+
+  @override
+  String get protectTitle => 'Kiseen odeeffannoo kee akkamitti haa eegu?';
+
+  @override
+  String get modeDevice => 'Nageenya bilbilaa';
+
+  @override
+  String get modeDeviceBody =>
+      'Furtichi qaama nageenyaa bilbila keessanii keessa kuufama. Quba ykn cufaa bilbilaatiin bana.';
+
+  @override
+  String get modePassphrase => 'Jecha icciitii';
+
+  @override
+  String get modePassphraseBody =>
+      'Odeeffannoon kun jecha icciitii isin barreessitaniin qofa bana. Isa cimaa dha; garuu yoo irraanfattan odeeffannoon bilbila kana irra jiru ni bada.';
+
+  @override
+  String get passphrase => 'Jecha icciitii';
+
+  @override
+  String get confirmPassphrase => 'Jecha icciitii irra deebi\'i';
+
+  @override
+  String get passphraseTooShort => 'Yoo xiqqaate qubee 10 fayyadami.';
+
+  @override
+  String get passphraseMismatch => 'Jechoonni icciitii wal hin simne.';
+
+  @override
+  String get strengthWeak => 'Laafaa';
+
+  @override
+  String get strengthOk => 'Giddugaleessa';
+
+  @override
+  String get strengthStrong => 'Cimaa';
+
+  @override
+  String get useAppLock => 'Yeroo banamu quba ykn cufaa bilbilaa gaafadhu';
+
+  @override
+  String get smsTitle => 'Ergaa baankii dubbisuu';
+
+  @override
+  String get smsBody =>
+      'Kiseen ergaa baankiiwwanii fi waalleetota beeku qofa ilaala, kanneen akka CBE, Telebirr, Awaash ykn Daashin. Ergaan namoota irraa dhufe gonkumaa hin dubbifamu.';
+
+  @override
+  String get allowSms => 'Ergaa akka dubbisu hayyami';
+
+  @override
+  String get skipSms => 'Amma miti, daldala harkaan nan galcha';
+
+  @override
+  String get smsDenied =>
+      'Hayyamni ergaa hin kennamne. Booda Qindaa\'ina keessaa hayyamuu dandeessu.';
+
+  @override
+  String get settingUp => 'Furtichi qophaa\'aa jira…';
+
+  @override
+  String get unlock => 'Bani';
+
+  @override
+  String get unlockTitle => 'Kiseen cufamee jira';
+
+  @override
+  String get unlockReason => 'Maallaqa kee ilaaluuf bani';
+
+  @override
+  String get wrongPassphrase => 'Jechi icciitii sun sirrii miti.';
+
+  @override
+  String get home => 'Mana';
+
+  @override
+  String get activity => 'Daldala';
+
+  @override
+  String get plan => 'Karoora';
+
+  @override
+  String get reports => 'Gabaasa';
+
+  @override
+  String get settings => 'Qindaa\'ina';
+
+  @override
+  String get balanceUnknown => 'Hanga ammaatti haftee hin jiru';
+
+  @override
+  String get moneyIn => 'Kan gale';
+
+  @override
+  String get moneyOut => 'Kan ba\'e';
+
+  @override
+  String get fees => 'Kaffaltii';
+
+  @override
+  String get accounts => 'Herregoota';
+
+  @override
+  String get recent => 'Dhiyoo';
+
+  @override
+  String get seeAll => 'Hunda ilaali';
+
+  @override
+  String get noTransactions => 'Hanga ammaatti daldalli hin jiru';
+
+  @override
+  String get noTransactionsBody =>
+      'Yeroo baankiin kee ergaa ergu asitti mul\'ata. Baasii maallaqa harkaa mallattoo + tiin dabaluu ni dandeessa.';
+
+  @override
+  String get upcoming => 'Kan dhufu';
+
+  @override
+  String dueOn(String date) {
+    return '$date kaffalama';
+  }
+
+  @override
+  String unrecognisedBanner(int count) {
+    return 'Ergaa baankii $count dubbisuun hin danda\'amne';
+  }
+
+  @override
+  String get search => 'Maqaa, yaadannoo ykn hanga barbaadi';
+
+  @override
+  String get filterAll => 'Hunda';
+
+  @override
+  String get filterIn => 'Kan gale';
+
+  @override
+  String get filterOut => 'Kan ba\'e';
+
+  @override
+  String get filterUncategorised => 'Ramaddii malee';
+
+  @override
+  String get today => 'Har\'a';
+
+  @override
+  String get yesterday => 'Kaleessa';
+
+  @override
+  String get addTransaction => 'Daldala dabaluu';
+
+  @override
+  String get amount => 'Hanga';
+
+  @override
+  String get spent => 'Kan baase';
+
+  @override
+  String get received => 'Kan argame';
+
+  @override
+  String get payee => 'Eenyuuf / Eenyu irraa';
+
+  @override
+  String get note => 'Yaadannoo';
+
+  @override
+  String get date => 'Guyyaa';
+
+  @override
+  String get category => 'Ramaddii';
+
+  @override
+  String get noCategory => 'Ramaddii hin qabu';
+
+  @override
+  String get save => 'Olkaa\'i';
+
+  @override
+  String get cancel => 'Dhiisi';
+
+  @override
+  String get delete => 'Haqi';
+
+  @override
+  String get deleteConfirm => 'Daldalli kun haa haqamu?';
+
+  @override
+  String get account => 'Herrega';
+
+  @override
+  String get reference => 'Lakkoofsa daldalaa';
+
+  @override
+  String get serviceCharge => 'Kaffaltii tajaajilaa';
+
+  @override
+  String get vat => 'VAT';
+
+  @override
+  String get balanceAfter => 'Haftee booda';
+
+  @override
+  String get originalMessage => 'Ergaa dhufe';
+
+  @override
+  String get excludeFromTotals =>
+      'Ida\'ama fi baajata keessatti hin lakkaa\'amin';
+
+  @override
+  String get excludeHint =>
+      'Herregoota kee gidduutti maallaqa yeroo socharsitu';
+
+  @override
+  String alwaysUseCategory(String name) {
+    return 'Kanneen \"$name\" qaban hundaaf ramaddii kana fayyadamaa?';
+  }
+
+  @override
+  String updatedSimilar(int count) {
+    return 'Daldalli wal fakkaatu $count jijjiirame';
+  }
+
+  @override
+  String get budgets => 'Baajata ji\'aa';
+
+  @override
+  String get budgetsEmpty =>
+      'Hangam akka hafe ilaaluuf ramaddii tokkoof daangaa ji\'aa kaa\'i.';
+
+  @override
+  String get addBudget => 'Baajata dabaluu';
+
+  @override
+  String get limit => 'Daangaa ji\'aa';
+
+  @override
+  String leftOf(String left, String limit) {
+    return '$limit keessaa $left hafe';
+  }
+
+  @override
+  String overBy(String amount) {
+    return '${amount}n darbe';
+  }
+
+  @override
+  String get goals => 'Kaayyoo qusannaa';
+
+  @override
+  String get goalsEmpty =>
+      'Waan tokkoof qusachaa jirtaa? Kaayyoo dabaliitii asitti hordofi.';
+
+  @override
+  String get addGoal => 'Kaayyoo dabaluu';
+
+  @override
+  String get goalName => 'Maaliif qusachaa jirta?';
+
+  @override
+  String get target => 'Hanga barbaadamu';
+
+  @override
+  String get savedSoFar => 'Hanga ammaatti kan qusatame';
+
+  @override
+  String get addMoney => 'Maallaqa dabaluu';
+
+  @override
+  String get deadlineOptional => 'Guyyaa dhumaa (yoo barbaachise)';
+
+  @override
+  String get lastSixMonths => 'Ji\'oota 6 darban';
+
+  @override
+  String get byCategory => 'Baasii ramaddiin';
+
+  @override
+  String get feesByBank => 'Kaffaltii baankiidhaan';
+
+  @override
+  String get feesExplain =>
+      'Kaffaltii tajaajilaa, gibiraa fi VAT baankiiwwanii fi waalleetonni muran.';
+
+  @override
+  String get recurring => 'Kaffaltii irra deddeebi\'u';
+
+  @override
+  String get recurringEmpty =>
+      'Kaffaltiiwwan torbanitti ykn ji\'atti irra deddeebi\'an asitti mul\'atu.';
+
+  @override
+  String get everyWeek => 'torban torbaniin';
+
+  @override
+  String get everyMonth => 'ji\'a ji\'aan';
+
+  @override
+  String get nothingThisMonth => 'Ji\'a kana baasiin hin jiru';
+
+  @override
+  String get language => 'Afaan';
+
+  @override
+  String get security => 'Nageenya';
+
+  @override
+  String get appLock => 'Cufaa appii';
+
+  @override
+  String get appLockBody => 'Yeroo banamu quba ykn cufaa bilbilaa gaafadhu';
+
+  @override
+  String get hideContent =>
+      'Appii dhiyoo keessatti dhoksi, suuraa iskiriinii dhorki';
+
+  @override
+  String get protection => 'Eegumsa';
+
+  @override
+  String get changePassphrase => 'Jecha icciitii jijjiiri';
+
+  @override
+  String get switchToPassphrase => 'Gara jecha icciitiitti jijjiiri';
+
+  @override
+  String get switchToDevice => 'Gara nageenya bilbilaatti jijjiiri';
+
+  @override
+  String get backup => 'Kuusaa';
+
+  @override
+  String get backupNow => 'Amma kuusi';
+
+  @override
+  String get backupNowBody =>
+      'Kuusaa cufame bilbila keessan, Google Drive, Nextcloud ykn appii kuusaa kamiyyuu irratti olkaa\'aa';
+
+  @override
+  String get restore => 'Kuusaa irraa deebisi';
+
+  @override
+  String get restoreBody =>
+      'Wanta Kise keessa jiru hunda kuusaa sanaan bakka buusa';
+
+  @override
+  String restoreConfirm(String date) {
+    return 'Kuusaan $date haa deebi\'u? Wanti amma Kise keessa jiru hundi bakka bu\'ama.';
+  }
+
+  @override
+  String get restored => 'Kuusaan deebi\'eera';
+
+  @override
+  String get backupSaved => 'Kuusaan olkaa\'ameera';
+
+  @override
+  String get backupPassphraseTitle => 'Jecha icciitii kuusaa';
+
+  @override
+  String get backupPassphraseBody =>
+      'Kuusaan jecha icciitii kanaan cufama. Isa malee namni kamiyyuu, isin dabalatee, kuusaa sana banuu hin danda\'u. Barreessaatii kaa\'aa.';
+
+  @override
+  String get generate => 'Kiseen naaf haa uumu';
+
+  @override
+  String get copied => 'Garagalfameera';
+
+  @override
+  String get autoBackup => 'Kuusaa ofumaan';
+
+  @override
+  String get autoBackupOff => 'Dhaameera';
+
+  @override
+  String autoBackupOn(int days, String folder) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Guyyaa $days ${days}n',
+      one: 'Guyyaa guyyaan',
+    );
+    return '$_temp0 gara $folder';
+  }
+
+  @override
+  String get chooseFolder => 'Kuusaa (folder) filadhu';
+
+  @override
+  String get turnOff => 'Dhaami';
+
+  @override
+  String get daily => 'Guyyaa guyyaan';
+
+  @override
+  String get weekly => 'Torban torbaniin';
+
+  @override
+  String lastBackup(String date) {
+    return 'Kuusaa dhumaa: $date';
+  }
+
+  @override
+  String get notABackup => 'Faayilli kun kuusaa Kise miti.';
+
+  @override
+  String get backupDamaged =>
+      'Jechi icciitii dogoggora, ykn faayilli miidhameera.';
+
+  @override
+  String get backupNewer => 'Kuusaan kun Kise haaraadhaan hojjetame.';
+
+  @override
+  String get exportCsv => 'Akka gabatee (CSV) baasi';
+
+  @override
+  String get exportCsvBody =>
+      'Hin cufamne. Namni faayila argate kamiyyuu dubbisuu danda\'a.';
+
+  @override
+  String get categories => 'Ramaddii fi seerota';
+
+  @override
+  String get rules => 'Seerota';
+
+  @override
+  String get rulesEmpty =>
+      'Yeroo ramaddii filattee \"yeroo hunda\" tuqxu, seerri asitti mul\'ata.';
+
+  @override
+  String get newCategory => 'Ramaddii haaraa';
+
+  @override
+  String get name => 'Maqaa';
+
+  @override
+  String get income => 'Galii';
+
+  @override
+  String get manageAccounts => 'Herregoota';
+
+  @override
+  String get rename => 'Maqaa jijjiiri';
+
+  @override
+  String get hide => 'Dhoksi';
+
+  @override
+  String get show => 'Agarsiisi';
+
+  @override
+  String get unrecognised => 'Ergaa hin dubbifamne';
+
+  @override
+  String get unrecognisedEmpty => 'Ergaan baankii hundi dubbifameera.';
+
+  @override
+  String get unrecognisedHelp =>
+      'Ergaan kun beeksisa baankii fakkaata, garuu Kiseen dubbisuu hin dandeenye. Harkaan dabaluu dandeessa.';
+
+  @override
+  String get addByHand => 'Harkaan dabali';
+
+  @override
+  String get dismiss => 'Dhiisi';
+
+  @override
+  String get rescan => 'Ergaa haaraa barbaadi';
+
+  @override
+  String rescanDone(int count) {
+    return 'Daldala haaraa $count';
+  }
+
+  @override
+  String get eraseAll => 'Odeeffannoo hunda haqi';
+
+  @override
+  String get eraseConfirm =>
+      'Daldala, baajataa fi kaayyoo bilbila kana irra jiran hunda haquu? Kun deebi\'uu hin danda\'u. Yoo si barbaachisuu danda\'e dura kuusi.';
+
+  @override
+  String get erase => 'Haqi';
+
+  @override
+  String get about => 'Waa\'ee fi dhuunfaa';
+
+  @override
+  String get aboutBody =>
+      'Kiseen sooftiweerii bilisaa fi madda banaa (GPL-3.0) ti. Hayyama interneetii, hordoffii fi beeksisa hin qabu. Odeeffannoon kee yoo ati ofii keetii hin baasin ykn hin kuusin bilbila kee keessaa hin ba\'u.';
+
+  @override
+  String get messageAccess => 'Hayyama ergaa';
+
+  @override
+  String get allowed => 'Hayyamameera';
+
+  @override
+  String get notAllowed => 'Hin hayyamamne';
+
+  @override
+  String error(String what) {
+    return 'Rakkoon uumame: $what';
+  }
+
+  @override
+  String get onlyThisOne => 'Kana qofa';
+
+  @override
+  String get always => 'Yeroo hunda';
+
+  @override
+  String get restoreAction => 'Deebisi';
+
+  @override
+  String get copy => 'Garagalchi';
+
+  @override
+  String get writeItDown =>
+      'Kana barreessiitii bakka nagaa kaa\'i. Kiseen irra deebi\'ee agarsiisuu hin danda\'u.';
+
+  @override
+  String get appLockNeedsScreenLock =>
+      'Dura qindaa\'ina bilbilaa keessatti cufaa iskiriinii kaa\'i.';
+
+  @override
+  String accountsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Herrega $count',
+      one: 'Herrega 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievedCount(int count) {
+    return '$count milkaa\'eera';
+  }
+
+  @override
+  String get active => 'Hojii irra';
+
+  @override
+  String get addRecurring => 'Kaffaltii irra deddeebi\'u dabaluu';
+
+  @override
+  String get balanceOf => 'Haftee';
+
+  @override
+  String get calendar => 'Dhaha guyyaa';
+
+  @override
+  String get capExplain =>
+      'Daangaa waan ji\'a tokkotti baastu hundaaf. Achiis Manni har\'a hangam baasuu akka dandeessu agarsiisa.';
+
+  @override
+  String capSuggestionBody(String amount) {
+    return 'Ji\'atti gara $amount baasta. Daangaa itti kaa\'i.';
+  }
+
+  @override
+  String get capSuggestionNoData => 'Baasii ji\'aaf daangaa kaa\'i.';
+
+  @override
+  String get capSuggestionTitle => 'Baasii ji\'aa daangessi';
+
+  @override
+  String cashSaved(String amount) {
+    return 'Hafteen maallaqa harkaa $amount ta\'eera';
+  }
+
+  @override
+  String get checkMessages => 'Ergaa haaraa barbaadi';
+
+  @override
+  String get coinsAndOther => 'Saantima fi kan biraa';
+
+  @override
+  String get confirm => 'Mirkaneessi';
+
+  @override
+  String get confirmDetected =>
+      'Kiseen kaffaltii irra deddeebi\'an argeera. Kanneen dhugaa gadii mirkaneessi.';
+
+  @override
+  String get countCash => 'Maallaqa harkaa lakkaa\'i';
+
+  @override
+  String get countCashBody =>
+      'Maallaqa kiisii kee keessa jiru lakkaa\'i, Kiseen haftee maallaqa harkaa siif qabata.';
+
+  @override
+  String get createGoal => 'Kaayyoo uumi';
+
+  @override
+  String get day => 'Guyyaa';
+
+  @override
+  String detectedForYou(int count) {
+    return 'Kan Kiseen argate ($count)';
+  }
+
+  @override
+  String get dismissed => 'Kan dhiifame';
+
+  @override
+  String get dueToday => 'Har\'a kaffalama';
+
+  @override
+  String get dueTomorrow => 'Boru kaffalama';
+
+  @override
+  String get editGoal => 'Kaayyoo sirreessi';
+
+  @override
+  String get emergencyFund => 'Maallaqa rakkoo tasaa';
+
+  @override
+  String emergencySuggestion(String amount) {
+    return 'Baasii ji\'a sadii, gara $amount, waalleetota kee keessatti.';
+  }
+
+  @override
+  String get ethiopian => 'Itoophiyaa';
+
+  @override
+  String get everyYear => 'Waggaa waggaan';
+
+  @override
+  String get exportAction => 'Baasi';
+
+  @override
+  String get exportJson => 'JSON baasi';
+
+  @override
+  String get exportJsonBody => 'Hunda akka faayila dubbifamuutti, appii biraaf';
+
+  @override
+  String get exportJsonWarning =>
+      'Faayilli kun hin cufamne. Namni argate kamiyyuu daldalaa fi ergaa hunda dubbisuu danda\'a. Garagalcha qabachuuf kuusaa cufame fayyadami.';
+
+  @override
+  String get goalBalance => 'Haftee waalleetii';
+
+  @override
+  String get goalBalanceBody =>
+      'Guddinni haftee waalleetota ati filattu hordofa, fakkeenyaaf maallaqa rakkoo tasaa.';
+
+  @override
+  String get goalManual => 'Harkaan kan qusatamu';
+
+  @override
+  String get goalManualBody => 'Maallaqa ofii keetiin itti dabalta.';
+
+  @override
+  String get goalReached => 'Kaayyoon milkaa\'eera';
+
+  @override
+  String get gregorian => 'Faranjii';
+
+  @override
+  String get hideAmounts => 'Hanga dhoksi';
+
+  @override
+  String get hideAmountsBody =>
+      'Hanga ija Mana irra jiru tuqxutti hangi hundi dhokata';
+
+  @override
+  String leftThisMonth(String amount) {
+    return 'Ji\'a kana $amount hafe';
+  }
+
+  @override
+  String matchPercent(int percent) {
+    return '$percent% wal fakkaata';
+  }
+
+  @override
+  String get monthLabel => 'Ji\'a';
+
+  @override
+  String get monthly => 'Ji\'aan';
+
+  @override
+  String get monthlyCap => 'Daangaa ji\'aa';
+
+  @override
+  String monthsOfExpenses(String months) {
+    return 'Gara baasii ji\'a $months';
+  }
+
+  @override
+  String get mtd => 'ji\'a kana';
+
+  @override
+  String nDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'guyyaa $count',
+      one: 'guyyaa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ji\'a $count',
+      one: 'ji\'a 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'torban $count',
+      one: 'torban 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nearLimitCount(int count) {
+    return '$count daangaatti dhiyaataniiru';
+  }
+
+  @override
+  String get net => 'Qulqulluu';
+
+  @override
+  String get netWorth => 'Qabeenya waliigalaa';
+
+  @override
+  String get nextPayment => 'Kaffaltii itti aanu';
+
+  @override
+  String get noPeople => 'Hanga ammaatti namni hin jiru';
+
+  @override
+  String get noPeopleBody =>
+      'Namoonni ati maallaqa itti ergitu ykn irraa argattu asitti mul\'atu.';
+
+  @override
+  String get nothingRecurring => 'Hanga ammaatti kan irra deddeebi\'u hin jiru';
+
+  @override
+  String get nothingRecurringBody =>
+      'Kiraan, kaffaltiin ji\'aa fi kaffaltiiwwan idilee biroo yeroo irra deddeebi\'an asitti mul\'atu, ykn ofii keetii dabali.';
+
+  @override
+  String onTrackCount(int count) {
+    return '$count karoora irra jiru';
+  }
+
+  @override
+  String otherAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kan biraa (herrega $count)',
+      one: 'Kan biraa (herrega 1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get people => 'Namoota';
+
+  @override
+  String get perMonth => 'Ji\'atti kan irra deddeebi\'u';
+
+  @override
+  String get recurringTab => 'Irra deddeebi\'u';
+
+  @override
+  String resetsIn(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$date haaromfama · guyyaa $count keessatti',
+      one: '$date haaromfama · guyyaa 1 keessatti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreItem => 'Deebisi';
+
+  @override
+  String runway(String span, String perDay) {
+    return 'Guyyaatti $perDay yoo baasite $span si ga\'a';
+  }
+
+  @override
+  String get saveCashBalance => 'Akka haftee maallaqa harkaa olkaa\'i';
+
+  @override
+  String get savingsWallets => 'Waalleetota qusannaa';
+
+  @override
+  String seenTimes(int count) {
+    return 'Al $count mul\'ate';
+  }
+
+  @override
+  String get sent => 'Kan ergame';
+
+  @override
+  String get showAmounts => 'Hanga agarsiisi';
+
+  @override
+  String showMore(int count) {
+    return 'Hunda agarsiisi ($count dabalataa)';
+  }
+
+  @override
+  String get spendingCap => 'Daangaa baasii ji\'aa';
+
+  @override
+  String get spentWithoutBudget => 'Ji\'a kana baajata malee kan ba\'e';
+
+  @override
+  String get stopTracking => 'Hordofuu dhaabi';
+
+  @override
+  String toGo(String amount) {
+    return '$amount hafe';
+  }
+
+  @override
+  String get todayYouCanSpend => 'Har\'a baasuu kan dandeessu';
+
+  @override
+  String get total => 'Waliigala';
+
+  @override
+  String get transactions => 'Daldala';
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Daldala $count',
+      one: 'Daldala 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wallets => 'Waalleetota';
+
+  @override
+  String get week => 'Torban';
+
+  @override
+  String get yearly => 'Waggaan';
+
+  @override
+  String yourAverage(String amount) {
+    return 'Giddugaleessi ji\'aa kee: $amount';
+  }
+
+  @override
+  String get yourRecurring => 'Kaffaltiiwwan kee irra deddeebi\'an';
+
+  @override
+  String get googleBackup => 'Kuusaa Google';
+
+  @override
+  String get googleBackupBody =>
+      'Cufamee, herrega Google keessan keessa. Bilbila haaraa irratti deebi\'a.';
+
+  @override
+  String get googleBackupHelp =>
+      'Kiseen garagalcha jecha icciitii kanaan cufa. Androyidiin kuusaa bilbilaa keessan waliin herrega Google keessan keessatti qabatee, yeroo Kise bilbila haaraa ykn haaromfame irratti galchitan deebisa. Kan banu jecha icciitii kana qofa.';
+
+  @override
+  String get backupFound => 'Kuusaan argameera';
+
+  @override
+  String backupFoundBody(String date) {
+    return 'Kuusaan Google keessan kan $date bilbila kana irra jira. Seenaa keessan hunda deebisuu?';
+  }
+
+  @override
+  String get notNow => 'Amma miti';
+
+  @override
+  String get chooseFile => 'Faayila filadhu';
+
+  @override
+  String get alerts => 'Beeksisa daldalaa';
+
+  @override
+  String get alertsBody => 'Yeroo ergaan baankii dhufu natti himi';
+
+  @override
+  String get alertsDenied =>
+      'Qindaa\'ina Androyidii keessatti Kiseef beeksisa hayyami';
+
+  @override
+  String get alertPublic => 'Daldala haaraa';
+
+  @override
+  String get alertChannel => 'Daldala';
+
+  @override
+  String get equbIdir => 'Iquba fi Iddira';
+
+  @override
+  String get addGroup => 'Garee dabaluu';
+
+  @override
+  String get editGroup => 'Garee sirreessi';
+
+  @override
+  String get groupsEmpty =>
+      'Marsaa Iqubaa fi kaffaltii Iddiraa asitti hordofi.';
+
+  @override
+  String get equb => 'Iquba';
+
+  @override
+  String get idir => 'Iddira';
+
+  @override
+  String get eachPayment => 'Kaffaltii tokkoon tokkoon';
+
+  @override
+  String get members => 'Miseensota';
+
+  @override
+  String get firstPayment => 'Kaffaltii jalqabaa';
+
+  @override
+  String get myTurnOptional => 'Yeroon ani fudhadhu (yoo barbaachise)';
+
+  @override
+  String get roundsPaid => 'Marsaa kaffalame';
+
+  @override
+  String get paidThisRound => 'Marsaa kana kaffaleera';
+
+  @override
+  String get potReceivedLabel => 'Carraa koo fudhadheera';
+
+  @override
+  String paidSoFar(String amount) {
+    return 'Hanga ammaatti $amount kaffalame';
+  }
+
+  @override
+  String potOn(String amount, String date) {
+    return 'Carraa $amount $date';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Kaffaltii itti aanu $date';
+  }
+
+  @override
+  String get loans => 'Liqii';
+
+  @override
+  String get addLoan => 'Liqii dabaluu';
+
+  @override
+  String get editLoan => 'Liqii sirreessi';
+
+  @override
+  String get loansEmpty =>
+      'Maallaqa liqeessite ykn liqeeffatte, guyyaa deebii waliin.';
+
+  @override
+  String get iLent => 'Nan liqeesse';
+
+  @override
+  String get iBorrowed => 'Nan liqeeffadhe';
+
+  @override
+  String get personName => 'Nama';
+
+  @override
+  String owedToYou(String amount) {
+    return 'Kan siif deebi\'u $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'Idaa si irra jiru $amount';
+  }
+
+  @override
+  String get repaidSoFar => 'Hanga ammaatti kan deebi\'e';
+
+  @override
+  String get addRepayment => 'Deebii dabaluu';
+
+  @override
+  String get dueDateOptional => 'Guyyaa deebii (yoo barbaachise)';
+
+  @override
+  String get overdue => 'Yeroon darbeera';
+
+  @override
+  String get settled => 'Xumurameera';
+
+  @override
+  String get rollover => 'Maallaqa hin baane ji\'a itti aanutti dabarsi';
+
+  @override
+  String carriedOver(String amount) {
+    return '+$amount ji\'a darbe irraa';
+  }
+
+  @override
+  String savedOfIncome(String pct) {
+    return '$pct% qusatte';
+  }
+
+  @override
+  String spendingUp(String pct) {
+    return '+$pct%';
+  }
+
+  @override
+  String spendingDown(String pct) {
+    return '−$pct%';
+  }
+
+  @override
+  String get monthEnd => 'Tilmaama dhuma ji\'aa';
+
+  @override
+  String get monthEndBody =>
+      'Haftee har\'aa, baasii idilee hir\'isee, galii idilee hanga ammaa hin dhufin ida\'ee';
+
+  @override
+  String get feesThisYear => 'Kaffaltii bara kanaa';
+
+  @override
+  String feesYearBody(String count) {
+    return 'Kaffaltii $count';
+  }
+
+  @override
+  String get backupStale => 'Guyyoota 7 darban keessa kuusaan hin jiru';
+
+  @override
+  String get filters => 'Calaltuu';
+
+  @override
+  String get allAccounts => 'Herregoota hunda';
+
+  @override
+  String get minAmount => 'Yoo xiqqaate';
+
+  @override
+  String get maxAmount => 'Yoo baay\'ate';
+
+  @override
+  String get clearFilters => 'Qulqulleessi';
+
+  @override
+  String get summary => 'Cuunfaa';
+
+  @override
+  String get copyRedacted => 'Odeeffannoo dhuunfaa malee garagalchi';
+
+  @override
+  String recurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hojii irra',
+      one: '1 hojii irra',
+      zero: 'Hanga ammaatti hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupWhere => 'Kuusaan eessa haa ta\'u?';
+
+  @override
+  String get backupToDrive => 'Google Drive';
+
+  @override
+  String get backupToDriveBody =>
+      'Herrega Google keessanii fi kuusaa (folder) Drive keessaa filadhaa. Kiseen faayila cufame tokko achitti haaromsa, appiin Drive immoo ol ergaa.';
+
+  @override
+  String get backupToFolder => 'Kuusaa (folder)';
+
+  @override
+  String get backupToFolderBody =>
+      'Bilbila kana, kaardii yaadannoo ykn appii kuusaa biraa irratti. Garagalcha 5 dhumaa qabata.';
+
+  @override
+  String get chooseInDrive => 'Drive keessaa filadhu';
+
+  @override
+  String get driveHint =>
+      'Fuula itti aanu irratti baafata bani, Drive fi herrega kee filadhu, achiis Olkaa\'i tuqi.';
+
+  @override
+  String get alertBalance => 'Haftee';
+
+  @override
+  String get budgetChannel => 'Baajata';
+
+  @override
+  String budgetNearTitle(String name, int pct) {
+    return '$name · $pct% fayyadamte';
+  }
+
+  @override
+  String budgetOverTitle(String name) {
+    return '$name · baajata darbe';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$limit keessaa $spent';
+  }
+
+  @override
+  String spentTodayShort(String amount) {
+    return 'Har\'a −$amount';
+  }
+
+  @override
+  String get alertFrom => 'Irraa';
+
+  @override
+  String get alertTo => 'Gara';
+
+  @override
+  String get alertAccount => 'Herrega';
+
+  @override
+  String get alertFee => 'Kaffaltii';
+
+  @override
+  String get add => 'Dabali';
+
+  @override
+  String get accountsShort => 'Herregoota';
+
+  @override
+  String get scamTitle => 'Ergaa gowwoomsaa ta\'uu danda\'a';
+
+  @override
+  String get scamBody =>
+      'Baankiin gonkumaa PIN ykn koodii kee ergaan hin gaafatu. Liinkii hin tuqin, deebiis hin kennin.';
+
+  @override
+  String get popupOpen => 'Kise bani';
+
+  @override
+  String get popupStop => 'Dhaabi';
+
+  @override
+  String get popupCard => 'Kaardii iskiriinii irratti ba\'u';
+
+  @override
+  String get popupCardBody =>
+      'Yeroo maallaqni sochoo\'u kaardii Kise iskiriinii irratti';
+
+  @override
+  String get general => 'Waliigala';
+
+  @override
+  String get privacySecurity => 'Dhuunfaa fi nageenya';
+
+  @override
+  String get alertsSection => 'Beeksisaa fi ergaa';
+
+  @override
+  String get accountsAndData => 'Herregootaa fi ramaddii';
+
+  @override
+  String get aboutKise => 'Waa\'ee Kise';
+
+  @override
+  String get aboutShort => 'Dhuunfaa, interneetii malee, madda banaa';
+
+  @override
+  String versionLabel(String version) {
+    return 'Gosa $version';
+  }
+
+  @override
+  String get appearance => 'Bifa';
+
+  @override
+  String get themeSystem => 'Akka bilbilaa';
+
+  @override
+  String get themeLight => 'Ifaa';
+
+  @override
+  String get themeDark => 'Dukkana';
+
+  @override
+  String get stateOn => 'Ibsameera';
+
+  @override
+  String get stateOff => 'Dhaameera';
+
+  @override
+  String get exportSection => 'Baasuu';
+
+  @override
+  String get vsLastMonth => 'Baasii ji\'a darbe waliin';
+
+  @override
+  String get savedLabel => 'Qusatame';
+
+  @override
+  String get alertsStepTitle => 'Sochii maallaqaa battaluma beeki';
+
+  @override
+  String get alertsStepBody =>
+      'Yeroo ergaan baankii dhufu, Kiseen beeksisaa fi kaardii iskiriinii irratti agarsiisa. Androyidiin beeksisaa fi \"Appii biroo irratti agarsiisi\" akka Kiseef hayyamtu si gaafata.';
+
+  @override
+  String get turnOn => 'Ibsi';
+
+  @override
+  String get popupAsk =>
+      'Yeroo maallaqni sochoo\'u kaardiin Kise haa mul\'atu?';
+
+  @override
+  String get backupStepTitle =>
+      'Garagalcha herrega Google kee keessatti qabadhu';
+
+  @override
+  String get backupStepBody =>
+      'Yoo bilbilli kun bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi cufamaadha, kan banu jecha icciitii kee qofa. Kuusaa bilbilaa Androyidii mataa isaatu qabata; Kiseen ofiin interneetii hin fayyadamu.';
+
+  @override
+  String get backupStepSamePass => 'Jecha icciitii amma filatteen cufame.';
+
+  @override
+  String get backupStepNewPass =>
+      'Jecha icciitii kuusaa filadhuu barreessi. Bilbila haaraa irratti si barbaachisa.';
+
+  @override
+  String get syncNow => 'Amma gara Google kuusi';
+
+  @override
+  String get syncQueued =>
+      'Garagalchi haaromfameera. Androyidiin kuusaa bilbilaa itti aanu waliin ol erga, yeroo baay\'ee halkan Wi-Fi irratti.';
+
+  @override
+  String get manageGoogleBackup => 'Herrega Google fi kuusaa bilbilaa';
+
+  @override
+  String get manageGoogleBackupBody =>
+      'Herrega filadhu, ykn kuusaan bilbilaa ibsamuu isaa mirkaneessi';
+
+  @override
+  String get profile => 'Piroofaayilii';
+
+  @override
+  String get addYourName => 'Maqaa kee galchi';
+
+  @override
+  String get nameOnlyHere => 'Bilbila kana irratti qofa mul\'ata';
+
+  @override
+  String usingSince(String date) {
+    return 'Kise $date irraa kaasee fayyadamaa jirta';
+  }
+
+  @override
+  String get preferences => 'Filannoo';
+
+  @override
+  String get savedItems => 'Kan olkaa\'ame';
+
+  @override
+  String get backupStatus => 'Kuusaa';
+
+  @override
+  String get backupOffAll => 'Hanga ammaatti kuusaan hin jiru';
+
+  @override
+  String googleBackupOnAt(String date) {
+    return 'Kuusaa Google ibsameera · $date';
+  }
+
+  @override
+  String get googleBackupWaiting =>
+      'Kuusaa Google ibsameera · garagalcha jalqabaa eegaa jira';
+
+  @override
+  String folderBackupAt(String date) {
+    return 'Kuusaa folder · $date';
+  }
+
+  @override
+  String get onThisPhoneOnly =>
+      'Wanti hundi bilbila kana irra tura. Kiseen herregas tajaajilaa (server) hin qabu.';
+
+  @override
+  String get homePeriod => 'Manni kan banu';
+
+  @override
+  String get pairTransfers => 'Sochii herregoota koo gidduu adda baasi';
+
+  @override
+  String get pairTransfersBody =>
+      'Maallaqni herrega kee tokko irraa ergamee daqiiqaa 15 keessatti kan biraatti galu baasii fi galii keessatti hin lakkaa\'amu';
+}

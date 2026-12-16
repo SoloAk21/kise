@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
 import 'recurring_screen.dart';
+import 'profile_screen.dart';
 import 'settings_screen.dart';
 import 'shell.dart';
 import 'theme.dart';
@@ -54,10 +55,11 @@ class HomeScreen extends StatelessWidget {
             )
           else
             IconButton(tooltip: l.checkMessages, icon: const Icon(Icons.refresh), onPressed: () => _rescan(context)),
+          // Profile, with Settings one tap further: the person's own corner, like a phone's account icon.
           IconButton(
-            tooltip: l.settings,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => openPage(context, const SettingsScreen()),
+            tooltip: l.profile,
+            icon: ProfileAvatar(name: s.profileName, size: 34),
+            onPressed: () => openPage(context, ProfileScreen(shell: shell)),
           ),
           const SizedBox(width: 4),
         ],
@@ -431,7 +433,7 @@ class _Periods extends StatefulWidget {
 }
 
 class _PeriodsState extends State<_Periods> {
-  int _sel = 2; // month
+  late int _sel = AppScope.read(context).homePeriod; // Settings > General > Home opens on
 
   @override
   Widget build(BuildContext context) {

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" role="img" aria-label="Kise">
+  <circle cx="54" cy="54" r="54" fill="#0E7A5A"/>
+  <path d="M36 38H72V60C72 69 63 75 54 79C45 75 36 69 36 60Z" fill="#FFFFFF"/>
+  <line x1="40" y1="47" x2="68" y2="47" stroke="#0E7A5A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

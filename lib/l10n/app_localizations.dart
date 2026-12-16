@@ -7,6 +7,9 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_am.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_om.dart';
+import 'app_localizations_so.dart';
+import 'app_localizations_ti.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,6 +95,9 @@ abstract class L {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('am'),
     Locale('en'),
+    Locale('om'),
+    Locale('so'),
+    Locale('ti'),
   ];
 
   /// No description provided for @appName.
@@ -2247,6 +2253,144 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Show a Kise card when money moves?'**
   String get popupAsk;
+
+  /// No description provided for @backupStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy in your Google account'**
+  String get backupStepTitle;
+
+  /// No description provided for @backupStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android\'s own phone backup keeps it; Kise itself never goes online.'**
+  String get backupStepBody;
+
+  /// No description provided for @backupStepSamePass.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked with the passphrase you just chose.'**
+  String get backupStepSamePass;
+
+  /// No description provided for @backupStepNewPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a backup passphrase and write it down. You\'ll need it on a new phone.'**
+  String get backupStepNewPass;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now to Google'**
+  String get syncNow;
+
+  /// No description provided for @syncQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.'**
+  String get syncQueued;
+
+  /// No description provided for @manageGoogleBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account and phone backup'**
+  String get manageGoogleBackup;
+
+  /// No description provided for @manageGoogleBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account, or check that phone backup is on'**
+  String get manageGoogleBackupBody;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @addYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get addYourName;
+
+  /// No description provided for @nameOnlyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Only shown on this phone'**
+  String get nameOnlyHere;
+
+  /// No description provided for @usingSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Using Kise since {date}'**
+  String usingSince(String date);
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @savedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedItems;
+
+  /// No description provided for @backupStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupStatus;
+
+  /// No description provided for @backupOffAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupOffAll;
+
+  /// No description provided for @googleBackupOnAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Google backup on · {date}'**
+  String googleBackupOnAt(String date);
+
+  /// No description provided for @googleBackupWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Google backup on · waiting for first copy'**
+  String get googleBackupWaiting;
+
+  /// No description provided for @folderBackupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder backup · {date}'**
+  String folderBackupAt(String date);
+
+  /// No description provided for @onThisPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this phone. Kise has no account and no server.'**
+  String get onThisPhoneOnly;
+
+  /// No description provided for @homePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Home opens on'**
+  String get homePeriod;
+
+  /// No description provided for @pairTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot moves between my accounts'**
+  String get pairTransfers;
+
+  /// No description provided for @pairTransfersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income'**
+  String get pairTransfersBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
@@ -2259,7 +2403,7 @@ class _LDelegate extends LocalizationsDelegate<L> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['am', 'en'].contains(locale.languageCode);
+      <String>['am', 'en', 'om', 'so', 'ti'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LDelegate old) => false;
@@ -2272,6 +2416,12 @@ L lookupL(Locale locale) {
       return LAm();
     case 'en':
       return LEn();
+    case 'om':
+      return LOm();
+    case 'so':
+      return LSo();
+    case 'ti':
+      return LTi();
   }
 
   throw FlutterError(

@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
+import 'core/languages.dart';
 import 'core/analytics/analytics.dart';
 import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
@@ -169,8 +170,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   // ---------------------------------------------------------------- setup / unlock
-  Future<void> finishOnboarding({String? passphrase, required bool appLock, bool? alerts}) async {
+  Future<void> finishOnboarding({String? passphrase, required bool appLock, bool? alerts, String? backupPassphrase}) async {
     _setupAlerts = alerts;
+    _pendingCloudPass = backupPassphrase;
     final key = await keys.create(passphrase: passphrase, appLock: appLock, lang: _onboardingLocale?.languageCode);
     _justSetUp = true;
     _open(key);
@@ -277,6 +279,41 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   bool? _setupAlerts;
 
+  /// Which period the Home summary opens on: 0 day, 1 week, 2 month.
+  int get homePeriod => int.tryParse(_repo?.getSetting('home_period') ?? '') ?? 2;
+  void setHomePeriod(int p) {
+    repo.setSetting('home_period', '$p');
+    notifyListeners();
+  }
+
+  bool get pairTransfers => _repo?.getSetting('pair_transfers') != '0';
+  void setPairTransfers(bool on) {
+    repo.setSetting('pair_transfers', on ? '1' : '0');
+    notifyListeners();
+  }
+
+  /// The name the person typed on their profile. Stays in the encrypted database on this phone.
+  String? get profileName {
+    final n = _repo?.getSetting('profile_name')?.trim();
+    return n == null || n.isEmpty ? null : n;
+  }
+
+  void setProfileName(String name) {
+    final n = name.trim();
+    n.isEmpty ? repo.deleteSetting('profile_name') : repo.setSetting('profile_name', n);
+    notifyListeners();
+  }
+
+  /// Set up on this phone, or the oldest transaction if that is older (a restored history).
+  DateTime? get usingSince {
+    final at = int.tryParse(_repo?.getSetting('installed_at') ?? '');
+    final setUp = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+    final oldest = txs.isEmpty ? null : txs.map((t) => t.occurredAt).reduce((a, b) => a.isBefore(b) ? a : b);
+    if (setUp == null) return oldest;
+    if (oldest == null) return setUp;
+    return oldest.isBefore(setUp) ? oldest : setUp;
+  }
+
   /// True until the person has answered the one-time "show a Kise card?" question on Home.
   bool get popupNotAsked => _repo?.getSetting('popup_asked') == null;
 
@@ -297,7 +334,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Hands the SMS receiver what it needs while the app is closed: bank sender names in the
   /// app language and the on/off and hide-amounts flags. Never balances or transactions.
   Future<void> syncAlerts() async {
-    final lang = (locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode == 'am' ? 'am' : 'en';
+    final lang = _lang;
     final l = lookupL(Locale(lang));
     await Native.configureAlerts(
       on: alertsOn,
@@ -314,8 +351,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
-  String get _lang =>
-      (locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode == 'am' ? 'am' : 'en';
+  String get _lang => appLang((locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode);
 
   String _lastWidget = '';
 
@@ -441,6 +477,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> setLanguage(String? code) async {
     keys.savePrefs(lang: code ?? '');
     notifyListeners();
+    // The widget and alerts are drawn outside the app: give them the new language at once.
+    _lastWidget = '';
+    _syncWidget();
+    if (_repo != null) await syncAlerts();
   }
 
   Future<void> setAppLock(bool on) async {
@@ -521,6 +561,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   bool _justSetUp = false;
+  String? _pendingCloudPass;
+
+  /// Setup turned Google backup on. It starts only after the restore offer, so the first backup
+  /// never overwrites an older one Android just put back.
+  Future<void> startPendingCloudBackup() async {
+    final p = _pendingCloudPass;
+    _pendingCloudPass = null;
+    if (p != null && _repo != null && !cloudBackupOn) await enableCloudBackup(p);
+  }
 
   /// Right after setup on a new or reset phone: the Google backup to offer, once. The inbox
   /// may already have filled the new database, but the backup holds everything older too.

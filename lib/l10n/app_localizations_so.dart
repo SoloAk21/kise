@@ -1,0 +1,1371 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Somali (`so`).
+class LSo extends L {
+  LSo([String locale = 'so']) : super(locale);
+
+  @override
+  String get appName => 'Kise';
+
+  @override
+  String get welcomeTitle => 'Lacagtaada si aamusan ula soconaya';
+
+  @override
+  String get welcomeBody =>
+      'Kise wuxuu akhriyaa fariimaha lacag-dhaqaaqa ee bangigaagu iyo Telebirr kuu soo diraan, wuxuuna u beddelaa haraaga, miisaaniyad iyo warbixinno.';
+
+  @override
+  String get promiseNoInternet =>
+      'Ma laha ogolaansho internet. Kise meelna waxba uma diri karo.';
+
+  @override
+  String get promiseNoAccount =>
+      'Akoon furasho, isdiiwaangelin iyo raad-raac midna ma jiro.';
+
+  @override
+  String get promiseEncrypted =>
+      'Wax walba waxay ku kaydsan yihiin taleefankan iyagoo quful.';
+
+  @override
+  String get promiseBackups =>
+      'Kaydka (backup) waxaa lagu xiraa ereygaaga sirta ah ka hor inta uusan app-ka ka bixin.';
+
+  @override
+  String get getStarted => 'Aan bilowno';
+
+  @override
+  String get next => 'Xiga';
+
+  @override
+  String get back => 'Dib u noqo';
+
+  @override
+  String get protectTitle => 'Kise sidee buu u ilaaliyaa xogtaada?';
+
+  @override
+  String get modeDevice => 'Amniga taleefanka';
+
+  @override
+  String get modeDeviceBody =>
+      'Furaha waxaa haya qaybta amniga ee taleefankaaga. Waxaa lagu furaa faraha ama quful-shaashadda.';
+
+  @override
+  String get modePassphrase => 'Erey sir ah';
+
+  @override
+  String get modePassphraseBody =>
+      'Xogta waxaa lagu furi karaa oo keliya ereyga sirta ah ee aad qorto. Waa tan ugu adag, laakiin haddii aad illowdo xogta taleefankan way lumaysaa.';
+
+  @override
+  String get passphrase => 'Erey sir ah';
+
+  @override
+  String get confirmPassphrase => 'Ku celi ereyga sirta ah';
+
+  @override
+  String get passphraseTooShort => 'Isticmaal ugu yaraan 10 xaraf.';
+
+  @override
+  String get passphraseMismatch => 'Ereyada sirta ahi isma laha.';
+
+  @override
+  String get strengthWeak => 'Daciif';
+
+  @override
+  String get strengthOk => 'Dhexdhexaad';
+
+  @override
+  String get strengthStrong => 'Adag';
+
+  @override
+  String get useAppLock => 'Marka la furayo weydii faraha ama quful-shaashadda';
+
+  @override
+  String get smsTitle => 'Akhri fariimaha bangiga';
+
+  @override
+  String get smsBody =>
+      'Kise wuxuu eegaa oo keliya fariimaha bangiyada iyo boorsooyinka uu yaqaan, sida CBE, Telebirr, Awash ama Dashen. Fariimaha dadka laga helo marnaba lama akhriyo.';
+
+  @override
+  String get allowSms => 'U ogolow inuu akhriyo fariimaha';
+
+  @override
+  String get skipSms => 'Hadda maya, gacanta ayaan ku dari doonaa';
+
+  @override
+  String get smsDenied =>
+      'Ogolaanshaha fariimaha lama bixin. Hadhow waxaad ka ogolaan kartaa Dejinta.';
+
+  @override
+  String get settingUp => 'Furaha waa la diyaarinayaa…';
+
+  @override
+  String get unlock => 'Fur';
+
+  @override
+  String get unlockTitle => 'Kise waa xiran yahay';
+
+  @override
+  String get unlockReason => 'Fur si aad lacagtaada u aragto';
+
+  @override
+  String get wrongPassphrase => 'Ereyga sirta ah ma saxna.';
+
+  @override
+  String get home => 'Guriga';
+
+  @override
+  String get activity => 'Dhaqdhaqaaq';
+
+  @override
+  String get plan => 'Qorshe';
+
+  @override
+  String get reports => 'Warbixin';
+
+  @override
+  String get settings => 'Dejinta';
+
+  @override
+  String get balanceUnknown => 'Weli haraa ma jiro';
+
+  @override
+  String get moneyIn => 'Soo galay';
+
+  @override
+  String get moneyOut => 'Ka baxay';
+
+  @override
+  String get fees => 'Khidmado';
+
+  @override
+  String get accounts => 'Akoonno';
+
+  @override
+  String get recent => 'Dhowaan';
+
+  @override
+  String get seeAll => 'Dhammaan arag';
+
+  @override
+  String get noTransactions => 'Weli dhaqdhaqaaq ma jiro';
+
+  @override
+  String get noTransactionsBody =>
+      'Marka bangigaagu fariin soo diro halkan ayuu ka muuqdaa. Kharashka lacagta caddaanka ah waxaad ku dari kartaa badhanka +.';
+
+  @override
+  String get upcoming => 'Soo socda';
+
+  @override
+  String dueOn(String date) {
+    return 'La bixinayaa $date';
+  }
+
+  @override
+  String unrecognisedBanner(int count) {
+    return '$count fariimood oo bangi ah lama akhriyi karin';
+  }
+
+  @override
+  String get search => 'Raadi magac, qoraal ama qadar';
+
+  @override
+  String get filterAll => 'Dhammaan';
+
+  @override
+  String get filterIn => 'Soo galay';
+
+  @override
+  String get filterOut => 'Ka baxay';
+
+  @override
+  String get filterUncategorised => 'Qayb la\'aan';
+
+  @override
+  String get today => 'Maanta';
+
+  @override
+  String get yesterday => 'Shalay';
+
+  @override
+  String get addTransaction => 'Ku dar dhaqdhaqaaq';
+
+  @override
+  String get amount => 'Qadar';
+
+  @override
+  String get spent => 'La kharash gareeyay';
+
+  @override
+  String get received => 'La helay';
+
+  @override
+  String get payee => 'Yaa loo bixiyay / yaa laga helay';
+
+  @override
+  String get note => 'Qoraal';
+
+  @override
+  String get date => 'Taariikh';
+
+  @override
+  String get category => 'Qayb';
+
+  @override
+  String get noCategory => 'Qayb ma leh';
+
+  @override
+  String get save => 'Kaydi';
+
+  @override
+  String get cancel => 'Jooji';
+
+  @override
+  String get delete => 'Tirtir';
+
+  @override
+  String get deleteConfirm => 'Dhaqdhaqaaqan ma la tirtiraa?';
+
+  @override
+  String get account => 'Akoon';
+
+  @override
+  String get reference => 'Lambarka dhaqdhaqaaqa';
+
+  @override
+  String get serviceCharge => 'Khidmadda adeegga';
+
+  @override
+  String get vat => 'VAT';
+
+  @override
+  String get balanceAfter => 'Haraaga kadib';
+
+  @override
+  String get originalMessage => 'Fariintii timid';
+
+  @override
+  String get excludeFromTotals => 'Ha lagu xisaabin wadarta iyo miisaaniyadda';
+
+  @override
+  String get excludeHint => 'Marka lacag aad dhex dhigto akoonnadaada';
+
+  @override
+  String alwaysUseCategory(String name) {
+    return 'Qaybtan ma loo isticmaalaa dhammaan kuwa \"$name\" leh?';
+  }
+
+  @override
+  String updatedSimilar(int count) {
+    return '$count dhaqdhaqaaq oo la mid ah ayaa la beddelay';
+  }
+
+  @override
+  String get budgets => 'Miisaaniyadda bisha';
+
+  @override
+  String get budgetsEmpty =>
+      'Qayb u dhig xad bille ah si aad u aragto inta hartay.';
+
+  @override
+  String get addBudget => 'Ku dar miisaaniyad';
+
+  @override
+  String get limit => 'Xadka bisha';
+
+  @override
+  String leftOf(String left, String limit) {
+    return '$left ayaa ka hartay $limit';
+  }
+
+  @override
+  String overBy(String amount) {
+    return 'Waa la dhaafay $amount';
+  }
+
+  @override
+  String get goals => 'Yoolalka kaydka';
+
+  @override
+  String get goalsEmpty =>
+      'Wax ma u kaydsanaysaa? Ku dar yool oo halkan kala soco.';
+
+  @override
+  String get addGoal => 'Ku dar yool';
+
+  @override
+  String get goalName => 'Maxaad u kaydsanaysaa?';
+
+  @override
+  String get target => 'Qadarka la rabo';
+
+  @override
+  String get savedSoFar => 'Inta hadda la kaydiyay';
+
+  @override
+  String get addMoney => 'Ku dar lacag';
+
+  @override
+  String get deadlineOptional => 'Taariikhda ugu dambeysa (ikhtiyaari)';
+
+  @override
+  String get lastSixMonths => '6dii bilood ee la soo dhaafay';
+
+  @override
+  String get byCategory => 'Kharashka qayb ahaan';
+
+  @override
+  String get feesByBank => 'Khidmadaha bangi ahaan';
+
+  @override
+  String get feesExplain =>
+      'Khidmadaha adeegga, canshuuraha iyo VAT-ka ay goosteen bangiyada iyo boorsooyinku.';
+
+  @override
+  String get recurring => 'Lacag-bixinno soo noqnoqda';
+
+  @override
+  String get recurringEmpty =>
+      'Lacag-bixinnada toddobaad ama bil kasta soo noqnoqda halkan ayay ka muuqdaan.';
+
+  @override
+  String get everyWeek => 'toddobaad kasta';
+
+  @override
+  String get everyMonth => 'bil kasta';
+
+  @override
+  String get nothingThisMonth => 'Bishan wax kharash ah ma jiro';
+
+  @override
+  String get language => 'Luqad';
+
+  @override
+  String get security => 'Amni';
+
+  @override
+  String get appLock => 'Quful app';
+
+  @override
+  String get appLockBody =>
+      'Marka la furayo weydii faraha ama quful-shaashadda';
+
+  @override
+  String get hideContent =>
+      'Ku qari app-yada dhowaan la isticmaalay, xannib sawir-shaashadeed';
+
+  @override
+  String get protection => 'Ilaalin';
+
+  @override
+  String get changePassphrase => 'Beddel ereyga sirta ah';
+
+  @override
+  String get switchToPassphrase => 'U beddel erey sir ah';
+
+  @override
+  String get switchToDevice => 'U beddel amniga taleefanka';
+
+  @override
+  String get backup => 'Kayd';
+
+  @override
+  String get backupNow => 'Hadda kaydi';
+
+  @override
+  String get backupNowBody =>
+      'Kayd quful ku kaydi taleefankaaga, Google Drive, Nextcloud ama app kasta oo kaydin ah';
+
+  @override
+  String get restore => 'Kayd ka soo celi';
+
+  @override
+  String get restoreBody => 'Wax walba oo Kise ku jira waxaa beddelaya kaydka';
+
+  @override
+  String restoreConfirm(String date) {
+    return 'Ma la soo celiyaa kaydka $date? Wax walba oo hadda Kise ku jira waa la beddelayaa.';
+  }
+
+  @override
+  String get restored => 'Kaydka waa la soo celiyay';
+
+  @override
+  String get backupSaved => 'Kaydka waa la keydiyay';
+
+  @override
+  String get backupPassphraseTitle => 'Ereyga sirta ah ee kaydka';
+
+  @override
+  String get backupPassphraseBody =>
+      'Kaydka waxaa lagu xiraa ereygan sirta ah. La\'aantiis qofna, adiga ay ku jirto, ma furi karo. Qoro oo meel dhig.';
+
+  @override
+  String get generate => 'Kise ha ii sameeyo';
+
+  @override
+  String get copied => 'Waa la koobiyay';
+
+  @override
+  String get autoBackup => 'Kayd iskiis ah';
+
+  @override
+  String get autoBackupOff => 'Dansan';
+
+  @override
+  String autoBackupOn(int days, String folder) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '${days}dii maalmood kasta',
+      one: 'Maalin kasta',
+    );
+    return '$_temp0 una dir $folder';
+  }
+
+  @override
+  String get chooseFolder => 'Dooro gal (folder)';
+
+  @override
+  String get turnOff => 'Dami';
+
+  @override
+  String get daily => 'Maalin kasta';
+
+  @override
+  String get weekly => 'Toddobaad kasta';
+
+  @override
+  String lastBackup(String date) {
+    return 'Kaydkii ugu dambeeyay: $date';
+  }
+
+  @override
+  String get notABackup => 'Faylkani ma aha kayd Kise.';
+
+  @override
+  String get backupDamaged =>
+      'Ereyga sirta ah waa khalad, ama faylka waa xumaaday.';
+
+  @override
+  String get backupNewer => 'Kaydkan waxaa sameeyay nooc ka cusub oo Kise ah.';
+
+  @override
+  String get exportCsv => 'U dhoofi xaashi (CSV)';
+
+  @override
+  String get exportCsvBody =>
+      'Ma xirna. Qof kasta oo faylka hela wuu akhriyi karaa.';
+
+  @override
+  String get categories => 'Qaybaha iyo xeerarka';
+
+  @override
+  String get rules => 'Xeerar';
+
+  @override
+  String get rulesEmpty =>
+      'Marka aad qayb doorato oo aad riixdo \"had iyo jeer\", xeer ayaa halkan ka muuqda.';
+
+  @override
+  String get newCategory => 'Qayb cusub';
+
+  @override
+  String get name => 'Magac';
+
+  @override
+  String get income => 'Dakhli';
+
+  @override
+  String get manageAccounts => 'Akoonno';
+
+  @override
+  String get rename => 'Magac beddel';
+
+  @override
+  String get hide => 'Qari';
+
+  @override
+  String get show => 'Muuji';
+
+  @override
+  String get unrecognised => 'Fariimo aan la akhriyin';
+
+  @override
+  String get unrecognisedEmpty => 'Fariin kasta oo bangi waa la fahmay.';
+
+  @override
+  String get unrecognisedHelp =>
+      'Fariimahan waxay u eg yihiin ogeysiisyo bangi, laakiin Kise ma akhriyi karin. Gacanta ayaad ku dari kartaa.';
+
+  @override
+  String get addByHand => 'Gacanta ku dar';
+
+  @override
+  String get dismiss => 'Iska daa';
+
+  @override
+  String get rescan => 'Raadi fariimo cusub';
+
+  @override
+  String rescanDone(int count) {
+    return '$count dhaqdhaqaaq oo cusub';
+  }
+
+  @override
+  String get eraseAll => 'Tirtir xogta oo dhan';
+
+  @override
+  String get eraseConfirm =>
+      'Ma la tirtiraa dhammaan dhaqdhaqaaqa, miisaaniyadaha iyo yoolalka taleefankan? Dib looma soo celin karo. Hore u kaydi haddii aad u baahan karto.';
+
+  @override
+  String get erase => 'Tirtir';
+
+  @override
+  String get about => 'Ku saabsan iyo arrimaha gaarka ah';
+
+  @override
+  String get aboutBody =>
+      'Kise waa barnaamij bilaash ah oo il furan (GPL-3.0). Ma laha ogolaansho internet, raad-raac iyo xayeysiis. Xogtaadu taleefankaaga kama baxdo ilaa adigu aad dhoofiso ama kaydiso mooyee.';
+
+  @override
+  String get messageAccess => 'Ogolaanshaha fariimaha';
+
+  @override
+  String get allowed => 'Waa la ogolaaday';
+
+  @override
+  String get notAllowed => 'Lama ogolaan';
+
+  @override
+  String error(String what) {
+    return 'Wax baa khaldamay: $what';
+  }
+
+  @override
+  String get onlyThisOne => 'Kan oo keliya';
+
+  @override
+  String get always => 'Had iyo jeer';
+
+  @override
+  String get restoreAction => 'Soo celi';
+
+  @override
+  String get copy => 'Koobi';
+
+  @override
+  String get writeItDown =>
+      'Tan qoro oo meel ammaan ah dhig. Kise mar dambe ma tusi karo.';
+
+  @override
+  String get appLockNeedsScreenLock =>
+      'Marka hore quful-shaashad ka deji dejinta taleefanka.';
+
+  @override
+  String accountsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count akoon',
+      one: '1 akoon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievedCount(int count) {
+    return '$count la gaaray';
+  }
+
+  @override
+  String get active => 'Shaqeynaya';
+
+  @override
+  String get addRecurring => 'Ku dar lacag-bixin soo noqnoqota';
+
+  @override
+  String get balanceOf => 'Haraaga';
+
+  @override
+  String get calendar => 'Jadwalka taariikhda';
+
+  @override
+  String get capExplain =>
+      'Xad dhammaan waxa aad bil ku bixiso. Kadib Guriga wuxuu tusaa inta aad maanta bixin karto.';
+
+  @override
+  String capSuggestionBody(String amount) {
+    return 'Bishii waxaad bixisaa qiyaas $amount. U dhig xad.';
+  }
+
+  @override
+  String get capSuggestionNoData => 'U dhig xad kharashka bisha.';
+
+  @override
+  String get capSuggestionTitle => 'Xaddid kharashka bisha';
+
+  @override
+  String cashSaved(String amount) {
+    return 'Haraaga lacagta caddaanka ah waa $amount';
+  }
+
+  @override
+  String get checkMessages => 'Raadi fariimo cusub';
+
+  @override
+  String get coinsAndOther => 'Shilin iyo kuwo kale';
+
+  @override
+  String get confirm => 'Xaqiiji';
+
+  @override
+  String get confirmDetected =>
+      'Kise wuxuu helay lacag-bixinno soo noqnoqda. Hoos ka xaqiiji kuwa dhabta ah.';
+
+  @override
+  String get countCash => 'Tiri lacagta caddaanka';
+
+  @override
+  String get countCashBody =>
+      'Tiri lacagta jeebkaaga ku jirta, Kise ayaa kuu haya haraaga lacagta caddaanka ah.';
+
+  @override
+  String get createGoal => 'Samee yool';
+
+  @override
+  String get day => 'Maalin';
+
+  @override
+  String detectedForYou(int count) {
+    return 'Waxa Kise helay ($count)';
+  }
+
+  @override
+  String get dismissed => 'La iska daayay';
+
+  @override
+  String get dueToday => 'Maanta la bixinayaa';
+
+  @override
+  String get dueTomorrow => 'Berri la bixinayaa';
+
+  @override
+  String get editGoal => 'Wax ka beddel yoolka';
+
+  @override
+  String get emergencyFund => 'Lacag xaalad degdeg ah';
+
+  @override
+  String emergencySuggestion(String amount) {
+    return 'Kharashka saddex bilood, qiyaas $amount, ee boorsooyinkaaga.';
+  }
+
+  @override
+  String get ethiopian => 'Itoobiyaan';
+
+  @override
+  String get everyYear => 'Sannad kasta';
+
+  @override
+  String get exportAction => 'Dhoofi';
+
+  @override
+  String get exportJson => 'Dhoofi JSON';
+
+  @override
+  String get exportJsonBody =>
+      'Wax walba fayl la akhriyi karo ah, loogu talagalay app-yada kale';
+
+  @override
+  String get exportJsonWarning =>
+      'Faylkani ma xirna. Qof kasta oo hela wuu akhriyi karaa dhaqdhaqaaq kasta iyo fariin kasta. Si aad koobi u haysato isticmaal kayd quful.';
+
+  @override
+  String get goalBalance => 'Haraaga boorsada';
+
+  @override
+  String get goalBalanceBody =>
+      'Horumarku wuxuu raacaa haraaga boorsooyinka aad doorato, tusaale lacag xaalad degdeg ah.';
+
+  @override
+  String get goalManual => 'Gacanta lagu kaydiyo';
+
+  @override
+  String get goalManualBody => 'Lacagta adigaa ku dara.';
+
+  @override
+  String get goalReached => 'Yoolka waa la gaaray';
+
+  @override
+  String get gregorian => 'Miilaadi';
+
+  @override
+  String get hideAmounts => 'Qari qadarrada';
+
+  @override
+  String get hideAmountsBody =>
+      'Qadar kasta wuu qarsoonaanayaa ilaa aad riixdo isha ku taal Guriga';
+
+  @override
+  String leftThisMonth(String amount) {
+    return 'Bishan $amount ayaa hartay';
+  }
+
+  @override
+  String matchPercent(int percent) {
+    return '$percent% isku mid';
+  }
+
+  @override
+  String get monthLabel => 'Bil';
+
+  @override
+  String get monthly => 'Bille';
+
+  @override
+  String get monthlyCap => 'Xadka bisha';
+
+  @override
+  String monthsOfExpenses(String months) {
+    return 'Qiyaas kharashka $months bilood';
+  }
+
+  @override
+  String get mtd => 'bishan';
+
+  @override
+  String nDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count maalmood',
+      one: '1 maalin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bilood',
+      one: '1 bil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count toddobaad',
+      one: '1 toddobaad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nearLimitCount(int count) {
+    return '$count ku dhow xadka';
+  }
+
+  @override
+  String get net => 'Saafi';
+
+  @override
+  String get netWorth => 'Hantida guud';
+
+  @override
+  String get nextPayment => 'Lacag-bixinta xigta';
+
+  @override
+  String get noPeople => 'Weli dad ma jiraan';
+
+  @override
+  String get noPeopleBody =>
+      'Dadka aad lacag u dirto ama ka hesho halkan ayay ka muuqdaan.';
+
+  @override
+  String get nothingRecurring => 'Weli wax soo noqnoqda ma jiraan';
+
+  @override
+  String get nothingRecurringBody =>
+      'Kirada, rukummada iyo lacag-bixinnada joogtada ah halkan ayay ka muuqdaan marka ay soo noqnoqdaan, ama adigu ku dar.';
+
+  @override
+  String onTrackCount(int count) {
+    return '$count qorshaha ku socda';
+  }
+
+  @override
+  String otherAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kuwo kale ($count akoon)',
+      one: 'Kuwo kale (1 akoon)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get people => 'Dad';
+
+  @override
+  String get perMonth => 'Bishii soo noqnoqda';
+
+  @override
+  String get recurringTab => 'Soo noqnoqda';
+
+  @override
+  String resetsIn(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'wuxuu dib u bilaabmaa $date · $count maalmood kadib',
+      one: 'wuxuu dib u bilaabmaa $date · 1 maalin kadib',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreItem => 'Soo celi';
+
+  @override
+  String runway(String span, String perDay) {
+    return 'Haddii aad maalintii bixiso $perDay wuxuu ku filnaanayaa $span';
+  }
+
+  @override
+  String get saveCashBalance => 'U kaydi haraaga lacagta caddaanka';
+
+  @override
+  String get savingsWallets => 'Boorsooyinka kaydka';
+
+  @override
+  String seenTimes(int count) {
+    return 'La arkay $count jeer';
+  }
+
+  @override
+  String get sent => 'La diray';
+
+  @override
+  String get showAmounts => 'Muuji qadarrada';
+
+  @override
+  String showMore(int count) {
+    return 'Dhammaan muuji ($count kale)';
+  }
+
+  @override
+  String get spendingCap => 'Xadka kharashka bisha';
+
+  @override
+  String get spentWithoutBudget => 'Bishan lagu bixiyay miisaaniyad la\'aan';
+
+  @override
+  String get stopTracking => 'Jooji la socodka';
+
+  @override
+  String toGo(String amount) {
+    return '$amount ayaa hartay';
+  }
+
+  @override
+  String get todayYouCanSpend => 'Maanta waxaad bixin kartaa';
+
+  @override
+  String get total => 'Wadar';
+
+  @override
+  String get transactions => 'Dhaqdhaqaaqyo';
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dhaqdhaqaaq',
+      one: '1 dhaqdhaqaaq',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wallets => 'Boorsooyin';
+
+  @override
+  String get week => 'Toddobaad';
+
+  @override
+  String get yearly => 'Sannadle';
+
+  @override
+  String yourAverage(String amount) {
+    return 'Celceliskaaga bishii: $amount';
+  }
+
+  @override
+  String get yourRecurring => 'Lacag-bixinnadaada soo noqnoqda';
+
+  @override
+  String get googleBackup => 'Kaydka Google';
+
+  @override
+  String get googleBackupBody =>
+      'Quful, akoonkaaga Google. Wuxuu ku soo laabtaa taleefan cusub.';
+
+  @override
+  String get googleBackupHelp =>
+      'Kise wuxuu koobiga ku xiraa ereygan sirta ah. Android wuxuu ku hayaa akoonkaaga Google oo ay la socoto kaydka taleefankaaga, wuxuuna soo celiyaa marka aad Kise ku rakibto taleefan cusub ama dib loo dejiyay. Waxaa furi kara oo keliya ereygan sirta ah.';
+
+  @override
+  String get backupFound => 'Kayd ayaa la helay';
+
+  @override
+  String backupFoundBody(String date) {
+    return 'Kaydkaaga Google ee $date wuxuu ku jiraa taleefankan. Ma la soo celiyaa taariikhdaada oo dhan?';
+  }
+
+  @override
+  String get notNow => 'Hadda maya';
+
+  @override
+  String get chooseFile => 'Dooro fayl';
+
+  @override
+  String get alerts => 'Ogeysiisyada dhaqdhaqaaqa';
+
+  @override
+  String get alertsBody => 'I ogeysii marka fariin bangi timaado';
+
+  @override
+  String get alertsDenied => 'Dejinta Android ka ogolow ogeysiisyada Kise';
+
+  @override
+  String get alertPublic => 'Dhaqdhaqaaq cusub';
+
+  @override
+  String get alertChannel => 'Dhaqdhaqaaqyo';
+
+  @override
+  String get equbIdir => 'Hagbad iyo Idir';
+
+  @override
+  String get addGroup => 'Ku dar koox';
+
+  @override
+  String get editGroup => 'Wax ka beddel kooxda';
+
+  @override
+  String get groupsEmpty =>
+      'Halkan kala soco wareegyada hagbadda iyo lacagta Idir-ka.';
+
+  @override
+  String get equb => 'Hagbad';
+
+  @override
+  String get idir => 'Idir';
+
+  @override
+  String get eachPayment => 'Lacag-bixin kasta';
+
+  @override
+  String get members => 'Xubnaha';
+
+  @override
+  String get firstPayment => 'Lacag-bixinta koowaad';
+
+  @override
+  String get myTurnOptional => 'Wareegayga qaadashada (ikhtiyaari)';
+
+  @override
+  String get roundsPaid => 'Wareegyada la bixiyay';
+
+  @override
+  String get paidThisRound => 'Wareeggan waan bixiyay';
+
+  @override
+  String get potReceivedLabel => 'Qaybtaydii waan qaatay';
+
+  @override
+  String paidSoFar(String amount) {
+    return '$amount ayaa ilaa hadda la bixiyay';
+  }
+
+  @override
+  String potOn(String amount, String date) {
+    return 'Qayb $amount $date';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Lacag-bixinta xigta $date';
+  }
+
+  @override
+  String get loans => 'Deymo';
+
+  @override
+  String get addLoan => 'Ku dar deyn';
+
+  @override
+  String get editLoan => 'Wax ka beddel deynta';
+
+  @override
+  String get loansEmpty =>
+      'Lacag aad amaahisay ama amaahatay, iyo taariikhda la celinayo.';
+
+  @override
+  String get iLent => 'Waan amaahiyay';
+
+  @override
+  String get iBorrowed => 'Waan amaahday';
+
+  @override
+  String get personName => 'Qof';
+
+  @override
+  String owedToYou(String amount) {
+    return 'Laguu leeyahay $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'Waxaa lagugu leeyahay $amount';
+  }
+
+  @override
+  String get repaidSoFar => 'Inta hadda la celiyay';
+
+  @override
+  String get addRepayment => 'Ku dar celin';
+
+  @override
+  String get dueDateOptional => 'Taariikhda celinta (ikhtiyaari)';
+
+  @override
+  String get overdue => 'Waqtigii waa dhaafay';
+
+  @override
+  String get settled => 'Waa la dhammeeyay';
+
+  @override
+  String get rollover => 'Lacagta aan la isticmaalin u gudbi bisha xigta';
+
+  @override
+  String carriedOver(String amount) {
+    return '+$amount bishii hore';
+  }
+
+  @override
+  String savedOfIncome(String pct) {
+    return '$pct% ayaad kaydisay';
+  }
+
+  @override
+  String spendingUp(String pct) {
+    return '+$pct%';
+  }
+
+  @override
+  String spendingDown(String pct) {
+    return '−$pct%';
+  }
+
+  @override
+  String get monthEnd => 'Qiyaasta dhammaadka bisha';
+
+  @override
+  String get monthEndBody =>
+      'Haraaga maanta, laga jaray kharashka caadiga ah, lagu daray dakhliga caadiga ah ee weli imanaya';
+
+  @override
+  String get feesThisYear => 'Khidmadaha sannadkan';
+
+  @override
+  String feesYearBody(String count) {
+    return '$count khidmadood';
+  }
+
+  @override
+  String get backupStale => '7dii maalmood ee la soo dhaafay kayd lama samayn';
+
+  @override
+  String get filters => 'Sifeeyayaal';
+
+  @override
+  String get allAccounts => 'Dhammaan akoonnada';
+
+  @override
+  String get minAmount => 'Ugu yaraan';
+
+  @override
+  String get maxAmount => 'Ugu badnaan';
+
+  @override
+  String get clearFilters => 'Nadiifi';
+
+  @override
+  String get summary => 'Soo koobid';
+
+  @override
+  String get copyRedacted => 'Koobi adoon xog gaar ah lahayn';
+
+  @override
+  String recurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shaqeynaya',
+      one: '1 shaqeynaya',
+      zero: 'Weli ma jiro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupWhere => 'Kaydka xaggee la dhigaa?';
+
+  @override
+  String get backupToDrive => 'Google Drive';
+
+  @override
+  String get backupToDriveBody =>
+      'Dooro akoonkaaga Google iyo gal ku jira Drive. Kise wuxuu halkaas ku cusbooneysiiyaa hal fayl oo quful, app-ka Drive ayaana kor u qaada.';
+
+  @override
+  String get backupToFolder => 'Gal (folder)';
+
+  @override
+  String get backupToFolderBody =>
+      'Taleefankan, kaarka xusuusta ama app kale oo kaydin ah. Wuxuu hayaa 5ta koobi ee ugu dambeeyay.';
+
+  @override
+  String get chooseInDrive => 'Ka dooro Drive';
+
+  @override
+  String get driveHint =>
+      'Shaashadda xigta fur liiska, dooro Drive iyo akoonkaaga, kadibna riix Kaydi.';
+
+  @override
+  String get alertBalance => 'Haraa';
+
+  @override
+  String get budgetChannel => 'Miisaaniyado';
+
+  @override
+  String budgetNearTitle(String name, int pct) {
+    return '$name · $pct% la isticmaalay';
+  }
+
+  @override
+  String budgetOverTitle(String name) {
+    return '$name · miisaaniyadda waa la dhaafay';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent oo ka mid ah $limit';
+  }
+
+  @override
+  String spentTodayShort(String amount) {
+    return 'Maanta −$amount';
+  }
+
+  @override
+  String get alertFrom => 'Ka';
+
+  @override
+  String get alertTo => 'Ku';
+
+  @override
+  String get alertAccount => 'Akoon';
+
+  @override
+  String get alertFee => 'Khidmad';
+
+  @override
+  String get add => 'Ku dar';
+
+  @override
+  String get accountsShort => 'Akoonno';
+
+  @override
+  String get scamTitle => 'Waxay noqon kartaa fariin khiyaano ah';
+
+  @override
+  String get scamBody =>
+      'Bangiyadu marnaba kuma weydiiyaan PIN ama koodh fariin. Ha riixin linkiyada, hana ka jawaabin.';
+
+  @override
+  String get popupOpen => 'Fur Kise';
+
+  @override
+  String get popupStop => 'Jooji';
+
+  @override
+  String get popupCard => 'Kaar shaashadda ka soo baxa';
+
+  @override
+  String get popupCardBody =>
+      'Kaarka Kise oo shaashadda ka soo baxa marka lacagi dhaqaaqdo';
+
+  @override
+  String get general => 'Guud';
+
+  @override
+  String get privacySecurity => 'Arrimaha gaarka ah iyo amni';
+
+  @override
+  String get alertsSection => 'Ogeysiisyo iyo fariimo';
+
+  @override
+  String get accountsAndData => 'Akoonno iyo qaybo';
+
+  @override
+  String get aboutKise => 'Ku saabsan Kise';
+
+  @override
+  String get aboutShort => 'Gaar ah, internet la\'aan, il furan';
+
+  @override
+  String versionLabel(String version) {
+    return 'Nooca $version';
+  }
+
+  @override
+  String get appearance => 'Muuqaal';
+
+  @override
+  String get themeSystem => 'Sida taleefanka';
+
+  @override
+  String get themeLight => 'Iftiin';
+
+  @override
+  String get themeDark => 'Mugdi';
+
+  @override
+  String get stateOn => 'Shidan';
+
+  @override
+  String get stateOff => 'Dansan';
+
+  @override
+  String get exportSection => 'Dhoofin';
+
+  @override
+  String get vsLastMonth => 'Kharashka marka loo eego bishii hore';
+
+  @override
+  String get savedLabel => 'La kaydiyay';
+
+  @override
+  String get alertsStepTitle => 'Isla markiiba ogow dhaqdhaqaaqa lacagta';
+
+  @override
+  String get alertsStepBody =>
+      'Marka fariin bangi timaado, Kise wuxuu muujiyaa ogeysiis iyo kaar shaashadda ka soo baxa. Android wuxuu ku weydiin doonaa inaad Kise u ogolaato ogeysiisyada iyo \"Ka muuji app-yada kale dushooda\".';
+
+  @override
+  String get turnOn => 'Shid';
+
+  @override
+  String get popupAsk => 'Ma la muujiyaa kaarka Kise marka lacagi dhaqaaqdo?';
+
+  @override
+  String get backupStepTitle => 'Koobi ku hay akoonkaaga Google';
+
+  @override
+  String get backupStepBody =>
+      'Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celiyaa. Koobigu waa quful, waxaana furi kara oo keliya ereygaaga sirta ah. Waxaa haya kaydka taleefanka ee Android; Kise laftiisu internet ma isticmaalo.';
+
+  @override
+  String get backupStepSamePass =>
+      'Waxaa lagu xiray ereyga sirta ah ee aad hadda dooratay.';
+
+  @override
+  String get backupStepNewPass =>
+      'Dooro erey sir ah oo kayd ah oo qoro. Taleefan cusub ayaad ugu baahan doontaa.';
+
+  @override
+  String get syncNow => 'Hadda u kaydi Google';
+
+  @override
+  String get syncQueued =>
+      'Koobiga waa la cusbooneysiiyay. Android wuxuu u dirayaa kaydka taleefanka ee xiga, inta badan habeenkii Wi-Fi.';
+
+  @override
+  String get manageGoogleBackup => 'Akoonka Google iyo kaydka taleefanka';
+
+  @override
+  String get manageGoogleBackupBody =>
+      'Dooro akoonka, ama hubi in kaydka taleefanku shidan yahay';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get addYourName => 'Ku dar magacaaga';
+
+  @override
+  String get nameOnlyHere => 'Waxaa lagu muujiyaa oo keliya taleefankan';
+
+  @override
+  String usingSince(String date) {
+    return 'Kise waxaad isticmaalaysay tan iyo $date';
+  }
+
+  @override
+  String get preferences => 'Doorashooyin';
+
+  @override
+  String get savedItems => 'La kaydiyay';
+
+  @override
+  String get backupStatus => 'Kayd';
+
+  @override
+  String get backupOffAll => 'Weli kayd ma jiro';
+
+  @override
+  String googleBackupOnAt(String date) {
+    return 'Kaydka Google waa shidan yahay · $date';
+  }
+
+  @override
+  String get googleBackupWaiting =>
+      'Kaydka Google waa shidan yahay · wuxuu sugayaa koobiga koowaad';
+
+  @override
+  String folderBackupAt(String date) {
+    return 'Kaydka galka · $date';
+  }
+
+  @override
+  String get onThisPhoneOnly =>
+      'Wax walba waxay ku sugan yihiin taleefankan. Kise ma laha akoon iyo server midna.';
+
+  @override
+  String get homePeriod => 'Guriga wuxuu ku furmaa';
+
+  @override
+  String get pairTransfers => 'Garo lacagta u dhaxaysa akoonnadayda';
+
+  @override
+  String get pairTransfersBody =>
+      'Lacag laga diray mid ka mid ah akoonnadaada oo 15 daqiiqo gudahood lagu helay mid kale laguma xisaabiyo kharashka iyo dakhliga';
+}

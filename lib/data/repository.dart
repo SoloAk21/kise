@@ -158,7 +158,27 @@ class Repository {
         p.counterparty, p.reference, ms, cat, body],
     );
     _moveBalance(acct, ms, p);
+    _pairOwnTransfer(db.lastInsertRowId, acct, ms, p);
     return true;
+  }
+
+  /// Money moved between two of the person's own accounts (CBE to Telebirr, say) arrives as one
+  /// "out" message and one "in" message. Counted as spending and income it would inflate both, so
+  /// a debit and a credit of the same amount on two different accounts within 15 minutes are both
+  /// left out of totals. Balances still move. The person can include either again on its page.
+  void _pairOwnTransfer(int id, int acct, int ms, ParsedSms p) {
+    if (p.kind != TxKind.transfer && p.kind != TxKind.deposit && p.kind != TxKind.withdrawal) return;
+    if (getSetting('pair_transfers') == '0') return;
+    final other = p.direction == Direction.credit ? Direction.debit : Direction.credit;
+    const window = 15 * 60 * 1000;
+    final match = db.select(
+        'SELECT id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
+        'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND abs(amount - ?) < 0.005 '
+        'AND occurred_at BETWEEN ? AND ? '
+        'AND kind IN (\'transfer\', \'deposit\', \'withdrawal\') ORDER BY abs(occurred_at - ?) LIMIT 1',
+        [id, acct, other.name, p.amount, ms - window, ms + window, ms]);
+    if (match.isEmpty) return;
+    db.execute('UPDATE transactions SET is_excluded = 1 WHERE id IN (?, ?)', [id, match.first['id']]);
   }
 
   /// Keeps each account at its newest balance. A message that states the balance sets it, unless a

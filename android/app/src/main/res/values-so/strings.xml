@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add">Ku dar dhaqdhaqaaq</string>
+    <string name="shortcut_plan">Miisaaniyado</string>
+    <string name="widget_description">Inta aad maanta bixin karto, iyo badhan dhakhso ah oo lagu daro</string>
+    <string name="widget_preview_label">MAANTA WAXAAD BIXIN KARTAA</string>
+</resources>

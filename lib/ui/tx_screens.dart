@@ -254,7 +254,7 @@ class _AddTxScreenState extends State<AddTxScreen> {
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-          decoration: InputDecoration(labelText: l.amount, suffixText: lang == 'am' ? 'ብር' : 'ETB'),
+          decoration: InputDecoration(labelText: l.amount, suffixText: currencyWord(lang)),
           style: Theme.of(context).textTheme.headlineSmall,
           onChanged: (_) => setState(() {}),
         ),

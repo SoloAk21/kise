@@ -1277,4 +1277,85 @@ class LEn extends L {
 
   @override
   String get popupAsk => 'Show a Kise card when money moves?';
+
+  @override
+  String get backupStepTitle => 'Keep a copy in your Google account';
+
+  @override
+  String get backupStepBody =>
+      'If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android\'s own phone backup keeps it; Kise itself never goes online.';
+
+  @override
+  String get backupStepSamePass => 'Locked with the passphrase you just chose.';
+
+  @override
+  String get backupStepNewPass =>
+      'Pick a backup passphrase and write it down. You\'ll need it on a new phone.';
+
+  @override
+  String get syncNow => 'Back up now to Google';
+
+  @override
+  String get syncQueued =>
+      'Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.';
+
+  @override
+  String get manageGoogleBackup => 'Google account and phone backup';
+
+  @override
+  String get manageGoogleBackupBody =>
+      'Choose the account, or check that phone backup is on';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get addYourName => 'Add your name';
+
+  @override
+  String get nameOnlyHere => 'Only shown on this phone';
+
+  @override
+  String usingSince(String date) {
+    return 'Using Kise since $date';
+  }
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get savedItems => 'Saved';
+
+  @override
+  String get backupStatus => 'Backup';
+
+  @override
+  String get backupOffAll => 'No backup yet';
+
+  @override
+  String googleBackupOnAt(String date) {
+    return 'Google backup on · $date';
+  }
+
+  @override
+  String get googleBackupWaiting => 'Google backup on · waiting for first copy';
+
+  @override
+  String folderBackupAt(String date) {
+    return 'Folder backup · $date';
+  }
+
+  @override
+  String get onThisPhoneOnly =>
+      'Everything stays on this phone. Kise has no account and no server.';
+
+  @override
+  String get homePeriod => 'Home opens on';
+
+  @override
+  String get pairTransfers => 'Spot moves between my accounts';
+
+  @override
+  String get pairTransfersBody =>
+      'Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income';
 }

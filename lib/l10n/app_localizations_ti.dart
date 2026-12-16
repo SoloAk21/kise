@@ -1,0 +1,1343 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Tigrinya (`ti`).
+class LTi extends L {
+  LTi([String locale = 'ti']) : super(locale);
+
+  @override
+  String get appName => 'ኪሴ';
+
+  @override
+  String get welcomeTitle => 'ገንዘብካ ብሱቕታ ዝከታተል';
+
+  @override
+  String get welcomeBody =>
+      'ኪሴ ባንክኻን ቴሌብርን ዝሰዱልካ መልእኽቲ ምንቅስቓስ ገንዘብ ኣንቢቡ ናብ ዝተረፈ ሕሳብ፡ በጀትን ጸብጻብን ይቕይሮ።';
+
+  @override
+  String get promiseNoInternet =>
+      'ፍቓድ ኢንተርነት የብሉን። ኪሴ ዋላ ሓንቲ ነገር ናብ ደገ ክሰድድ ኣይክእልን።';
+
+  @override
+  String get promiseNoAccount => 'ኣካውንት ምኽፋት፡ ምምዝጋብ ወይ ምክትታል የለን።';
+
+  @override
+  String get promiseEncrypted => 'ኩሉ ነገር ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ።';
+
+  @override
+  String get promiseBackups => 'ባክኣፕ ካብዚ ኣፕ ቅድሚ ምውጽኡ ብመሕለፊ ቃልካ ይዕጾ።';
+
+  @override
+  String get getStarted => 'ንጀምር';
+
+  @override
+  String get next => 'ቀጺሉ';
+
+  @override
+  String get back => 'ተመለስ';
+
+  @override
+  String get protectTitle => 'ኪሴ ሓበሬታኻ ብኸመይ ይሓሉ?';
+
+  @override
+  String get modeDevice => 'ድሕነት ስልኪ';
+
+  @override
+  String get modeDeviceBody =>
+      'መፍትሕ ኣብ ናይ ድሕነት ክፋል ስልክኻ ይሕዝ። ብኣሻራ ወይ ብመዕጸዊ ስልኪ ይኽፈት።';
+
+  @override
+  String get modePassphrase => 'መሕለፊ ቃል';
+
+  @override
+  String get modePassphraseBody =>
+      'እቲ ሓበሬታ ብዝጸሓፍካዮ መሕለፊ ቃል ጥራይ ይኽፈት። እቲ ዝሓየለ እዩ፡ እንተ ረሲዕካዮ ግን ኣብዚ ስልኪ ዘሎ ሓበሬታ ይጠፍእ።';
+
+  @override
+  String get passphrase => 'መሕለፊ ቃል';
+
+  @override
+  String get confirmPassphrase => 'መሕለፊ ቃል ድገሞ';
+
+  @override
+  String get passphraseTooShort => 'እንተ ወሓደ 10 ፊደላት ተጠቐም።';
+
+  @override
+  String get passphraseMismatch => 'መሕለፊ ቃላት ኣይተሰማምዑን።';
+
+  @override
+  String get strengthWeak => 'ድኹም';
+
+  @override
+  String get strengthOk => 'ማእከላይ';
+
+  @override
+  String get strengthStrong => 'ብርቱዕ';
+
+  @override
+  String get useAppLock => 'ክኽፈት ከሎ ኣሻራ ወይ መዕጸዊ ስልኪ ይሕተት';
+
+  @override
+  String get smsTitle => 'መልእኽቲ ባንኪ ምንባብ';
+
+  @override
+  String get smsBody =>
+      'ኪሴ ዝፈልጦም ባንክታትን ዋሌታትን ከም CBE፡ ቴሌብር፡ ኣዋሽ ወይ ዳሸን ዝሰዱዎ መልእኽቲ ጥራይ እዩ ዝርኢ። ካብ ሰባት ዝመጸ መልእኽቲ ፈጺሙ ኣይንበብን።';
+
+  @override
+  String get allowSms => 'መልእኽቲ ንኸንብብ ፍቐድ';
+
+  @override
+  String get skipSms => 'ሕጂ ኣይኮነን፡ ብኢደይ ክውስኽ እየ';
+
+  @override
+  String get smsDenied => 'ፍቓድ መልእኽቲ ኣይተዋህበን። ደሓር ካብ ምድላዋት ክትፈቕድ ትኽእል።';
+
+  @override
+  String get settingUp => 'መፍትሕ ይዳሎ ኣሎ…';
+
+  @override
+  String get unlock => 'ክፈት';
+
+  @override
+  String get unlockTitle => 'ኪሴ ተዓጽዩ ኣሎ';
+
+  @override
+  String get unlockReason => 'ገንዘብካ ንምርኣይ ክፈት';
+
+  @override
+  String get wrongPassphrase => 'እቲ መሕለፊ ቃል ቅኑዕ ኣይኮነን።';
+
+  @override
+  String get home => 'መበገሲ';
+
+  @override
+  String get activity => 'ምንቅስቓስ';
+
+  @override
+  String get plan => 'መደብ';
+
+  @override
+  String get reports => 'ጸብጻብ';
+
+  @override
+  String get settings => 'ምድላዋት';
+
+  @override
+  String get balanceUnknown => 'ክሳብ ሕጂ ዝተረፈ ሕሳብ የለን';
+
+  @override
+  String get moneyIn => 'ዝኣተወ';
+
+  @override
+  String get moneyOut => 'ዝወጸ';
+
+  @override
+  String get fees => 'ክፍሊታት';
+
+  @override
+  String get accounts => 'ሕሳባት';
+
+  @override
+  String get recent => 'ናይ ቀረባ';
+
+  @override
+  String get seeAll => 'ኩሉ ርአ';
+
+  @override
+  String get noTransactions => 'ክሳብ ሕጂ ምንቅስቓስ የለን';
+
+  @override
+  String get noTransactionsBody =>
+      'ባንክኻ መልእኽቲ ምስ ሰደደ ኣብዚ ይርአ። ብ + ዝብል መልጎም ናይ ጥረ ገንዘብ ወጻኢ ክትውስኽ ትኽእል።';
+
+  @override
+  String get upcoming => 'ዝመጽእ';
+
+  @override
+  String dueOn(String date) {
+    return '$date ይኽፈል';
+  }
+
+  @override
+  String unrecognisedBanner(int count) {
+    return '$count መልእኽቲ ባንኪ ክንበብ ኣይከኣለን';
+  }
+
+  @override
+  String get search => 'ሽም፡ መዘኻኸሪ ወይ መጠን ድለ';
+
+  @override
+  String get filterAll => 'ኩሉ';
+
+  @override
+  String get filterIn => 'ዝኣተወ';
+
+  @override
+  String get filterOut => 'ዝወጸ';
+
+  @override
+  String get filterUncategorised => 'ምድብ ዘይብሉ';
+
+  @override
+  String get today => 'ሎሚ';
+
+  @override
+  String get yesterday => 'ትማሊ';
+
+  @override
+  String get addTransaction => 'ምንቅስቓስ ወስኽ';
+
+  @override
+  String get amount => 'መጠን';
+
+  @override
+  String get spent => 'ዝወጸ';
+
+  @override
+  String get received => 'ዝተቐበልካዮ';
+
+  @override
+  String get payee => 'ንመን / ካብ መን';
+
+  @override
+  String get note => 'መዘኻኸሪ';
+
+  @override
+  String get date => 'ዕለት';
+
+  @override
+  String get category => 'ምድብ';
+
+  @override
+  String get noCategory => 'ምድብ የብሉን';
+
+  @override
+  String get save => 'ዓቅብ';
+
+  @override
+  String get cancel => 'ሰርዝ';
+
+  @override
+  String get delete => 'ደምስስ';
+
+  @override
+  String get deleteConfirm => 'እዚ ምንቅስቓስ ይደምሰስ?';
+
+  @override
+  String get account => 'ሕሳብ';
+
+  @override
+  String get reference => 'ቁጽሪ ምንቅስቓስ';
+
+  @override
+  String get serviceCharge => 'ክፍሊት ኣገልግሎት';
+
+  @override
+  String get vat => 'ቫት';
+
+  @override
+  String get balanceAfter => 'ድሕሪኡ ዝተረፈ';
+
+  @override
+  String get originalMessage => 'ዝመጸ መልእኽቲ';
+
+  @override
+  String get excludeFromTotals => 'ኣብ ድምርን በጀትን ኣይቑጸር';
+
+  @override
+  String get excludeHint => 'ኣብ መንጎ ናይ ገዛእ ርእስኻ ሕሳባት ገንዘብ ከተንቀሳቕስ ከለኻ';
+
+  @override
+  String alwaysUseCategory(String name) {
+    return 'ንኹሎም \"$name\" ዘለዎም እዚ ምድብ ይኹን?';
+  }
+
+  @override
+  String updatedSimilar(int count) {
+    return '$count ተመሳሰልቲ ምንቅስቓሳት ተቐይሮም';
+  }
+
+  @override
+  String get budgets => 'ወርሓዊ በጀት';
+
+  @override
+  String get budgetsEmpty => 'ክንደይ ከም ዝተረፈ ንምርኣይ ንሓደ ምድብ ወርሓዊ ደረት ኣቐምጥ።';
+
+  @override
+  String get addBudget => 'በጀት ወስኽ';
+
+  @override
+  String get limit => 'ወርሓዊ ደረት';
+
+  @override
+  String leftOf(String left, String limit) {
+    return 'ካብ $limit $left ተሪፉ';
+  }
+
+  @override
+  String overBy(String amount) {
+    return 'ብ$amount ሓሊፉ';
+  }
+
+  @override
+  String get goals => 'ዕላማታት ቁጠባ';
+
+  @override
+  String get goalsEmpty => 'ንሓደ ነገር ትቑጥብ ዲኻ? ዕላማ ወሲኽካ ኣብዚ ተኸታተሎ።';
+
+  @override
+  String get addGoal => 'ዕላማ ወስኽ';
+
+  @override
+  String get goalName => 'ንምንታይ ኢኻ ትቑጥብ ዘለኻ?';
+
+  @override
+  String get target => 'ዝድለ መጠን';
+
+  @override
+  String get savedSoFar => 'ክሳብ ሕጂ ዝተቖጥበ';
+
+  @override
+  String get addMoney => 'ገንዘብ ወስኽ';
+
+  @override
+  String get deadlineOptional => 'ናይ መወዳእታ ዕለት (እንተ ደሊኻ)';
+
+  @override
+  String get lastSixMonths => 'ዝሓለፉ 6 ኣዋርሕ';
+
+  @override
+  String get byCategory => 'ወጻኢ ብምድብ';
+
+  @override
+  String get feesByBank => 'ክፍሊታት ብባንኪ';
+
+  @override
+  String get feesExplain => 'ባንክታትን ዋሌታትን ዝቖረጹዎ ክፍሊት ኣገልግሎት፡ ግብርን ቫትን።';
+
+  @override
+  String get recurring => 'ዝደጋገሙ ክፍሊታት';
+
+  @override
+  String get recurringEmpty => 'ብሰሙን ወይ ብወርሒ ዝደጋገሙ ክፍሊታት ኣብዚ ይርኣዩ።';
+
+  @override
+  String get everyWeek => 'ብሰሙን';
+
+  @override
+  String get everyMonth => 'ብወርሒ';
+
+  @override
+  String get nothingThisMonth => 'ኣብዚ ወርሒ ወጻኢ የለን';
+
+  @override
+  String get language => 'ቋንቋ';
+
+  @override
+  String get security => 'ድሕነት';
+
+  @override
+  String get appLock => 'መዕጸዊ ኣፕ';
+
+  @override
+  String get appLockBody => 'ክኽፈት ከሎ ኣሻራ ወይ መዕጸዊ ስልኪ ይሕተት';
+
+  @override
+  String get hideContent => 'ኣብ ናይ ቀረባ ኣፕታት ሕባእ፡ ስክሪንሾት ክልክል';
+
+  @override
+  String get protection => 'ሓለዋ';
+
+  @override
+  String get changePassphrase => 'መሕለፊ ቃል ቀይር';
+
+  @override
+  String get switchToPassphrase => 'ናብ መሕለፊ ቃል ቀይር';
+
+  @override
+  String get switchToDevice => 'ናብ ድሕነት ስልኪ ቀይር';
+
+  @override
+  String get backup => 'ባክኣፕ';
+
+  @override
+  String get backupNow => 'ሕጂ ባክኣፕ ግበር';
+
+  @override
+  String get backupNowBody =>
+      'ዝተዓጽወ ባክኣፕ ኣብ ስልክኻ፡ Google Drive፡ Nextcloud ወይ ካልእ ኣፕ መኽዘን ኣቐምጥ';
+
+  @override
+  String get restore => 'ካብ ባክኣፕ መልስ';
+
+  @override
+  String get restoreBody => 'ኣብ ኪሴ ዘሎ ኩሉ ብእቲ ባክኣፕ ይትካእ';
+
+  @override
+  String restoreConfirm(String date) {
+    return 'ናይ $date ባክኣፕ ይመለስ? ሕጂ ኣብ ኪሴ ዘሎ ኩሉ ይትካእ።';
+  }
+
+  @override
+  String get restored => 'ባክኣፕ ተመሊሱ';
+
+  @override
+  String get backupSaved => 'ባክኣፕ ተቐሚጡ';
+
+  @override
+  String get backupPassphraseTitle => 'መሕለፊ ቃል ባክኣፕ';
+
+  @override
+  String get backupPassphraseBody =>
+      'እቲ ባክኣፕ በዚ መሕለፊ ቃል ይዕጾ። ብዘይኡ ዝኾነ ሰብ፡ ንስኻ እውን፡ ክኸፍቶ ኣይክእልን። ጽሒፍካ ኣቐምጦ።';
+
+  @override
+  String get generate => 'ኪሴ ይፍጠረለይ';
+
+  @override
+  String get copied => 'ተቐዲሑ';
+
+  @override
+  String get autoBackup => 'ባዕሉ ዝግበር ባክኣፕ';
+
+  @override
+  String get autoBackupOff => 'ጠፊኡ';
+
+  @override
+  String autoBackupOn(int days, String folder) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ኣብ ነፍሲ ወከፍ $days መዓልቲ',
+      one: 'መዓልታዊ',
+    );
+    return '$_temp0 ናብ $folder';
+  }
+
+  @override
+  String get chooseFolder => 'ፎልደር ምረጽ';
+
+  @override
+  String get turnOff => 'ኣጥፍእ';
+
+  @override
+  String get daily => 'መዓልታዊ';
+
+  @override
+  String get weekly => 'ሰሙናዊ';
+
+  @override
+  String lastBackup(String date) {
+    return 'ናይ መወዳእታ ባክኣፕ፦ $date';
+  }
+
+  @override
+  String get notABackup => 'እዚ ፋይል ባክኣፕ ኪሴ ኣይኮነን።';
+
+  @override
+  String get backupDamaged => 'መሕለፊ ቃል ጌጋ እዩ፡ ወይ እቲ ፋይል ተበላሽዩ።';
+
+  @override
+  String get backupNewer => 'እዚ ባክኣፕ ብሓድሽ ስሪት ኪሴ እዩ ተሰሪሑ።';
+
+  @override
+  String get exportCsv => 'ከም ሰንጠረዥ (CSV) ኣውጽእ';
+
+  @override
+  String get exportCsvBody => 'ኣይተዓጽወን። ዝረኸቦ ዝኾነ ሰብ ከንብቦ ይኽእል።';
+
+  @override
+  String get categories => 'ምድባትን ሕግታትን';
+
+  @override
+  String get rules => 'ሕግታት';
+
+  @override
+  String get rulesEmpty => 'ምድብ መሪጽካ \"ኩሉ ግዜ\" ምስ ጠወቕካ ሕጊ ኣብዚ ይርአ።';
+
+  @override
+  String get newCategory => 'ሓድሽ ምድብ';
+
+  @override
+  String get name => 'ሽም';
+
+  @override
+  String get income => 'እቶት';
+
+  @override
+  String get manageAccounts => 'ሕሳባት';
+
+  @override
+  String get rename => 'ሽም ቀይር';
+
+  @override
+  String get hide => 'ሕባእ';
+
+  @override
+  String get show => 'ኣርኢ';
+
+  @override
+  String get unrecognised => 'ዘይተነበቡ መልእኽቲ';
+
+  @override
+  String get unrecognisedEmpty => 'ኩሉ መልእኽቲ ባንኪ ተነቢቡ።';
+
+  @override
+  String get unrecognisedHelp =>
+      'እዚኦም መልእኽቲ ባንኪ ይመስሉ፡ ኪሴ ግን ከንብቦም ኣይከኣለን። ብኢድካ ክትውስኾም ትኽእል።';
+
+  @override
+  String get addByHand => 'ብኢድ ወስኽ';
+
+  @override
+  String get dismiss => 'ሕደጎ';
+
+  @override
+  String get rescan => 'ሓድሽ መልእኽቲ ድለ';
+
+  @override
+  String rescanDone(int count) {
+    return '$count ሓደስቲ ምንቅስቓሳት';
+  }
+
+  @override
+  String get eraseAll => 'ኩሉ ሓበሬታ ደምስስ';
+
+  @override
+  String get eraseConfirm =>
+      'ኣብዚ ስልኪ ዘለዉ ኩሎም ምንቅስቓሳት፡ በጀታትን ዕላማታትን ይደምሰሱ? እዚ ኣይምለስን። ከድልየካ ይኽእል እንተኾይኑ ቅድም ባክኣፕ ግበር።';
+
+  @override
+  String get erase => 'ደምስስ';
+
+  @override
+  String get about => 'ብዛዕባን ውልቃውነትን';
+
+  @override
+  String get aboutBody =>
+      'ኪሴ ናጻን ክፉት ምንጭን ሶፍትዌር እዩ (GPL-3.0)። ፍቓድ ኢንተርነት፡ ምክትታል ወይ መወዓውዒ የብሉን። ባዕልኻ እንተ ዘይኣውጻእካዮ ወይ ባክኣፕ እንተ ዘይገበርካዮ ሓበሬታኻ ካብ ስልክኻ ኣይወጽእን።';
+
+  @override
+  String get messageAccess => 'ፍቓድ መልእኽቲ';
+
+  @override
+  String get allowed => 'ተፈቒዱ';
+
+  @override
+  String get notAllowed => 'ኣይተፈቕደን';
+
+  @override
+  String error(String what) {
+    return 'ጌጋ ተፈጢሩ፦ $what';
+  }
+
+  @override
+  String get onlyThisOne => 'እዚ ጥራይ';
+
+  @override
+  String get always => 'ኩሉ ግዜ';
+
+  @override
+  String get restoreAction => 'መልስ';
+
+  @override
+  String get copy => 'ቅዳሕ';
+
+  @override
+  String get writeItDown => 'እዚ ጽሒፍካ ኣብ ውሑስ ቦታ ኣቐምጦ። ኪሴ ደጊሙ ከርእዮ ኣይክእልን።';
+
+  @override
+  String get appLockNeedsScreenLock => 'ቅድም ኣብ ምድላዋት ስልክኻ መዕጸዊ ስክሪን ኣቐምጥ።';
+
+  @override
+  String accountsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሕሳባት',
+      one: '1 ሕሳብ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievedCount(int count) {
+    return '$count ተዓዊቶም';
+  }
+
+  @override
+  String get active => 'ኣብ ስራሕ';
+
+  @override
+  String get addRecurring => 'ዝደጋገም ክፍሊት ወስኽ';
+
+  @override
+  String get balanceOf => 'ዝተረፈ';
+
+  @override
+  String get calendar => 'ኣቆጻጽራ ዘመን';
+
+  @override
+  String get capExplain =>
+      'ኣብ ሓደ ወርሒ ንእተውጽኦ ኩሉ ደረት። ድሕሪኡ መበገሲ ሎሚ ክንደይ ከተውጽእ ከም እትኽእል የርኢ።';
+
+  @override
+  String capSuggestionBody(String amount) {
+    return 'ብወርሒ ኣስታት $amount ተውጽእ። ደረት ኣቐምጠሉ።';
+  }
+
+  @override
+  String get capSuggestionNoData => 'ንወርሓዊ ወጻኢ ደረት ኣቐምጥ።';
+
+  @override
+  String get capSuggestionTitle => 'ወርሓዊ ወጻኢ ደረት ግበረሉ';
+
+  @override
+  String cashSaved(String amount) {
+    return 'ጥረ ገንዘብ $amount ኮይኑ';
+  }
+
+  @override
+  String get checkMessages => 'ሓድሽ መልእኽቲ ድለ';
+
+  @override
+  String get coinsAndOther => 'ሳንቲምን ካልእን';
+
+  @override
+  String get confirm => 'ኣረጋግጽ';
+
+  @override
+  String get confirmDetected => 'ኪሴ ዝደጋገሙ ክፍሊታት ረኺቡ። ነቶም ሓቀኛታት ኣብ ታሕቲ ኣረጋግጽ።';
+
+  @override
+  String get countCash => 'ጥረ ገንዘብ ቑጸር';
+
+  @override
+  String get countCashBody => 'ኣብ ጁባኻ ዘሎ ገንዘብ ቑጸር፡ ኪሴ ዝተረፈ ጥረ ገንዘብ ይሕዘልካ።';
+
+  @override
+  String get createGoal => 'ዕላማ ፍጠር';
+
+  @override
+  String get day => 'መዓልቲ';
+
+  @override
+  String detectedForYou(int count) {
+    return 'ኪሴ ዝረኸቦም ($count)';
+  }
+
+  @override
+  String get dismissed => 'ዝተሓደጉ';
+
+  @override
+  String get dueToday => 'ሎሚ ዝኽፈል';
+
+  @override
+  String get dueTomorrow => 'ጽባሕ ዝኽፈል';
+
+  @override
+  String get editGoal => 'ዕላማ ኣስተኻኽል';
+
+  @override
+  String get emergencyFund => 'ናይ ሃንደበት ገንዘብ';
+
+  @override
+  String emergencySuggestion(String amount) {
+    return 'ወጻኢ ሰለስተ ኣዋርሕ፡ ኣስታት $amount፡ ኣብ ዋሌታትካ።';
+  }
+
+  @override
+  String get ethiopian => 'ናይ ኢትዮጵያ';
+
+  @override
+  String get everyYear => 'ዓመታዊ';
+
+  @override
+  String get exportAction => 'ኣውጽእ';
+
+  @override
+  String get exportJson => 'JSON ኣውጽእ';
+
+  @override
+  String get exportJsonBody => 'ኩሉ ከም ዝንበብ ፋይል፡ ንካልኦት ኣፕታት';
+
+  @override
+  String get exportJsonWarning =>
+      'እዚ ፋይል ኣይተዓጽወን። ዝረኸቦ ዝኾነ ሰብ ኩሉ ምንቅስቓስን መልእኽትን ከንብብ ይኽእል። ቅዳሕ ንምሓዝ ዝተዓጽወ ባክኣፕ ተጠቐም።';
+
+  @override
+  String get goalBalance => 'ዝተረፈ ዋሌት';
+
+  @override
+  String get goalBalanceBody =>
+      'ምዕባለ ነቲ ዝተረፈ ኣብቶም ዝመረጽካዮም ዋሌታት ይስዕብ፡ ንኣብነት ናይ ሃንደበት ገንዘብ።';
+
+  @override
+  String get goalManual => 'ብኢድ ዝቑጠብ';
+
+  @override
+  String get goalManualBody => 'ገንዘብ ባዕልኻ ትውስኸሉ።';
+
+  @override
+  String get goalReached => 'ዕላማ ተዓዊቱ';
+
+  @override
+  String get gregorian => 'ናይ ፈረንጂ';
+
+  @override
+  String get hideAmounts => 'መጠናት ሕባእ';
+
+  @override
+  String get hideAmountsBody => 'ኣብ መበገሲ ዘሎ ዓይኒ ክሳብ እትጥውቕ መጠናት ይሕብኡ';
+
+  @override
+  String leftThisMonth(String amount) {
+    return 'ኣብዚ ወርሒ $amount ተሪፉ';
+  }
+
+  @override
+  String matchPercent(int percent) {
+    return '$percent% ይመሳሰል';
+  }
+
+  @override
+  String get monthLabel => 'ወርሒ';
+
+  @override
+  String get monthly => 'ወርሓዊ';
+
+  @override
+  String get monthlyCap => 'ወርሓዊ ደረት';
+
+  @override
+  String monthsOfExpenses(String months) {
+    return 'ኣስታት ወጻኢ $months ኣዋርሕ';
+  }
+
+  @override
+  String get mtd => 'ኣብዚ ወርሒ';
+
+  @override
+  String nDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count መዓልታት',
+      one: '1 መዓልቲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ኣዋርሕ',
+      one: '1 ወርሒ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሰሙናት',
+      one: '1 ሰሙን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nearLimitCount(int count) {
+    return '$count ናብ ደረት ቀሪቦም';
+  }
+
+  @override
+  String get net => 'ጽሩይ';
+
+  @override
+  String get netWorth => 'ጠቕላላ ሃብቲ';
+
+  @override
+  String get nextPayment => 'ዝቕጽል ክፍሊት';
+
+  @override
+  String get noPeople => 'ክሳብ ሕጂ ሰብ የለን';
+
+  @override
+  String get noPeopleBody => 'ገንዘብ ዝሰደድካሎምን ዝሰደዱልካን ሰባት ኣብዚ ይርኣዩ።';
+
+  @override
+  String get nothingRecurring => 'ክሳብ ሕጂ ዝደጋገም የለን';
+
+  @override
+  String get nothingRecurringBody =>
+      'ክራይ፡ ወርሓዊ ክፍሊታትን ካልኦት ልሙዳት ክፍሊታትን ምስ ተደጋገሙ ኣብዚ ይርኣዩ፡ ወይ ባዕልኻ ወስኽ።';
+
+  @override
+  String onTrackCount(int count) {
+    return '$count ብመደብ ይኸዱ';
+  }
+
+  @override
+  String otherAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ካልእ ($count ሕሳባት)',
+      one: 'ካልእ (1 ሕሳብ)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get people => 'ሰባት';
+
+  @override
+  String get perMonth => 'ብወርሒ ዝደጋገም';
+
+  @override
+  String get recurringTab => 'ዝደጋገም';
+
+  @override
+  String resetsIn(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$date ይሕደስ · ኣብ $count መዓልታት',
+      one: '$date ይሕደስ · ኣብ 1 መዓልቲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreItem => 'መልስ';
+
+  @override
+  String runway(String span, String perDay) {
+    return 'ብመዓልቲ $perDay እንተ ኣውጻእካ $span ይኣኽለካ';
+  }
+
+  @override
+  String get saveCashBalance => 'ከም ጥረ ገንዘብ ዓቅብ';
+
+  @override
+  String get savingsWallets => 'ዋሌታት ቁጠባ';
+
+  @override
+  String seenTimes(int count) {
+    return '$count ግዜ ተራእዩ';
+  }
+
+  @override
+  String get sent => 'ዝተላእከ';
+
+  @override
+  String get showAmounts => 'መጠናት ኣርኢ';
+
+  @override
+  String showMore(int count) {
+    return 'ኩሉ ኣርኢ ($count ተወሳኺ)';
+  }
+
+  @override
+  String get spendingCap => 'ወርሓዊ ደረት ወጻኢ';
+
+  @override
+  String get spentWithoutBudget => 'ኣብዚ ወርሒ ብዘይ በጀት ዝወጸ';
+
+  @override
+  String get stopTracking => 'ምክትታል ኣቋርጽ';
+
+  @override
+  String toGo(String amount) {
+    return '$amount ተሪፉ';
+  }
+
+  @override
+  String get todayYouCanSpend => 'ሎሚ ከተውጽኦ እትኽእል';
+
+  @override
+  String get total => 'ድምር';
+
+  @override
+  String get transactions => 'ምንቅስቓሳት';
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ምንቅስቓሳት',
+      one: '1 ምንቅስቓስ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wallets => 'ዋሌታት';
+
+  @override
+  String get week => 'ሰሙን';
+
+  @override
+  String get yearly => 'ዓመታዊ';
+
+  @override
+  String yourAverage(String amount) {
+    return 'ወርሓዊ ማእከላይ፦ $amount';
+  }
+
+  @override
+  String get yourRecurring => 'ዝደጋገሙ ክፍሊታትካ';
+
+  @override
+  String get googleBackup => 'ባክኣፕ Google';
+
+  @override
+  String get googleBackupBody =>
+      'ተዓጽዩ፡ ኣብ ናይ ገዛእ ርእስኻ ኣካውንት Google። ኣብ ሓድሽ ስልኪ ይምለስ።';
+
+  @override
+  String get googleBackupHelp =>
+      'ኪሴ ቅዳሕ በዚ መሕለፊ ቃል ይዓጽዎ። ኣንድሮይድ ምስ ባክኣፕ ስልክኻ ኣብ ኣካውንት Google ይሕዞ፡ ኪሴ ኣብ ሓድሽ ወይ ዳግማይ ዝተጀመረ ስልኪ ምስ ኣእቶኻዮ ይመልሶ። ዝኸፍቶ እዚ መሕለፊ ቃል ጥራይ እዩ።';
+
+  @override
+  String get backupFound => 'ባክኣፕ ተረኺቡ';
+
+  @override
+  String backupFoundBody(String date) {
+    return 'ናይ $date ባክኣፕ Google ኣብዚ ስልኪ ኣሎ። ኩሉ ታሪኽካ ይመለስ?';
+  }
+
+  @override
+  String get notNow => 'ሕጂ ኣይኮነን';
+
+  @override
+  String get chooseFile => 'ፋይል ምረጽ';
+
+  @override
+  String get alerts => 'ሓበሬታ ምንቅስቓስ';
+
+  @override
+  String get alertsBody => 'መልእኽቲ ባንኪ ምስ መጸ ሓብረኒ';
+
+  @override
+  String get alertsDenied => 'ኣብ ምድላዋት ኣንድሮይድ ንኪሴ ሓበሬታ ፍቐድ';
+
+  @override
+  String get alertPublic => 'ሓድሽ ምንቅስቓስ';
+
+  @override
+  String get alertChannel => 'ምንቅስቓሳት';
+
+  @override
+  String get equbIdir => 'ዕቁብን ዕድርን';
+
+  @override
+  String get addGroup => 'ጉጅለ ወስኽ';
+
+  @override
+  String get editGroup => 'ጉጅለ ኣስተኻኽል';
+
+  @override
+  String get groupsEmpty => 'ዙርያታት ዕቁብን ክፍሊት ዕድርን ኣብዚ ተኸታተል።';
+
+  @override
+  String get equb => 'ዕቁብ';
+
+  @override
+  String get idir => 'ዕድር';
+
+  @override
+  String get eachPayment => 'ነፍሲ ወከፍ ክፍሊት';
+
+  @override
+  String get members => 'ኣባላት';
+
+  @override
+  String get firstPayment => 'ቀዳማይ ክፍሊት';
+
+  @override
+  String get myTurnOptional => 'ናተይ ተራ (እንተ ደሊኻ)';
+
+  @override
+  String get roundsPaid => 'ዝተኸፍሉ ዙርያታት';
+
+  @override
+  String get paidThisRound => 'ናይዚ ዙርያ ከፊለ';
+
+  @override
+  String get potReceivedLabel => 'ዕጫይ ወሲደ';
+
+  @override
+  String paidSoFar(String amount) {
+    return 'ክሳብ ሕጂ $amount ተኸፊሉ';
+  }
+
+  @override
+  String potOn(String amount, String date) {
+    return 'ዕጫ $amount $date';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'ዝቕጽል ክፍሊት $date';
+  }
+
+  @override
+  String get loans => 'ልቓሕ';
+
+  @override
+  String get addLoan => 'ልቓሕ ወስኽ';
+
+  @override
+  String get editLoan => 'ልቓሕ ኣስተኻኽል';
+
+  @override
+  String get loansEmpty => 'ዘለቓሕካዮ ወይ ዝተለቓሕካዮ ገንዘብ፡ ምስ ዕለት ምምላስ።';
+
+  @override
+  String get iLent => 'ኣለቒሐ';
+
+  @override
+  String get iBorrowed => 'ተለቒሐ';
+
+  @override
+  String get personName => 'ሰብ';
+
+  @override
+  String owedToYou(String amount) {
+    return 'ዝምለሰልካ $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'ዕዳኻ $amount';
+  }
+
+  @override
+  String get repaidSoFar => 'ክሳብ ሕጂ ዝተመልሰ';
+
+  @override
+  String get addRepayment => 'ምምላስ ወስኽ';
+
+  @override
+  String get dueDateOptional => 'ዕለት ምምላስ (እንተ ደሊኻ)';
+
+  @override
+  String get overdue => 'ግዜኡ ሓሊፉ';
+
+  @override
+  String get settled => 'ተዛዚሙ';
+
+  @override
+  String get rollover => 'ዘይወጸ ገንዘብ ናብ ዝቕጽል ወርሒ ኣሰጋግር';
+
+  @override
+  String carriedOver(String amount) {
+    return '+$amount ካብ ዝሓለፈ ወርሒ';
+  }
+
+  @override
+  String savedOfIncome(String pct) {
+    return '$pct% ቆጢብካ';
+  }
+
+  @override
+  String spendingUp(String pct) {
+    return '+$pct%';
+  }
+
+  @override
+  String spendingDown(String pct) {
+    return '−$pct%';
+  }
+
+  @override
+  String get monthEnd => 'ግምት መወዳእታ ወርሒ';
+
+  @override
+  String get monthEndBody => 'ናይ ሎሚ ዝተረፈ፡ ልሙድ ወጻኢ ተጐዲሉ፡ ገና ዝመጽእ ልሙድ እቶት ተደሚሩ';
+
+  @override
+  String get feesThisYear => 'ክፍሊታት ናይዚ ዓመት';
+
+  @override
+  String feesYearBody(String count) {
+    return '$count ክፍሊታት';
+  }
+
+  @override
+  String get backupStale => 'ኣብ ዝሓለፉ 7 መዓልታት ባክኣፕ ኣይተገብረን';
+
+  @override
+  String get filters => 'መጻረዪ';
+
+  @override
+  String get allAccounts => 'ኩሎም ሕሳባት';
+
+  @override
+  String get minAmount => 'እንተ ወሓደ';
+
+  @override
+  String get maxAmount => 'እንተ በዝሐ';
+
+  @override
+  String get clearFilters => 'ኣጽሪ';
+
+  @override
+  String get summary => 'ጽማቝ';
+
+  @override
+  String get copyRedacted => 'ብዘይ ውልቃዊ ሓበሬታ ቅዳሕ';
+
+  @override
+  String recurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ኣብ ስራሕ',
+      one: '1 ኣብ ስራሕ',
+      zero: 'ክሳብ ሕጂ የለን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupWhere => 'ባክኣፕ ኣበይ ይቐመጥ?';
+
+  @override
+  String get backupToDrive => 'Google Drive';
+
+  @override
+  String get backupToDriveBody =>
+      'ኣካውንት Google ከምኡ\'ውን ኣብ Drive ፎልደር ምረጽ። ኪሴ ሓደ ዝተዓጽወ ፋይል ኣብኡ የሐድሶ፡ ኣፕ Drive ድማ ይሰቕሎ።';
+
+  @override
+  String get backupToFolder => 'ፎልደር';
+
+  @override
+  String get backupToFolderBody =>
+      'ኣብዚ ስልኪ፡ ሚሞሪ ካርድ ወይ ካልእ ኣፕ መኽዘን። ናይ መወዳእታ 5 ቅዳሓት ይሕዝ።';
+
+  @override
+  String get chooseInDrive => 'ኣብ Drive ምረጽ';
+
+  @override
+  String get driveHint =>
+      'ኣብ ዝቕጽል ገጽ ዝርዝር ክፈት፡ Drive ን ኣካውንትካን ምረጽ፡ ድሕሪኡ ዓቅብ ጠውቕ።';
+
+  @override
+  String get alertBalance => 'ዝተረፈ';
+
+  @override
+  String get budgetChannel => 'በጀታት';
+
+  @override
+  String budgetNearTitle(String name, int pct) {
+    return '$name · $pct% ተጠቒምካ';
+  }
+
+  @override
+  String budgetOverTitle(String name) {
+    return '$name · ካብ በጀት ሓሊፉ';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return 'ካብ $limit $spent';
+  }
+
+  @override
+  String spentTodayShort(String amount) {
+    return 'ሎሚ −$amount';
+  }
+
+  @override
+  String get alertFrom => 'ካብ';
+
+  @override
+  String get alertTo => 'ናብ';
+
+  @override
+  String get alertAccount => 'ሕሳብ';
+
+  @override
+  String get alertFee => 'ክፍሊት';
+
+  @override
+  String get add => 'ወስኽ';
+
+  @override
+  String get accountsShort => 'ሕሳባት';
+
+  @override
+  String get scamTitle => 'መታለሊ መልእኽቲ ክኸውን ይኽእል';
+
+  @override
+  String get scamBody =>
+      'ባንክታት ፒን ወይ ኮድ ብመልእኽቲ ፈጺሞም ኣይሓቱን። ሊንክ ኣይትጠውቕ፡ መልሲ እውን ኣይትሃብ።';
+
+  @override
+  String get popupOpen => 'ኪሴ ክፈት';
+
+  @override
+  String get popupStop => 'ኣቋርጽ';
+
+  @override
+  String get popupCard => 'ኣብ ስክሪን ዝወጽእ ካርድ';
+
+  @override
+  String get popupCardBody => 'ገንዘብ ክንቀሳቐስ ከሎ ካርድ ኪሴ ኣብ ስክሪን';
+
+  @override
+  String get general => 'ሓፈሻዊ';
+
+  @override
+  String get privacySecurity => 'ውልቃውነትን ድሕነትን';
+
+  @override
+  String get alertsSection => 'ሓበሬታን መልእኽትን';
+
+  @override
+  String get accountsAndData => 'ሕሳባትን ምድባትን';
+
+  @override
+  String get aboutKise => 'ብዛዕባ ኪሴ';
+
+  @override
+  String get aboutShort => 'ውልቃዊ፡ ብዘይ ኢንተርነት፡ ክፉት ምንጭ';
+
+  @override
+  String versionLabel(String version) {
+    return 'ስሪት $version';
+  }
+
+  @override
+  String get appearance => 'ትርኢት';
+
+  @override
+  String get themeSystem => 'ከም ስልኪ';
+
+  @override
+  String get themeLight => 'ጻዕዳ';
+
+  @override
+  String get themeDark => 'ጸሊም';
+
+  @override
+  String get stateOn => 'ተወሊዑ';
+
+  @override
+  String get stateOff => 'ጠፊኡ';
+
+  @override
+  String get exportSection => 'ምውጻእ';
+
+  @override
+  String get vsLastMonth => 'ወጻኢ ምስ ዝሓለፈ ወርሒ';
+
+  @override
+  String get savedLabel => 'ዝተቖጥበ';
+
+  @override
+  String get alertsStepTitle => 'ምንቅስቓስ ገንዘብ ብቕጽበት ፍለጥ';
+
+  @override
+  String get alertsStepBody =>
+      'መልእኽቲ ባንኪ ምስ መጸ ኪሴ ሓበሬታን ኣብ ስክሪን ካርድን የርኢ። ኣንድሮይድ ንኪሴ ሓበሬታን \"ኣብ ልዕሊ ካልኦት ኣፕታት ምርኣይ\"ን ክትፈቕድ ክሓተካ እዩ።';
+
+  @override
+  String get turnOn => 'ኣወልዕ';
+
+  @override
+  String get popupAsk => 'ገንዘብ ክንቀሳቐስ ከሎ ካርድ ኪሴ ይውጻእ?';
+
+  @override
+  String get backupStepTitle => 'ቅዳሕ ኣብ ኣካውንት Google ሓዝ';
+
+  @override
+  String get backupStepBody =>
+      'እዚ ስልኪ እንተ ጠፊኡ ወይ ዳግማይ እንተ ተጀሚሩ፡ ኪሴ ኩሉ ይመልሶ። እቲ ቅዳሕ ተዓጽዩ ኣሎ፡ ዝኸፍቶ መሕለፊ ቃልካ ጥራይ እዩ። ዝሕዞ ናይ ኣንድሮይድ ባክኣፕ ስልኪ እዩ፡ ኪሴ ባዕሉ ኢንተርነት ኣይጥቀምን።';
+
+  @override
+  String get backupStepSamePass => 'ሕጂ ብዝመረጽካዮ መሕለፊ ቃል ተዓጽዩ።';
+
+  @override
+  String get backupStepNewPass =>
+      'መሕለፊ ቃል ባክኣፕ ምረጽን ጽሓፎን። ኣብ ሓድሽ ስልኪ ከድልየካ እዩ።';
+
+  @override
+  String get syncNow => 'ሕጂ ናብ Google ባክኣፕ ግበር';
+
+  @override
+  String get syncQueued =>
+      'ቅዳሕ ተሓዲሱ። ኣንድሮይድ ምስ ዝቕጽል ባክኣፕ ስልኪ ይሰዶ፡ መብዛሕትኡ ግዜ ለይቲ ብዋይፋይ።';
+
+  @override
+  String get manageGoogleBackup => 'ኣካውንት Google ን ባክኣፕ ስልክን';
+
+  @override
+  String get manageGoogleBackupBody => 'ኣካውንት ምረጽ፡ ወይ ባክኣፕ ስልኪ ከም ዝወልዐ ኣረጋግጽ';
+
+  @override
+  String get profile => 'መግለጺ';
+
+  @override
+  String get addYourName => 'ሽምካ ኣእቱ';
+
+  @override
+  String get nameOnlyHere => 'ኣብዚ ስልኪ ጥራይ ይርአ';
+
+  @override
+  String usingSince(String date) {
+    return 'ካብ $date ጀሚርካ ኪሴ ትጥቀም ኣለኻ';
+  }
+
+  @override
+  String get preferences => 'ምርጫታት';
+
+  @override
+  String get savedItems => 'ዝተቐመጡ';
+
+  @override
+  String get backupStatus => 'ባክኣፕ';
+
+  @override
+  String get backupOffAll => 'ክሳብ ሕጂ ባክኣፕ የለን';
+
+  @override
+  String googleBackupOnAt(String date) {
+    return 'ባክኣፕ Google ተወሊዑ · $date';
+  }
+
+  @override
+  String get googleBackupWaiting => 'ባክኣፕ Google ተወሊዑ · ቀዳማይ ቅዳሕ ይጽበ ኣሎ';
+
+  @override
+  String folderBackupAt(String date) {
+    return 'ባክኣፕ ፎልደር · $date';
+  }
+
+  @override
+  String get onThisPhoneOnly => 'ኩሉ ነገር ኣብዚ ስልኪ ይተርፍ። ኪሴ ኣካውንት ይኹን ሰርቨር የብሉን።';
+
+  @override
+  String get homePeriod => 'መበገሲ ዘርእዮ';
+
+  @override
+  String get pairTransfers => 'ኣብ መንጎ ሕሳባተይ ዝግበር ምንቅስቓስ ፍለ';
+
+  @override
+  String get pairTransfersBody =>
+      'ካብ ሓደ ሕሳብካ ተላኢኹ ኣብ 15 ደቒቕ ናብ ካልእ ሕሳብካ ዝኣተወ ገንዘብ ኣብ ወጻኢን እቶትን ኣይቑጸርን';
+}

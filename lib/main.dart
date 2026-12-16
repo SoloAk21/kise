@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app_state.dart';
+export 'core/languages.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/lock_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -54,12 +55,7 @@ class KiseApp extends StatelessWidget {
           themeMode: state.phase == Phase.starting ? ThemeMode.system : state.themeMode,
           locale: state.phase == Phase.starting ? null : state.locale,
           supportedLocales: L.supportedLocales,
-          localizationsDelegates: const [
-            L.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
+          localizationsDelegates: kiseLocalizationsDelegates,
           navigatorKey: rootNavigator,
           // Tablets, foldables and landscape: keep a readable column instead of stretching rows across
           // the screen. Very large font settings are capped so figures and rows still fit.
@@ -93,3 +89,26 @@ class _Root extends StatelessWidget {
 }
 
 String langOf(BuildContext context) => Localizations.localeOf(context).languageCode;
+
+const kiseLocalizationsDelegates = <LocalizationsDelegate<Object>>[
+  L.delegate,
+  // Type arguments matter: Localizations finds each delegate by the type it declares.
+  _Fallback<MaterialLocalizations>(GlobalMaterialLocalizations.delegate),
+  _Fallback<WidgetsLocalizations>(GlobalWidgetsLocalizations.delegate),
+  _Fallback<CupertinoLocalizations>(GlobalCupertinoLocalizations.delegate),
+];
+
+/// Flutter ships its own button and date-picker words only for some languages. For Afaan Oromoo,
+/// Tigrinya and Somali those few system words come from a close language instead of failing.
+class _Fallback<T> extends LocalizationsDelegate<T> {
+  const _Fallback(this.inner);
+  final LocalizationsDelegate<T> inner;
+  static const _map = {'om': 'en', 'so': 'en', 'ti': 'am'};
+  Locale _to(Locale l) => _map.containsKey(l.languageCode) ? Locale(_map[l.languageCode]!) : l;
+  @override
+  bool isSupported(Locale locale) => inner.isSupported(_to(locale));
+  @override
+  Future<T> load(Locale locale) => inner.load(_to(locale));
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<T> old) => false;
+}

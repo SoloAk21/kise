@@ -163,6 +163,18 @@ class MainActivity : FlutterFragmentActivity() {
                         alertPermission.launch(perms.toTypedArray())
                     }
                 "alerts.allowed" -> result.success(alertsAllowed())
+                "backup.settings" -> {
+                    // Google's backup page where it exists, otherwise the phone's Settings.
+                    val google = Intent().setClassName(
+                        "com.google.android.gms", "com.google.android.gms.backup.component.BackupSettingsActivity"
+                    )
+                    try {
+                        startActivity(google)
+                    } catch (_: Exception) {
+                        startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+                    }
+                    result.success(null)
+                }
                 "app.version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName ?: "")
                 "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
                 "popup.set" -> {

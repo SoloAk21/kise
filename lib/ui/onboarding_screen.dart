@@ -24,6 +24,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _canLock = true;
   bool? _alerts; // null: not asked yet
   bool _popup = false;
+  bool _cloud = true; // Google backup is on unless the person turns it off.
+  String? _cloudPass;
   // Back from Android's "display over other apps" page: show whether it was allowed.
   late final _life = AppLifecycleListener(
       onResume: () => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null));
@@ -66,7 +68,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _finish() async {
     setState(() => _working = true);
     try {
-      await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock, alerts: _alerts);
+      await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock, alerts: _alerts,
+          backupPassphrase: !_cloud ? null : (_passMode ? _pass : _cloudPass));
     } catch (e) {
       if (!mounted) return;
       setState(() => _working = false);
@@ -82,7 +85,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       0 => (_welcome(l, theme), l.getStarted, true),
       1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
       2 => (_alertsStep(l, theme), _alerts == null ? l.turnOn : l.next, !_asking),
-      _ => (_protect(l, theme), l.getStarted, !(_passMode && _pass == null)),
+      3 => (_protect(l, theme), l.next, !(_passMode && _pass == null)),
+      _ => (_backupStep(l, theme), l.getStarted, !_cloud || _passMode || _cloudPass != null),
     };
     return Scaffold(
       appBar: AppBar(
@@ -90,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         leading: _step > 0 && !_working
             ? IconButton(icon: const Icon(Icons.arrow_back), tooltip: l.back, onPressed: () => setState(() => _step--))
             : null,
-        title: _StepDots(step: _step, count: 4),
+        title: _StepDots(step: _step, count: 5),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -115,7 +119,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 _askSms();
                               } else if (_step == 2 && _alerts == null) {
                                 _askAlerts();
-                              } else if (_step < 3) {
+                              } else if (_step < 4) {
                                 setState(() => _step++);
                               } else {
                                 _finish();
@@ -136,12 +140,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Align(
         alignment: Alignment.centerRight,
-        child: SegmentedButton<String>(
-          segments: const [ButtonSegment(value: 'en', label: Text('English')), ButtonSegment(value: 'am', label: Text('አማርኛ'))],
-          selected: {lang == 'am' ? 'am' : 'en'},
-          onSelectionChanged: (s) => state.setOnboardingLocale(Locale(s.first)),
-          showSelectedIcon: false,
-          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+        child: PopupMenuButton<String>(
+          tooltip: '',
+          initialValue: lang,
+          onSelected: (c) => state.setOnboardingLocale(Locale(c)),
+          itemBuilder: (_) => [for (final (c, n) in kLanguages) PopupMenuItem(value: c, child: Text(n))],
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(20)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.translate, size: 18),
+              const SizedBox(width: 8),
+              Text(languageName(lang)),
+              const Icon(Icons.arrow_drop_down, size: 20),
+            ]),
+          ),
         ),
       ),
       const SizedBox(height: 32),
@@ -230,6 +243,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           },
           child: Text(l.notNow),
         )),
+    ]);
+  }
+
+  Widget _backupStep(L l, ThemeData theme) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 24),
+      const Align(alignment: Alignment.centerLeft, child: Avatar(icon: Icons.cloud_done_outlined, size: 56)),
+      const SizedBox(height: 24),
+      Text(l.backupStepTitle, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 12),
+      Text(l.backupStepBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
+      const SizedBox(height: 20),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        value: _cloud,
+        onChanged: _working ? null : (v) => setState(() => _cloud = v),
+        title: Text(l.googleBackup),
+      ),
+      if (_cloud && _passMode) Text(l.backupStepSamePass, style: theme.textTheme.bodyMedium),
+      if (_cloud && !_passMode) ...[
+        Text(l.backupStepNewPass, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 12),
+        NewPassphraseFields(onChanged: (v) => setState(() => _cloudPass = v)),
+      ],
     ]);
   }
 

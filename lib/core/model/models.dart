@@ -87,8 +87,12 @@ class Category {
   final bool isIncome;
   final bool builtin;
 
-  String label(String languageCode) =>
-      languageCode == 'am' && nameAm.isNotEmpty ? nameAm : name;
+  String label(String languageCode) {
+    if (languageCode == 'am') return nameAm.isNotEmpty ? nameAm : name;
+    // Built-in categories the person has not renamed carry their own name in each language.
+    final names = builtin ? _builtinNames[languageCode] : null;
+    return names?[name] ?? name;
+  }
 }
 
 class Tx {
@@ -355,3 +359,57 @@ class RawSms {
   final String body;
   final DateTime date;
 }
+
+const _builtinNames = <String, Map<String, String>>{
+  'om': {
+    'Food & groceries': 'Nyaataa fi meeshaa manaa',
+    'Transport': 'Geejjiba',
+    'Airtime & internet': 'Kaardii bilbilaa fi interneetii',
+    'Bills & utilities': 'Kaffaltii tajaajilaa',
+    'Rent & home': 'Kiraa fi mana',
+    'Health': 'Fayyaa',
+    'Education': 'Barnoota',
+    'Shopping': 'Bittaa',
+    'Family & gifts': 'Maatii fi kennaa',
+    'Transfers out': 'Maallaqa ergame',
+    'Cash withdrawal': 'Maallaqa harkaa baafame',
+    'Bank fees': 'Kaffaltii baankii',
+    'Salary': 'Mindaa',
+    'Money received': 'Maallaqa galee',
+    'Other income': 'Galii biraa',
+  },
+  'ti': {
+    'Food & groceries': 'መግብን ሸቐጥን',
+    'Transport': 'መጓዓዝያ',
+    'Airtime & internet': 'ካርድን ኢንተርነትን',
+    'Bills & utilities': 'ክፍሊታትን ኣገልግሎታትን',
+    'Rent & home': 'ክራይን ገዛን',
+    'Health': 'ጥዕና',
+    'Education': 'ትምህርቲ',
+    'Shopping': 'ዕድጊት',
+    'Family & gifts': 'ስድራን ህያባትን',
+    'Transfers out': 'ዝተላእከ ገንዘብ',
+    'Cash withdrawal': 'ጥረ ገንዘብ ዝወጸ',
+    'Bank fees': 'ክፍሊት ባንኪ',
+    'Salary': 'ደሞዝ',
+    'Money received': 'ዝኣተወ ገንዘብ',
+    'Other income': 'ካልእ እቶት',
+  },
+  'so': {
+    'Food & groceries': 'Cunto iyo raashin',
+    'Transport': 'Gaadiid',
+    'Airtime & internet': 'Kaarka iyo internetka',
+    'Bills & utilities': 'Biilasha iyo adeegyada',
+    'Rent & home': 'Kirada iyo guriga',
+    'Health': 'Caafimaad',
+    'Education': 'Waxbarasho',
+    'Shopping': 'Wax iibsi',
+    'Family & gifts': 'Qoys iyo hadiyado',
+    'Transfers out': 'Lacag la diray',
+    'Cash withdrawal': 'Lacag caddaan ah oo la qaatay',
+    'Bank fees': 'Khidmadda bangiga',
+    'Salary': 'Mushahar',
+    'Money received': 'Lacag la helay',
+    'Other income': 'Dakhli kale',
+  },
+};

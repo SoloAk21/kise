@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add">ምንቅስቓስ ወስኽ</string>
+    <string name="shortcut_plan">በጀታት</string>
+    <string name="widget_description">ሎሚ ከተውጽኦ እትኽእል፡ ቅልጡፍ መወሰኺን</string>
+    <string name="widget_preview_label">ሎሚ ከተውጽኦ እትኽእል</string>
+</resources>

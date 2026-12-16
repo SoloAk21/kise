@@ -729,5 +729,49 @@
   "alertsStepTitle": "See money move at a glance",
   "alertsStepBody": "When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.",
   "turnOn": "Turn on",
-  "popupAsk": "Show a Kise card when money moves?"
+  "popupAsk": "Show a Kise card when money moves?",
+  "backupStepTitle": "Keep a copy in your Google account",
+  "backupStepBody": "If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android's own phone backup keeps it; Kise itself never goes online.",
+  "backupStepSamePass": "Locked with the passphrase you just chose.",
+  "backupStepNewPass": "Pick a backup passphrase and write it down. You'll need it on a new phone.",
+  "syncNow": "Back up now to Google",
+  "syncQueued": "Copy updated. Android uploads it with your next phone backup, usually overnight on Wi-Fi.",
+  "manageGoogleBackup": "Google account and phone backup",
+  "manageGoogleBackupBody": "Choose the account, or check that phone backup is on",
+  "profile": "Profile",
+  "addYourName": "Add your name",
+  "nameOnlyHere": "Only shown on this phone",
+  "usingSince": "Using Kise since {date}",
+  "@usingSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "preferences": "Preferences",
+  "savedItems": "Saved",
+  "backupStatus": "Backup",
+  "backupOffAll": "No backup yet",
+  "googleBackupOnAt": "Google backup on · {date}",
+  "@googleBackupOnAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "googleBackupWaiting": "Google backup on · waiting for first copy",
+  "folderBackupAt": "Folder backup · {date}",
+  "@folderBackupAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onThisPhoneOnly": "Everything stays on this phone. Kise has no account and no server.",
+  "homePeriod": "Home opens on",
+  "pairTransfers": "Spot moves between my accounts",
+  "pairTransfersBody": "Money sent from one of your accounts and received in another within 15 minutes is left out of spending and income"
 }
