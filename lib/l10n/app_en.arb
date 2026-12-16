@@ -798,5 +798,7 @@
   "shareSubject": "Kise: a message it couldn't read",
   "batteryTitle": "Keep alerts working",
   "batteryOff": "Your phone may stop Kise in the background. Tap, then choose Allow or Don't optimise for Kise.",
-  "batteryOn": "Kise can run in the background."
+  "batteryOn": "Kise can run in the background.",
+  "checkUpdates": "Check for updates",
+  "checkUpdatesBody": "Opens the download page in your browser"
 }

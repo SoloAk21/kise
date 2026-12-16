@@ -2541,6 +2541,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Kise can run in the background.'**
   String get batteryOn;
+
+  /// No description provided for @checkUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkUpdates;
+
+  /// No description provided for @checkUpdatesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the download page in your browser'**
+  String get checkUpdatesBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

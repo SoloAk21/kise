@@ -1413,4 +1413,10 @@ class LAm extends L {
 
   @override
   String get batteryOn => 'ኪሴ ከጀርባ መሥራት ይችላል።';
+
+  @override
+  String get checkUpdates => 'አዲስ ስሪት ይፈልጉ';
+
+  @override
+  String get checkUpdatesBody => 'የማውረጃ ገጹን በብራውዘርዎ ይከፍታል';
 }

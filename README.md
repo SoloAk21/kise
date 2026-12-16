@@ -22,7 +22,6 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 
 | Doc | What's in it |
 |---|---|
-| [docs/01-odit-study.md](docs/01-odit-study.md) | Feature, UX and privacy study of odit.et (public information only) |
 | [docs/02-threat-model.md](docs/02-threat-model.md) | Assets, adversaries, mitigations, trust-boundary diagram |
 | [docs/03-architecture.md](docs/03-architecture.md) | Stack, code layout, key management, backup format, schema |
 | [docs/04-roadmap.md](docs/04-roadmap.md) | MVP scope and what comes next |

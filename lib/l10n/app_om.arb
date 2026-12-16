@@ -406,5 +406,7 @@
   "shareSubject": "Kise: ergaa dubbisuu hin dandeenye",
   "batteryTitle": "Beeksisni akka hojjetu",
   "batteryOff": "Bilbilli kee Kise duubaan dhaabuu danda'a. Tuqiitii Kiseedhaaf \"Allow\" ykn \"Don't optimise\" filadhu.",
-  "batteryOn": "Kiseen duubaan hojjechuu danda'a."
+  "batteryOn": "Kiseen duubaan hojjechuu danda'a.",
+  "checkUpdates": "Fooyya'insa barbaadi",
+  "checkUpdatesBody": "Fuula buufannaa browser keetiin bana"
 }

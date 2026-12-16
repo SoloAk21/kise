@@ -1443,4 +1443,10 @@ class LEn extends L {
 
   @override
   String get batteryOn => 'Kise can run in the background.';
+
+  @override
+  String get checkUpdates => 'Check for updates';
+
+  @override
+  String get checkUpdatesBody => 'Opens the download page in your browser';
 }

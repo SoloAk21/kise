@@ -1426,4 +1426,10 @@ class LTi extends L {
 
   @override
   String get batteryOn => 'ኪሴ ካብ ድሕሪት ክሰርሕ ይኽእል።';
+
+  @override
+  String get checkUpdates => 'ሓድሽ ስሪት ድለ';
+
+  @override
+  String get checkUpdatesBody => 'ገጽ ምውራድ ብብራውዘርካ ይኸፍት';
 }

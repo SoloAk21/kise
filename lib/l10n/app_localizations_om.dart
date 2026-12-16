@@ -1456,4 +1456,10 @@ class LOm extends L {
 
   @override
   String get batteryOn => 'Kiseen duubaan hojjechuu danda\'a.';
+
+  @override
+  String get checkUpdates => 'Fooyya\'insa barbaadi';
+
+  @override
+  String get checkUpdatesBody => 'Fuula buufannaa browser keetiin bana';
 }

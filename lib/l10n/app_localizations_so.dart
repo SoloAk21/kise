@@ -1453,4 +1453,11 @@ class LSo extends L {
 
   @override
   String get batteryOn => 'Kise wuu ka shaqayn karaa gadaasha.';
+
+  @override
+  String get checkUpdates => 'Hubi cusboonaysiin';
+
+  @override
+  String get checkUpdatesBody =>
+      'Wuxuu browser-kaaga ka furayaa bogga lagala soo dego';
 }

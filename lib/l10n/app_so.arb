@@ -406,5 +406,7 @@
   "shareSubject": "Kise: fariin uusan akhrin karin",
   "batteryTitle": "Ogeysiisyadu ha shaqeeyaan",
   "batteryOff": "Taleefankaagu wuxuu Kise ka joojin karaa gadaasha. Riix, kadibna u dooro Kise \"Allow\" ama \"Don't optimise\".",
-  "batteryOn": "Kise wuu ka shaqayn karaa gadaasha."
+  "batteryOn": "Kise wuu ka shaqayn karaa gadaasha.",
+  "checkUpdates": "Hubi cusboonaysiin",
+  "checkUpdatesBody": "Wuxuu browser-kaaga ka furayaa bogga lagala soo dego"
 }

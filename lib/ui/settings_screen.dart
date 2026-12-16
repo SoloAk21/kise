@@ -504,6 +504,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       Group(children: [
         ListTile(
+          leading: const Icon(Icons.system_update_outlined),
+          title: Text(l.checkUpdates),
+          subtitle: Text(l.checkUpdatesBody),
+          trailing: const Icon(Icons.open_in_new),
+          onTap: () => Native.openUrl('https://github.com/SoloAk21/kise/releases/latest'),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        ListTile(
           leading: Icon(Icons.delete_forever_outlined, color: negativeOf(context)),
           title: Text(l.eraseAll, style: TextStyle(color: negativeOf(context))),
           onTap: () async {
