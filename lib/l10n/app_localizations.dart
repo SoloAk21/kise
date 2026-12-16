@@ -2103,6 +2103,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Banks never ask for your PIN or code by SMS. Don\'t tap links or reply.'**
   String get scamBody;
+
+  /// No description provided for @popupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kise'**
+  String get popupOpen;
+
+  /// No description provided for @popupStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get popupStop;
+
+  /// No description provided for @popupCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop-up card'**
+  String get popupCard;
+
+  /// No description provided for @popupCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold card over the screen when money moves'**
+  String get popupCardBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

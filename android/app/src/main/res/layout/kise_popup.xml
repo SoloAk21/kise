@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pop-up card shown over other apps when a bank SMS arrives (PopupCard.kt). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="4dp" android:layout_marginBottom="8dp"
+        android:text="kise" android:textColor="#FFFFFFFF" android:textSize="17sp" android:textStyle="bold"
+        android:shadowColor="#99000000" android:shadowRadius="6" />
+
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/popup_gold" android:padding="16dp">
+
+        <FrameLayout android:id="@+id/pop_logo_frame" android:layout_width="76dp" android:layout_height="76dp"
+            android:background="@drawable/popup_logo_bg" android:padding="9dp">
+            <ImageView android:id="@+id/pop_logo" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="fitCenter" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/pop_initial" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center" android:textColor="#FF2A1F08" android:textSize="28sp" android:visibility="gone" />
+        </FrameLayout>
+
+        <ImageView android:id="@+id/pop_close" android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_alignParentEnd="true" android:padding="6dp" android:src="@drawable/ic_pop_close"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/pop_logo_frame" android:layout_toStartOf="@id/pop_close"
+            android:layout_marginStart="14dp" android:orientation="vertical">
+            <TextView android:id="@+id/pop_meta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CC2A1F08" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/pop_amount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FF2A1F08" android:textSize="30sp" android:fontFamily="sans-serif-medium"
+                android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="18sp" />
+            <TextView android:id="@+id/pop_kind" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textSize="14sp" android:textStyle="bold"
+                android:letterSpacing="0.08" android:textAllCaps="true" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/pop_open" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_below="@id/pop_logo_frame" android:layout_marginTop="16dp"
+            android:background="@drawable/popup_button" android:gravity="center"
+            android:textColor="#FFFFFFFF" android:textSize="17sp" android:textStyle="bold" android:letterSpacing="0.05" />
+    </RelativeLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/popup_dark" android:orientation="vertical"
+        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="14dp">
+        <TextView android:id="@+id/pop_who" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#FFF5F5F5" android:textSize="17sp" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/pop_detail" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textColor="#FF9A9EA6" android:textSize="15sp"
+            android:maxLines="2" android:ellipsize="end" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/pop_act_activity" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:paddingTop="10dp" android:paddingBottom="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_pop_list"
+                android:importantForAccessibility="no" />
+            <TextView android:id="@+id/pop_act_activity_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="#FFBFC3CA" android:textSize="13sp"
+                android:textStyle="bold" android:letterSpacing="0.06" android:textAllCaps="true" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/pop_act_add" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:paddingTop="10dp" android:paddingBottom="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_pop_add"
+                android:importantForAccessibility="no" />
+            <TextView android:id="@+id/pop_act_add_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="#FFBFC3CA" android:textSize="13sp"
+                android:textStyle="bold" android:letterSpacing="0.06" android:textAllCaps="true" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/pop_act_plan" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:paddingTop="10dp" android:paddingBottom="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_pop_plan"
+                android:importantForAccessibility="no" />
+            <TextView android:id="@+id/pop_act_plan_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="#FFBFC3CA" android:textSize="13sp"
+                android:textStyle="bold" android:letterSpacing="0.06" android:textAllCaps="true" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/pop_act_hide" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:paddingTop="10dp" android:paddingBottom="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_pop_hide"
+                android:importantForAccessibility="no" />
+            <TextView android:id="@+id/pop_act_hide_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="#FFBFC3CA" android:textSize="13sp"
+                android:textStyle="bold" android:letterSpacing="0.06" android:textAllCaps="true" />
+        </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

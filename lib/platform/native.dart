@@ -116,6 +116,10 @@ class Native {
   static Future<bool> alertsAllowed() async => await _ch.invokeMethod<bool>('alerts.allowed') ?? false;
 
   /// What the SMS receiver needs while the app is closed: no financial data.
+  /// Gold pop-up card over other apps: on only when switched on and "display over apps" is granted.
+  static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
+  static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;
+
   static Future<void> configureAlerts({required bool on, required bool hide, required Map<String, String> senders,
           required String publicText, required String channel, required String balanceLabel, List<String> labels = const []}) =>
       _ch.invokeMethod('alerts.configure', {

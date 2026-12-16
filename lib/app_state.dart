@@ -282,7 +282,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       publicText: l.alertPublic,
       channel: l.alertChannel,
       balanceLabel: l.alertBalance,
-      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody],
+      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody,
+        l.popupOpen, l.activity, l.add, l.plan, l.popupStop],
     );
   }
 

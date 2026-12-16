@@ -41,6 +41,7 @@ class ShellState extends State<Shell> {
     Navigator.of(context).popUntil((r) => r.isFirst);
     if (a == 'add') openAddTransaction(context);
     if (a == 'plan') go(2);
+    if (a == 'activity') go(1);
   }
 
   void go(int i) => setState(() => index = i);

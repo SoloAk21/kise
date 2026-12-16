@@ -44,6 +44,9 @@ Flutter, Android only. GPL-3.0-or-later.
   are hidden); widget, app shortcuts (`res/xml/shortcuts.xml`) and budget alerts pass `kise_action`
   ("add"/"plan") that `Shell` takes via `Native.takeAction`. Release builds use
   `--obfuscate --split-debug-info=build/symbols`; bank logos are WebP.
+- Pop-up card: `PopupCard.kt` + `res/layout/kise_popup.xml`, a gold overlay (SYSTEM_ALERT_WINDOW, opt-in in
+  Settings) shown by the SMS receiver; skipped on the lock screen, screen off or hidden amounts.
+  Scam warnings: `Scam` in `SmsAlerts.kt` for non-bank senders.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 

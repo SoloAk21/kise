@@ -203,7 +203,7 @@ object Alerts {
     }
 
     /** The bank's own logo, round, for the notification's large icon. Bundled with the app. */
-    private fun logo(context: Context, id: String?): android.graphics.Bitmap? {
+    fun logo(context: Context, id: String?): android.graphics.Bitmap? {
         if (id == null) return null
         return try {
             context.assets.open("flutter_assets/assets/providers/$id.webp").use { s ->
@@ -262,12 +262,14 @@ object Alerts {
             .setContentText(cfg.publicText)
             .build()
         val balance = if (cfg.hide || tx.balance == null) null else "${cfg.balanceLabel} ${tx.balance}"
+        val bitmap = logo(context, providerId)
+        PopupCard.show(context, cfg, provider, providerId, tx, bitmap)
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_kise)
             // Green for money in, red for money out: readable at a glance in the shade.
             .setColor(if (tx.credit) 0xFF0E7A5A.toInt() else 0xFFC93C37.toInt())
             .setColorized(false)
-            .setLargeIcon(logo(context, providerId))
+            .setLargeIcon(bitmap)
             // The amount is the headline; who and what is left go underneath.
             .setContentTitle(if (cfg.hide) provider else text)
             .setContentText(if (cfg.hide) cfg.publicText else listOfNotNull(tx.party ?: provider, balance).joinToString("  ·  "))

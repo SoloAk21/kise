@@ -163,6 +163,16 @@ class MainActivity : FlutterFragmentActivity() {
                         alertPermission.launch(perms.toTypedArray())
                     }
                 "alerts.allowed" -> result.success(alertsAllowed())
+                "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
+                "popup.set" -> {
+                    val on = call.argument<Boolean>("on") == true
+                    PopupCard.setEnabled(this, on)
+                    if (on && !PopupCard.allowed(this) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        startActivity(Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            android.net.Uri.parse("package:$packageName")))
+                    }
+                    result.success(PopupCard.allowed(this))
+                }
                 "alerts.configure" -> {
                     val senders = call.argument<Map<String, String>>("senders") ?: emptyMap()
                     Alerts.save(

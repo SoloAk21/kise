@@ -599,5 +599,9 @@
   "add": "Add",
   "accountsShort": "Accounts",
   "scamTitle": "Possible scam message",
-  "scamBody": "Banks never ask for your PIN or code by SMS. Don't tap links or reply."
+  "scamBody": "Banks never ask for your PIN or code by SMS. Don't tap links or reply.",
+  "popupOpen": "Open Kise",
+  "popupStop": "Stop",
+  "popupCard": "Pop-up card",
+  "popupCardBody": "Gold card over the screen when money moves"
 }

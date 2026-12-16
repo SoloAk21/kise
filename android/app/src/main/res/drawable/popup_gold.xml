@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Metallic gold, the same stops as Kc.gold in lib/ui/theme.dart. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:type="linear" android:angle="315"
+        android:startColor="#FFB8862F" android:centerColor="#FFF7E7B0" android:endColor="#FFD9B45A" />
+    <corners android:topLeftRadius="22dp" android:topRightRadius="22dp" />
+</shape>

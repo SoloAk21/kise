@@ -27,10 +27,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _canLock = true;
   String? _folder;
   bool _working = false;
+  bool _popup = false;
+  // Back from Android's "display over other apps" screen: show whether it was granted.
+  late final _life = AppLifecycleListener(onResume: _refreshPopup);
+
+  void _refreshPopup() => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
+    _life;
+    _refreshPopup();
     Native.hasSmsPermission().then((v) => mounted ? setState(() => _sms = v) : null);
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
     final uri = AppScope.read(context).autoBackupFolder;
@@ -196,6 +209,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     if (!await s.setAlerts(on)) _snack(l.alertsDenied);
                   },
                 ),
+                if (s.alertsOn)
+                  SwitchListTile(
+                    secondary: const Icon(Icons.picture_in_picture_alt_outlined),
+                    title: Text(l.popupCard),
+                    subtitle: Text(l.popupCardBody),
+                    value: _popup,
+                    onChanged: (on) async {
+                      await Native.setPopup(on);
+                      setState(() => _popup = on);
+                    },
+                  ),
               ],
             ),
             SectionTitle(l.backup),

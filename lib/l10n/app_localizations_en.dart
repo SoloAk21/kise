@@ -1202,4 +1202,16 @@ class LEn extends L {
   @override
   String get scamBody =>
       'Banks never ask for your PIN or code by SMS. Don\'t tap links or reply.';
+
+  @override
+  String get popupOpen => 'Open Kise';
+
+  @override
+  String get popupStop => 'Stop';
+
+  @override
+  String get popupCard => 'Pop-up card';
+
+  @override
+  String get popupCardBody => 'Gold card over the screen when money moves';
 }

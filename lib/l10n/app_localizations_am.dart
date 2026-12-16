@@ -1142,4 +1142,16 @@ class LAm extends L {
   @override
   String get scamBody =>
       'ባንኮች ፒንዎን ወይም ኮድዎን በኤስኤምኤስ አይጠይቁም። ሊንክ አይጫኑ፣ መልስ አይስጡ።';
+
+  @override
+  String get popupOpen => 'ኪሴን ክፈት';
+
+  @override
+  String get popupStop => 'አቁም';
+
+  @override
+  String get popupCard => 'ብቅ-ባይ ካርድ';
+
+  @override
+  String get popupCardBody => 'ገንዘብ ሲንቀሳቀስ በማያ ገጹ ላይ የወርቅ ካርድ';
 }
