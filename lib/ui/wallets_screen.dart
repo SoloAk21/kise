@@ -149,7 +149,7 @@ Future<void> countCash(BuildContext context) async {
                 width: 40,
                 child: Text('${counts[d]}',
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                    style: theme.textTheme.titleMedium),
               ),
               IconButton(
                 tooltip: '+',

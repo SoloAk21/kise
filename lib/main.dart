@@ -47,7 +47,7 @@ class KiseApp extends StatelessWidget {
         builder: (context, _) => MaterialApp(
           title: 'Kise',
           debugShowCheckedModeBanner: false,
-          // Kise is dark by design (black page, gold balance card), whatever the phone's setting.
+          // Kise is dark by design (black page, brand-green balance card), whatever the phone's setting.
           theme: _dark,
           darkTheme: _dark,
           themeMode: ThemeMode.dark,

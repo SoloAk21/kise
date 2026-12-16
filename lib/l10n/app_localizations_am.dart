@@ -1153,5 +1153,5 @@ class LAm extends L {
   String get popupCard => 'ብቅ-ባይ ካርድ';
 
   @override
-  String get popupCardBody => 'ገንዘብ ሲንቀሳቀስ በማያ ገጹ ላይ የወርቅ ካርድ';
+  String get popupCardBody => 'ገንዘብ ሲንቀሳቀስ በማያ ገጹ ላይ የኪሴ ካርድ';
 }

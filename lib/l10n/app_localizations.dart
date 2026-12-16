@@ -2125,7 +2125,7 @@ abstract class L {
   /// No description provided for @popupCardBody.
   ///
   /// In en, this message translates to:
-  /// **'Gold card over the screen when money moves'**
+  /// **'Kise card over the screen when money moves'**
   String get popupCardBody;
 }
 

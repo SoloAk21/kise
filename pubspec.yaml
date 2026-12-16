@@ -1,7 +1,7 @@
 name: kise
 description: "Kise: a private, local-first money tracker for Ethiopian bank and wallet SMS. No accounts, no servers, no tracking."
 publish_to: 'none'
-version: 1.10.0+17
+version: 1.11.0+18
 
 environment:
   sdk: ^3.8.0

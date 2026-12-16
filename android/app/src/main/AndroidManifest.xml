@@ -9,7 +9,7 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
-    <!-- The gold pop-up card over other apps when a bank SMS arrives (opt-in, PopupCard.kt). -->
+    <!-- The Kise pop-up card over other apps when a bank SMS arrives (opt-in, PopupCard.kt). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- Strip anything a dependency might merge in. -->

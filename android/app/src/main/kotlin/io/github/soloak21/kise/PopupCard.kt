@@ -18,7 +18,7 @@ import android.widget.ImageView
 import android.widget.TextView
 
 /**
- * A gold card drawn over other apps the moment a bank SMS arrives, like a caller-ID card: bank
+ * A brand-green card drawn over other apps the moment a bank SMS arrives, like a caller-ID card: bank
  * logo, amount, who, account and balance, with shortcuts into Kise. Needs the "display over
  * other apps" permission. Never shown on the lock screen, with the screen off, or when amounts
  * are hidden. Swipe it sideways or wait 10 seconds to dismiss it.
@@ -62,7 +62,7 @@ object PopupCard {
         v.findViewById<TextView>(R.id.pop_amount).text = "${if (tx.credit) "+" else "−"} ${tx.amount}"
         v.findViewById<TextView>(R.id.pop_kind).apply {
             text = label(cfg, if (tx.credit) 4 else 5, if (tx.credit) "In" else "Out")
-            setTextColor(if (tx.credit) 0xFF0B5E44.toInt() else 0xFFA4282C.toInt())
+            setTextColor(if (tx.credit) 0xFFBBF7D0.toInt() else 0xFFFFC9C9.toInt())
         }
         if (logo != null) v.findViewById<ImageView>(R.id.pop_logo).setImageBitmap(logo)
         else v.findViewById<TextView>(R.id.pop_initial).apply {

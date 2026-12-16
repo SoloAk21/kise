@@ -13,10 +13,11 @@ Flutter, Android only. GPL-3.0-or-later.
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),
   not third-party plugins that touch SMS, keys or files.
-- UI ("gold" design, 1.9, Truecaller-like): always dark. Black page, charcoal cards with no outline
+- UI ("brand" design, 1.11, Truecaller-like; full spec in `DESIGN.md`): always dark. Black page, charcoal cards with no outline
   (`Group`, `kRadius`), white text, Kise green (`Kc.accentDark`, theme `primary`) for money in,
-  selected chips/segments, buttons and the selected tab; red for money out and warnings; the metallic
-  gold gradient (`Kc.gold`, text `Kc.onGold`) only on the Home balance card. Bottom bar: icon in a
+  selected chips/segments, buttons and the selected tab (black text on it); red for money out and
+  warnings; the logo's green gradient (`Kc.brand`, white text `Kc.onBrand`) only on the Home balance
+  card and the pop-up card. No gold or metallic gradients. Bottom bar: icon in a
   green-tinted pill + label. Sentence-case section titles. No shadows.
   Every user-facing string goes in both `lib/l10n/app_en.arb` and `app_am.arb` (a test checks).
 - Publishing (Play Store, F-Droid, public GitHub) needs the owner's explicit go-ahead.
@@ -44,7 +45,7 @@ Flutter, Android only. GPL-3.0-or-later.
   are hidden); widget, app shortcuts (`res/xml/shortcuts.xml`) and budget alerts pass `kise_action`
   ("add"/"plan") that `Shell` takes via `Native.takeAction`. Release builds use
   `--obfuscate --split-debug-info=build/symbols`; bank logos are WebP.
-- Pop-up card: `PopupCard.kt` + `res/layout/kise_popup.xml`, a gold overlay (SYSTEM_ALERT_WINDOW, opt-in in
+- Pop-up card: `PopupCard.kt` + `res/layout/kise_popup.xml`, a brand-green overlay (SYSTEM_ALERT_WINDOW, opt-in in
   Settings) shown by the SMS receiver; skipped on the lock screen, screen off or hidden amounts.
   Scam warnings: `Scam` in `SmsAlerts.kt` for non-bank senders.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
@@ -65,3 +66,12 @@ powershell -File tool/build_release.ps1          # all of the above, writes dist
 ```
 Emulator testing: build with `--dart-define=KISE_SCREENSHOTS=true` (release builds set FLAG_SECURE),
 seed SMS with `bash tool/emu_seed_sms.sh`. See README "Testing on an emulator".
+
+## Design references (dev tools only, nothing ships in the app)
+- `DESIGN.md` (root) is the design system in the google-labs `design.md` format; keep it in step with
+  `lib/ui/theme.dart` and check it with `npx @google/design.md lint DESIGN.md`.
+- `docs/design-references/` (git-ignored, local clones): `awesome-design-md` (DESIGN.md templates),
+  `awesome-design-systems`, `open-design`, `penpot` (Penpot MCP server + plugin). Read for ideas, never import code.
+- Design skills live in `.claude/skills/` (Impeccable, UI UX Pro Max, Emil Kowalski, dimensional-drawing)
+  and as `designer-skills` plugins in `.claude/settings.json`. Most target web; translate their advice
+  to Flutter and to the rules above. MCP: `mobbin` (OAuth via `/mcp`) and `penpot` (local, start it first) in `.mcp.json`.

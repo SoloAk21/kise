@@ -217,7 +217,7 @@ class _NetWorth extends StatelessWidget {
     final start = total - monthNet;
     final pct = start.abs() < 1 ? null : monthNet / start.abs() * 100;
     final up = monthNet >= 0;
-    const white = Kc.onGold; // text on the gold card
+    const white = Kc.onBrand; // text on the brand-green card
     final soft = white.withValues(alpha: 0.7);
 
     // The "pocket": one deep-green card that holds the balance and every account in it.
@@ -231,8 +231,7 @@ class _NetWorth extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: Kc.gold,
-              stops: [0, 0.35, 0.55, 1],
+              colors: Kc.brand,
             ),
           ),
           child: InkWell(
@@ -286,7 +285,7 @@ class _NetWorth extends StatelessWidget {
                           return Container(
                             padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.45),
+                              color: Colors.white.withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(22),
                             ),
                             child: Row(

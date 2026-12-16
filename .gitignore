@@ -28,3 +28,6 @@ dist/
 android/hs_err_pid*.log
 *.hprof
 .claude/settings.local.json
+
+# Local design reference clones (large, not part of the app)
+docs/design-references/

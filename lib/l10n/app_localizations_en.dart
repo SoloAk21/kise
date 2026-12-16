@@ -1213,5 +1213,5 @@ class LEn extends L {
   String get popupCard => 'Pop-up card';
 
   @override
-  String get popupCardBody => 'Gold card over the screen when money moves';
+  String get popupCardBody => 'Kise card over the screen when money moves';
 }
