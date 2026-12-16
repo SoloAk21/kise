@@ -1,0 +1,6 @@
+• Afaan Oromoo, Tigrinya and Somali, and more natural Amharic
+• Profile page: your name, backup status, preferences and saved items
+• Google backup turned on during setup, with "Back up now"
+• Moves between your own accounts no longer count as spending
+• Choose whether Home opens on day, week or month
+• Dates and buttons in Afaan Oromoo, Tigrinya and Somali

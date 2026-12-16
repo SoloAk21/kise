@@ -1,0 +1,1 @@
+Private money tracker for Ethiopian bank and Telebirr SMS. Works fully offline.

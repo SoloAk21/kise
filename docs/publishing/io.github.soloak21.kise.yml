@@ -1,0 +1,39 @@
+# F-Droid build recipe. Submit as metadata/io.github.soloak21.kise.yml in a merge request to
+# https://gitlab.com/fdroid/fdroiddata (see docs/publishing.md).
+Categories:
+  - Money
+License: GPL-3.0-or-later
+AuthorName: SoloAk21
+SourceCode: https://github.com/SoloAk21/kise
+IssueTracker: https://github.com/SoloAk21/kise/issues
+Changelog: https://github.com/SoloAk21/kise/releases
+
+AutoName: Kise
+
+RepoType: git
+Repo: https://github.com/SoloAk21/kise.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 23
+    commit: v1.0.0
+    output: build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      - flutter@3.50.3
+    rm:
+      - dist
+    prebuild:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - export KISE_UNSIGNED=1
+      - $$flutter$$/bin/flutter build apk --release
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 23

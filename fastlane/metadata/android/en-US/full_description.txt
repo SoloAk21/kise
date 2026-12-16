@@ -1,0 +1,26 @@
+Kise (ኪሴ, "my pocket") turns the transaction SMS your bank and wallet already send you into balances, budgets and reports, entirely on your phone.
+
+<b>Private by design</b>
+• No internet permission: Kise cannot send anything anywhere.
+• No account, no sign-up, no ads, no tracking.
+• Everything is stored encrypted on the phone, with the key kept in Android's secure hardware.
+• Optional Google backup: Kise locks a copy with your passphrase, and Android's own phone backup keeps it in your Google account.
+
+<b>Knows Ethiopian banks</b>
+CBE, Telebirr, Awash, Dashen, Bank of Abyssinia, M-PESA and more. Only messages from known banks and wallets are read; messages from people are never touched.
+
+<b>See where you stand</b>
+• Net worth across every bank and wallet
+• What you can spend today, and how long your money lasts at your pace
+• Monthly budgets, saving goals, equb and loans
+• Repeating payments and who you send money to most
+• Money moved between your own accounts is not counted as spending
+• A pop-up card and notification when a bank message arrives, plus scam-message warnings
+• Home-screen widget
+
+<b>Made for Ethiopia</b>
+• English, አማርኛ, Afaan Oromoo, ትግርኛ and Soomaali
+• Gregorian or Ethiopian calendar
+• Light and dark themes, and a one-tap switch that hides every amount
+
+Free software under GPL-3.0-or-later.

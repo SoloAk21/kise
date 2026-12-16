@@ -15,7 +15,7 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
   current pace, what you can spend today under a monthly cap, recurring payments, and who you send
   money to most.
 * **Gregorian or Ethiopian calendar**, and a one-tap switch that hides every amount.
-* **English and Amharic.**
+* **English, Amharic, Afaan Oromoo, Tigrinya and Somali.**
 * **Free software:** GPL-3.0-or-later.
 
 ## Documentation
@@ -27,6 +27,9 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 | [docs/03-architecture.md](docs/03-architecture.md) | Stack, code layout, key management, backup format, schema |
 | [docs/04-roadmap.md](docs/04-roadmap.md) | MVP scope and what comes next |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+| [PRIVACY.md](PRIVACY.md) | Privacy policy |
+| [brand/BRAND.md](brand/BRAND.md) | Brand guide and logo files |
+| [docs/publishing.md](docs/publishing.md) | Play Store and F-Droid release steps |
 
 ## Build
 

@@ -49,8 +49,10 @@ android {
 
     buildTypes {
         release {
-            // Falls back to the debug key when no release keystore is configured.
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Falls back to the debug key when no release keystore is configured, unless
+            // KISE_UNSIGNED=1 (F-Droid builds unsigned and signs with its own key).
+            signingConfig = signingConfigs.findByName("release")
+                ?: if (System.getenv("KISE_UNSIGNED") == "1") null else signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
         }
