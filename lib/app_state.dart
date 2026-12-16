@@ -169,7 +169,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   // ---------------------------------------------------------------- setup / unlock
-  Future<void> finishOnboarding({String? passphrase, required bool appLock}) async {
+  Future<void> finishOnboarding({String? passphrase, required bool appLock, bool? alerts}) async {
+    _setupAlerts = alerts;
     final key = await keys.create(passphrase: passphrase, appLock: appLock, lang: _onboardingLocale?.languageCode);
     _justSetUp = true;
     _open(key);
@@ -266,8 +267,22 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _firstRunAlerts() async {
     final r = _repo;
     if (r == null || r.getSetting('alerts') != null) return;
-    r.setSetting('alerts', '1');
+    // Setup already asked: keep the answer ("Not now" leaves alerts off).
+    r.setSetting('alerts', _setupAlerts == false ? '0' : '1');
+    r.setSetting('popup_asked', '1');
+    r.setSetting('installed_at', '${DateTime.now().millisecondsSinceEpoch}');
+    if (_setupAlerts != null) return;
     if (await Native.hasSmsPermission()) await Native.requestAlertPermissions();
+  }
+
+  bool? _setupAlerts;
+
+  /// True until the person has answered the one-time "show a Kise card?" question on Home.
+  bool get popupNotAsked => _repo?.getSetting('popup_asked') == null;
+
+  void markPopupAsked() {
+    _repo?.setSetting('popup_asked', '1');
+    notifyListeners();
   }
 
   /// False when Android refused the permissions.
@@ -538,7 +553,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (_repo == null || txs.length < 5) return false;
     final dates = [if (cloudBackupOn) lastCloudBackup, if (autoBackupFolder != null) lastAutoBackup]
         .whereType<DateTime>();
-    if (dates.isEmpty) return true;
+    if (dates.isEmpty) {
+      // A new install gets a week before the reminder, not a warning on its first screen.
+      final since = int.tryParse(_repo!.getSetting('installed_at') ?? '');
+      return since == null || DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(since)).inDays >= 7;
+    }
     final newest = dates.reduce((a, b) => a.isAfter(b) ? a : b);
     return DateTime.now().difference(newest).inDays >= 7;
   }

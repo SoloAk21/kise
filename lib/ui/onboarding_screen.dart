@@ -22,11 +22,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool? _smsGranted;
   bool _asking = false;
   bool _canLock = true;
+  bool? _alerts; // null: not asked yet
+  bool _popup = false;
+  // Back from Android's "display over other apps" page: show whether it was allowed.
+  late final _life = AppLifecycleListener(
+      onResume: () => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null));
 
   @override
   void initState() {
     super.initState();
+    _life;
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  /// Notifications first (Android's own dialog), then the pop-up card's "display over other apps" page.
+  Future<void> _askAlerts() async {
+    setState(() => _asking = true);
+    final ok = await Native.requestAlertPermissions();
+    if (ok) _popup = await Native.setPopup(true);
+    if (!mounted) return;
+    setState(() {
+      _asking = false;
+      _alerts = ok;
+    });
   }
 
   Future<void> _askSms() async {
@@ -42,7 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _finish() async {
     setState(() => _working = true);
     try {
-      await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock);
+      await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock, alerts: _alerts);
     } catch (e) {
       if (!mounted) return;
       setState(() => _working = false);
@@ -57,6 +81,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final (body, action, enabled) = switch (_step) {
       0 => (_welcome(l, theme), l.getStarted, true),
       1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
+      2 => (_alertsStep(l, theme), _alerts == null ? l.turnOn : l.next, !_asking),
       _ => (_protect(l, theme), l.getStarted, !(_passMode && _pass == null)),
     };
     return Scaffold(
@@ -65,7 +90,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         leading: _step > 0 && !_working
             ? IconButton(icon: const Icon(Icons.arrow_back), tooltip: l.back, onPressed: () => setState(() => _step--))
             : null,
-        title: _StepDots(step: _step, count: 3),
+        title: _StepDots(step: _step, count: 4),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -88,7 +113,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           : () {
                               if (_step == 1 && _smsGranted == null) {
                                 _askSms();
-                              } else if (_step < 2) {
+                              } else if (_step == 2 && _alerts == null) {
+                                _askAlerts();
+                              } else if (_step < 3) {
                                 setState(() => _step++);
                               } else {
                                 _finish();
@@ -171,6 +198,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Text(l.skipSms),
           ),
         ),
+    ]);
+  }
+
+  Widget _alertsStep(L l, ThemeData theme) {
+    Widget done(String text) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(children: [
+            Icon(Icons.check_circle, color: positiveOf(context)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+          ]),
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 24),
+      const Avatar(icon: Icons.notifications_active_outlined, size: 56),
+      const SizedBox(height: 24),
+      Text(l.alertsStepTitle, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 12),
+      Text(l.alertsStepBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
+      const SizedBox(height: 32),
+      if (_alerts == true) ...[
+        done(l.alerts),
+        if (_popup) done(l.popupCard),
+      ] else if (_alerts == null)
+        Align(alignment: Alignment.centerLeft, child: TextButton(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
+          onPressed: () async {
+            await Native.setPopup(false);
+            setState(() => _alerts = false);
+          },
+          child: Text(l.notNow),
+        )),
     ]);
   }
 

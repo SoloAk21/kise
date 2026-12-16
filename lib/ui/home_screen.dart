@@ -5,6 +5,7 @@ import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import '../platform/native.dart';
 import 'recurring_screen.dart';
 import 'settings_screen.dart';
 import 'shell.dart';
@@ -71,6 +72,7 @@ class HomeScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                 child: Group(
+                  margin: EdgeInsets.zero,
                   children: [
                     ListTile(
                       leading: Icon(Icons.cloud_off_outlined, color: warningOf(context)),
@@ -82,6 +84,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            if (s.alertsOn && s.popupNotAsked) const _PopupAsk(),
             _NetWorth(accounts: withBalance, total: total, monthNet: month.net),
             _QuickActions(shell: shell),
             const SizedBox(height: 12),
@@ -519,6 +522,67 @@ class _PeriodsState extends State<_Periods> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Asked once, after an update, of people who set Kise up before the pop-up card existed.
+class _PopupAsk extends StatefulWidget {
+  const _PopupAsk();
+  @override
+  State<_PopupAsk> createState() => _PopupAskState();
+}
+
+class _PopupAskState extends State<_PopupAsk> {
+  bool? _on;
+  late final _life = AppLifecycleListener(onResume: _check);
+
+  void _check() => Native.popupState().then((v) {
+        if (!mounted) return;
+        setState(() => _on = v);
+        if (v) AppScope.read(context).markPopupAsked();
+      });
+
+  @override
+  void initState() {
+    super.initState();
+    _life;
+    _check();
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_on != false) return const SizedBox.shrink();
+    final l = L.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Group(margin: EdgeInsets.zero, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Icon(Icons.picture_in_picture_alt_outlined, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 14),
+              Expanded(child: Text(l.popupAsk, style: Theme.of(context).textTheme.bodyLarge)),
+            ]),
+            const SizedBox(height: 8),
+            Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
+              TextButton(onPressed: AppScope.read(context).markPopupAsked, child: Text(l.notNow)),
+              FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
+                onPressed: () => Native.setPopup(true),
+                child: Text(l.turnOn),
+              ),
+            ]),
+          ]),
+        ),
+      ]),
     );
   }
 }

@@ -178,25 +178,12 @@ class TxTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       minVerticalPadding: 10,
-      leading: category == null
-          ? ProviderBadge(tx.providerId)
-          : SizedBox(
-              width: 44,
-              height: 44,
-              child: Stack(children: [
-                Avatar(icon: categoryIcon(category!.icon)),
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Theme.of(context).colorScheme.surface, width: 2)),
-                    child: ProviderBadge(tx.providerId, size: 18),
-                  ),
-                ),
-              ]),
-            ),
+      // One clean circle per row: the bank's logo (who moved the money). The category is in the
+      // subtitle and the direction in the amount's colour and sign. Cash has no logo, so it shows
+      // its category icon instead.
+      leading: tx.providerId == cashProvider.id && category != null
+          ? Avatar(icon: categoryIcon(category!.icon), size: 44)
+          : ProviderBadge(tx.providerId, size: 44),
       title: Text(title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

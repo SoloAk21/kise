@@ -2223,6 +2223,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Saved'**
   String get savedLabel;
+
+  /// No description provided for @alertsStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See money move at a glance'**
+  String get alertsStepTitle;
+
+  /// No description provided for @alertsStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.'**
+  String get alertsStepBody;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
+
+  /// No description provided for @popupAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a Kise card when money moves?'**
+  String get popupAsk;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

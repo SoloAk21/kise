@@ -725,5 +725,9 @@
   "stateOff": "Off",
   "exportSection": "Export",
   "vsLastMonth": "Spending vs last month",
-  "savedLabel": "Saved"
+  "savedLabel": "Saved",
+  "alertsStepTitle": "See money move at a glance",
+  "alertsStepBody": "When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.",
+  "turnOn": "Turn on",
+  "popupAsk": "Show a Kise card when money moves?"
 }

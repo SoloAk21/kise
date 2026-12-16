@@ -1264,4 +1264,17 @@ class LEn extends L {
 
   @override
   String get savedLabel => 'Saved';
+
+  @override
+  String get alertsStepTitle => 'See money move at a glance';
+
+  @override
+  String get alertsStepBody =>
+      'When a bank message arrives, Kise shows a notification and a card over the screen. Android will ask you to allow notifications and \"Display over other apps\" for Kise.';
+
+  @override
+  String get turnOn => 'Turn on';
+
+  @override
+  String get popupAsk => 'Show a Kise card when money moves?';
 }

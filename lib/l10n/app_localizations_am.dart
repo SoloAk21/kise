@@ -1204,4 +1204,17 @@ class LAm extends L {
 
   @override
   String get savedLabel => 'ተቆጥቧል';
+
+  @override
+  String get alertsStepTitle => 'የገንዘብ እንቅስቃሴን በቅጽበት ይዩ';
+
+  @override
+  String get alertsStepBody =>
+      'የባንክ መልዕክት ሲመጣ ኪሴ ማሳወቂያ እና በማያ ገጹ ላይ ካርድ ያሳያል። አንድሮይድ ለኪሴ ማሳወቂያዎችን እና \"በሌሎች መተግበሪያዎች ላይ ማሳየት\"ን እንዲፈቅዱ ይጠይቃል።';
+
+  @override
+  String get turnOn => 'አብራ';
+
+  @override
+  String get popupAsk => 'ገንዘብ ሲንቀሳቀስ የኪሴ ካርድ ይታይ?';
 }
