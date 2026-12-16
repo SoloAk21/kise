@@ -30,8 +30,7 @@ class LEn extends L {
       'Everything is stored encrypted on this phone.';
 
   @override
-  String get promiseBackups =>
-      'Backups are locked with your passphrase before they leave the app.';
+  String get promiseBackups => 'Backups are locked before they leave the app.';
 
   @override
   String get getStarted => 'Get started';
@@ -1283,7 +1282,7 @@ class LEn extends L {
 
   @override
   String get backupStepBody =>
-      'If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android\'s own phone backup keeps it; Kise itself never goes online.';
+      'If this phone is lost or reset, Kise brings everything back. The copy is locked before it leaves the app, and Android\'s own phone backup keeps it; Kise itself never goes online.';
 
   @override
   String get backupStepSamePass => 'Locked with the passphrase you just chose.';
@@ -1398,14 +1397,14 @@ class LEn extends L {
 
   @override
   String get faq5A =>
-      'Turn on Google backup in Settings > Backup and write down your backup passphrase. For a second copy, choose a folder for automatic backups.';
+      'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.';
 
   @override
   String get faq6Q => 'How do I move to a new phone?';
 
   @override
   String get faq6A =>
-      'On the old phone, tap \"Back up now\" and save the file somewhere the new phone can reach (Google Drive or Telegram Saved Messages). Install Kise on the new phone and choose Settings > Backup > Restore from backup. You\'ll need your backup passphrase.';
+      'Sign in to the same Google account on the new phone and, when it asks, enter your old phone\'s screen lock so Android restores your apps. Install Kise and it brings everything back by itself. Without that, use \"Back up now\" on the old phone and Settings > Backup > Restore from backup on the new one.';
 
   @override
   String get faq7Q => 'Can anyone else see my money?';
@@ -1449,4 +1448,8 @@ class LEn extends L {
 
   @override
   String get checkUpdatesBody => 'Opens the download page in your browser';
+
+  @override
+  String get autoBackupNote =>
+      'Automatic: Google\'s phone backup locks it with your screen lock. Nothing to remember; on a new phone, sign in to the same Google account and enter your old screen lock.';
 }

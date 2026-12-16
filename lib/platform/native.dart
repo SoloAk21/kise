@@ -90,6 +90,9 @@ class Native {
   /// The one file Android's backup copies to the user's Google account (already encrypted by us).
   static Future<String> cloudBackupPath() async => (await _ch.invokeMethod<String>('sys.cloudPath'))!;
   static Future<void> cloudBackupChanged() => _ch.invokeMethod('sys.cloudChanged');
+  static Future<String> cloudKeyPath() async => (await _ch.invokeMethod<String>('sys.cloudKeyPath'))!;
+  /// Android 9+ with a screen lock: Google's phone backup is end-to-end encrypted.
+  static Future<bool> autoBackupOk() async => await _ch.invokeMethod<bool>('sys.autoBackupOk') ?? false;
 
   // ---------------------------------------------------------------- live updates
   /// Calls [onChange] while the app is open whenever the SMS inbox changes.

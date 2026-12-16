@@ -32,7 +32,7 @@ class LSo extends L {
 
   @override
   String get promiseBackups =>
-      'Kaydka (backup) waxaa lagu xiraa ereygaaga sirta ah ka hor inta uusan app-ka ka bixin.';
+      'Kaydadka waa la qufulaa ka hor inta aysan app-ka ka bixin.';
 
   @override
   String get getStarted => 'Bilow';
@@ -1291,7 +1291,7 @@ class LSo extends L {
 
   @override
   String get backupStepBody =>
-      'Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celiyaa. Koobigu waa quful, waxaana furi kara oo keliya ereygaaga sirta ah. Waxaa haya kaydka taleefanka ee Android; Kise laftiisu internet ma isticmaalo.';
+      'Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celinayaa. Nuqulka waa la qufulaa ka hor inta uusan app-ka ka bixin, waxaana haya kaydka taleefanka ee Android laftiisa; Kise laftiisu internet ma isticmaalo.';
 
   @override
   String get backupStepSamePass =>
@@ -1408,14 +1408,14 @@ class LSo extends L {
 
   @override
   String get faq5A =>
-      'Dejinta > Kayd, shid Kaydka Google oo qor erayga sirta ah ee kaydka. Nuqul labaad, dooro gal uu kaydku si toos ah ugu kaydsamo.';
+      'Dejinta > Kayd, Kaydka Google daar oo daa. Wuxuu is-kiis u kaydiyaa nuqul qufulan dhowr saacadood kasta. Nuqul labaad, daar kaydinta tooska ah ee gal.';
 
   @override
   String get faq6Q => 'Sideen ugu wareegaa taleefan cusub?';
 
   @override
   String get faq6A =>
-      'Taleefanka hore riix \"Hadda kaydi\" oo faylka dhig meel uu taleefanka cusub ka heli karo (Google Drive ama Telegram Saved Messages). Taleefanka cusub ku rakib Kise oo dooro Dejinta > Kayd > Kayd ka soo celi. Waxaad u baahan doontaa erayga sirta ah ee kaydka.';
+      'Taleefanka cusub ku gal isla akoonka Google; markuu ku weydiiyo geli qufulka shaashadda ee taleefankii hore, Android wuxuu soo celinayaa apps-kaaga. Marka aad Kise rakibto wax walba is-kiis ayuu u soo celinayaa. Haddii taasi dhicin, taleefanka hore ku isticmaal \"Hadda kaydi\", kan cusubna Dejinta > Kayd > Kayd ka soo celi.';
 
   @override
   String get faq7Q => 'Qof kale ma arki karaa lacagtayda?';
@@ -1460,4 +1460,8 @@ class LSo extends L {
   @override
   String get checkUpdatesBody =>
       'Wuxuu browser-kaaga ka furayaa bogga lagala soo dego';
+
+  @override
+  String get autoBackupNote =>
+      'Si toos ah: Kaydka taleefanka ee Google wuxuu ku qufulaa qufulka shaashaddaada. Waxba ma xasuusan doontid; taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda.';
 }

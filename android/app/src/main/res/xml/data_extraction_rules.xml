@@ -7,8 +7,12 @@
 <data-extraction-rules>
     <cloud-backup disableIfNoEncryptionCapabilities="false">
         <include domain="file" path="cloud/kise-latest.kise" />
+        <!-- Automatic mode's random backup key: only inside Google's end-to-end encrypted
+             backup (locked by the screen lock), so Google itself can never open the copy. -->
+        <include domain="file" path="cloud/kise-key" requireFlags="clientSideEncryption" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="cloud/kise-latest.kise" />
+        <include domain="file" path="cloud/kise-key" />
     </device-transfer>
 </data-extraction-rules>

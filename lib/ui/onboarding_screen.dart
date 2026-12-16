@@ -26,6 +26,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _popup = false;
   bool _cloud = true; // Google backup is on unless the person turns it off.
   String? _cloudPass;
+  bool _autoOk = false; // Google's phone backup is end-to-end encrypted here: no passphrase needed.
   // Back from Android's "display over other apps" page: show whether it was allowed.
   late final _life = AppLifecycleListener(
       onResume: () => Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null));
@@ -35,6 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.initState();
     _life;
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
+    Native.autoBackupOk().then((v) => mounted ? setState(() => _autoOk = v) : null);
   }
 
   @override
@@ -69,7 +71,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() => _working = true);
     try {
       await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock, alerts: _alerts,
-          backupPassphrase: !_cloud ? null : (_passMode ? _pass : _cloudPass));
+          backupPassphrase: !_cloud ? null : (_passMode ? _pass : _cloudPass),
+          autoBackup: _cloud && !_passMode && _autoOk);
     } catch (e) {
       if (!mounted) return;
       setState(() => _working = false);
@@ -86,7 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
       2 => (_alertsStep(l, theme), _alerts == null ? l.turnOn : l.next, !_asking),
       3 => (_protect(l, theme), l.next, !(_passMode && _pass == null)),
-      _ => (_backupStep(l, theme), l.getStarted, !_cloud || _passMode || _cloudPass != null),
+      _ => (_backupStep(l, theme), l.getStarted, !_cloud || _passMode || _autoOk || _cloudPass != null),
     };
     return Scaffold(
       appBar: AppBar(
@@ -262,7 +265,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         title: Text(l.googleBackup),
       ),
       if (_cloud && _passMode) Text(l.backupStepSamePass, style: theme.textTheme.bodyMedium),
-      if (_cloud && !_passMode) ...[
+      if (_cloud && !_passMode && _autoOk) Text(l.autoBackupNote, style: theme.textTheme.bodyMedium),
+      if (_cloud && !_passMode && !_autoOk) ...[
         Text(l.backupStepNewPass, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 12),
         NewPassphraseFields(onChanged: (v) => setState(() => _cloudPass = v)),

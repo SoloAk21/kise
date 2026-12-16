@@ -8,7 +8,9 @@ Flutter, Android only. GPL-3.0-or-later.
   no Firebase, analytics, crash reporting, ads, cloud SDKs or HTTP clients. The manifest has no
   `INTERNET` permission and `tool/check_manifest.ps1` fails the build if one appears.
   Google backup is Android's own backup service copying one already-encrypted file
-  (`files/cloud/kise-latest.kise`); keep `res/xml/*backup*` rules limited to that file.
+  (`files/cloud/kise-latest.kise`) plus, in automatic mode, its random key `files/cloud/kise-key`
+  (only with `requireFlags="clientSideEncryption"`, i.e. Google's end-to-end encrypted backup);
+  keep `res/xml/*backup*` rules limited to those two files.
 - Never read, print or commit `android/key.properties`, `*.jks` or `*.keystore` (denied in
   `.claude/settings.json`, ignored by git). Losing the release key means no more updates.
 - New native capabilities go in our own Kotlin (`android/app/src/main/kotlin/.../MainActivity.kt`),

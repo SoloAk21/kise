@@ -2,4 +2,6 @@
 <!-- Android 6 to 11: same rule as data_extraction_rules.xml, one encrypted file only. -->
 <full-backup-content>
     <include domain="file" path="cloud/kise-latest.kise" />
+    <!-- Automatic mode's key, only in end-to-end encrypted backups (Android 9+ with a screen lock). -->
+    <include domain="file" path="cloud/kise-key" requireFlags="clientSideEncryption" />
 </full-backup-content>

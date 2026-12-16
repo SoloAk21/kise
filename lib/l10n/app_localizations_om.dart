@@ -31,8 +31,7 @@ class LOm extends L {
       'Wanti hundi bilbila kee kana irratti qofa cufamee kuufama.';
 
   @override
-  String get promiseBackups =>
-      'Kuusaan osoo appii kana keessaa hin ba\'in jecha icciitii keetiin cufama.';
+  String get promiseBackups => 'Kuusaan appii irraa osoo hin bahin cufama.';
 
   @override
   String get getStarted => 'Haa jalqabnu';
@@ -1295,7 +1294,7 @@ class LOm extends L {
 
   @override
   String get backupStepBody =>
-      'Yoo bilbilli kun bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi cufamaadha, kan banu jecha icciitii kee qofa. Kuusaa bilbilaa Androyidii mataa isaatu qabata; Kiseen ofiin interneetii hin fayyadamu.';
+      'Bilbilli kun yoo bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi appii irraa osoo hin bahin cufama, kuusaan bilbilaa Android ofii isaa qabata; Kiseen ofii isaa interneetii hin fayyadamu.';
 
   @override
   String get backupStepSamePass => 'Jecha icciitii amma filatteen cufame.';
@@ -1411,14 +1410,14 @@ class LOm extends L {
 
   @override
   String get faq5A =>
-      'Qindaa\'ina > Kuusaa keessatti Kuusaa Google banii jecha icciitii kuusaa kee barreessii kaa\'i. Garagalcha dabalataaf, folder kuusaan ofumaan itti kaa\'amu filadhu.';
+      'Qindaa\'ina > Kuusaa keessatti Kuusaa Google banaa dhiisi. Sa\'aatii muraasa hundaan garagalcha cufame ofumaan kaa\'a. Garagalcha lammaffaaf, kuusaa ofumaan folder keessatti banadhu.';
 
   @override
   String get faq6Q => 'Gara bilbila haaraatti akkamittan jijjiira?';
 
   @override
   String get faq6A =>
-      'Bilbila moofaa irratti \"Amma kuusi\" tuqiitii faayilicha bakka bilbilli haaraan argachuu danda\'u (Google Drive ykn Telegram Saved Messages) kaa\'i. Bilbila haaraa irratti Kise fe\'iitii Qindaa\'ina > Kuusaa > Kuusaa irraa deebisi filadhu. Jecha icciitii kuusaa kee si barbaachisa.';
+      'Bilbila haaraa irratti herrega Google wal fakkaatuun seeni; yeroo si gaafatu cufaa iskiriinii bilbila moofaa galchi, Android appiiwwan kee ni deebisa. Kise fe\'uun hunda ofumaan deebisa. Kun yoo hin taane, bilbila moofaa irratti \"Amma kuusi\", kan haaraa irratti Qindaa\'ina > Kuusaa > Kuusaa irraa deebisi fayyadami.';
 
   @override
   String get faq7Q => 'Namni biraa maallaqa koo arguu danda\'aa?';
@@ -1462,4 +1461,8 @@ class LOm extends L {
 
   @override
   String get checkUpdatesBody => 'Fuula buufannaa browser keetiin bana';
+
+  @override
+  String get autoBackupNote =>
+      'Ofumaan: Kuusaan bilbilaa Google cufaa iskiriinii keetiin cufa. Wanti yaadattu hin jiru; bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi.';
 }

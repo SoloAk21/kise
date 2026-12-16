@@ -29,7 +29,7 @@ class LTi extends L {
   String get promiseEncrypted => 'ኩሉ ሓበሬታ ኣብዚ ስልክኻ ጥራይ ብምስጢር ተዓጽዩ ይቕመጥ።';
 
   @override
-  String get promiseBackups => 'ባክኣፕ ካብዚ ኣፕ ቅድሚ ምውጽኡ ብመሕለፊ ቃልካ ይዕጾ።';
+  String get promiseBackups => 'ባክኣፓት ካብቲ ኣፕ ቅድሚ ምውጾም ይዕጸዉ።';
 
   @override
   String get getStarted => 'ንጀምር';
@@ -1268,7 +1268,7 @@ class LTi extends L {
 
   @override
   String get backupStepBody =>
-      'እዚ ስልኪ እንተ ጠፊኡ ወይ ዳግማይ እንተ ተጀሚሩ፡ ኪሴ ኩሉ ይመልሶ። እቲ ቅዳሕ ተዓጽዩ ኣሎ፡ ዝኸፍቶ መሕለፊ ቃልካ ጥራይ እዩ። ዝሕዞ ናይ ኣንድሮይድ ባክኣፕ ስልኪ እዩ፡ ኪሴ ባዕሉ ኢንተርነት ኣይጥቀምን።';
+      'እዚ ስልኪ እንተጠፊኡ ወይ ዳግማይ እንተተጀሚሩ፡ ኪሴ ኩሉ ይመልሶ። እቲ ቅዳሕ ካብቲ ኣፕ ቅድሚ ምውጹ ይዕጾ፡ ዝሕዞ ድማ ናይ Android ባዕሉ ባክኣፕ ስልኪ እዩ፤ ኪሴ ባዕሉ ኢንተርነት ኣይጥቀምን።';
 
   @override
   String get backupStepSamePass => 'ሕጂ ብዝመረጽካዮ መሕለፊ ቃል ተዓጽዩ።';
@@ -1381,14 +1381,14 @@ class LTi extends L {
 
   @override
   String get faq5A =>
-      'ኣብ ምድላዋት > ባክኣፕ ባክኣፕ Google ወሊዕካ ናይ ባክኣፕ መሕለፊ ቃልካ ጽሒፍካ ሓዞ። ንተወሳኺ ቅዳሕ፡ ባክኣፕ ብባዕሉ ዝቕመጠሉ ፎልደር ምረጽ።';
+      'ኣብ ምድላዋት > ባክኣፕ፡ ባክኣፕ Google ወሊዕካ ግደፎ። ኣብ ነፍሲ ወከፍ ቁሩብ ሰዓታት ባዕሉ ዝተዓጸወ ቅዳሕ የቐምጥ። ንካልኣይ ቅዳሕ፡ ናብ ፎልደር ዝግበር ብባዕሉ ባክኣፕ ወልዕ።';
 
   @override
   String get faq6Q => 'ናብ ሓድሽ ስልኪ ብኸመይ እሰጋገር?';
 
   @override
   String get faq6A =>
-      'ኣብቲ ኣረጊት ስልኪ \"ሕጂ ባክኣፕ ግበር\" ጠውቕ፡ ነቲ ፋይል እቲ ሓድሽ ስልኪ ክበጽሖ ኣብ ዝኽእል ቦታ (Google Drive ወይ Telegram Saved Messages) ኣቐምጦ። ኣብቲ ሓድሽ ስልኪ ኪሴ ጽዒንካ ምድላዋት > ባክኣፕ > ካብ ባክኣፕ መልስ ምረጽ። መሕለፊ ቃል ባክኣፕካ የድልየካ።';
+      'ኣብቲ ሓድሽ ስልኪ ብተመሳሳሊ ሕሳብ Google እቶ፤ ክሓተካ ከሎ ናይ ቀደም ስልኪ መዕጸዊ ስክሪን ኣእቱ፡ Android ኣፕታትካ ይመልሶም። ኪሴ ክትጸዕኖ ከለኻ ኩሉ ባዕሉ ይመልሶ። እዚ እንተዘይኮይኑ፡ ኣብቲ ኣረጊት \"ሕጂ ባክኣፕ ግበር\"፡ ኣብቲ ሓድሽ ድማ ምድላዋት > ባክኣፕ > ካብ ባክኣፕ መልስ ተጠቐም።';
 
   @override
   String get faq7Q => 'ካልእ ሰብ ገንዘበይ ክርኢ ይኽእልዶ?';
@@ -1432,4 +1432,8 @@ class LTi extends L {
 
   @override
   String get checkUpdatesBody => 'ገጽ ምውራድ ብብራውዘርካ ይኸፍት';
+
+  @override
+  String get autoBackupNote =>
+      'ብባዕሉ፦ ባክኣፕ ስልኪ Google ብመዕጸዊ ስክሪንካ ይዓጽዎ። ክትዝክሮ ዘድልየካ የለን፤ ኣብ ሓድሽ ስልኪ ብተመሳሳሊ ሕሳብ Google ኣቲኻ ናይ ቀደም መዕጸዊ ስክሪን ኣእቱ።';
 }

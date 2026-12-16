@@ -370,6 +370,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           value: s.cloudBackupOn,
           onChanged: (on) async {
             if (!on) return _run(s.disableCloudBackup);
+            if (await Native.autoBackupOk()) return _run(() => s.enableCloudBackup());
+            if (!context.mounted) return;
             final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
             if (p != null) await _run(() => s.enableCloudBackup(p));
           },
@@ -654,6 +656,9 @@ String _backupDate(BackupInfo info, String lang) =>
 Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool fromCloud = false}) async {
   final s = AppScope.read(context);
   final l = L.of(context);
+  // Automatic mode: the key came back with the phone backup, so nothing to type.
+  if (fromCloud && await s.restoreCloudAutomatically(bytes)) return true;
+  if (!context.mounted) return false;
   final p = await askPassphrase(
     context,
     title: l.backupPassphraseTitle,
@@ -685,6 +690,16 @@ Future<void> _offerCloudRestore(BuildContext context, AppState s) async {
   final found = await s.cloudBackupToOffer();
   if (found == null || !context.mounted) return;
   final l = L.of(context);
+  // Automatic mode: the key came back with the phone backup, so bring everything back at once.
+  if (await s.cloudBackupAutomatic) {
+    try {
+      if (await s.restoreCloudAutomatically(found.$1) && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.restored)));
+        return;
+      }
+    } catch (_) {}
+  }
+  if (!context.mounted) return;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(

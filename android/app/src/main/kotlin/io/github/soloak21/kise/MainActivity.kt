@@ -293,6 +293,15 @@ class MainActivity : FlutterFragmentActivity() {
                 "sys.cloudPath" -> {
                     val dir = File(filesDir, "cloud"); dir.mkdirs(); result.success(File(dir, "kise-latest.kise").absolutePath)
                 }
+                "sys.cloudKeyPath" -> {
+                    val dir = File(filesDir, "cloud"); dir.mkdirs(); result.success(File(dir, "kise-key").absolutePath)
+                }
+                "sys.autoBackupOk" -> {
+                    // Google encrypts the phone backup end to end with the screen lock only on
+                    // Android 9+ with a secure lock screen; only then may the backup key travel with it.
+                    val km = getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
+                    result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && km.isDeviceSecure)
+                }
                 "sys.cloudChanged" -> {
                     BackupManager(this).dataChanged(); result.success(null)
                 }

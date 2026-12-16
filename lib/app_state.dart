@@ -170,9 +170,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   // ---------------------------------------------------------------- setup / unlock
-  Future<void> finishOnboarding({String? passphrase, required bool appLock, bool? alerts, String? backupPassphrase}) async {
+  /// [autoBackup]: Google backup with a generated key that travels in the end-to-end encrypted
+  /// phone backup, so there is nothing to remember. Otherwise [backupPassphrase] locks it.
+  Future<void> finishOnboarding(
+      {String? passphrase, required bool appLock, bool? alerts, String? backupPassphrase, bool autoBackup = false}) async {
     _setupAlerts = alerts;
     _pendingCloudPass = backupPassphrase;
+    _pendingCloudAuto = autoBackup;
     final key = await keys.create(passphrase: passphrase, appLock: appLock, lang: _onboardingLocale?.languageCode);
     _justSetUp = true;
     _open(key);
@@ -530,7 +534,19 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool get cloudBackupOn => _repo?.getSetting('cloud_backup') == '1';
   DateTime? get lastCloudBackup => DateTime.tryParse(_repo?.getSetting('last_cloud_backup') ?? '');
 
-  Future<void> enableCloudBackup(String passphrase) async {
+  /// Null [passphrase]: automatic mode. Kise makes a random key and keeps it in
+  /// files/cloud/kise-key, which the backup rules send only inside Google's end-to-end
+  /// encrypted phone backup (locked by the screen lock), never otherwise.
+  Future<void> enableCloudBackup([String? passphrase]) async {
+    final keyFile = File(await Native.cloudKeyPath());
+    if (passphrase == null) {
+      passphrase = base64UrlEncode(randomBytes(32));
+      final tmp = File('${keyFile.path}.tmp');
+      await tmp.writeAsString(passphrase, flush: true);
+      await tmp.rename(keyFile.path);
+    } else if (keyFile.existsSync()) {
+      keyFile.deleteSync();
+    }
     await _setBackupKey(passphrase);
     repo
       ..setSetting('cloud_backup', '1')
@@ -541,8 +557,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> disableCloudBackup() async {
     repo.deleteSetting('cloud_backup');
-    final f = File(await Native.cloudBackupPath());
-    if (f.existsSync()) f.deleteSync();
+    for (final p in [await Native.cloudBackupPath(), await Native.cloudKeyPath()]) {
+      final f = File(p);
+      if (f.existsSync()) f.deleteSync();
+    }
     await Native.cloudBackupChanged();
     if (autoBackupFolder == null) _dropBackupKey();
     notifyListeners();
@@ -560,15 +578,39 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  /// True when the Google backup needs no passphrase (automatic mode).
+  Future<bool> get cloudBackupAutomatic async => File(await Native.cloudKeyPath()).existsSync();
+
+  /// Restores a Google backup with the key Android put back next to it. False when there is
+  /// no such key or it does not open this backup (then the person types the passphrase).
+  Future<bool> restoreCloudAutomatically(Uint8List bytes) async {
+    final keyFile = File(await Native.cloudKeyPath());
+    if (!keyFile.existsSync()) return false;
+    final pass = (await keyFile.readAsString()).trim();
+    try {
+      final snap = await _decodeInBackground(bytes, pass);
+      repo.restore(snap);
+      reload();
+      await enableCloudBackup();
+      await importNew();
+      return true;
+    } on BackupException {
+      return false;
+    }
+  }
+
   bool _justSetUp = false;
   String? _pendingCloudPass;
+  bool _pendingCloudAuto = false;
 
   /// Setup turned Google backup on. It starts only after the restore offer, so the first backup
   /// never overwrites an older one Android just put back.
   Future<void> startPendingCloudBackup() async {
     final p = _pendingCloudPass;
+    final auto = _pendingCloudAuto;
     _pendingCloudPass = null;
-    if (p != null && _repo != null && !cloudBackupOn) await enableCloudBackup(p);
+    _pendingCloudAuto = false;
+    if ((p != null || auto) && _repo != null && !cloudBackupOn) await enableCloudBackup(auto ? null : p);
   }
 
   /// Right after setup on a new or reset phone: the Google backup to offer, once. The inbox
@@ -716,8 +758,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       Native.saveFile('kise-transactions-${_stamp(DateTime.now())}.csv', 'text/csv', Uint8List.fromList(utf8.encode(csv)));
 
   Future<void> eraseEverything() async {
-    final cloud = File(await Native.cloudBackupPath());
-    if (cloud.existsSync()) cloud.deleteSync();
+    for (final p in [await Native.cloudBackupPath(), await Native.cloudKeyPath()]) {
+      final f = File(p);
+      if (f.existsSync()) f.deleteSync();
+    }
     await Native.cloudBackupChanged();
     await Native.configureAlerts(
         on: false, hide: true, senders: const {}, publicText: '', channel: '', balanceLabel: '');

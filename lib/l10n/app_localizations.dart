@@ -139,7 +139,7 @@ abstract class L {
   /// No description provided for @promiseBackups.
   ///
   /// In en, this message translates to:
-  /// **'Backups are locked with your passphrase before they leave the app.'**
+  /// **'Backups are locked before they leave the app.'**
   String get promiseBackups;
 
   /// No description provided for @getStarted.
@@ -2263,7 +2263,7 @@ abstract class L {
   /// No description provided for @backupStepBody.
   ///
   /// In en, this message translates to:
-  /// **'If this phone is lost or reset, Kise brings everything back. The copy is locked, and only your passphrase opens it. Android\'s own phone backup keeps it; Kise itself never goes online.'**
+  /// **'If this phone is lost or reset, Kise brings everything back. The copy is locked before it leaves the app, and Android\'s own phone backup keeps it; Kise itself never goes online.'**
   String get backupStepBody;
 
   /// No description provided for @backupStepSamePass.
@@ -2461,7 +2461,7 @@ abstract class L {
   /// No description provided for @faq5A.
   ///
   /// In en, this message translates to:
-  /// **'Turn on Google backup in Settings > Backup and write down your backup passphrase. For a second copy, choose a folder for automatic backups.'**
+  /// **'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.'**
   String get faq5A;
 
   /// No description provided for @faq6Q.
@@ -2473,7 +2473,7 @@ abstract class L {
   /// No description provided for @faq6A.
   ///
   /// In en, this message translates to:
-  /// **'On the old phone, tap \"Back up now\" and save the file somewhere the new phone can reach (Google Drive or Telegram Saved Messages). Install Kise on the new phone and choose Settings > Backup > Restore from backup. You\'ll need your backup passphrase.'**
+  /// **'Sign in to the same Google account on the new phone and, when it asks, enter your old phone\'s screen lock so Android restores your apps. Install Kise and it brings everything back by itself. Without that, use \"Back up now\" on the old phone and Settings > Backup > Restore from backup on the new one.'**
   String get faq6A;
 
   /// No description provided for @faq7Q.
@@ -2553,6 +2553,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Opens the download page in your browser'**
   String get checkUpdatesBody;
+
+  /// No description provided for @autoBackupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic: Google\'s phone backup locks it with your screen lock. Nothing to remember; on a new phone, sign in to the same Google account and enter your old screen lock.'**
+  String get autoBackupNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

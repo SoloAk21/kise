@@ -6,7 +6,7 @@
   "promiseNoInternet": "Ma laha ogolaansho internet. Kise meelna waxba uma diri karo.",
   "promiseNoAccount": "Akoon furasho, isdiiwaangelin iyo raad-raac midna uma baahna.",
   "promiseEncrypted": "Wax walba waxay ku kaydsan yihiin taleefankan iyagoo qufulan.",
-  "promiseBackups": "Kaydka (backup) waxaa lagu xiraa ereygaaga sirta ah ka hor inta uusan app-ka ka bixin.",
+  "promiseBackups": "Kaydadka waa la qufulaa ka hor inta aysan app-ka ka bixin.",
   "getStarted": "Bilow",
   "next": "Xiga",
   "back": "Dib u noqo",
@@ -360,7 +360,7 @@
   "turnOn": "Shid",
   "popupAsk": "Ma la muujiyaa kaarka Kise marka lacagi dhaqaaqdo?",
   "backupStepTitle": "Koobi ku hay akoonkaaga Google",
-  "backupStepBody": "Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celiyaa. Koobigu waa quful, waxaana furi kara oo keliya ereygaaga sirta ah. Waxaa haya kaydka taleefanka ee Android; Kise laftiisu internet ma isticmaalo.",
+  "backupStepBody": "Haddii taleefankan lumo ama dib loo dejiyo, Kise wax walba wuu soo celinayaa. Nuqulka waa la qufulaa ka hor inta uusan app-ka ka bixin, waxaana haya kaydka taleefanka ee Android laftiisa; Kise laftiisu internet ma isticmaalo.",
   "backupStepSamePass": "Waxaa lagu xiray ereyga sirta ah ee aad hadda dooratay.",
   "backupStepNewPass": "Dooro erey sir ah oo kayd ah oo qoro. Taleefan cusub ayaad ugu baahan doontaa.",
   "syncNow": "Hadda u kaydi Google",
@@ -393,9 +393,9 @@
   "faq4Q": "Ogeysiisyadu way soo daahaan ama ma yimaadaan",
   "faq4A": "Taleefannada qaar (Tecno, Infinix, Itel, Xiaomi iyo kuwo kale) waxay gadaasha ka joojiyaan apps-ka si ay batariga u badbaadiyaan. Tag Dejinta > Ogeysiisyo iyo fariimo > Ogeysiisyadu ha shaqeeyaan, oo u oggolow Kise.",
   "faq5Q": "Sideen u ilaaliyaa xogtayda haddii taleefanku iga lumo?",
-  "faq5A": "Dejinta > Kayd, shid Kaydka Google oo qor erayga sirta ah ee kaydka. Nuqul labaad, dooro gal uu kaydku si toos ah ugu kaydsamo.",
+  "faq5A": "Dejinta > Kayd, Kaydka Google daar oo daa. Wuxuu is-kiis u kaydiyaa nuqul qufulan dhowr saacadood kasta. Nuqul labaad, daar kaydinta tooska ah ee gal.",
   "faq6Q": "Sideen ugu wareegaa taleefan cusub?",
-  "faq6A": "Taleefanka hore riix \"Hadda kaydi\" oo faylka dhig meel uu taleefanka cusub ka heli karo (Google Drive ama Telegram Saved Messages). Taleefanka cusub ku rakib Kise oo dooro Dejinta > Kayd > Kayd ka soo celi. Waxaad u baahan doontaa erayga sirta ah ee kaydka.",
+  "faq6A": "Taleefanka cusub ku gal isla akoonka Google; markuu ku weydiiyo geli qufulka shaashadda ee taleefankii hore, Android wuxuu soo celinayaa apps-kaaga. Marka aad Kise rakibto wax walba is-kiis ayuu u soo celinayaa. Haddii taasi dhicin, taleefanka hore ku isticmaal \"Hadda kaydi\", kan cusubna Dejinta > Kayd > Kayd ka soo celi.",
   "faq7Q": "Qof kale ma arki karaa lacagtayda?",
   "faq7A": "Maya. Kise ma laha ogolaansho internet iyo akoon midna. Xogtaadu waxay ku qufulan tahay taleefankan; kaydkaaga adiga keliya ayaa furi kara, adigoo isticmaalaya erayga sirta ah.",
   "faq8Q": "Waan illoobay erayga sirta ah",
@@ -408,5 +408,6 @@
   "batteryOff": "Taleefankaagu wuxuu Kise ka joojin karaa gadaasha. Riix, kadibna u dooro Kise \"Allow\" ama \"Don't optimise\".",
   "batteryOn": "Kise wuu ka shaqayn karaa gadaasha.",
   "checkUpdates": "Hubi cusboonaysiin",
-  "checkUpdatesBody": "Wuxuu browser-kaaga ka furayaa bogga lagala soo dego"
+  "checkUpdatesBody": "Wuxuu browser-kaaga ka furayaa bogga lagala soo dego",
+  "autoBackupNote": "Si toos ah: Kaydka taleefanka ee Google wuxuu ku qufulaa qufulka shaashaddaada. Waxba ma xasuusan doontid; taleefan cusub ku gal isla akoonka Google oo geli qufulkii hore ee shaashadda."
 }

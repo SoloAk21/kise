@@ -17,10 +17,14 @@ Everything stays on your phone, in a database encrypted with a key held by the A
 anything over the network. There is no account, no analytics, no crash reporting and no ads.
 
 ## Backups
-- **Google backup (optional, on by default during setup).** Kise writes one file, encrypted with
-  your backup passphrase, which Android's own backup service may copy to your Google account.
-  Google cannot read it without your passphrase, and neither can we. You can turn it off in
-  Settings > Backup, and manage Android backup in your phone's settings.
+- **Google backup (optional, on by default during setup).** Kise writes one encrypted file, which
+  Android's own backup service may copy to your Google account.
+  - *Automatic mode* (Android 9 and later with a screen lock): the file is locked with a random key
+    that Kise sends only inside Android's end-to-end encrypted backup, which is locked with your
+    screen lock. Google cannot open it, and neither can we.
+  - *Passphrase mode* (older phones, or if you choose a passphrase): the file is locked with your
+    backup passphrase, and only that passphrase opens it.
+  You can turn it off in Settings > Backup, and manage Android backup in your phone's settings.
 - **Backups and exports you make yourself** go where you choose to save them. CSV and JSON exports
   are not encrypted.
 

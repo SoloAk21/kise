@@ -6,7 +6,7 @@
   "promiseNoInternet": "Hayyama interneetii hin qabu. Kiseen waan tokkollee bakka kamittuu erguu hin danda'u.",
   "promiseNoAccount": "Herrega banuun, galmaa'uun ykn namni si hordofu hin jiru.",
   "promiseEncrypted": "Wanti hundi bilbila kee kana irratti qofa cufamee kuufama.",
-  "promiseBackups": "Kuusaan osoo appii kana keessaa hin ba'in jecha icciitii keetiin cufama.",
+  "promiseBackups": "Kuusaan appii irraa osoo hin bahin cufama.",
   "getStarted": "Haa jalqabnu",
   "next": "Itti aanu",
   "back": "Deebi'i",
@@ -360,7 +360,7 @@
   "turnOn": "Ibsi",
   "popupAsk": "Yeroo maallaqni sochoo'u kaardiin Kise haa mul'atu?",
   "backupStepTitle": "Garagalcha herrega Google kee keessatti qabadhu",
-  "backupStepBody": "Yoo bilbilli kun bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi cufamaadha, kan banu jecha icciitii kee qofa. Kuusaa bilbilaa Androyidii mataa isaatu qabata; Kiseen ofiin interneetii hin fayyadamu.",
+  "backupStepBody": "Bilbilli kun yoo bade ykn haaromfame, Kiseen hunda deebisa. Garagalchi appii irraa osoo hin bahin cufama, kuusaan bilbilaa Android ofii isaa qabata; Kiseen ofii isaa interneetii hin fayyadamu.",
   "backupStepSamePass": "Jecha icciitii amma filatteen cufame.",
   "backupStepNewPass": "Jecha icciitii kuusaa filadhuu barreessi. Bilbila haaraa irratti si barbaachisa.",
   "syncNow": "Amma gara Google kuusi",
@@ -393,9 +393,9 @@
   "faq4Q": "Beeksisni turee dhufa ykn gonkumaa hin dhufu",
   "faq4A": "Bilbilli tokko tokko (Tecno, Infinix, Itel, Xiaomi fi kan biroo) baatirii qusachuuf appiiwwan duubaan dhaabu. Qindaa'ina > Beeksisaa fi ergaa > Beeksisni akka hojjetu seenii Kiseedhaaf hayyami.",
   "faq5Q": "Bilbilli koo yoo bade, odeeffannoo koo akkamittan eega?",
-  "faq5A": "Qindaa'ina > Kuusaa keessatti Kuusaa Google banii jecha icciitii kuusaa kee barreessii kaa'i. Garagalcha dabalataaf, folder kuusaan ofumaan itti kaa'amu filadhu.",
+  "faq5A": "Qindaa'ina > Kuusaa keessatti Kuusaa Google banaa dhiisi. Sa'aatii muraasa hundaan garagalcha cufame ofumaan kaa'a. Garagalcha lammaffaaf, kuusaa ofumaan folder keessatti banadhu.",
   "faq6Q": "Gara bilbila haaraatti akkamittan jijjiira?",
-  "faq6A": "Bilbila moofaa irratti \"Amma kuusi\" tuqiitii faayilicha bakka bilbilli haaraan argachuu danda'u (Google Drive ykn Telegram Saved Messages) kaa'i. Bilbila haaraa irratti Kise fe'iitii Qindaa'ina > Kuusaa > Kuusaa irraa deebisi filadhu. Jecha icciitii kuusaa kee si barbaachisa.",
+  "faq6A": "Bilbila haaraa irratti herrega Google wal fakkaatuun seeni; yeroo si gaafatu cufaa iskiriinii bilbila moofaa galchi, Android appiiwwan kee ni deebisa. Kise fe'uun hunda ofumaan deebisa. Kun yoo hin taane, bilbila moofaa irratti \"Amma kuusi\", kan haaraa irratti Qindaa'ina > Kuusaa > Kuusaa irraa deebisi fayyadami.",
   "faq7Q": "Namni biraa maallaqa koo arguu danda'aa?",
   "faq7A": "Hin danda'u. Kiseen hayyama interneetii fi herrega hin qabu. Odeeffannoon kee bilbila kana irratti cufamee jira; kuusaa kee kan banuu danda'u si qofa, jecha icciitii keetiin.",
   "faq8Q": "Jecha icciitii koo irraanfadheera",
@@ -408,5 +408,6 @@
   "batteryOff": "Bilbilli kee Kise duubaan dhaabuu danda'a. Tuqiitii Kiseedhaaf \"Allow\" ykn \"Don't optimise\" filadhu.",
   "batteryOn": "Kiseen duubaan hojjechuu danda'a.",
   "checkUpdates": "Fooyya'insa barbaadi",
-  "checkUpdatesBody": "Fuula buufannaa browser keetiin bana"
+  "checkUpdatesBody": "Fuula buufannaa browser keetiin bana",
+  "autoBackupNote": "Ofumaan: Kuusaan bilbilaa Google cufaa iskiriinii keetiin cufa. Wanti yaadattu hin jiru; bilbila haaraa irratti herrega Google wal fakkaatuun seeniitii cufaa iskiriinii moofaa galchi."
 }
