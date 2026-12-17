@@ -46,6 +46,10 @@ Flutter, Android only. GPL-3.0-or-later.
   UI and AppState never run SQL directly.
 - Screen lock: `Native.autoBackupOk()` (Android 9+ with a secure lock; Google backup needs it, no passphrase), `Native.openLockSettings()`.
 - Exports: `Statement.kt` draws the branded PDF; `xlsxFromRows` adds the logo, title and styles.
+- Widgets: `SwitchTile`/`Toggle` (compact switches; never `SwitchListTile`), `StatusCard`, `StepsTile`,
+  `RingLines` (the Kise ring pattern), `FitAmount`/`FitLine` (amounts never overflow), `EmptyState`.
+- Backups: one random key (`files/cloud/kise-key`, `AppState._backupKey`) locks every backup; no passphrase.
+  `Native.saveFile` must get the real MIME type, or duplicates get names like `x.pdf (1)`.
 - Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
 
 - Home-screen widget `KiseWidget.kt` shows text `AppState._syncWidget` formats (masked when amounts
