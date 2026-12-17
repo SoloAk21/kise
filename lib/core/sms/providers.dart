@@ -228,8 +228,9 @@ const payees = <Provider>[
       match: ['nile insurance']),
   Provider('globalins', 'Global Insurance', 'ግሎባል ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
       match: ['global insurance']),
-  Provider('united', 'United Insurance', 'ዩናይትድ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
-      match: ['united insurance']),
+  // United Insurance now trades as Hibret Insurance (unic-ethiopia.com moved to hibretinsurance.com).
+  Provider('united', 'Hibret Insurance', 'ኅብረት ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['hibret insurance', 'united insurance']),
   Provider('nibins', 'Nib Insurance', 'ንብ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
       match: ['nib insurance']),
   Provider('lion', 'Lion Insurance', 'አንበሳ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
