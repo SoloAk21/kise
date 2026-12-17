@@ -40,6 +40,7 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 - **Add from a screenshot**: in your gallery use *Extract text* (or Lens), select the bank message, **Share > Kise**.
 - **Open receipt** (open a payment): the bank's receipt page, in your browser.
 - **Find anything** (Activity): type a name, or `>1000` / `<500` for amounts; Filters add a period and account, with totals.
+- **Banks and wallets** (Settings): every licensed bank, microfinance institution and mobile-money wallet, grouped by type. Payments to insurers, government offices and payment services are recognised and filed under Insurance, Taxes & fees or Bills.
 
 ## If something looks wrong
 | Problem | Fix |
