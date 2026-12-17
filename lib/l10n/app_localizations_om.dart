@@ -2080,4 +2080,29 @@ class LOm extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kindBank => 'Baankota';
+
+  @override
+  String get kindMicrofinance => 'Maaykiroofaayinaansii';
+
+  @override
+  String get kindWallet => 'Maallaqa moobaayilaa';
+
+  @override
+  String get kindInsurance => 'Inshuraansii';
+
+  @override
+  String get kindGovernment => 'Mootummaa fi tajaajila uummataa';
+
+  @override
+  String get kindGateway => 'Tajaajila kaffaltii';
+
+  @override
+  String get knownPayees => 'Yeroo kaffaltaniif kan beekaman';
+
+  @override
+  String get knownPayeesBody =>
+      'Inshuraansiin, waajjirri mootummaa fi tajaajilli kaffaltii maallaqa keessan hin qabatan, kanaaf herrega hin ta\'an. Kaffaltiin isaaniif goone mallattoo isaanii agarsiisa, ramaddii sirrii keessas seena.';
 }

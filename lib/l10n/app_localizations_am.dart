@@ -2021,4 +2021,29 @@ class LAm extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kindBank => 'ባንኮች';
+
+  @override
+  String get kindMicrofinance => 'አነስተኛ የፋይናንስ ተቋማት';
+
+  @override
+  String get kindWallet => 'የሞባይል ገንዘብ';
+
+  @override
+  String get kindInsurance => 'ኢንሹራንስ';
+
+  @override
+  String get kindGovernment => 'መንግሥታዊና ሕዝባዊ ተቋማት';
+
+  @override
+  String get kindGateway => 'የክፍያ አገልግሎቶች';
+
+  @override
+  String get knownPayees => 'ሲከፍሏቸው የሚታወቁ';
+
+  @override
+  String get knownPayeesBody =>
+      'ኢንሹራንሶች፣ የመንግሥት ቢሮዎችና የክፍያ አገልግሎቶች ገንዘብዎን ስለማይይዙ ሂሳብ አይሆኑም። ለእነሱ የከፈሉት ክፍያ አርማቸውን ያሳያል፣ በትክክለኛው ምድብም ይገባል።';
 }

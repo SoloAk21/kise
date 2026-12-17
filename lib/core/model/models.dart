@@ -417,6 +417,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Other income': 'Galii biraa',
     'Car & fuel': "Konkolaataa fi boba'aa",
     'Charity & faith': 'Arjummaa fi amantaa',
+    'Insurance': 'Inshuraansii',
+    'Taxes & fees': 'Gibiraa fi kaffaltii mootummaa',
   },
   'ti': {
     'Food & groceries': 'መግብን ሸቐጥን',
@@ -436,6 +438,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Other income': 'ካልእ እቶት',
     'Car & fuel': 'መኪናን ነዳዲን',
     'Charity & faith': 'ምጽዋትን እምነትን',
+    'Insurance': 'ኢንሹራንስ',
+    'Taxes & fees': 'ግብርን ክፍሊታት መንግስትን',
   },
   'so': {
     'Food & groceries': 'Cunto iyo raashin',
@@ -455,5 +459,7 @@ const _builtinNames = <String, Map<String, String>>{
     'Other income': 'Dakhli kale',
     'Car & fuel': 'Baabuur iyo shidaal',
     'Charity & faith': 'Sadaqo iyo diin',
+    'Insurance': 'Caymis',
+    'Taxes & fees': 'Canshuur iyo khidmadaha dowladda',
   },
 };

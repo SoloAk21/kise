@@ -567,5 +567,13 @@
   "statementAlready": "{count} horeba Kise ugu jira SMS-kaaga",
   "statementInKise": "horeba Kise ku jira",
   "statementImportN": "{count, plural, =0{Wax la geliyo ma jiro} =1{Soo geli 1} other{Soo geli {count}}}",
-  "statementAdded": "{count, plural, =1{1 dhaqdhaqaaq ayaa la daray} other{{count} dhaqdhaqaaq ayaa la daray}}"
+  "statementAdded": "{count, plural, =1{1 dhaqdhaqaaq ayaa la daray} other{{count} dhaqdhaqaaq ayaa la daray}}",
+  "kindBank": "Bangiyada",
+  "kindMicrofinance": "Maaliyadda yaryar",
+  "kindWallet": "Lacagta moobaylka",
+  "kindInsurance": "Caymis",
+  "kindGovernment": "Dowladda iyo adeegga dadweynaha",
+  "kindGateway": "Adeegyada lacag bixinta",
+  "knownPayees": "La aqoonsado markaad bixiso",
+  "knownPayeesBody": "Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah."
 }

@@ -3507,6 +3507,54 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 transaction added} other{{count} transactions added}}'**
   String statementAdded(int count);
+
+  /// No description provided for @kindBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks'**
+  String get kindBank;
+
+  /// No description provided for @kindMicrofinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Microfinance'**
+  String get kindMicrofinance;
+
+  /// No description provided for @kindWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get kindWallet;
+
+  /// No description provided for @kindInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get kindInsurance;
+
+  /// No description provided for @kindGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government and public'**
+  String get kindGovernment;
+
+  /// No description provided for @kindGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment services'**
+  String get kindGateway;
+
+  /// No description provided for @knownPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised when you pay them'**
+  String get knownPayees;
+
+  /// No description provided for @knownPayeesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurers, public offices and payment services don\'t hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.'**
+  String get knownPayeesBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

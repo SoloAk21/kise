@@ -1,14 +1,30 @@
-/// Known Ethiopian banks and wallets and the SMS sender IDs they use.
+/// Known Ethiopian banks, microfinance institutions and wallets and the SMS sender IDs they use,
+/// plus insurers, public bodies and payment services Kise recognises as payees (see
+/// docs/INSTITUTIONS.md for the National Bank of Ethiopia lists these come from).
 ///
 /// Only messages whose sender matches one of these IDs are ever read or parsed.
 /// Personal phone numbers never match, so private conversations are not touched.
 library;
 
+/// What an institution is. Only banks, microfinance institutions and wallets hold the person's
+/// money: their messages become accounts and transactions. The others are payees: a payment to
+/// them shows their logo and lands in the right category, and their messages are never counted
+/// (the bank or wallet that paid already sent one).
+enum ProviderKind { bank, microfinance, wallet, insurance, government, gateway }
+
 class Provider {
   const Provider(this.id, this.name, this.nameAm, this.senders, this.color,
-      {this.isWallet = false, String? short, String? shortAm})
-      : _short = short,
+      {bool isWallet = false, ProviderKind? kind, String? short, String? shortAm, this.category, this.match = const []})
+      : kind = kind ?? (isWallet ? ProviderKind.wallet : ProviderKind.bank),
+        _short = short,
         _shortAm = shortAm;
+  final ProviderKind kind;
+
+  /// Built-in category a payment to this payee belongs to ("Insurance"), or null.
+  final String? category;
+
+  /// Extra lower-case names it goes by in payment messages ("ethiopian electric", "eeu").
+  final List<String> match;
   final String id;
 
   /// Official full name ("Commercial Bank of Ethiopia"), for accessibility and the account page.
@@ -24,7 +40,8 @@ class Provider {
   /// Normalised sender IDs (lower case, no spaces, dashes or underscores).
   final List<String> senders;
   final int color;
-  final bool isWallet;
+  bool get isWallet => kind == ProviderKind.wallet;
+  bool get holdsMoney => kind == ProviderKind.bank || kind == ProviderKind.microfinance || isWallet;
 }
 
 const providers = <Provider>[
@@ -70,7 +87,204 @@ const providers = <Provider>[
   Provider('tsedey', 'Tsedey Bank', 'ፀደይ ባንክ', ['tsedey', 'tsedeybank'], 0xFF558B2F),
   Provider('halalpay', 'HalalPay', 'ሀላል ፔይ', ['halalpay'], 0xFF43A047, isWallet: true),
   Provider('visionfund', 'VisionFund Microfinance', 'ቪዥን ፈንድ ማይክሮፋይናንስ', ['visionfund', 'visionfundmfi'], 0xFFE65100,
-      short: 'VisionFund', shortAm: 'ቪዥን ፈንድ'),
+      kind: ProviderKind.microfinance, short: 'VisionFund', shortAm: 'ቪዥን ፈንድ'),
+  Provider('dbe', 'Development Bank of Ethiopia', 'የኢትዮጵያ ልማት ባንክ', ['dbe', 'dbebank'], 0xFF1B5E20,
+      short: 'DBE', shortAm: 'ልማት ባንክ'),
+  Provider('kacha', 'Kacha', 'ቃጫ', ['kacha', 'kachadfs', 'kachawallet'], 0xFF00897B, isWallet: true),
+  Provider('yaya', 'YaYa Wallet', 'ያያ ዋሌት', ['yaya', 'yayawallet'], 0xFF5E35B1, isWallet: true, short: 'YaYa', shortAm: 'ያያ'),
+  Provider('vitabirr', 'Vitabirr', 'ቪታብር', ['vitabirr'], 0xFF00796B, isWallet: true),
+  Provider('tolopay', 'ToloPay', 'ቶሎ ፔይ', ['tolopay'], 0xFFF57C00, isWallet: true),
+  ...microfinance,
+];
+
+/// Microfinance institutions licensed by the National Bank of Ethiopia. Names that are common words
+/// ("Peace", "Sheger") are matched only with "MFI" after them, so a radio station or shop of the
+/// same name is never read as one.
+const microfinance = <Provider>[
+  Provider('adaday', 'Adaday Microfinance', 'አዳዳይ ማይክሮፋይናንስ', ['adaday', 'adadaymfi'], 0xFF00695C,
+      kind: ProviderKind.microfinance, short: 'Adaday MFI', shortAm: 'አዳዳይ'),
+  Provider('afar', 'Afar Microfinance', 'አፋር ማይክሮፋይናንስ', ['afarmfi', 'afarmicrofinance'], 0xFF6A1B9A,
+      kind: ProviderKind.microfinance, short: 'Afar MFI', shortAm: 'አፋር'),
+  Provider('avfs', 'Africa Village Financial Services', 'አፍሪካ ቪሌጅ ማይክሮፋይናንስ', ['avfs', 'africavillage', 'avfsmfi'], 0xFF1565C0,
+      kind: ProviderKind.microfinance, short: 'AVFS MFI', shortAm: 'አፍሪካ ቪሌጅ'),
+  Provider('aggar', 'Aggar Microfinance', 'አግአር ማይክሮፋይናንስ', ['aggar', 'aggarmfi'], 0xFFEF6C00,
+      kind: ProviderKind.microfinance, short: 'Aggar MFI', shortAm: 'አግአር'),
+  Provider('akufada', 'Akufada Microfinance', 'አኩፋዳ ማይክሮፋይናንስ', ['akufada', 'akufadamfi'], 0xFF2E7D32,
+      kind: ProviderKind.microfinance, short: 'Akufada MFI', shortAm: 'አኩፋዳ'),
+  Provider('amal', 'Amal Microfinance', 'አማል ማይክሮፋይናንስ', ['amalmfi', 'amalmicrofinance'], 0xFFAD1457,
+      kind: ProviderKind.microfinance, short: 'Amal MFI', shortAm: 'አማል'),
+  Provider('awraamba', 'Awra Amba Microfinance', 'አውራ አምባ ማይክሮፋይናንስ', ['awraamba', 'awraambamfi'], 0xFF4E342E,
+      kind: ProviderKind.microfinance, short: 'Awra Amba MFI', shortAm: 'አውራ አምባ'),
+  Provider('bgmfi', 'Benishangul-Gumuz Microfinance', 'ቤንሻንጉል ጉሙዝ ማይክሮፋይናንስ', ['bgmfi', 'benishangul'], 0xFF00838F,
+      kind: ProviderKind.microfinance, short: 'Benishangul-Gumuz MFI', shortAm: 'ቤንሻንጉል ጉሙዝ'),
+  Provider('bilale', 'Bilale Microfinance', 'ቢላሌ ማይክሮፋይናንስ', ['bilale', 'bilalemfi'], 0xFF283593,
+      kind: ProviderKind.microfinance, short: 'Bilale MFI', shortAm: 'ቢላሌ'),
+  Provider('binget', 'Binget Microfinance', 'ቢንጌት ማይክሮፋይናንስ', ['binget', 'bingetmfi'], 0xFF558B2F,
+      kind: ProviderKind.microfinance, short: 'Binget MFI', shortAm: 'ቢንጌት'),
+  Provider('buusaa', 'Buusaa Gonofaa Microfinance', 'ቡሳ ጎኖፋ ማይክሮፋይናንስ', ['buusaa', 'buusaagonofaa'], 0xFFC62828,
+      kind: ProviderKind.microfinance, short: 'Buusaa Gonofaa MFI', shortAm: 'ቡሳ ጎኖፋ'),
+  Provider('debo', 'Debo Microfinance', 'ደቦ ማይክሮፋይናንስ', ['debomfi', 'debomicrofinance'], 0xFF37474F,
+      kind: ProviderKind.microfinance, short: 'Debo MFI', shortAm: 'ደቦ'),
+  Provider('dedebit', 'Dedebit Microfinance', 'ደደቢት ማይክሮፋይናንስ', ['dedebit', 'decsi'], 0xFF00695C,
+      kind: ProviderKind.microfinance, short: 'Dedebit MFI', shortAm: 'ደደቢት'),
+  Provider('digaf', 'Digaf Microfinance', 'ድጋፍ ማይክሮፋይናንስ', ['digafmfi', 'digafmicrofinance'], 0xFF6A1B9A,
+      kind: ProviderKind.microfinance, short: 'Digaf MFI', shortAm: 'ድጋፍ'),
+  Provider('dire', 'Dire Microfinance', 'ድሬ ማይክሮፋይናንስ', ['diremfi', 'diremicrofinance'], 0xFF1565C0,
+      kind: ProviderKind.microfinance, short: 'Dire MFI', shortAm: 'ድሬ'),
+  Provider('dynamic', 'Dynamic Microfinance', 'ዳይናሚክ ማይክሮፋይናንስ', ['dynamicmfi', 'dynamicmicrofinance'], 0xFFEF6C00,
+      kind: ProviderKind.microfinance, short: 'Dynamic MFI', shortAm: 'ዳይናሚክ'),
+  Provider('eshet', 'Eshet Microfinance', 'እሸት ማይክሮፋይናንስ', ['eshetmfi', 'eshetmicrofinance'], 0xFF2E7D32,
+      kind: ProviderKind.microfinance, short: 'Eshet MFI', shortAm: 'እሸት'),
+  Provider('elsabi', 'Elsabi Microfinance', 'ኤልሳቢ ማይክሮፋይናንስ', ['elsabi', 'elsabimfi'], 0xFFAD1457,
+      kind: ProviderKind.microfinance, short: 'Elsabi MFI', shortAm: 'ኤልሳቢ'),
+  Provider('gogiba', 'Gogiba Microfinance', 'ጎጊባ ማይክሮፋይናንስ', ['gogiba', 'gogibamfi'], 0xFF4E342E,
+      kind: ProviderKind.microfinance, short: 'Gogiba MFI', shortAm: 'ጎጊባ'),
+  Provider('gambella', 'Gambella Microfinance', 'ጋምቤላ ማይክሮፋይናንስ', ['gambellamfi', 'gambellamicrofinance'], 0xFF00838F,
+      kind: ProviderKind.microfinance, short: 'Gambella MFI', shortAm: 'ጋምቤላ'),
+  Provider('gasha', 'Gasha Microfinance', 'ጋሻ ማይክሮፋይናንስ', ['gashamfi', 'gashamicrofinance'], 0xFF283593,
+      kind: ProviderKind.microfinance, short: 'Gasha MFI', shortAm: 'ጋሻ'),
+  Provider('grand', 'Grand Microfinance', 'ግራንድ ማይክሮፋይናንስ', ['grandmfi', 'grandmicrofinance'], 0xFF558B2F,
+      kind: ProviderKind.microfinance, short: 'Grand MFI', shortAm: 'ግራንድ'),
+  Provider('harar', 'Harar Microfinance', 'ሐረር ማይክሮፋይናንስ', ['hararmfi', 'hararmicrofinance'], 0xFFC62828,
+      kind: ProviderKind.microfinance, short: 'Harar MFI', shortAm: 'ሐረር'),
+  Provider('harbu', 'Harbu Microfinance', 'ሀርቡ ማይክሮፋይናንስ', ['harbu', 'harbumfi'], 0xFF37474F,
+      kind: ProviderKind.microfinance, short: 'Harbu MFI', shortAm: 'ሀርቡ'),
+  Provider('kebronhill', 'KebronHill Microfinance', 'ኬብሮን ሂል ማይክሮፋይናንስ', ['kebronhill', 'kebronhillmfi'], 0xFF00695C,
+      kind: ProviderKind.microfinance, short: 'KebronHill MFI', shortAm: 'ኬብሮን ሂል'),
+  Provider('kendil', 'Kendil Microfinance', 'ቀንዲል ማይክሮፋይናንስ', ['kendil', 'kendilmfi'], 0xFF6A1B9A,
+      kind: ProviderKind.microfinance, short: 'Kendil MFI', shortAm: 'ቀንዲል'),
+  Provider('kershi', 'Kershi Microfinance', 'ቀርሺ ማይክሮፋይናንስ', ['kershimfi', 'kershimicrofinance'], 0xFF1565C0,
+      kind: ProviderKind.microfinance, short: 'Kershi MFI', shortAm: 'ቀርሺ'),
+  Provider('lefayeda', 'Lefayeda Microfinance', 'ለፋየዳ ማይክሮፋይናንስ', ['lefayeda', 'lefayedamfi'], 0xFFEF6C00,
+      kind: ProviderKind.microfinance, short: 'Lefayeda MFI', shortAm: 'ለፋየዳ'),
+  Provider('lideta', 'Lideta Microfinance', 'ልደታ ማይክሮፋይናንስ', ['lidetamfi', 'lidetamicrofinance'], 0xFF2E7D32,
+      kind: ProviderKind.microfinance, short: 'Lideta MFI', shortAm: 'ልደታ'),
+  Provider('liyu', 'Liyu Microfinance', 'ልዩ ማይክሮፋይናንስ', ['liyumfi', 'liyumicrofinance'], 0xFFAD1457,
+      kind: ProviderKind.microfinance, short: 'Liyu MFI', shortAm: 'ልዩ'),
+  Provider('marchiwa', 'Marchiwa Microfinance', 'መርቺዋ ማይክሮፋይናንስ', ['marchiwa', 'marchiwamfi'], 0xFF4E342E,
+      kind: ProviderKind.microfinance, short: 'Marchiwa MFI', shortAm: 'መርቺዋ'),
+  Provider('mefthe', 'Mefthe Microfinance', 'መፍትሔ ማይክሮፋይናንስ', ['mefthe', 'mefthemfi'], 0xFF00838F,
+      kind: ProviderKind.microfinance, short: 'Mefthe MFI', shortAm: 'መፍትሔ'),
+  Provider('meklit', 'Meklit Microfinance', 'መክሊት ማይክሮፋይናንስ', ['meklitmfi', 'meklitmicrofinance'], 0xFF283593,
+      kind: ProviderKind.microfinance, short: 'Meklit MFI', shortAm: 'መክሊት'),
+  Provider('metemamen', 'Metemamen Microfinance', 'መተማመን ማይክሮፋይናንስ', ['metemamen', 'metemamenmfi'], 0xFF558B2F,
+      kind: ProviderKind.microfinance, short: 'Metemamen MFI', shortAm: 'መተማመን'),
+  Provider('midregeez', 'Midre-Geez Microfinance', 'ምድረ ግዕዝ ማይክሮፋይናንስ', ['midregeez', 'midregeezmfi'], 0xFFC62828,
+      kind: ProviderKind.microfinance, short: 'Midre-Geez MFI', shortAm: 'ምድረ ግዕዝ'),
+  Provider('neo', 'Neo Microfinance', 'ኒዮ ማይክሮፋይናንስ', ['neomfi', 'neomicrofinance'], 0xFF37474F,
+      kind: ProviderKind.microfinance, short: 'Neo MFI', shortAm: 'ኒዮ'),
+  Provider('nisir', 'Nisir Microfinance', 'ንስር ማይክሮፋይናንስ', ['nisirmfi', 'nisirmicrofinance'], 0xFF00695C,
+      kind: ProviderKind.microfinance, short: 'Nisir MFI', shortAm: 'ንስር'),
+  Provider('onemfi', 'ONE Microfinance', 'ዋን ማይክሮፋይናንስ', ['onemfi', 'onemicrofinance'], 0xFF6A1B9A,
+      kind: ProviderKind.microfinance, short: 'ONE MFI', shortAm: 'ዋን'),
+  Provider('peace', 'Peace Microfinance', 'ፒስ ማይክሮፋይናንስ', ['peacemfi', 'peacemicrofinance'], 0xFF1565C0,
+      kind: ProviderKind.microfinance, short: 'Peace MFI', shortAm: 'ፒስ'),
+  Provider('rama', 'Rama Microfinance', 'ራማ ማይክሮፋይናንስ', ['ramamfi', 'ramamicrofinance'], 0xFFEF6C00,
+      kind: ProviderKind.microfinance, short: 'Rama MFI', shortAm: 'ራማ'),
+  Provider('rays', 'Rays Microfinance', 'ሬይስ ማይክሮፋይናንስ', ['raysmfi', 'raysmicrofinance'], 0xFF2E7D32,
+      kind: ProviderKind.microfinance, short: 'Rays MFI', shortAm: 'ሬይስ'),
+  Provider('sahal', 'Sahal Microfinance', 'ሳሃል ማይክሮፋይናንስ', ['sahalmfi', 'sahalmicrofinance'], 0xFFAD1457,
+      kind: ProviderKind.microfinance, short: 'Sahal MFI', shortAm: 'ሳሃል'),
+  Provider('semien', 'Semien Microfinance', 'ሰሜን ማይክሮፋይናንስ', ['semienmfi', 'semienmicrofinance'], 0xFF4E342E,
+      kind: ProviderKind.microfinance, short: 'Semien MFI', shortAm: 'ሰሜን'),
+  Provider('sheger', 'Sheger Microfinance', 'ሸገር ማይክሮፋይናንስ', ['shegermfi', 'shegermicrofinance'], 0xFF00838F,
+      kind: ProviderKind.microfinance, short: 'Sheger MFI', shortAm: 'ሸገር'),
+  Provider('tana', 'Tana Microfinance', 'ጣና ማይክሮፋይናንስ', ['tanamfi', 'tanamicrofinance'], 0xFF283593,
+      kind: ProviderKind.microfinance, short: 'Tana MFI', shortAm: 'ጣና'),
+  Provider('tesfa', 'Tesfa Microfinance', 'ተስፋ ማይክሮፋይናንስ', ['tesfamfi', 'tesfamicrofinance'], 0xFF558B2F,
+      kind: ProviderKind.microfinance, short: 'Tesfa MFI', shortAm: 'ተስፋ'),
+  Provider('tirit', 'Tirit Microfinance', 'ጥሪት ማይክሮፋይናንስ', ['tirit', 'tiritmfi'], 0xFFC62828,
+      kind: ProviderKind.microfinance, short: 'Tirit MFI', shortAm: 'ጥሪት'),
+  Provider('torban', 'Torban Microfinance', 'ቶርባን ማይክሮፋይናንስ', ['torban', 'torbanmfi'], 0xFF37474F,
+      kind: ProviderKind.microfinance, short: 'Torban MFI', shortAm: 'ቶርባን'),
+  Provider('wasasa', 'Wasasa Microfinance', 'ዋሳሳ ማይክሮፋይናንስ', ['wasasa', 'wasasamfi'], 0xFF00695C,
+      kind: ProviderKind.microfinance, short: 'Wasasa MFI', shortAm: 'ዋሳሳ'),
+  Provider('yegna', 'Yegna Microfinance', 'የኛ ማይክሮፋይናንስ', ['yegnamfi', 'yegnamicrofinance'], 0xFF6A1B9A,
+      kind: ProviderKind.microfinance, short: 'Yegna MFI', shortAm: 'የኛ'),
+  Provider('yemsirach', 'Yemsirach Microfinance', 'የምስራች ማይክሮፋይናንስ', ['yemsirach', 'yemsirachmfi'], 0xFF1565C0,
+      kind: ProviderKind.microfinance, short: 'Yemsirach MFI', shortAm: 'የምስራች'),
+  Provider('kefita', 'Kefita Microfinance', 'ከፍታ ማይክሮፋይናንስ', ['kefitamfi', 'kefitamicrofinance'], 0xFFEF6C00,
+      kind: ProviderKind.microfinance, short: 'Kefita MFI', shortAm: 'ከፍታ'),
+  Provider('yeshewabirhan', 'Yeshewabirhan Microfinance', 'የሸዋ ብርሃን ማይክሮፋይናንስ', ['yeshewabirhan', 'yeshewabirhanmfi'], 0xFF2E7D32,
+      kind: ProviderKind.microfinance, short: 'Yeshewabirhan MFI', shortAm: 'የሸዋ ብርሃን'),
+];
+
+
+
+/// Payees Kise recognises but never reads as accounts: insurers, public bodies and payment
+/// services. A payment whose payee matches one shows its logo and goes to its category.
+const payees = <Provider>[
+  Provider('eic', 'Ethiopian Insurance Corporation', 'የኢትዮጵያ መድን ድርጅት', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      short: 'EIC', shortAm: 'ኢትዮጵያ መድን', match: ['ethiopian insurance', 'eic']),
+  Provider('nice', 'National Insurance Company of Ethiopia', 'ናሽናል ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      short: 'NICE', shortAm: 'ናሽናል ኢንሹራንስ', match: ['national insurance']),
+  Provider('awashins', 'Awash Insurance', 'አዋሽ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['awash insurance']),
+  Provider('africains', 'Africa Insurance', 'አፍሪካ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['africa insurance']),
+  Provider('nyala', 'Nyala Insurance', 'ንያላ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['nyala insurance', 'nyala']),
+  Provider('nile', 'Nile Insurance', 'ናይል ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['nile insurance']),
+  Provider('globalins', 'Global Insurance', 'ግሎባል ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['global insurance']),
+  Provider('united', 'United Insurance', 'ዩናይትድ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['united insurance']),
+  Provider('nibins', 'Nib Insurance', 'ንብ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['nib insurance']),
+  Provider('lion', 'Lion Insurance', 'አንበሳ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['lion insurance']),
+  Provider('elig', 'Ethio-Life & General Insurance', 'ኢትዮ ላይፍ ኤንድ ጀነራል ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      short: 'Ethio Life', shortAm: 'ኢትዮ ላይፍ', match: ['ethio life', 'ethio-life', 'elig']),
+  Provider('oromiains', 'Oromia Insurance', 'ኦሮሚያ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['oromia insurance']),
+  Provider('abayins', 'Abay Insurance', 'አባይ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['abay insurance']),
+  Provider('berhanins', 'Berhan Insurance', 'ብርሃን ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['berhan insurance']),
+  Provider('tsehayins', 'Tsehay Insurance', 'ፀሐይ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['tsehay insurance']),
+  Provider('lucy', 'Lucy Insurance', 'ሉሲ ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['lucy insurance']),
+  Provider('bunnains', 'Bunna Insurance', 'ቡና ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['bunna insurance']),
+  Provider('zemenins', 'Zemen Insurance', 'ዘመን ኢንሹራንስ', [], 0xFF0D47A1, kind: ProviderKind.insurance, category: 'Insurance',
+      match: ['zemen insurance']),
+  Provider('mor', 'Ministry of Revenues', 'የገቢዎች ሚኒስቴር', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Taxes & fees',
+      short: 'Revenue', shortAm: 'ገቢዎች', match: ['ministry of revenue', 'ministry of revenues', 'mor', 'erca', 'e-tax']),
+  Provider('customs', 'Ethiopian Customs Commission', 'የኢትዮጵያ ጉምሩክ ኮሚሽን', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Taxes & fees',
+      short: 'Customs', shortAm: 'ጉምሩክ', match: ['customs']),
+  Provider('ics', 'Immigration and Citizenship Service', 'የኢሚግሬሽንና ዜግነት አገልግሎት', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Taxes & fees',
+      short: 'Immigration', shortAm: 'ኢሚግሬሽን', match: ['immigration', 'passport']),
+  Provider('aarb', 'Addis Ababa Revenue Bureau', 'የአዲስ አበባ ገቢዎች ቢሮ', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Taxes & fees',
+      short: 'AA Revenue', shortAm: 'አ.አ. ገቢዎች', match: ['addis ababa revenue', 'aa revenue']),
+  Provider('traffic', 'Addis Ababa Traffic Management', 'የአዲስ አበባ ትራፊክ ማኔጅመንት', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Taxes & fees',
+      short: 'Traffic', shortAm: 'ትራፊክ', match: ['traffic']),
+  Provider('eeu', 'Ethiopian Electric Utility', 'የኢትዮጵያ ኤሌክትሪክ አገልግሎት', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Bills & utilities',
+      short: 'EEU', shortAm: 'መብራት ኃይል', match: ['ethiopian electric', 'eeu', 'eelpa']),
+  Provider('aawsa', 'Addis Ababa Water and Sewerage Authority', 'የአዲስ አበባ ውሃና ፍሳሽ ባለስልጣን', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Bills & utilities',
+      short: 'AAWSA', shortAm: 'ውሃና ፍሳሽ', match: ['aawsa', 'water and sewerage']),
+  Provider('ethiotelecom', 'Ethio telecom', 'ኢትዮ ቴሌኮም', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Airtime & internet',
+      match: ['ethio telecom', 'ethiotelecom']),
+  Provider('pssa', 'Public Servants Social Security', 'የመንግሥት ሠራተኞች ማኅበራዊ ዋስትና', [], 0xFF2E5E4E, kind: ProviderKind.government, category: null,
+      short: 'PSSSA', shortAm: 'ማኅበራዊ ዋስትና', match: ['public servants social security', 'psssa']),
+  Provider('poessa', 'Private Organizations Employees Social Security', 'የግል ድርጅት ሠራተኞች ማኅበራዊ ዋስትና', [], 0xFF2E5E4E, kind: ProviderKind.government, category: null,
+      short: 'POESSA', shortAm: 'የግል ሠራተኞች ዋስትና', match: ['poessa', 'private organizations employees']),
+  Provider('ethiopost', 'Ethiopian Postal Service', 'የኢትዮጵያ ፖስታ አገልግሎት', [], 0xFF2E5E4E, kind: ProviderKind.government, category: null,
+      short: 'Ethio Post', shortAm: 'ፖስታ', match: ['ethiopost', 'ethio post', 'postal service']),
+  Provider('ethiopian', 'Ethiopian Airlines', 'የኢትዮጵያ አየር መንገድ', [], 0xFF2E5E4E, kind: ProviderKind.government, category: 'Transport',
+      shortAm: 'አየር መንገድ', match: ['ethiopian airlines']),
+  Provider('esx', 'Ethiopian Securities Exchange', 'የኢትዮጵያ ሰነደ መዋዕለ ንዋዮች ገበያ', [], 0xFF2E5E4E, kind: ProviderKind.government, category: null,
+      short: 'ESX', shortAm: 'ESX', match: ['securities exchange']),
+  Provider('nbe', 'National Bank of Ethiopia', 'የኢትዮጵያ ብሔራዊ ባንክ', [], 0xFF2E5E4E, kind: ProviderKind.government, category: null,
+      short: 'NBE', shortAm: 'ብሔራዊ ባንክ', match: ['national bank of ethiopia']),
+  Provider('chapa', 'Chapa', 'ቻፓ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['chapa']),
+  Provider('arifpay', 'ArifPay', 'አሪፍ ፔይ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['arifpay', 'arif pay']),
+  Provider('santimpay', 'SantimPay', 'ሳንቲም ፔይ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['santimpay', 'santim pay']),
+  Provider('addispay', 'AddisPay', 'አዲስ ፔይ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['addispay', 'addis pay']),
+  Provider('yagoutpay', 'YagoutPay', 'ያጎት ፔይ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['yagoutpay', 'yagout pay']),
+  Provider('starpay', 'StarPay', 'ስታር ፔይ', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['starpay', 'star pay']),
+  Provider('ethswitch', 'EthSwitch', 'ኢትስዊች', [], 0xFF455A64, kind: ProviderKind.gateway, match: ['ethswitch']),
 ];
 
 /// Pseudo-provider for transactions the user typed in.
@@ -107,6 +321,9 @@ void setCustomSenders(Iterable<(String, String)> pairs) {
 Provider? providerById(String id) {
   if (id == cashProvider.id) return cashProvider;
   for (final p in providers) {
+    if (p.id == id) return p;
+  }
+  for (final p in payees) {
     if (p.id == id) return p;
   }
   return customProviders[id] ?? (id.startsWith('custom:') ? customProvider(id.substring(7)) : null);
@@ -182,3 +399,23 @@ bool looksFinancial(String body) =>
     RegExp(r'(ETB|birr|ብር)', caseSensitive: false).hasMatch(body) &&
     RegExp(r'\d').hasMatch(body) &&
     !RegExp(r'\b(otp|password|verification code)\b', caseSensitive: false).hasMatch(body);
+
+/// The insurer, public body or payment service a payee name belongs to ("NYALA INSURANCE S.C",
+/// "Ethiopian Electric Utility"), or null. Whole words only, the longest name winning, so
+/// "Awash Insurance" is never Awash Bank and "Nile" alone matches nothing.
+Provider? payeeFor(String? name) {
+  if (name == null || name.trim().length < 3) return null;
+  final t = name.toLowerCase();
+  Provider? best;
+  var bestLen = 0;
+  for (final p in payees) {
+    for (final n in {p.name.toLowerCase(), ...p.match}) {
+      if (n.length <= bestLen) continue;
+      if (RegExp('(^|[^a-z])${RegExp.escape(n)}(\$|[^a-z])').hasMatch(t)) {
+        best = p;
+        bestLen = n.length;
+      }
+    }
+  }
+  return best;
+}

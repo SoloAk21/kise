@@ -567,5 +567,13 @@
   "statementAlready": "{count} ከኤስኤምኤስዎ አስቀድመው Kise ውስጥ አሉ",
   "statementInKise": "አስቀድሞ Kise ውስጥ አለ",
   "statementImportN": "{count, plural, =0{የሚገባ የለም} =1{1 ያስገቡ} other{{count} ያስገቡ}}",
-  "statementAdded": "{count, plural, =1{1 ግብይት ታክሏል} other{{count} ግብይቶች ታክለዋል}}"
+  "statementAdded": "{count, plural, =1{1 ግብይት ታክሏል} other{{count} ግብይቶች ታክለዋል}}",
+  "kindBank": "ባንኮች",
+  "kindMicrofinance": "አነስተኛ የፋይናንስ ተቋማት",
+  "kindWallet": "የሞባይል ገንዘብ",
+  "kindInsurance": "ኢንሹራንስ",
+  "kindGovernment": "መንግሥታዊና ሕዝባዊ ተቋማት",
+  "kindGateway": "የክፍያ አገልግሎቶች",
+  "knownPayees": "ሲከፍሏቸው የሚታወቁ",
+  "knownPayeesBody": "ኢንሹራንሶች፣ የመንግሥት ቢሮዎችና የክፍያ አገልግሎቶች ገንዘብዎን ስለማይይዙ ሂሳብ አይሆኑም። ለእነሱ የከፈሉት ክፍያ አርማቸውን ያሳያል፣ በትክክለኛው ምድብም ይገባል።"
 }

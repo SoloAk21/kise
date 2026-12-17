@@ -33,6 +33,8 @@ const categoryIcons = <String, IconData>{
   'checkroom': Icons.checkroom_outlined,
   'celebration': Icons.celebration_outlined,
   'label': Icons.label_outline,
+  'shield': Icons.shield_outlined,
+  'gavel': Icons.gavel_outlined,
 };
 
 /// Pushes [page] with the platform's standard transition.
@@ -171,6 +173,7 @@ class TxTile extends StatelessWidget {
     final theme = Theme.of(context);
     final credit = tx.direction == Direction.credit;
     final title = tx.counterparty?.isNotEmpty == true ? tx.counterparty! : providerName(tx.providerId, lang);
+    final payee = credit ? null : payeeFor(tx.counterparty);
     final subtitle = [
       category?.label(lang) ?? L.of(context).noCategory,
       showDate ? shortDate(tx.occurredAt, lang) : timeOnly(tx.occurredAt, lang),
@@ -181,9 +184,12 @@ class TxTile extends StatelessWidget {
       // One clean circle per row: the bank's logo (who moved the money). The category is in the
       // subtitle and the direction in the amount's colour and sign. Cash has no logo, so it shows
       // its category icon instead.
-      leading: tx.providerId == cashProvider.id && category != null
-          ? Avatar(icon: categoryIcon(category!.icon), size: 44)
-          : ProviderBadge(tx.providerId, size: 44),
+      // A payment to an insurer, a public body or a payment service shows who was paid instead.
+      leading: payee != null
+          ? ProviderBadge(payee.id, size: 44)
+          : tx.providerId == cashProvider.id && category != null
+              ? Avatar(icon: categoryIcon(category!.icon), size: 44)
+              : ProviderBadge(tx.providerId, size: 44),
       title: Text(title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

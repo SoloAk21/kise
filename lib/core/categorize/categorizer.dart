@@ -2,6 +2,7 @@
 library;
 
 import '../model/models.dart';
+import '../sms/providers.dart' show payeeFor;
 
 /// Built-in category definitions, inserted on first run.
 /// (name, Amharic name, icon name, color, isIncome)
@@ -23,6 +24,8 @@ const builtinCategories = <(String, String, String, int, bool)>[
   ('Other income', 'ሌላ ገቢ', 'savings', 0xFF558B2F, true),
   ('Car & fuel', 'መኪናና ነዳጅ', 'local_gas_station', 0xFF455A64, false),
   ('Charity & faith', 'ምጽዋትና እምነት', 'church', 0xFF7B1FA2, false),
+  ('Insurance', 'ኢንሹራንስ', 'shield', 0xFF0D47A1, false),
+  ('Taxes & fees', 'ግብርና የመንግሥት ክፍያዎች', 'gavel', 0xFF5D4037, false),
 ];
 
 /// Keyword hints mapped to built-in category names. Matched case-insensitively as whole
@@ -38,7 +41,10 @@ const _hints = <String, List<String>>{
   'Charity & faith': ['church', 'mosque', 'masjid', 'monastery', 'charity', 'donation', 'donate', 'tithe', 'zakat',
     'sadaqa', 'orphanage', 'mekedonia', 'ቤተ ክርስቲያን', 'ቤተክርስቲያን', 'ገዳም', 'መስጊድ', 'ስዕለት', 'አስራት', 'ምጽዋት'],
   'Bills & utilities': ['electric', 'eelpa', 'eeu', 'water', 'aawsa', 'dstv', 'gotv', 'startimes', 'canal+',
-    'pay bill', 'bill payment', 'utility', 'tax', 'eras', 'ministry of revenue', 'traffic', 'insurance'],
+    'pay bill', 'bill payment', 'utility'],
+  'Insurance': ['insurance', 'premium', 'policy no', 'ኢንሹራንስ', 'መድን'],
+  'Taxes & fees': ['tax', 'eras', 'ministry of revenue', 'revenue bureau', 'traffic', 'customs', 'immigration',
+    'passport', 'penalty', 'ግብር', 'ቀረጥ'],
   'Food & groceries': ['supermarket', 'shoa', 'queens', 'restaurant', 'cafe', 'bakery', 'kaldis', 'tomoca',
     'safeway', 'fresh corner', 'friendship', 'mini market', 'butcher', 'pizza', 'burger', 'gebeya', 'beu',
     'deliveraddis', 'zmall'],
@@ -106,6 +112,15 @@ class Categorizer {
         if (_hintRes[e.key]!.hasMatch(s)) return id;
       }
       return null;
+    }
+
+    // A payee Kise knows (an insurer, the revenue office, EEU) decides it, unless the person
+    // filed it elsewhere before.
+    if (!legacy && direction == Direction.debit) {
+      final cat = payeeFor(counterparty)?.category;
+      final id = cat == null ? null : _byName[cat];
+      final before = counterparty == null ? null : _learned[counterparty.trim().toLowerCase()];
+      if (id != null) return before ?? id;
     }
 
     final seen = counterparty == null ? null : _learned[counterparty.trim().toLowerCase()];

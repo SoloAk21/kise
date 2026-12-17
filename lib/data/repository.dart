@@ -496,13 +496,18 @@ class Repository {
         _addNewCategories();
         setSetting('categories_v3', '1');
       }
+      if (getSetting('categories_v4') == null) {
+        _addNewCategories(from: const ['Bills & utilities', 'Transfers out'], to: const ['Insurance', 'Taxes & fees']);
+        setSetting('categories_v4', '1');
+      }
     });
   }
 
   /// Adds built-in categories that came with an update (Car & fuel, Charity & faith), then moves
   /// the transactions Kise had filed under the broader one: fuel out of Transport, gifts to a
   /// church out of Transfers out.
-  void _addNewCategories() {
+  void _addNewCategories({List<String> from = const ['Transport', 'Transfers out'],
+      List<String> to = const ['Car & fuel', 'Charity & faith']}) {
     final have = {for (final r in db.select('SELECT name FROM categories')) r['name'] as String};
     final st = db.prepare(
         'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)');
@@ -511,15 +516,16 @@ class Repository {
     }
     st.close();
     final ids = {for (final c in categories()) c.name: c.id};
-    final from = {ids['Transport'], ids['Transfers out'], null};
+    final fromIds = {for (final n in from) ids[n], null};
+    final toIds = {for (final n in to) ids[n]};
     final cz = categorizer();
     for (final r in db.select('SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
         "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'")) {
-      if (!from.contains(r['category_id'])) continue;
+      if (!fromIds.contains(r['category_id'])) continue;
       final now = cz.categorize(
           counterparty: r['counterparty'] as String?, text: r['raw'] as String, direction: Direction.debit,
           kind: TxKind.values.byName(r['kind'] as String));
-      if (now != null && (now == ids['Car & fuel'] || now == ids['Charity & faith'])) {
+      if (now != null && toIds.contains(now)) {
         db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
       }
     }

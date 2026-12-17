@@ -567,5 +567,13 @@
   "statementAlready": "{count} ካብ ኤስኤምኤስኩም ድሮ ኣብ Kise ኣለዉ",
   "statementInKise": "ድሮ ኣብ Kise ኣሎ",
   "statementImportN": "{count, plural, =0{ዝኣቱ የለን} =1{1 ኣእቱ} other{{count} ኣእቱ}}",
-  "statementAdded": "{count, plural, =1{1 ልውውጥ ተወሲኹ} other{{count} ልውውጣት ተወሲኾም}}"
+  "statementAdded": "{count, plural, =1{1 ልውውጥ ተወሲኹ} other{{count} ልውውጣት ተወሲኾም}}",
+  "kindBank": "ባንክታት",
+  "kindMicrofinance": "ንኣሽቱ ናይ ፋይናንስ ትካላት",
+  "kindWallet": "ናይ ሞባይል ገንዘብ",
+  "kindInsurance": "ኢንሹራንስ",
+  "kindGovernment": "መንግስታውን ህዝባውን ትካላት",
+  "kindGateway": "ኣገልግሎት ክፍሊት",
+  "knownPayees": "ክትከፍልዎም ከለኹም ዝልለዩ",
+  "knownPayeesBody": "ኢንሹራንሳት፡ ቤት ጽሕፈት መንግስትን ኣገልግሎት ክፍሊትን ገንዘብኩም ስለዘይሕዙ ሕሳብ ኣይኮኑን። ዝኸፈልኩምሎም ክፍሊት ኣርማኦም የርኢ፡ ኣብቲ ቅኑዕ ምድብ ድማ ይኣቱ።"
 }

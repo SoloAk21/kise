@@ -2064,4 +2064,29 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kindBank => 'Banks';
+
+  @override
+  String get kindMicrofinance => 'Microfinance';
+
+  @override
+  String get kindWallet => 'Mobile money';
+
+  @override
+  String get kindInsurance => 'Insurance';
+
+  @override
+  String get kindGovernment => 'Government and public';
+
+  @override
+  String get kindGateway => 'Payment services';
+
+  @override
+  String get knownPayees => 'Recognised when you pay them';
+
+  @override
+  String get knownPayeesBody =>
+      'Insurers, public offices and payment services don\'t hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.';
 }

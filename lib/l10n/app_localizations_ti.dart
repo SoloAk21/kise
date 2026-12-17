@@ -2033,4 +2033,29 @@ class LTi extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kindBank => 'ባንክታት';
+
+  @override
+  String get kindMicrofinance => 'ንኣሽቱ ናይ ፋይናንስ ትካላት';
+
+  @override
+  String get kindWallet => 'ናይ ሞባይል ገንዘብ';
+
+  @override
+  String get kindInsurance => 'ኢንሹራንስ';
+
+  @override
+  String get kindGovernment => 'መንግስታውን ህዝባውን ትካላት';
+
+  @override
+  String get kindGateway => 'ኣገልግሎት ክፍሊት';
+
+  @override
+  String get knownPayees => 'ክትከፍልዎም ከለኹም ዝልለዩ';
+
+  @override
+  String get knownPayeesBody =>
+      'ኢንሹራንሳት፡ ቤት ጽሕፈት መንግስትን ኣገልግሎት ክፍሊትን ገንዘብኩም ስለዘይሕዙ ሕሳብ ኣይኮኑን። ዝኸፈልኩምሎም ክፍሊት ኣርማኦም የርኢ፡ ኣብቲ ቅኑዕ ምድብ ድማ ይኣቱ።';
 }

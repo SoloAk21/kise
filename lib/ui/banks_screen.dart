@@ -71,6 +71,18 @@ class _BanksScreenState extends State<BanksScreen> {
     // Banks this phone uses (or that were turned off) first, so the switch you want is at the top.
     final used = {for (final a in s.accounts) a.providerId, ...off};
     final mine = [...known.where((p) => used.contains(p.id)), ...known.where((p) => !used.contains(p.id))];
+    Widget switchFor(Provider p) => SwitchListTile(
+          secondary: ProviderBadge(p.id, size: 32),
+          title: Text(providerName(p.id, lang)),
+          subtitle: off.contains(p.id)
+              ? Text(l.notRead)
+              : providerFullName(p.id, lang) == providerName(p.id, lang)
+                  ? null
+                  : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+          dense: true,
+          value: !off.contains(p.id),
+          onChanged: (v) => s.setProviderMuted(p.id, !v),
+        );
     return Scaffold(
       appBar: AppBar(title: Text(l.secBanks)),
       body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
@@ -124,23 +136,42 @@ class _BanksScreenState extends State<BanksScreen> {
         SectionTitle(l.supportedBanks(known.length)),
         Group(children: [
           ListTile(subtitle: Text(l.stopReadingBody)),
-          for (final p in _all ? mine : mine.take(used.length > 6 ? used.length : 6))
-            SwitchListTile(
-              secondary: ProviderBadge(p.id, size: 32),
-              title: Text(providerName(p.id, lang)),
-              subtitle: off.contains(p.id)
-                  ? Text(l.notRead)
-                  : providerFullName(p.id, lang) == providerName(p.id, lang)
-                      ? null
-                      : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
-              dense: true,
-              value: !off.contains(p.id),
-              onChanged: (v) => s.setProviderMuted(p.id, !v),
-            ),
+          for (final p in _all ? mine.where((p) => used.contains(p.id)) : mine.take(used.length > 6 ? used.length : 6))
+            switchFor(p),
           if (!_all)
             ListTile(
               title: Text(l.seeAll, style: TextStyle(color: theme.colorScheme.primary)),
               onTap: () => setState(() => _all = true),
+            ),
+        ]),
+        if (_all)
+          for (final kind in [ProviderKind.bank, ProviderKind.microfinance, ProviderKind.wallet]) ...[
+            SectionTitle('${kindLabel(l, kind)} (${known.where((p) => p.kind == kind).length})'),
+            Group(children: [
+              for (final p in known.where((p) => p.kind == kind && !used.contains(p.id))) switchFor(p),
+            ]),
+          ],
+        SectionTitle(l.knownPayees),
+        Group(children: [
+          ListTile(subtitle: Text(l.knownPayeesBody)),
+          for (final kind in [ProviderKind.insurance, ProviderKind.government, ProviderKind.gateway])
+            ExpansionTile(
+              shape: const Border(),
+              collapsedShape: const Border(),
+              title: Text(kindLabel(l, kind)),
+              subtitle: Text('${payees.where((p) => p.kind == kind).length}'),
+              children: [
+                for (final p in [...payees.where((p) => p.kind == kind)]
+                  ..sort((a, b) => providerName(a.id, lang).compareTo(providerName(b.id, lang))))
+                  ListTile(
+                    dense: true,
+                    leading: ProviderBadge(p.id, size: 32),
+                    title: Text(providerName(p.id, lang)),
+                    subtitle: providerFullName(p.id, lang) == providerName(p.id, lang)
+                        ? null
+                        : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
             ),
         ]),
       ]),
@@ -194,3 +225,12 @@ Future<String?> pickBank(BuildContext context) {
     ),
   );
 }
+
+String kindLabel(L l, ProviderKind k) => switch (k) {
+      ProviderKind.bank => l.kindBank,
+      ProviderKind.microfinance => l.kindMicrofinance,
+      ProviderKind.wallet => l.kindWallet,
+      ProviderKind.insurance => l.kindInsurance,
+      ProviderKind.government => l.kindGovernment,
+      ProviderKind.gateway => l.kindGateway,
+    };

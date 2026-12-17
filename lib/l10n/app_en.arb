@@ -1023,5 +1023,13 @@
   "statementImportN": "{count, plural, =0{Nothing to import} =1{Import 1} other{Import {count}}}",
   "@statementImportN": {"placeholders": {"count": {"type": "int"}}},
   "statementAdded": "{count, plural, =1{1 transaction added} other{{count} transactions added}}",
-  "@statementAdded": {"placeholders": {"count": {"type": "int"}}}
+  "@statementAdded": {"placeholders": {"count": {"type": "int"}}},
+  "kindBank": "Banks",
+  "kindMicrofinance": "Microfinance",
+  "kindWallet": "Mobile money",
+  "kindInsurance": "Insurance",
+  "kindGovernment": "Government and public",
+  "kindGateway": "Payment services",
+  "knownPayees": "Recognised when you pay them",
+  "knownPayeesBody": "Insurers, public offices and payment services don't hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category."
 }

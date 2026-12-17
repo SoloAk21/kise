@@ -567,5 +567,13 @@
   "statementAlready": "{count} SMS kee irraa duraan Kise keessa jiru",
   "statementInKise": "duraan Kise keessa jira",
   "statementImportN": "{count, plural, =0{Kan galchamu hin jiru} =1{1 galchi} other{{count} galchi}}",
-  "statementAdded": "{count, plural, =1{Daldalli 1 dabalame} other{Daldalli {count} dabalame}}"
+  "statementAdded": "{count, plural, =1{Daldalli 1 dabalame} other{Daldalli {count} dabalame}}",
+  "kindBank": "Baankota",
+  "kindMicrofinance": "Maaykiroofaayinaansii",
+  "kindWallet": "Maallaqa moobaayilaa",
+  "kindInsurance": "Inshuraansii",
+  "kindGovernment": "Mootummaa fi tajaajila uummataa",
+  "kindGateway": "Tajaajila kaffaltii",
+  "knownPayees": "Yeroo kaffaltaniif kan beekaman",
+  "knownPayeesBody": "Inshuraansiin, waajjirri mootummaa fi tajaajilli kaffaltii maallaqa keessan hin qabatan, kanaaf herrega hin ta'an. Kaffaltiin isaaniif goone mallattoo isaanii agarsiisa, ramaddii sirrii keessas seena."
 }

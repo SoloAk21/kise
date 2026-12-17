@@ -2076,4 +2076,29 @@ class LSo extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kindBank => 'Bangiyada';
+
+  @override
+  String get kindMicrofinance => 'Maaliyadda yaryar';
+
+  @override
+  String get kindWallet => 'Lacagta moobaylka';
+
+  @override
+  String get kindInsurance => 'Caymis';
+
+  @override
+  String get kindGovernment => 'Dowladda iyo adeegga dadweynaha';
+
+  @override
+  String get kindGateway => 'Adeegyada lacag bixinta';
+
+  @override
+  String get knownPayees => 'La aqoonsado markaad bixiso';
+
+  @override
+  String get knownPayeesBody =>
+      'Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah.';
 }
