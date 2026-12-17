@@ -72,13 +72,13 @@ ParsedSms? parseBody(String providerId, String rawBody) {
 /// The bank's own link to this transaction's receipt (CBE, telebirr and others print one), never a
 /// link that is the same in every message (Telegram, surveys, app stores).
 String? receiptUrl(String body) {
-  for (final m in RegExp(r'https://[^\s,]+').allMatches(body)) {
+  for (final m in _https.allMatches(body)) {
     var url = m.group(0)!;
     while (url.endsWith('.') || url.endsWith(')')) {
       url = url.substring(0, url.length - 1);
     }
     if (_sharedLink.hasMatch(url)) continue;
-    if (!RegExp(r'\d').hasMatch(url)) continue; // A receipt link carries the transaction's number.
+    if (!_digit.hasMatch(url)) continue; // A receipt link carries the transaction's number.
     return url;
   }
   return null;
@@ -97,7 +97,6 @@ DateTime? textDate(String text) {
     return v.month == mo ? v : null; // 31/02 is not a date.
   }
 
-  const time = r'(?:[ T,]+(?:at\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?';
   int hour(String? h, String? ampm) {
     var v = t(h);
     final a = ampm?.toLowerCase();
@@ -106,16 +105,16 @@ DateTime? textDate(String text) {
     return v;
   }
 
-  var m = RegExp('\\b(\\d{4})-(\\d{1,2})-(\\d{1,2})$time', caseSensitive: false).firstMatch(text);
+  var m = _dateIso.firstMatch(text);
   if (m != null) return ok(t(m[1]), t(m[2]), t(m[3]), hour(m[4], m[7]), t(m[5]), t(m[6]));
-  m = RegExp('\\b(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{2,4})$time', caseSensitive: false).firstMatch(text);
+  m = _dateDmy.firstMatch(text);
   if (m != null) return ok(t(m[3]), t(m[2]), t(m[1]), hour(m[4], m[7]), t(m[5]), t(m[6]));
-  m = RegExp('\\b(\\d{1,2})[- ]([A-Za-z]{3})[A-Za-z]*[- ,]+(\\d{2,4})$time', caseSensitive: false).firstMatch(text);
+  m = _dateDMonY.firstMatch(text);
   if (m != null) {
     final mo = _months.indexOf(m[2]!.toLowerCase()) + 1;
     if (mo > 0) return ok(t(m[3]), mo, t(m[1]), hour(m[4], m[7]), t(m[5]), t(m[6]));
   }
-  m = RegExp('\\b([A-Za-z]{3})[A-Za-z]* (\\d{1,2}),? (\\d{4})$time', caseSensitive: false).firstMatch(text);
+  m = _dateMonDY.firstMatch(text);
   if (m != null) {
     final mo = _months.indexOf(m[1]!.toLowerCase()) + 1;
     if (mo > 0) return ok(t(m[3]), mo, t(m[2]), hour(m[4], m[7]), t(m[5]), t(m[6]));
@@ -159,19 +158,39 @@ SmsClass whyNotParsed(String rawBody) {
 // ---------------------------------------------------------------------------
 // Helpers
 
+// Compiled once: the parser runs on every message in the inbox.
+const time = r'(?:[ T,]+(?:at\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?';
+final _dateIso = RegExp('\\b(\\d{4})-(\\d{1,2})-(\\d{1,2})$time', caseSensitive: false);
+final _dateDmy = RegExp('\\b(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{2,4})$time', caseSensitive: false);
+final _dateDMonY = RegExp('\\b(\\d{1,2})[- ]([A-Za-z]{3})[A-Za-z]*[- ,]+(\\d{2,4})$time', caseSensitive: false);
+final _dateMonDY = RegExp('\\b([A-Za-z]{3})[A-Za-z]* (\\d{1,2}),? (\\d{4})$time', caseSensitive: false);
+final _fayda = RegExp(r'Link your Fayda[^\n]*', caseSensitive: false);
+final _safetyWords = RegExp(r'never ask|do not share|don.t share|never share', caseSensitive: false);
+final _sentence = RegExp(r'[^.\n]+\.?');
+final _spaces = RegExp(r'\s+');
+final _https = RegExp(r'https://[^\s,]+');
+final _digit = RegExp(r'\d');
+final _atm = RegExp(r'\batm\b');
+final _pos = RegExp(r'\bpos\b');
+final _maskedOnly = RegExp(r'^[\d*\s]+$');
+
 const _num = r'(-?\d[\d,]*(?:\.\d+)?|\.\d+)';
 const _cur = r'(?:ETB|Birr|Br\.?)';
 
 RegExp _re(String p) => RegExp(p, caseSensitive: false, unicode: true);
 
-String _clean(String s) => s
-    .replaceAll(RegExp(r'Link your Fayda[^\n]*', caseSensitive: false), '')
-    // Safety footers ("Alert: Awash Bank will never ask for your PIN, password, or OTP…") are not
-    // notices about this transaction; left in, they made whole alerts look like OTP messages.
-    .replaceAll(
-        RegExp(r'[^.\n]*(?:never ask|do not share|don.t share|never share)[^.\n]*\.?', caseSensitive: false), '')
-    .replaceAll(RegExp(r'\s+'), ' ')
-    .trim();
+String _clean(String s) {
+  var t = s;
+  if (t.contains('Fayda') || t.contains('fayda')) t = t.replaceAll(_fayda, '');
+  // Safety footers ("Alert: Awash Bank will never ask for your PIN, password, or OTP…") are not
+  // notices about this transaction; left in, they made whole alerts look like OTP messages.
+  // Each sentence is looked at once (a single pattern tried at every position was quadratic and
+  // took most of the parsing time).
+  if (_safetyWords.hasMatch(t)) {
+    t = t.replaceAllMapped(_sentence, (m) => _safetyWords.hasMatch(m[0]!) ? '' : m[0]!);
+  }
+  return t.replaceAll(_spaces, ' ').trim();
+}
 
 double? toAmount(String raw) {
   var s = raw.replaceAll(',', '').trim();
@@ -279,14 +298,14 @@ Direction? _direction(String body) {
 TxKind _kind(String body, Direction dir) {
   final b = body.toLowerCase();
   if (b.contains('airtime') || b.contains('recharg') || b.contains('የአየር ሰዓት')) return TxKind.airtime;
-  if (RegExp(r'\batm\b').hasMatch(b) || b.contains('withdraw') || b.contains('cash out') || b.contains('agent')) {
+  if (_atm.hasMatch(b) || b.contains('withdraw') || b.contains('cash out') || b.contains('agent')) {
     return TxKind.withdrawal;
   }
   if (b.contains('pay bill') || b.contains('bill payment') || b.contains('utility')) return TxKind.bill;
   if (b.contains('repaid') || b.contains('loan') || b.contains('credit amount') || b.contains('credit request')) {
     return TxKind.loan;
   }
-  if (b.contains('merchant') || RegExp(r'\bpos\b').hasMatch(b) || b.contains('purchase') || b.contains('have paid')) {
+  if (b.contains('merchant') || _pos.hasMatch(b) || b.contains('purchase') || b.contains('have paid')) {
     return TxKind.payment;
   }
   if (b.contains('transfer') || b.contains('sent') || b.contains('received') || b.contains('ልከዋል') ||
@@ -358,8 +377,8 @@ String? _counterparty(String body, Direction dir) {
   for (final r in _counterpartyRes) {
     final m = r.firstMatch(body);
     if (m == null) continue;
-    final name = m.group(1)!.replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (name.isEmpty || RegExp(r'^[\d*\s]+$').hasMatch(name)) continue;
+    final name = m.group(1)!.replaceAll(_spaces, ' ').trim();
+    if (name.isEmpty || _maskedOnly.hasMatch(name)) continue;
     if (name.toLowerCase().startsWith('your ')) continue;
     return name;
   }
@@ -386,7 +405,7 @@ String? _reference(String body) {
   for (final r in _refRes) {
     final m = r.firstMatch(b);
     // A real reference has a digit in it; "awash_bank_official" or "survey" does not.
-    if (m != null && RegExp(r'\d').hasMatch(m.group(1)!)) return m.group(1)!;
+    if (m != null && _digit.hasMatch(m.group(1)!)) return m.group(1)!;
   }
   return null;
 }

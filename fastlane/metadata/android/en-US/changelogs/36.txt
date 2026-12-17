@@ -1,0 +1,1 @@
+About half the download size: the app's native code is now stored compressed. Reading bank messages is about 3.5 times faster, so the first import and updates finish sooner, and screens open quicker because settings and bank lookups are kept in memory.

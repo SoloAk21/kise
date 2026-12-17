@@ -47,6 +47,15 @@ android {
         }
     }
 
+    // Native libraries are stored compressed: the APK people download from GitHub or F-Droid
+    // is about half the size. Android unpacks them once at install. (Play builds the app bundle,
+    // which is compressed for download either way.)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             // Falls back to the debug key when no release keystore is configured, unless

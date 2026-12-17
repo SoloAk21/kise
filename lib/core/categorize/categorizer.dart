@@ -82,11 +82,17 @@ class Categorizer {
   /// in them ("ethiotelecom" in every telebirr receipt link) must not decide the category.
   static final _link = RegExp(r'(https?://|www\.)\S+', caseSensitive: false);
   static final _boilerplate = RegExp(
-      r'[^.!]*\b(thank you|thanks for|dial|call|visit|download|for more|link your|fayda|click|to check|'
-      r'customer service|contact)\b[^.!]*[.!]?',
+      r'\b(thank you|thanks for|dial|call|visit|download|for more|link your|fayda|click|to check|'
+      r'customer service|contact)\b',
       caseSensitive: false);
+  static final _sentence = RegExp(r'[^.!]+[.!]?');
 
-  static String clean(String text) => text.replaceAll(_link, ' ').replaceAll(_boilerplate, ' ');
+  // Each sentence is looked at once; a pattern tried at every position was quadratic.
+  static String clean(String text) {
+    final t = text.replaceAll(_link, ' ');
+    if (!_boilerplate.hasMatch(t)) return t;
+    return t.replaceAllMapped(_sentence, (m) => _boilerplate.hasMatch(m[0]!) ? ' ' : m[0]!);
+  }
 
   /// The category for one transaction. In order: the person's own rules; a hint in the other
   /// party's name; the category this party was filed under before; a hint in the message itself;

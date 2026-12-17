@@ -21,22 +21,32 @@ class ImportResult {
 }
 
 class Repository {
-  Repository(this.db);
+  Repository(this.db) {
+    onRollback(db, () => _settings = null);
+  }
   final Database db;
 
   void close() => db.close();
 
   // ---------------------------------------------------------------- settings
-  String? getSetting(String key) {
-    final r = db.select('SELECT value FROM settings WHERE key = ?', [key]);
-    return r.isEmpty ? null : r.first['value'] as String;
+  // Screens read settings on every build: keep them in memory, read from SQLite once.
+  Map<String, String>? _settings;
+  Map<String, String> get _settingsMap => _settings ??= {
+        for (final r in db.select('SELECT key, value FROM settings')) r['key'] as String: r['value'] as String,
+      };
+
+  String? getSetting(String key) => _settingsMap[key];
+
+  void deleteSetting(String key) {
+    db.execute('DELETE FROM settings WHERE key = ?', [key]);
+    _settings?.remove(key);
   }
 
-  void deleteSetting(String key) => db.execute('DELETE FROM settings WHERE key = ?', [key]);
-
-  void setSetting(String key, String value) =>
-      db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-          [key, value]);
+  void setSetting(String key, String value) {
+    db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+        [key, value]);
+    _settings?[key] = value;
+  }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
   static const parserVersion = 32;
@@ -956,6 +966,7 @@ class Repository {
       });
     } finally {
       db.execute('PRAGMA foreign_keys = ON;');
+      _settings = null; // The settings table was replaced.
     }
     reconcile();
   }

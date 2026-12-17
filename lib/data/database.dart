@@ -126,9 +126,15 @@ T inTransaction<T>(Database db, T Function() body) {
     return result;
   } catch (_) {
     db.execute('ROLLBACK;');
+    _rollbackHooks[db]?.call();
     rethrow;
   }
 }
+
+final _rollbackHooks = Expando<void Function()>('rollback');
+
+/// Calls [hook] whenever a transaction on [db] is rolled back, so in-memory copies can be dropped.
+void onRollback(Database db, void Function() hook) => _rollbackHooks[db] = hook;
 
 /// Like [openDatabase], and also repairs databases made by versions up to 1.2.0, which zeroed
 /// the key before using it and so encrypted the database with 32 zero bytes. Such a database

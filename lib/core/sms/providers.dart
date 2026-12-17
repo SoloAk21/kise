@@ -321,12 +321,8 @@ void setCustomSenders(Iterable<(String, String)> pairs) {
 
 Provider? providerById(String id) {
   if (id == cashProvider.id) return cashProvider;
-  for (final p in providers) {
-    if (p.id == id) return p;
-  }
-  for (final p in payees) {
-    if (p.id == id) return p;
-  }
+  final known = _byId[id];
+  if (known != null) return known;
   return customProviders[id] ?? (id.startsWith('custom:') ? customProvider(id.substring(7)) : null);
 }
 
@@ -349,6 +345,8 @@ String providerFullName(String id, [String lang = 'en']) {
 /// Brands that share a bank's name but send ads, bets or shop offers, not account alerts.
 final notBankSender = RegExp(r'gebeya|bet(?:ting)?$|betting|lotter|sport|games?$|promo|offer');
 
+final _personalNumber = RegExp(r'^\+?\d{9,}$');
+
 Provider? providerForSender(String address) {
   final s = normalizeSender(address);
   if (s.isEmpty) return null;
@@ -356,20 +354,37 @@ Provider? providerForSender(String address) {
   final own = customSenders[s];
   if (own != null) return providerById(own);
   // Personal numbers: 09…, 07…, +2519…, 2517… with 9+ digits. Short codes like 127 are allowed.
-  if (RegExp(r'^\+?\d{9,}$').hasMatch(s)) return null;
-  for (final p in providers) {
-    if (p.senders.contains(s)) return p;
-  }
+  if (_personalNumber.hasMatch(s)) return null;
+  final exact = _byAlias[s];
+  if (exact != null) return exact;
   // Sender IDs such as "CBE-Alert" or "AwashBankSC": prefix match on longer aliases, but never a
   // bank's betting, lottery or shop brand ("ZemenGEBEYA", "Zemen Betting").
   if (notBankSender.hasMatch(s)) return null;
-  for (final p in providers) {
-    for (final alias in p.senders) {
-      if (alias.length >= 4 && !RegExp(r'^\d+$').hasMatch(alias) && s.startsWith(alias)) return p;
-    }
+  for (final (alias, p) in _prefixAliases) {
+    if (s.startsWith(alias)) return p;
   }
   return null;
 }
+
+// Lookups built once: the lists above never change while the app runs.
+final Map<String, Provider> _byId = {
+  for (final p in payees) p.id: p,
+  for (final p in providers) p.id: p,
+};
+final Map<String, Provider> _byAlias = () {
+  final m = <String, Provider>{};
+  for (final p in providers) {
+    for (final a in p.senders) {
+      m.putIfAbsent(a, () => p);
+    }
+  }
+  return m;
+}();
+final List<(String, Provider)> _prefixAliases = [
+  for (final p in providers)
+    for (final a in p.senders)
+      if (a.length >= 4 && !RegExp(r'^\d+$').hasMatch(a)) (a, p),
+];
 
 /// The bank or wallet a piece of text is from (a shared receipt or screenshot text has no
 /// sender): the provider whose name appears in it, the longest name winning ("CBE Birr" over
@@ -405,18 +420,25 @@ bool looksFinancial(String body) =>
 /// "Ethiopian Electric Utility"), or null. Whole words only, the longest name winning, so
 /// "Awash Insurance" is never Awash Bank and "Nile" alone matches nothing.
 Provider? payeeFor(String? name) {
-  if (name == null || name.trim().length < 3) return null;
-  final t = name.toLowerCase();
-  Provider? best;
-  var bestLen = 0;
-  for (final p in payees) {
-    for (final n in {p.name.toLowerCase(), ...p.match}) {
-      if (n.length <= bestLen) continue;
-      if (RegExp('(^|[^a-z])${RegExp.escape(n)}(\$|[^a-z])').hasMatch(t)) {
-        best = p;
-        bestLen = n.length;
-      }
+  if (name == null) return null;
+  final key = name.trim().toLowerCase();
+  if (key.length < 3) return null;
+  // Rows of a list ask for the same few names again and again: remember each answer.
+  return _payeeCache.putIfAbsent(key, () {
+    for (final (re, p) in _payeePatterns) {
+      if (re.hasMatch(key)) return p;
     }
-  }
-  return best;
+    return null;
+  });
 }
+
+final _payeeCache = <String, Provider?>{};
+
+/// Every payee name as one whole-word pattern, longest first, compiled once.
+final List<(RegExp, Provider)> _payeePatterns = () {
+  final all = <(String, Provider)>[
+    for (final p in payees)
+      for (final n in {p.name.toLowerCase(), ...p.match}) (n, p),
+  ]..sort((a, b) => b.$1.length - a.$1.length);
+  return [for (final (n, p) in all) (RegExp('(^|[^a-z])${RegExp.escape(n)}(\$|[^a-z])'), p)];
+}();
