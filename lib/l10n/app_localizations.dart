@@ -901,7 +901,7 @@ abstract class L {
   /// No description provided for @backupDamaged.
   ///
   /// In en, this message translates to:
-  /// **'Wrong passphrase, or the file is damaged.'**
+  /// **'This backup didn\'t open. It may be from a different Google account, or the file is damaged.'**
   String get backupDamaged;
 
   /// No description provided for @backupNewer.
@@ -2485,7 +2485,7 @@ abstract class L {
   /// No description provided for @faq7A.
   ///
   /// In en, this message translates to:
-  /// **'No. Kise has no internet permission and no account. Your data is encrypted on this phone, and only you can open your backups, with your passphrase.'**
+  /// **'No. Kise has no internet permission and no account. Your data is encrypted on this phone. Your backups are locked with a key that only travels inside Google\'s end-to-end encrypted phone backup, which only your screen lock opens.'**
   String get faq7A;
 
   /// No description provided for @faq8Q.
@@ -2497,7 +2497,7 @@ abstract class L {
   /// No description provided for @faq8A.
   ///
   /// In en, this message translates to:
-  /// **'Nobody can recover it, not even the developer. If you chose phone security, Kise still opens with your fingerprint or screen lock; turn Google backup off and on again to set a new backup passphrase. If the data itself is locked with the forgotten passphrase, it can\'t be opened.'**
+  /// **'Nobody can recover it, not even the developer. Backups don\'t use a passphrase, so they still come back on a new phone with your Google account and screen lock. If you chose a passphrase to open Kise and forget it, the data on this phone can\'t be opened, but a backup can restore it.'**
   String get faq8A;
 
   /// No description provided for @reportProblem.
@@ -3601,7 +3601,7 @@ abstract class L {
   /// No description provided for @bkWhereGoogleBody.
   ///
   /// In en, this message translates to:
-  /// **'Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.'**
+  /// **'With your phone backup (Settings › Google › Backup), about once a day on Wi-Fi. Only your screen lock opens it.'**
   String get bkWhereGoogleBody;
 
   /// No description provided for @bkHowTitle.
@@ -3651,6 +3651,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Open Kise. It finds the backup and brings everything back, with nothing to type.'**
   String get bkNew3;
+
+  /// No description provided for @bkHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to'**
+  String get bkHelpTitle;
+
+  /// No description provided for @fullGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Full guide (PDF)'**
+  String get fullGuide;
+
+  /// No description provided for @fullGuideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every screen explained, with examples and steps'**
+  String get fullGuideBody;
+
+  /// No description provided for @nYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String nYears(int count);
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get noMatches;
+
+  /// No description provided for @noMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer words, or clear the filters.'**
+  String get noMatchesBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

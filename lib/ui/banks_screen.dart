@@ -71,14 +71,14 @@ class _BanksScreenState extends State<BanksScreen> {
     // Banks this phone uses (or that were turned off) first, so the switch you want is at the top.
     final used = {for (final a in s.accounts) a.providerId, ...off};
     final mine = [...known.where((p) => used.contains(p.id)), ...known.where((p) => !used.contains(p.id))];
-    Widget switchFor(Provider p) => SwitchListTile(
+    Widget switchFor(Provider p) => SwitchTile(
           secondary: ProviderBadge(p.id, size: 32),
           title: Text(providerName(p.id, lang)),
           subtitle: off.contains(p.id)
               ? Text(l.notRead)
               : providerFullName(p.id, lang) == providerName(p.id, lang)
                   ? null
-                  : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  : Text(providerFullName(p.id, lang), maxLines: 2, overflow: TextOverflow.ellipsis),
           dense: true,
           value: !off.contains(p.id),
           onChanged: (v) => s.setProviderMuted(p.id, !v),
@@ -169,7 +169,7 @@ class _BanksScreenState extends State<BanksScreen> {
                     title: Text(providerName(p.id, lang)),
                     subtitle: providerFullName(p.id, lang) == providerName(p.id, lang)
                         ? null
-                        : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+                        : Text(providerFullName(p.id, lang), maxLines: 2, overflow: TextOverflow.ellipsis),
                   ),
               ],
             ),

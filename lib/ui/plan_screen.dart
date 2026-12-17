@@ -260,7 +260,7 @@ class PlanScreen extends StatelessWidget {
               inputFormatters: [_amountFormatter],
               decoration: InputDecoration(labelText: l.limit),
             ),
-            SwitchListTile(
+            SwitchTile(
               contentPadding: EdgeInsets.zero,
               value: rollover,
               onChanged: (v) => set(() => rollover = v),

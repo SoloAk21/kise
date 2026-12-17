@@ -74,11 +74,19 @@ class Avatar extends StatelessWidget {
       alignment: Alignment.center,
       // Inside a filled Group the avatar takes the page colour so it stays visible.
       decoration: BoxDecoration(
-          color: _InGroup.of(context) ? Theme.of(context).colorScheme.surface : fillOf(context), shape: BoxShape.circle),
+        color: _InGroup.of(context) ? Theme.of(context).colorScheme.surface : fillOf(context),
+        shape: BoxShape.circle,
+      ),
       child: icon != null
           ? Icon(icon, size: size * 0.48, color: fg)
-          : Text(text ?? '',
-              style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: size * ((text?.length ?? 0) > 2 ? 0.27 : 0.34))),
+          : Text(
+              text ?? '',
+              style: TextStyle(
+                color: fg,
+                fontWeight: FontWeight.w600,
+                fontSize: size * ((text?.length ?? 0) > 2 ? 0.27 : 0.34),
+              ),
+            ),
     );
   }
 }
@@ -90,7 +98,10 @@ String providerInitials(String providerId) {
   final p = providerById(providerId) ?? cashProvider;
   final known = _initials[p.id];
   if (known != null) return known;
-  final words = p.name.split(RegExp(r'[\s-]')).where((w) => w.isNotEmpty && !_filler.contains(w.toLowerCase())).toList();
+  final words = p.name
+      .split(RegExp(r'[\s-]'))
+      .where((w) => w.isNotEmpty && !_filler.contains(w.toLowerCase()))
+      .toList();
   if (words.isEmpty) return p.name.substring(0, math.min(2, p.name.length));
   if (words.length == 1) return words.first.substring(0, math.min(2, words.first.length));
   return words.take(2).map((w) => w[0]).join().toUpperCase();
@@ -137,7 +148,13 @@ class ProviderBadge extends StatelessWidget {
             border: Border.all(color: Theme.of(context).colorScheme.outlineVariant, width: 0.5),
           ),
           child: ClipOval(
-              child: Image.asset(logo, fit: BoxFit.cover, cacheWidth: (size * 3).round(), filterQuality: FilterQuality.medium)),
+            child: Image.asset(
+              logo,
+              fit: BoxFit.cover,
+              cacheWidth: (size * 3).round(),
+              filterQuality: FilterQuality.medium,
+            ),
+          ),
         ),
       );
     }
@@ -156,20 +173,30 @@ class ProviderBadge extends StatelessWidget {
             ? null // A dot of brand colour; letters would be unreadable.
             : p.id == 'cash'
             ? Icon(Icons.payments_outlined, size: size * 0.5, color: fg)
-            : Text(text,
+            : Text(
+                text,
                 maxLines: 1,
                 style: TextStyle(
-                    color: fg,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.2,
-                    fontSize: size * (text.length > 2 ? 0.28 : 0.36))),
+                  color: fg,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.2,
+                  fontSize: size * (text.length > 2 ? 0.28 : 0.36),
+                ),
+              ),
       ),
     );
   }
 }
 
 class TxTile extends StatelessWidget {
-  const TxTile({super.key, required this.tx, required this.category, required this.lang, this.onTap, this.showDate = false});
+  const TxTile({
+    super.key,
+    required this.tx,
+    required this.category,
+    required this.lang,
+    this.onTap,
+    this.showDate = false,
+  });
   final Tx tx;
   final Category? category;
   final String lang;
@@ -196,19 +223,25 @@ class TxTile extends StatelessWidget {
       leading: payee != null
           ? ProviderBadge(payee.id, size: 44)
           : tx.providerId == cashProvider.id && category != null
-              ? Avatar(icon: categoryIcon(category!.icon), size: 44)
-              : ProviderBadge(tx.providerId, size: 44),
-      title: Text(title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w500, decoration: tx.excluded ? TextDecoration.lineThrough : null)),
-      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: Text(
-        money(credit ? tx.amount : -(tx.amount + tx.fee + tx.vat), lang, signed: credit),
+          ? Avatar(icon: categoryIcon(category!.icon), size: 44)
+          : ProviderBadge(tx.providerId, size: 44),
+      title: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodyLarge?.copyWith(
-          color: credit ? positiveOf(context) : negativeOf(context),
-          fontWeight: FontWeight.w500
+          fontWeight: FontWeight.w500,
+          decoration: tx.excluded ? TextDecoration.lineThrough : null,
+        ),
+      ),
+      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: FitAmount(
+        Text(
+          money(credit ? tx.amount : -(tx.amount + tx.fee + tx.vat), lang, signed: credit),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: credit ? positiveOf(context) : negativeOf(context),
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ),
     );
@@ -221,14 +254,19 @@ class SectionTitle extends StatelessWidget {
   final Widget? action;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.fromLTRB(22, 28, action == null ? 22 : 10, 8),
-        child: Row(children: [
-          Expanded(
-              child: Text(text,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 18))),
-          ?action,
-        ]),
-      );
+    padding: EdgeInsets.fromLTRB(22, 28, action == null ? 22 : 10, 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 18),
+          ),
+        ),
+        ?action,
+      ],
+    ),
+  );
 }
 
 /// A soft white card for a group of rows (settings-style).
@@ -249,7 +287,9 @@ class Group extends StatelessWidget {
         color: fillOf(context),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
         clipBehavior: Clip.antiAlias,
-        child: _InGroup(child: Column(mainAxisSize: MainAxisSize.min, children: rows)),
+        child: _InGroup(
+          child: Column(mainAxisSize: MainAxisSize.min, children: rows),
+        ),
       ),
     );
   }
@@ -268,18 +308,78 @@ class EmptyState extends StatelessWidget {
   final String body;
   final IconData icon;
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(32, 40, 32, 32),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Avatar(icon: icon, size: 56),
-          const SizedBox(height: 16),
+  Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.primary;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(32, 32, 32, 32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // A small drawing instead of a bare icon: the icon on a coin, with the same fine rings
+          // as the balance card spreading out behind it.
+          SizedBox(
+            width: 160,
+            height: 120,
+            child: CustomPaint(
+              painter: RingLines(green, center: const Alignment(0, 0), step: 11, alpha: 0.16),
+              child: Center(
+                child: Container(
+                  width: 68,
+                  height: 68,
+                  decoration: BoxDecoration(
+                    color: fillOf(context),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: green.withValues(alpha: 0.35), width: 1.5),
+                  ),
+                  child: Icon(icon, size: 30, color: green),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
           Text(title, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
           if (body.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(body, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              body,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: mutedOf(context), height: 1.4),
+            ),
           ],
-        ]),
-      );
+        ],
+      ),
+    );
+  }
+}
+
+/// Fine concentric rings, the Kise pattern (balance card, empty pages, status cards). They fade
+/// out towards the edge so they read as texture, never as a frame.
+class RingLines extends CustomPainter {
+  const RingLines(this.color, {this.center = Alignment.bottomRight, this.step = 13, this.alpha = 0.08});
+  final Color color;
+  final Alignment center;
+  final double step;
+  final double alpha;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = center.alongSize(size);
+    final far = [
+      Offset.zero,
+      Offset(size.width, 0),
+      Offset(0, size.height),
+      Offset(size.width, size.height),
+    ].map((p) => (p - c).distance).reduce(math.max);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (var r = step * 2; r < far; r += step) {
+      paint.color = color.withValues(alpha: alpha * (1 - r / far).clamp(0.0, 1.0));
+      canvas.drawCircle(c, r, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(RingLines old) => old.color != color || old.center != center;
 }
 
 /// Thin progress bar; turns red when over 100 %.
@@ -316,8 +416,15 @@ class InOutBars extends StatelessWidget {
       child: SizedBox(
         height: 168,
         child: CustomPaint(
-          painter: _BarsPainter(labels, income, expense, theme.textTheme.labelSmall!.copyWith(color: mutedOf(context)),
-              theme.colorScheme.outlineVariant, positiveOf(context), negativeOf(context)),
+          painter: _BarsPainter(
+            labels,
+            income,
+            expense,
+            theme.textTheme.labelSmall!.copyWith(color: mutedOf(context)),
+            theme.colorScheme.outlineVariant,
+            positiveOf(context),
+            negativeOf(context),
+          ),
           size: Size.infinite,
         ),
       ),
@@ -347,16 +454,21 @@ class _BarsPainter extends CustomPainter {
         if (v <= 0) return;
         final h = math.max(2.0, v / maxV * (chartH - 8));
         canvas.drawRRect(
-          RRect.fromRectAndCorners(Rect.fromLTWH(cx + dx, chartH - h, barW, h),
-              topLeft: const Radius.circular(2), topRight: const Radius.circular(2)),
+          RRect.fromRectAndCorners(
+            Rect.fromLTWH(cx + dx, chartH - h, barW, h),
+            topLeft: const Radius.circular(2),
+            topRight: const Radius.circular(2),
+          ),
           Paint()..color = c,
         );
       }
 
       bar(income[i], -barW - 2, inColor);
       bar(expense[i], 2, outColor);
-      final tp = TextPainter(text: TextSpan(text: labels[i], style: style), textDirection: TextDirection.ltr)
-        ..layout(maxWidth: slot);
+      final tp = TextPainter(
+        text: TextSpan(text: labels[i], style: style),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: slot);
       tp.paint(canvas, Offset(cx - tp.width / 2, chartH + 6));
     }
   }
@@ -370,14 +482,24 @@ class Legend extends StatelessWidget {
   const Legend(this.items, {super.key});
   final List<(Color, String)> items;
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 20, children: [
-        for (final (c, t) in items)
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+  Widget build(BuildContext context) => Wrap(
+    spacing: 20,
+    children: [
+      for (final (c, t) in items)
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+            ),
             const SizedBox(width: 6),
             Text(t, style: Theme.of(context).textTheme.labelMedium),
-          ]),
-      ]);
+          ],
+        ),
+    ],
+  );
 }
 
 /// The Kise mark, drawn like the launcher icon: a white pocket on the brand-green circle.
@@ -386,10 +508,10 @@ class KiseLogo extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Kise',
-        image: true,
-        child: CustomPaint(size: Size.square(size), painter: const _KiseLogoPainter()),
-      );
+    label: 'Kise',
+    image: true,
+    child: CustomPaint(size: Size.square(size), painter: const _KiseLogoPainter()),
+  );
 }
 
 class _KiseLogoPainter extends CustomPainter {
@@ -406,16 +528,188 @@ class _KiseLogoPainter extends CustomPainter {
       ..cubicTo(72 * k, 69 * k, 63 * k, 75 * k, 54 * k, 79 * k)
       ..cubicTo(45 * k, 75 * k, 36 * k, 69 * k, 36 * k, 60 * k)
       ..close();
-    canvas.drawPath(pocket, Paint()..color = Colors.white..isAntiAlias = true);
+    canvas.drawPath(
+      pocket,
+      Paint()
+        ..color = Colors.white
+        ..isAntiAlias = true,
+    );
     canvas.drawLine(
-        Offset(40 * k, 47 * k),
-        Offset(68 * k, 47 * k),
-        Paint()
-          ..color = Kc.accent
-          ..strokeWidth = 2.5 * k
-          ..strokeCap = StrokeCap.round);
+      Offset(40 * k, 47 * k),
+      Offset(68 * k, 47 * k),
+      Paint()
+        ..color = Kc.accent
+        ..strokeWidth = 2.5 * k
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// A compact switch: Material's own is 52 x 32, which looks heavy in a list of settings.
+class Toggle extends StatelessWidget {
+  const Toggle({super.key, required this.value, required this.onChanged});
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 40,
+    height: 24,
+    child: FittedBox(
+      child: Switch(value: value, onChanged: onChanged, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+    ),
+  );
+}
+
+/// A settings row with a [Toggle]; tapping anywhere on the row flips it.
+class SwitchTile extends StatelessWidget {
+  const SwitchTile({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.title,
+    this.subtitle,
+    this.secondary,
+    this.contentPadding,
+    this.dense,
+  });
+  final bool? dense;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+  final Widget? title, subtitle, secondary;
+  final EdgeInsetsGeometry? contentPadding;
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: ListTile(
+      leading: secondary,
+      title: title,
+      subtitle: subtitle,
+      contentPadding: contentPadding,
+      dense: dense,
+      enabled: onChanged != null,
+      onTap: onChanged == null ? null : () => onChanged!(!value),
+      trailing: Toggle(value: value, onChanged: onChanged),
+    ),
+  );
+}
+
+/// A tinted card that says how something stands (backup on, alerts off…), with a short
+/// explanation. Text wraps freely, so long translations never clip.
+class StatusCard extends StatelessWidget {
+  const StatusCard({super.key, required this.icon, required this.title, required this.body, required this.color});
+  final IconData icon;
+  final String title, body;
+  final Color color;
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(color: color.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(kRadius)),
+        child: CustomPaint(
+          painter: RingLines(color, alpha: 0.14),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(color: color.withValues(alpha: 0.16), shape: BoxShape.circle),
+                  child: Icon(icon, color: color, size: 22),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: t.titleMedium?.copyWith(color: color, fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(body, style: t.bodyMedium?.copyWith(color: mutedOf(context), height: 1.4)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A row that opens to numbered steps, for how-tos that most people need only once.
+class StepsTile extends StatelessWidget {
+  const StepsTile({super.key, required this.icon, required this.title, required this.steps});
+  final IconData icon;
+  final String title;
+  final List<String> steps;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final green = theme.colorScheme.primary;
+    return Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        leading: Icon(icon),
+        title: Text(title),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 20),
+        childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+        children: [
+          for (final (i, step) in steps.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: green.withValues(alpha: 0.14), shape: BoxShape.circle),
+                    child: Text(
+                      '${i + 1}',
+                      style: theme.textTheme.labelMedium?.copyWith(color: green, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(step, style: theme.textTheme.bodyMedium?.copyWith(height: 1.4))),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// An amount at the end of a row: never wider than 45 % of the screen, so a name stays readable
+/// next to even a billion-birr payment. Long amounts shrink a little instead of pushing the row.
+class FitAmount extends StatelessWidget {
+  const FitAmount(this.child, {super.key});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
+    child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: child),
+  );
+}
+
+/// A big amount on one line: shrinks to fit the screen instead of wrapping or clipping.
+class FitLine extends StatelessWidget {
+  const FitLine(this.child, {super.key});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: child);
 }

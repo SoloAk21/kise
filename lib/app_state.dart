@@ -652,9 +652,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   // ---------------------------------------------------------------- backups
-  Future<bool> backupNow(String passphrase) async {
+  /// Saves a backup file anywhere the person picks. It is locked with the phone's backup key
+  /// (see [_backupKey]), so there is no passphrase to type, remember or lose.
+  Future<bool> backupNow() async {
     final snap = repo.snapshot();
-    final bytes = await _encodeInBackground(snap, passphrase);
+    final bytes = await _encodeInBackground(snap, await _backupKey());
     final name = 'kise-${_stamp(DateTime.now())}.kise';
     return Native.saveFile(name, 'application/octet-stream', bytes);
   }
@@ -671,8 +673,45 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final snap = await _decodeInBackground(bytes, passphrase);
     repo.restore(snap);
     reload();
-    if (fromCloud) await enableCloudBackup(passphrase);
+    if (fromCloud) await enableCloudBackup(await Native.autoBackupOk() ? null : passphrase);
     await importNew(); // Messages newer than the backup, or on this phone's inbox.
+  }
+
+  /// The random key that locks every backup Kise makes (Google, folder, Drive file, Back up
+  /// now). It lives in files/cloud/kise-key, which travels only inside Google's end-to-end
+  /// encrypted phone backup, so on a new phone the same Google account and screen lock bring it
+  /// back and every old backup file opens with nothing to type. Made once, then kept.
+  Future<String> _backupKey() async {
+    final f = File(await Native.cloudKeyPath());
+    if (f.existsSync()) {
+      final k = (await f.readAsString()).trim();
+      if (k.isNotEmpty) return k;
+    }
+    final k = base64UrlEncode(randomBytes(32));
+    f.parent.createSync(recursive: true);
+    final tmp = File('${f.path}.tmp');
+    await tmp.writeAsString(k, flush: true);
+    await tmp.rename(f.path);
+    await Native.cloudBackupChanged();
+    return k;
+  }
+
+  /// Opens a backup with this phone's backup key, with nothing to type. False when the key is
+  /// missing or did not make this backup (an older passphrase backup: then the UI asks for it).
+  Future<bool> restoreWithKey(Uint8List bytes, {bool fromCloud = false}) async {
+    final keyFile = File(await Native.cloudKeyPath());
+    if (!keyFile.existsSync()) return false;
+    final pass = (await keyFile.readAsString()).trim();
+    try {
+      final snap = await _decodeInBackground(bytes, pass);
+      repo.restore(snap);
+      reload();
+      if (fromCloud || cloudBackupOn) await enableCloudBackup();
+      await importNew();
+      return true;
+    } on BackupException {
+      return false;
+    }
   }
 
   // ---------------------------------------------------------------- Google backup
@@ -688,15 +727,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> enableCloudBackup([String? passphrase]) async {
     final keyFile = File(await Native.cloudKeyPath());
     if (passphrase == null) {
-      passphrase = base64UrlEncode(randomBytes(32));
-      final tmp = File('${keyFile.path}.tmp');
-      await tmp.writeAsString(passphrase, flush: true);
-      await tmp.rename(keyFile.path);
+      passphrase = await _backupKey(); // Reused, so backup files made earlier still open.
     } else if (keyFile.existsSync()) {
       keyFile.deleteSync();
     }
     await _setBackupKey(passphrase);
     repo
+      ..setSetting('cloud_backup_mode', keyFile.existsSync() ? 'auto' : 'pass')
       ..setSetting('cloud_backup', '1')
       ..setSetting('last_cloud_backup', '');
     await runAutoBackupIfDue(force: true);
@@ -712,10 +749,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> disableCloudBackup() async {
     repo.deleteSetting('cloud_backup');
-    for (final p in [await Native.cloudBackupPath(), await Native.cloudKeyPath()]) {
-      final f = File(p);
-      if (f.existsSync()) f.deleteSync();
-    }
+    // The key stays: backup files already saved elsewhere are locked with it.
+    final f = File(await Native.cloudBackupPath());
+    if (f.existsSync()) f.deleteSync();
     await Native.cloudBackupChanged();
     if (autoBackupFolder == null) _dropBackupKey();
     notifyListeners();
@@ -734,25 +770,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// True when the Google backup needs no passphrase (automatic mode).
-  Future<bool> get cloudBackupAutomatic async => File(await Native.cloudKeyPath()).existsSync();
+  /// Builds up to 37 kept the key file only in automatic mode; later ones keep it always, so the
+  /// mode is stored.
+  Future<bool> get cloudBackupAutomatic async => switch (_repo?.getSetting('cloud_backup_mode')) {
+        'auto' => true,
+        'pass' => false,
+        _ => File(await Native.cloudKeyPath()).existsSync(),
+      };
 
   /// Restores a Google backup with the key Android put back next to it. False when there is
   /// no such key or it does not open this backup (then the person types the passphrase).
-  Future<bool> restoreCloudAutomatically(Uint8List bytes) async {
-    final keyFile = File(await Native.cloudKeyPath());
-    if (!keyFile.existsSync()) return false;
-    final pass = (await keyFile.readAsString()).trim();
-    try {
-      final snap = await _decodeInBackground(bytes, pass);
-      repo.restore(snap);
-      reload();
-      await enableCloudBackup();
-      await importNew();
-      return true;
-    } on BackupException {
-      return false;
-    }
-  }
+  Future<bool> restoreCloudAutomatically(Uint8List bytes) => restoreWithKey(bytes, fromCloud: true);
 
   bool _justSetUp = false;
   String? _pendingCloudPass;
@@ -818,9 +846,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// [toFile]: the user creates one file in any storage app (Google Drive offers files, not
   /// folders) and Kise keeps it up to date; otherwise they pick a folder.
-  Future<bool> enableAutoBackup(String passphrase, int days, {bool toFile = false}) async {
+  Future<bool> enableAutoBackup(int days, {bool toFile = false}) async {
     final hadKey = repo.getSetting('auto_backup_key') != null;
-    await _setBackupKey(passphrase); // Shared with the Google backup: the newest passphrase opens both.
+    // The same key as the Google backup, so a new phone opens these files with nothing to type.
+    await _setBackupKey(await _backupKey());
+    if (cloudBackupOn) repo.setSetting('cloud_backup_mode', 'auto'); // It shares the key.
     String? uri;
     if (toFile) {
       final r = repo;

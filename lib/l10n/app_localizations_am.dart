@@ -441,7 +441,8 @@ class LAm extends L {
   String get notABackup => 'ይህ ፋይል የኪሴ ባክአፕ አይደለም።';
 
   @override
-  String get backupDamaged => 'የይለፍ ሐረጉ ትክክል አይደለም፣ ወይም ፋይሉ ተበላሽቷል።';
+  String get backupDamaged =>
+      'ይህ ባክአፕ አልተከፈተም። ከሌላ የጉግል መለያ ሊሆን ይችላል፣ ወይም ፋይሉ ተበላሽቷል።';
 
   @override
   String get backupNewer => 'ይህ ባክአፕ የተሰራው በአዲስ የኪሴ ስሪት ነው።';
@@ -1381,14 +1382,14 @@ class LAm extends L {
 
   @override
   String get faq7A =>
-      'አይችልም። ኪሴ የኢንተርኔት ፈቃድም ሆነ መለያ የለውም። መረጃዎ በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል፤ ባክአፕዎን መክፈት የሚችሉት እርስዎ ብቻ ነዎት፣ በይለፍ ሐረግዎ።';
+      'አይችልም። ኪሴ የኢንተርኔት ፈቃድም ሆነ መለያ የለውም። መረጃዎ በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል። ባክአፕዎ የሚቆለፈው በጉግል ከጫፍ እስከ ጫፍ በተመሰጠረ የስልክ ባክአፕ ውስጥ ብቻ በሚሄድ ቁልፍ ነው፤ ይህንንም የሚከፍተው የስልክዎ መቆለፊያ ብቻ ነው።';
 
   @override
   String get faq8Q => 'የይለፍ ሐረጌን ረሳሁ';
 
   @override
   String get faq8A =>
-      'ማንም ሊመልሰው አይችልም፤ ገንቢውም ጭምር። የስልክ መቆለፊያን ከመረጡ ኪሴ አሁንም በአሻራ ወይም በስክሪን መቆለፊያ ይከፈታል፤ የጉግል ባክአፕን አጥፍተው እንደገና በማብራት አዲስ የባክአፕ ሐረግ ያስቀምጡ። መረጃው ራሱ በረሱት ሐረግ ከተቆለፈ ግን ሊከፈት አይችልም።';
+      'ማንም ሊመልሰው አይችልም፤ ገንቢውም ጭምር። ባክአፖች የይለፍ ሐረግ አይጠቀሙም፤ ስለዚህ በአዲስ ስልክ በጉግል መለያዎና በስክሪን መቆለፊያዎ ይመለሳሉ። ኪሴን ለመክፈት የይለፍ ሐረግ መርጠው ከረሱት በዚህ ስልክ ያለው መረጃ አይከፈትም፤ ነገር ግን ከባክአፕ መመለስ ይችላሉ።';
 
   @override
   String get reportProblem => 'ችግር ወይም የጎደለ ባንክ ያሳውቁ';
@@ -2073,7 +2074,7 @@ class LAm extends L {
 
   @override
   String get bkWhereGoogleBody =>
-      'Android ከስልክ ምትኬዎ ጋር ይቀዳዋል (ቅንብሮች > Google > ምትኬ > የመተግበሪያ ውሂብ)፣ ብዙ ጊዜ በቀን አንድ ጊዜ በWi-Fi ላይ ሲሞላ። የሚከፍተው የማያ ገጽ መቆለፊያዎ ብቻ ነው፤ ኪሴ ራሱ ኢንተርኔት አይጠቀምም።';
+      'ከስልክዎ ባክአፕ ጋር (Settings › Google › Backup)፣ በቀን አንድ ጊዜ ገደማ በWi-Fi። የሚከፍተው የስክሪን መቆለፊያዎ ብቻ ነው።';
 
   @override
   String get bkHowTitle => 'አሁን ምትኬ ያስቀምጡ';
@@ -2100,4 +2101,30 @@ class LAm extends L {
 
   @override
   String get bkNew3 => 'ኪሴን ይክፈቱ። ምትኬውን አግኝቶ ሁሉንም ይመልሳል፤ ምንም መተየብ አያስፈልግም።';
+
+  @override
+  String get bkHelpTitle => 'እንዴት';
+
+  @override
+  String get fullGuide => 'ሙሉ መመሪያ (PDF)';
+
+  @override
+  String get fullGuideBody => 'እያንዳንዱ ገጽ በምሳሌና በደረጃዎች ተብራርቷል';
+
+  @override
+  String nYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዓመታት',
+      one: '1 ዓመት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMatches => 'የሚዛመድ ነገር የለም';
+
+  @override
+  String get noMatchesBody => 'ያነሱ ቃላት ይሞክሩ፣ ወይም ማጣሪያዎቹን ያጽዱ።';
 }

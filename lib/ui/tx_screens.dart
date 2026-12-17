@@ -320,8 +320,9 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
           ),
         ]),
         const SizedBox(height: 20),
-        Text(money(credit ? t.amount : -t.amount, lang, signed: true),
-            style: theme.textTheme.displaySmall?.copyWith(color: credit ? positiveOf(context) : negativeOf(context))),
+        FitLine(Text(money(credit ? t.amount : -t.amount, lang, signed: true),
+            maxLines: 1,
+            style: theme.textTheme.displaySmall?.copyWith(color: credit ? positiveOf(context) : negativeOf(context)))),
         const SizedBox(height: 12),
         if (t.needsReview) ...[
           Card(
@@ -408,7 +409,7 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
           onChanged: (v) => s.repo.updateTx(t.copyWith(note: v)),
           onEditingComplete: s.reload,
         ),
-        SwitchListTile(
+        SwitchTile(
           contentPadding: EdgeInsets.zero,
           value: t.excluded,
           title: Text(l.excludeFromTotals),

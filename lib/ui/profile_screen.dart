@@ -30,8 +30,9 @@ class ProfileScreen extends StatelessWidget {
           textCapitalization: TextCapitalization.words,
           maxLength: 40,
           decoration: InputDecoration(
-              helperText: s.detectedName == null ? l.nameOnlyHere : l.nameClearToUseBank(s.detectedName!),
-              helperMaxLines: 3),
+            helperText: s.detectedName == null ? l.nameOnlyHere : l.nameClearToUseBank(s.detectedName!),
+            helperMaxLines: 3,
+          ),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
@@ -63,9 +64,7 @@ class ProfileScreen extends StatelessWidget {
 
     final backupLines = [
       if (s.cloudBackupOn)
-        s.lastCloudBackup == null
-            ? l.googleBackupWaiting
-            : l.googleBackupOnAt(shortDate(s.lastCloudBackup!, lang)),
+        s.lastCloudBackup == null ? l.googleBackupWaiting : l.googleBackupOnAt(shortDate(s.lastCloudBackup!, lang)),
       if (s.autoBackupFolder != null && s.lastAutoBackup != null) l.folderBackupAt(shortDate(s.lastAutoBackup!, lang)),
     ];
     final backedUp = backupLines.isNotEmpty;
@@ -82,118 +81,162 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(width: 4),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.only(top: 8, bottom: 40), children: [
-        // Who
-        InkWell(
-          onTap: () => _editName(context),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-            child: Row(children: [
-              ProfileAvatar(name: name, size: 72),
-              const SizedBox(width: 18),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(name ?? l.addYourName,
-                      style: theme.textTheme.headlineSmall?.copyWith(color: name == null ? green : null)),
-                  if (name != null && s.typedName == null) ...[
-                    const SizedBox(height: 2),
-                    Text(l.nameFromMessages, style: theme.textTheme.bodySmall?.copyWith(color: mutedOf(context))),
-                  ],
-                  if (since != null) ...[
-                    const SizedBox(height: 4),
-                    Text(l.usingSince(shortDate(since, lang)),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: mutedOf(context))),
-                  ],
-                ]),
+      body: ListView(
+        padding: const EdgeInsets.only(top: 8, bottom: 40),
+        children: [
+          // Who: a small identity card with the Kise rings in its corner.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Material(
+              color: fillOf(context),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => _editName(context),
+                child: CustomPaint(
+                  painter: RingLines(green, center: const Alignment(1.1, -1.2), alpha: 0.10),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: green, width: 2),
+                          ),
+                          child: ProfileAvatar(name: name, size: 66),
+                        ),
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                name ?? l.addYourName,
+                                style: theme.textTheme.headlineSmall?.copyWith(color: name == null ? green : null),
+                              ),
+                              if (name != null && s.typedName == null) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  l.nameFromMessages,
+                                  style: theme.textTheme.bodySmall?.copyWith(color: mutedOf(context)),
+                                ),
+                              ],
+                              if (since != null) ...[
+                                const SizedBox(height: 4),
+                                Text(
+                                  l.usingSince(shortDate(since, lang)),
+                                  style: theme.textTheme.bodyMedium?.copyWith(color: mutedOf(context)),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        Icon(Icons.edit_outlined, color: mutedOf(context), size: 20),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              Icon(Icons.edit_outlined, color: mutedOf(context), size: 20),
-            ]),
+            ),
           ),
-        ),
-        // Backup status first: it is the one thing here that can need action.
-        SectionTitle(l.backupStatus),
-        Group(children: [
-          ListTile(
-            leading: Icon(backedUp ? Icons.cloud_done_outlined : Icons.cloud_off_outlined,
-                color: backedUp ? positiveOf(context) : warningOf(context)),
-            title: Text(backedUp ? backupLines.first : l.backupOffAll),
-            subtitle: backupLines.length > 1 ? Text(backupLines.skip(1).join('\n')) : null,
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => settings(SettingsPage.backup),
+          // Backup status first: it is the one thing here that can need action.
+          SectionTitle(l.backupStatus),
+          Group(
+            children: [
+              ListTile(
+                leading: Icon(
+                  backedUp ? Icons.cloud_done_outlined : Icons.cloud_off_outlined,
+                  color: backedUp ? positiveOf(context) : warningOf(context),
+                ),
+                title: Text(backedUp ? backupLines.first : l.backupOffAll),
+                subtitle: backupLines.length > 1 ? Text(backupLines.skip(1).join('\n')) : null,
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => settings(SettingsPage.backup),
+              ),
+            ],
           ),
-        ]),
-        SectionTitle(l.preferences),
-        Group(children: [
-          ListTile(
-            leading: const Icon(Icons.translate),
-            title: Text(l.language),
-            trailing: Text(languageName(lang), style: theme.textTheme.bodyMedium),
-            onTap: () => settings(SettingsPage.general),
-          ),
-          ListTile(
-            leading: const Icon(Icons.calendar_month_outlined),
-            title: Text(l.calendar),
-            trailing: Text(s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
-                style: theme.textTheme.bodyMedium),
-            onTap: () => settings(SettingsPage.general),
-          ),
-          ListTile(
-            leading: const Icon(Icons.contrast),
-            title: Text(l.appearance),
-            trailing: Text(
-                switch (s.themeMode) {
+          SectionTitle(l.preferences),
+          Group(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.translate),
+                title: Text(l.language),
+                trailing: Text(languageName(lang), style: theme.textTheme.bodyMedium),
+                onTap: () => settings(SettingsPage.general),
+              ),
+              ListTile(
+                leading: const Icon(Icons.calendar_month_outlined),
+                title: Text(l.calendar),
+                trailing: Text(
+                  s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                onTap: () => settings(SettingsPage.general),
+              ),
+              ListTile(
+                leading: const Icon(Icons.contrast),
+                title: Text(l.appearance),
+                trailing: Text(switch (s.themeMode) {
                   ThemeMode.light => l.themeLight,
                   ThemeMode.dark => l.themeDark,
                   _ => l.themeSystem,
-                },
-                style: theme.textTheme.bodyMedium),
-            onTap: () => settings(SettingsPage.general),
+                }, style: theme.textTheme.bodyMedium),
+                onTap: () => settings(SettingsPage.general),
+              ),
+            ],
           ),
-        ]),
-        SectionTitle(l.savedItems),
-        Group(children: [
-          ListTile(
-            leading: const Icon(Icons.account_balance_outlined),
-            title: Text(l.accounts),
-            trailing: count(s.accounts.length),
-            onTap: () => openPage(context, const WalletsScreen()),
+          SectionTitle(l.savedItems),
+          Group(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.account_balance_outlined),
+                title: Text(l.accounts),
+                trailing: count(s.accounts.length),
+                onTap: () => openPage(context, const WalletsScreen()),
+              ),
+              ListTile(
+                leading: const Icon(Icons.pie_chart_outline),
+                title: Text(l.budgets),
+                trailing: count(s.budgets.length),
+                onTap: () => tab(2),
+              ),
+              ListTile(
+                leading: const Icon(Icons.savings_outlined),
+                title: Text(l.goals),
+                trailing: count(s.goals.length),
+                onTap: () => tab(2),
+              ),
+              ListTile(
+                leading: const Icon(Icons.event_repeat_outlined),
+                title: Text(l.recurring),
+                trailing: count(s.recurring.length),
+                onTap: () => openPage(context, const RecurringScreen()),
+              ),
+              ListTile(
+                leading: const Icon(Icons.people_outline),
+                title: Text(l.people),
+                trailing: count(s.peopleSummary.length),
+                onTap: () => tab(1),
+              ),
+            ],
           ),
-          ListTile(
-            leading: const Icon(Icons.pie_chart_outline),
-            title: Text(l.budgets),
-            trailing: count(s.budgets.length),
-            onTap: () => tab(2),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.lock_outline, size: 18, color: mutedOf(context)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(l.onThisPhoneOnly, style: theme.textTheme.bodySmall?.copyWith(color: mutedOf(context))),
+                ),
+              ],
+            ),
           ),
-          ListTile(
-            leading: const Icon(Icons.savings_outlined),
-            title: Text(l.goals),
-            trailing: count(s.goals.length),
-            onTap: () => tab(2),
-          ),
-          ListTile(
-            leading: const Icon(Icons.event_repeat_outlined),
-            title: Text(l.recurring),
-            trailing: count(s.recurring.length),
-            onTap: () => openPage(context, const RecurringScreen()),
-          ),
-          ListTile(
-            leading: const Icon(Icons.people_outline),
-            title: Text(l.people),
-            trailing: count(s.peopleSummary.length),
-            onTap: () => tab(1),
-          ),
-        ]),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.lock_outline, size: 18, color: mutedOf(context)),
-            const SizedBox(width: 10),
-            Expanded(
-                child: Text(l.onThisPhoneOnly,
-                    style: theme.textTheme.bodySmall?.copyWith(color: mutedOf(context)))),
-          ]),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -213,8 +256,10 @@ class ProfileAvatar extends StatelessWidget {
       decoration: BoxDecoration(color: green.withValues(alpha: 0.16), shape: BoxShape.circle),
       child: name == null
           ? Icon(Icons.person_outline, color: green, size: size * 0.55)
-          : Text(initialsOf(name!),
-              style: TextStyle(color: green, fontWeight: FontWeight.w700, fontSize: size * 0.36)),
+          : Text(
+              initialsOf(name!),
+              style: TextStyle(color: green, fontWeight: FontWeight.w700, fontSize: size * 0.36),
+            ),
     );
   }
 }

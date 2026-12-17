@@ -202,7 +202,7 @@
     }
   },
   "notABackup": "This file is not a Kise backup.",
-  "backupDamaged": "Wrong passphrase, or the file is damaged.",
+  "backupDamaged": "This backup didn't open. It may be from a different Google account, or the file is damaged.",
   "backupNewer": "This backup was made by a newer version of Kise.",
   "exportCsv": "Export as spreadsheet (CSV)",
   "exportCsvBody": "Not encrypted. Anyone with the file can read it.",
@@ -789,9 +789,9 @@
   "faq6Q": "How do I move to a new phone?",
   "faq6A": "Sign in to the same Google account on the new phone and, when it asks, enter your old phone's screen lock so Android restores your apps. Install Kise and it brings everything back by itself. Without that, use \"Back up now\" on the old phone and Settings > Backup > Restore from backup on the new one.",
   "faq7Q": "Can anyone else see my money?",
-  "faq7A": "No. Kise has no internet permission and no account. Your data is encrypted on this phone, and only you can open your backups, with your passphrase.",
+  "faq7A": "No. Kise has no internet permission and no account. Your data is encrypted on this phone. Your backups are locked with a key that only travels inside Google's end-to-end encrypted phone backup, which only your screen lock opens.",
   "faq8Q": "I forgot my passphrase",
-  "faq8A": "Nobody can recover it, not even the developer. If you chose phone security, Kise still opens with your fingerprint or screen lock; turn Google backup off and on again to set a new backup passphrase. If the data itself is locked with the forgotten passphrase, it can't be opened.",
+  "faq8A": "Nobody can recover it, not even the developer. Backups don't use a passphrase, so they still come back on a new phone with your Google account and screen lock. If you chose a passphrase to open Kise and forget it, the data on this phone can't be opened, but a backup can restore it.",
   "reportProblem": "Report a problem or a missing bank",
   "reportProblemBody": "Opens Kise's page on GitHub in your browser. Never include account numbers.",
   "shareToDeveloper": "Send to the developer",
@@ -883,11 +883,29 @@
   "feesYear": "Year",
   "feesPaid": "Paid in charges",
   "feesCount": "On {n} transactions",
-  "@feesCount": {"placeholders": {"n": {"type": "int"}}},
+  "@feesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "feesUp": "{pct}% more than the period before",
-  "@feesUp": {"placeholders": {"pct": {"type": "String"}}},
+  "@feesUp": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "feesDown": "{pct}% less than the period before",
-  "@feesDown": {"placeholders": {"pct": {"type": "String"}}},
+  "@feesDown": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "feesService": "Service charges and levies",
   "feesVat": "VAT",
   "feesNone": "No charges in this period.",
@@ -904,20 +922,62 @@
   "restoreOne": "Restore",
   "txRestored": "Transaction restored",
   "daysLeft": "{n} days left",
-  "@daysLeft": {"placeholders": {"n": {"type": "int"}}},
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "trashRow": "{n} deleted, kept 30 days",
-  "@trashRow": {"placeholders": {"n": {"type": "int"}}},
+  "@trashRow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "packagesTitle": "Phone packages",
   "packageEndsTitle": "{name} ends soon",
-  "@packageEndsTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@packageEndsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "packageEndsAt": "Use it or renew before {time}",
-  "@packageEndsAt": {"placeholders": {"time": {"type": "String"}}},
+  "@packageEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "packageUntil": "Until {date}",
-  "@packageUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@packageUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "packageUsed": "{pct}% used",
-  "@packageUsed": {"placeholders": {"pct": {"type": "int"}}},
+  "@packageUsed": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "packageLeft": "{left} left",
-  "@packageLeft": {"placeholders": {"left": {"type": "String"}}},
+  "@packageLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "packagesNote": "From your operator's messages. Kise only reads them, nothing is sent.",
   "readPackages": "Show phone packages",
   "readPackagesBody": "Data, minutes and SMS left, from 994 and Safaricom messages",
@@ -925,11 +985,35 @@
   "notRead": "Not read",
   "loanChannel": "Loan reminders",
   "loanDueLent": "{person} owes you {amount}",
-  "@loanDueLent": {"placeholders": {"person": {"type": "String"}, "amount": {"type": "String"}}},
+  "@loanDueLent": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "loanDueBorrowed": "You owe {person} {amount}",
-  "@loanDueBorrowed": {"placeholders": {"person": {"type": "String"}, "amount": {"type": "String"}}},
+  "@loanDueBorrowed": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "loanDueIn": "{n, plural, =1{Due tomorrow} other{Due in {n} days}}",
-  "@loanDueIn": {"placeholders": {"n": {"type": "int"}}},
+  "@loanDueIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "loanDueToday": "Due today",
   "loanOverdue": "The due date has passed",
   "splitBill": "Split with friends",
@@ -938,22 +1022,64 @@
   "splitNamesHint": "Names, separated by commas",
   "splitIncludeMe": "I paid a share too",
   "splitEach": "{amount} each",
-  "@splitEach": {"placeholders": {"amount": {"type": "String"}}},
+  "@splitEach": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "splitDone": "{n, plural, =1{1 person owes you {amount}} other{{n} people owe you {amount} each}}",
-  "@splitDone": {"placeholders": {"n": {"type": "int"}, "amount": {"type": "String"}}},
+  "@splitDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "share": "Share",
   "lookBack": "Look back",
   "wrappedOpen": "Your year with Kise",
   "wrappedOpenBody": "Where your money went, in a few cards",
   "wrappedTitle": "{year} with Kise",
-  "@wrappedTitle": {"placeholders": {"year": {"type": "String"}}},
+  "@wrappedTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "wrappedEmpty": "Nothing recorded this year",
   "wrappedActive": "{count} transactions on {days} days",
-  "@wrappedActive": {"placeholders": {"days": {"type": "int"}, "count": {"type": "int"}}},
+  "@wrappedActive": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "wrappedKept": "You kept {amount}",
-  "@wrappedKept": {"placeholders": {"amount": {"type": "String"}}},
+  "@wrappedKept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "wrappedOver": "{amount} more out than in",
-  "@wrappedOver": {"placeholders": {"amount": {"type": "String"}}},
+  "@wrappedOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "wrappedTopCategory": "Most spent on",
   "wrappedTopPerson": "Paid most to",
   "wrappedBusiestMonth": "Biggest spending month",
@@ -965,9 +1091,21 @@
   "statementWhich": "Which month?",
   "statementAll": "Everything",
   "statementTitle": "Kise statement · {period}",
-  "@statementTitle": {"placeholders": {"period": {"type": "String"}}},
+  "@statementTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "statementMade": "Made on this phone, {date}",
-  "@statementMade": {"placeholders": {"date": {"type": "String"}}},
+  "@statementMade": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statementNet": "Net after fees",
   "statementFooter": "From your bank and wallet SMS. Not an official bank statement.",
   "exportPdf": "Statement (PDF)",
@@ -980,18 +1118,36 @@
   "splitRest": "The rest, charges included",
   "splitAddPart": "Add a part",
   "splitUpTo": "Up to {amount}",
-  "@splitUpTo": {"placeholders": {"amount": {"type": "String"}}},
+  "@splitUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "toCheck": "To check",
   "checkThese": "Check these",
   "checkTheseHelp": "Kise wasn't fully sure about these. Open one to fix it, or tap Looks right.",
   "checkTheseBanner": "{count, plural, =1{1 transaction to check} other{{count} transactions to check}}",
-  "@checkTheseBanner": {"placeholders": {"count": {"type": "int"}}},
+  "@checkTheseBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "looksRight": "Looks right",
   "notSure": "Kise wasn't sure about this one",
   "notSureBody": "Check the amount and whether money came in or went out.",
   "fixAmount": "Fix amount",
   "openReceipt": "Open receipt ({site})",
-  "@openReceipt": {"placeholders": {"site": {"type": "String"}}},
+  "@openReceipt": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
   "sharedTitle": "Add from shared text",
   "sharedBody": "Kise read this from the text you shared. Check it, then add it.",
   "addIt": "Add",
@@ -1013,17 +1169,47 @@
   "statementPassword": "Statement password",
   "statementOpen": "Open",
   "statementFound": "{count, plural, =1{1 transaction found} other{{count} transactions found}}",
-  "@statementFound": {"placeholders": {"count": {"type": "int"}}},
+  "@statementFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statementInto": "Add to account",
   "statementNew": "{count, plural, =0{Nothing new} =1{1 new} other{{count} new}}",
-  "@statementNew": {"placeholders": {"count": {"type": "int"}}},
+  "@statementNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statementAlready": "{count} already in Kise from your SMS",
-  "@statementAlready": {"placeholders": {"count": {"type": "int"}}},
+  "@statementAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statementInKise": "already in Kise",
   "statementImportN": "{count, plural, =0{Nothing to import} =1{Import 1} other{Import {count}}}",
-  "@statementImportN": {"placeholders": {"count": {"type": "int"}}},
+  "@statementImportN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statementAdded": "{count, plural, =1{1 transaction added} other{{count} transactions added}}",
-  "@statementAdded": {"placeholders": {"count": {"type": "int"}}},
+  "@statementAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "kindBank": "Banks",
   "kindMicrofinance": "Microfinance",
   "kindWallet": "Mobile money",
@@ -1034,13 +1220,19 @@
   "knownPayeesBody": "Insurers, public offices and payment services don't hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.",
   "nameFromMessages": "From your bank messages",
   "nameClearToUseBank": "Only shown on this phone. Leave it empty to use {name}, the name your bank uses.",
-  "@nameClearToUseBank": {"placeholders": {"name": {"type": "String"}}},
+  "@nameClearToUseBank": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "backupNeedsLock": "Google backup needs a screen lock (PIN, pattern or password) on this phone. Google then locks the backup with it, so there's no passphrase to remember.",
   "setScreenLock": "Set a screen lock",
   "bkWhereTitle": "Where your backup is",
   "bkWhereLocal": "On this phone, encrypted",
   "bkWhereGoogle": "In your Google account",
-  "bkWhereGoogleBody": "Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.",
+  "bkWhereGoogleBody": "With your phone backup (Settings › Google › Backup), about once a day on Wi-Fi. Only your screen lock opens it.",
   "bkHowTitle": "Back up now",
   "bkHow1": "Tap Back up now to Google above. Kise saves a fresh encrypted copy on this phone.",
   "bkHow2": "Tap Google account and phone backup, then Back up now. Android sends it to your Google account.",
@@ -1048,5 +1240,12 @@
   "bkNewPhoneTitle": "On a new or reset phone",
   "bkNew1": "Sign in with the same Google account and restore your phone backup when the phone asks.",
   "bkNew2": "Enter your old phone's screen lock when Google asks for it.",
-  "bkNew3": "Open Kise. It finds the backup and brings everything back, with nothing to type."
+  "bkNew3": "Open Kise. It finds the backup and brings everything back, with nothing to type.",
+  "bkHelpTitle": "How to",
+  "fullGuide": "Full guide (PDF)",
+  "fullGuideBody": "Every screen explained, with examples and steps",
+  "nYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@nYears": {"placeholders": {"count": {"type": "int"}}},
+  "noMatches": "Nothing matches",
+  "noMatchesBody": "Try fewer words, or clear the filters."
 }

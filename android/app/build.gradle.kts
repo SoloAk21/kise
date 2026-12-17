@@ -36,6 +36,12 @@ android {
         versionName = flutter.versionName
     }
 
+    // Kise speaks these five languages; drop the other ~80 translations that AndroidX libraries
+    // bring along, which only made the download bigger.
+    androidResources {
+        localeFilters += setOf("en", "am", "om", "ti", "so")
+    }
+
     signingConfigs {
         if (keyProps.getProperty("storeFile") != null) {
             create("release") {

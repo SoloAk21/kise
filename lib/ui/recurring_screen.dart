@@ -56,7 +56,7 @@ class _RecurringScreenState extends State<RecurringScreen> {
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l.perMonth, style: theme.textTheme.titleSmall),
-              Text(money(monthly, lang), style: theme.textTheme.headlineSmall),
+              FitLine(Text(money(monthly, lang), maxLines: 1, style: theme.textTheme.headlineSmall)),
             ]),
           ),
           SectionTitle(l.yourRecurring),

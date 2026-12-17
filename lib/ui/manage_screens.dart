@@ -122,7 +122,7 @@ class CategoriesScreen extends StatelessWidget {
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               TextField(controller: name, autofocus: true, decoration: InputDecoration(labelText: l.name)),
-              SwitchListTile(
+              SwitchTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(l.income),
                 value: income,

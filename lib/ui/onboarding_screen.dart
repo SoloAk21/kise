@@ -279,7 +279,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       const SizedBox(height: 12),
       Text(l.backupStepBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
       const SizedBox(height: 20),
-      SwitchListTile(
+      SwitchTile(
         contentPadding: EdgeInsets.zero,
         value: _cloud,
         onChanged: _working ? null : (v) => setState(() => _cloud = v),
@@ -327,7 +327,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       const SizedBox(height: 20),
       if (_passMode) NewPassphraseFields(onChanged: (v) => setState(() => _pass = v), allowGenerate: false),
       if (!_passMode)
-        SwitchListTile(
+        SwitchTile(
           contentPadding: EdgeInsets.zero,
           value: _appLock && _canLock,
           onChanged: _canLock ? (v) => setState(() => _appLock = v) : null,

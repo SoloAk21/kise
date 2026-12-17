@@ -446,7 +446,8 @@ class LEn extends L {
   String get notABackup => 'This file is not a Kise backup.';
 
   @override
-  String get backupDamaged => 'Wrong passphrase, or the file is damaged.';
+  String get backupDamaged =>
+      'This backup didn\'t open. It may be from a different Google account, or the file is damaged.';
 
   @override
   String get backupNewer => 'This backup was made by a newer version of Kise.';
@@ -1411,14 +1412,14 @@ class LEn extends L {
 
   @override
   String get faq7A =>
-      'No. Kise has no internet permission and no account. Your data is encrypted on this phone, and only you can open your backups, with your passphrase.';
+      'No. Kise has no internet permission and no account. Your data is encrypted on this phone. Your backups are locked with a key that only travels inside Google\'s end-to-end encrypted phone backup, which only your screen lock opens.';
 
   @override
   String get faq8Q => 'I forgot my passphrase';
 
   @override
   String get faq8A =>
-      'Nobody can recover it, not even the developer. If you chose phone security, Kise still opens with your fingerprint or screen lock; turn Google backup off and on again to set a new backup passphrase. If the data itself is locked with the forgotten passphrase, it can\'t be opened.';
+      'Nobody can recover it, not even the developer. Backups don\'t use a passphrase, so they still come back on a new phone with your Google account and screen lock. If you chose a passphrase to open Kise and forget it, the data on this phone can\'t be opened, but a backup can restore it.';
 
   @override
   String get reportProblem => 'Report a problem or a missing bank';
@@ -2116,7 +2117,7 @@ class LEn extends L {
 
   @override
   String get bkWhereGoogleBody =>
-      'Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.';
+      'With your phone backup (Settings › Google › Backup), about once a day on Wi-Fi. Only your screen lock opens it.';
 
   @override
   String get bkHowTitle => 'Back up now';
@@ -2147,4 +2148,30 @@ class LEn extends L {
   @override
   String get bkNew3 =>
       'Open Kise. It finds the backup and brings everything back, with nothing to type.';
+
+  @override
+  String get bkHelpTitle => 'How to';
+
+  @override
+  String get fullGuide => 'Full guide (PDF)';
+
+  @override
+  String get fullGuideBody => 'Every screen explained, with examples and steps';
+
+  @override
+  String nYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMatches => 'Nothing matches';
+
+  @override
+  String get noMatchesBody => 'Try fewer words, or clear the filters.';
 }

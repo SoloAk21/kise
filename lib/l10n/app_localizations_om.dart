@@ -452,7 +452,7 @@ class LOm extends L {
 
   @override
   String get backupDamaged =>
-      'Jechi icciitii dogoggora, ykn faayilli miidhameera.';
+      'Kuusaan kun hin banamne. Herrega Google biraa irraa ta\'uu danda\'a, ykn faayilichi miidhameera.';
 
   @override
   String get backupNewer => 'Kuusaan kun Kise haaraadhaan hojjetame.';
@@ -1424,14 +1424,14 @@ class LOm extends L {
 
   @override
   String get faq7A =>
-      'Hin danda\'u. Kiseen hayyama interneetii fi herrega hin qabu. Odeeffannoon kee bilbila kana irratti cufamee jira; kuusaa kee kan banuu danda\'u si qofa, jecha icciitii keetiin.';
+      'Hin danda\'u. Kiseen hayyama interneetii fi herrega hin qabu. Odeeffannoon kee bilbila kana irratti cufamee jira. Kuusaan kee furtuu kuusaa bilbilaa Google kan jalqabaa hanga dhumaatti iccitiin eegamu keessa qofa deemuun cufama; kana kan banu cufaa iskiriinii kee qofa.';
 
   @override
   String get faq8Q => 'Jecha icciitii koo irraanfadheera';
 
   @override
   String get faq8A =>
-      'Namni kamiyyuu deebisuu hin danda\'u, hojjetaan appichaas hin danda\'u. Nageenya bilbilaa yoo filatte, Kiseen ammayyuu quba ykn cufaa iskiriiniitiin banama; Kuusaa Google cufiitii deebisii banuun jecha icciitii kuusaa haaraa kaa\'i. Odeeffannoon ofii isaa jecha irraanfatteen yoo cufame garuu banamuu hin danda\'u.';
+      'Namni kamiyyuu deebisuu hin danda\'u, hojjetaan appichaas hin danda\'u. Kuusaan jecha icciitii hin fayyadamu, kanaaf bilbila haaraa irratti herrega Google fi cufaa iskiriinii keetiin deebi\'a. Kiseen banuuf jecha icciitii filattee yoo irraanfatte, odeeffannoon bilbila kanaa banamuu hin danda\'u, garuu kuusaa irraa deebisuu dandeessa.';
 
   @override
   String get reportProblem => 'Rakkoo ykn baankii hin jirre beeksisi';
@@ -2132,7 +2132,7 @@ class LOm extends L {
 
   @override
   String get bkWhereGoogleBody =>
-      'Android kuusaa bilbilaa wajjin ni garagalcha (Qindaa\'ina > Google > Kuusaa > Daataa appii), yeroo baay\'ee guyyaatti al tokko yeroo Wi-Fi irratti chaarjii godhu. Kan banu cufaa iskiriinii keessan qofa; Kise ofii isaatii interneetii hin seenu.';
+      'Kuusaa bilbila keetii waliin (Settings › Google › Backup), guyyaatti al tokko naannoo Wi-Fi irratti. Kan banu cufaa iskiriinii kee qofa.';
 
   @override
   String get bkHowTitle => 'Amma kuusaa godhaa';
@@ -2164,4 +2164,31 @@ class LOm extends L {
   @override
   String get bkNew3 =>
       'Kise banaa. Kuusaa argatee waan hunda deebisa, homaa barreessuu hin barbaachisu.';
+
+  @override
+  String get bkHelpTitle => 'Akkamitti';
+
+  @override
+  String get fullGuide => 'Qajeelfama guutuu (PDF)';
+
+  @override
+  String get fullGuideBody =>
+      'Fuulli hundi fakkeenyaa fi tarkaanfiidhaan ibsameera';
+
+  @override
+  String nYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'waggaa $count',
+      one: 'waggaa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMatches => 'Wanti walsimu hin jiru';
+
+  @override
+  String get noMatchesBody => 'Jechoota muraasa yaali, ykn calaltuu haqi.';
 }

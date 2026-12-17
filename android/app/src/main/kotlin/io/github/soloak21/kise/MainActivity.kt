@@ -66,8 +66,15 @@ class MainActivity : FlutterFragmentActivity() {
     }
     private val notifySmsChanged = Runnable { channel?.invokeMethod("sms.changed", null) }
 
+    // The real type goes with the name: with "application/octet-stream" the Files app turns a second
+    // "kise-2026-12.pdf" into "kise-2026-12.pdf (1)", which no app recognises. With the right type
+    // it becomes "kise-2026-12 (1).pdf".
+    private var pendingMime = "application/octet-stream"
     private val createDoc =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        registerForActivityResult(object : ActivityResultContracts.CreateDocument("application/octet-stream") {
+            override fun createIntent(context: Context, input: String): Intent =
+                super.createIntent(context, input).setType(pendingMime)
+        }) { uri ->
             val bytes = pendingBytes
             pendingBytes = null
             if (uri == null || bytes == null) finish(false) else background({
@@ -325,6 +332,7 @@ class MainActivity : FlutterFragmentActivity() {
 
                 "files.save" -> {
                     pendingBytes = call.argument<ByteArray>("bytes")
+                    pendingMime = call.argument<String>("mime") ?: "application/octet-stream"
                     start(result) { createDoc.launch(call.argument<String>("name")!!) }
                 }
                 "files.open" -> start(result) { openDoc.launch(arrayOf("*/*")) }

@@ -277,13 +277,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]),
       const SizedBox(height: 12),
       Group(children: [
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.visibility_off_outlined),
           title: Text(l.hideAmounts),
           value: s.hideAmounts,
           onChanged: (_) => s.toggleHideAmounts(),
         ),
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.swap_horiz),
           title: Text(l.pairTransfers),
           subtitle: Text(l.pairTransfersBody),
@@ -306,14 +306,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return [
       Group(children: [
         if (!passMode)
-          SwitchListTile(
+          SwitchTile(
             secondary: const Icon(Icons.fingerprint),
             title: Text(l.appLock),
             subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
             value: s.appLock && _canLock,
             onChanged: _canLock ? s.setAppLock : null,
           ),
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.screenshot_monitor_outlined),
           title: Text(l.hideContent),
           value: s.secureWindow,
@@ -348,7 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     return [
       Group(children: [
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.notifications_active_outlined),
           title: Text(l.alerts),
           value: s.alertsOn,
@@ -357,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           },
         ),
         if (s.alertsOn)
-          SwitchListTile(
+          SwitchTile(
             secondary: const Icon(Icons.picture_in_picture_alt_outlined),
             title: Text(l.popupCard),
             subtitle: Text(l.popupCardBody),
@@ -404,7 +404,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: Text(l.rescan),
           onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
         ),
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.signal_cellular_alt),
           title: Text(l.readPackages),
           subtitle: Text(l.readPackagesBody),
@@ -450,47 +450,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final tint = on ? Theme.of(context).colorScheme.primary : negativeOf(context);
     return [
       // One glance: is my data safe, and what do I do on a new phone?
-      Padding(
-        padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, color: tint, size: 28),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: tint)),
-              const SizedBox(height: 4),
-              Text(body, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: mutedOf(context))),
-            ]),
-          ),
-        ]),
-      ),
+      StatusCard(icon: icon, title: title, body: body, color: tint),
+      const SizedBox(height: 12),
       Group(children: [
-        SwitchListTile(
+        SwitchTile(
           secondary: const Icon(Icons.cloud_done_outlined),
           title: Text(l.googleBackup),
           subtitle: s.cloudBackupOn && s.lastCloudBackup != null ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang))) : null,
           value: s.cloudBackupOn,
           onChanged: (on) async {
             if (!on) return _run(s.disableCloudBackup);
-            if (await Native.autoBackupOk()) {
-              await _run(() => s.enableCloudBackup());
-              if (mounted) setState(() => _autoBackup = true);
-              return;
-            }
-            // No screen lock: Google can't lock the backup, so ask for one instead of a passphrase.
-            if (!context.mounted) return;
-            final go = await showDialog<bool>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(l.googleBackup),
-                content: Text(l.backupNeedsLock),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
-                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.setScreenLock)),
-                ],
-              ),
-            );
-            if (go == true) await Native.openLockSettings();
+            if (!await backupLockReady(context)) return;
+            await _run(() => s.enableCloudBackup());
+            if (mounted) setState(() => _autoBackup = true);
           },
         ),
         if (s.cloudBackupOn)
@@ -535,21 +507,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l.bkWhereGoogleBody),
           ),
         ]),
-        SectionTitle(l.bkHowTitle),
+        SectionTitle(l.bkHelpTitle),
+        // Steps fold away: the page stays short, and they're one tap away when needed.
         Group(children: [
-          for (final (i, step) in [l.bkHow1, l.bkHow2, l.bkHow3].indexed)
-            ListTile(
-              leading: CircleAvatar(radius: 14, child: Text('${i + 1}', style: const TextStyle(fontSize: 13))),
-              title: Text(step),
-            ),
-        ]),
-        SectionTitle(l.bkNewPhoneTitle),
-        Group(children: [
-          for (final (i, step) in [l.bkNew1, l.bkNew2, l.bkNew3].indexed)
-            ListTile(
-              leading: CircleAvatar(radius: 14, child: Text('${i + 1}', style: const TextStyle(fontSize: 13))),
-              title: Text(step),
-            ),
+          StepsTile(icon: Icons.backup_outlined, title: l.bkHowTitle, steps: [l.bkHow1, l.bkHow2, l.bkHow3]),
+          StepsTile(icon: Icons.phonelink_setup, title: l.bkNewPhoneTitle, steps: [l.bkNew1, l.bkNew2, l.bkNew3]),
         ]),
       ],
     ];
@@ -600,18 +562,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ListTile(
           leading: const Icon(Icons.backup_outlined),
           title: Text(l.backupNow),
+          subtitle: Text(l.backupNowBody),
           onTap: () async {
-            final p = await askNewPassphrase(context,
-                title: l.backupPassphraseTitle, body: l.backupPassphraseBody, action: l.backupNow);
-            if (p == null) return;
+            if (!await backupLockReady(context)) return;
             await _run(() async {
-              if (await s.backupNow(p)) _snack(l.backupSaved);
+              if (await s.backupNow()) _snack(l.backupSaved);
             });
           },
         ),
         ListTile(
           leading: const Icon(Icons.settings_backup_restore),
           title: Text(l.restore),
+          subtitle: Text(l.restoreBody),
           onTap: () => _restore(context),
         ),
       ]),
@@ -786,15 +748,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
     if (toFile == null || !context.mounted) return;
-    final p = await askNewPassphrase(
-      context,
-      title: l.backupPassphraseTitle,
-      body: toFile ? '${l.backupPassphraseBody}\n\n${l.driveHint}' : l.backupPassphraseBody,
-      action: toFile ? l.chooseInDrive : l.chooseFolder,
-    );
-    if (p == null) return;
+    if (!await backupLockReady(context) || !context.mounted) return;
+    if (toFile) {
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.backupToDrive),
+          content: Text(l.driveHint),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.chooseInDrive)),
+          ],
+        ),
+      );
+      if (go != true) return;
+    }
     await _run(() async {
-      if (await s.enableAutoBackup(p, days, toFile: toFile)) {
+      if (await s.enableAutoBackup(days, toFile: toFile)) {
         final uri = s.autoBackupFolder;
         if (uri != null) _folder = await Native.folderName(uri);
         _snack(l.backupSaved);
@@ -855,12 +825,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
 String _backupDate(BackupInfo info, String lang) =>
     info.created == null ? '?' : longDate(info.created!.toLocal(), lang);
 
-/// Asks for the backup passphrase until it opens [bytes], then restores. False if cancelled.
+/// Every backup is locked with the phone's backup key, which a new phone gets back from Google's
+/// end-to-end encrypted phone backup. Without a screen lock that key can't travel, so Kise asks
+/// for one (no passphrase). True when backups can go ahead.
+Future<bool> backupLockReady(BuildContext context) async {
+  if (await Native.autoBackupOk()) return true;
+  if (!context.mounted) return false;
+  final l = L.of(context);
+  final go = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.backup),
+      content: Text(l.backupNeedsLock),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.setScreenLock)),
+      ],
+    ),
+  );
+  if (go == true) await Native.openLockSettings();
+  return false;
+}
+
+/// Restores [bytes] with the phone's backup key, with nothing to type. Only a backup made with a
+/// passphrase by an older version asks for that passphrase. False if cancelled.
 Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool fromCloud = false}) async {
   final s = AppScope.read(context);
   final l = L.of(context);
-  // Automatic mode: the key came back with the phone backup, so nothing to type.
-  if (fromCloud && await s.restoreCloudAutomatically(bytes)) return true;
+  if (await s.restoreWithKey(bytes, fromCloud: fromCloud)) return true;
   if (!context.mounted) return false;
   final p = await askPassphrase(
     context,
@@ -946,7 +938,7 @@ class _AreaTile extends StatelessWidget {
         child: Icon(icon, color: green, size: 22),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
       trailing: badge > 0
           ? Row(mainAxisSize: MainAxisSize.min, children: [Badge(label: Text('$badge')), const Icon(Icons.chevron_right)])
           : const Icon(Icons.chevron_right),

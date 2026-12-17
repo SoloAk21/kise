@@ -111,7 +111,9 @@ ThemeData buildTheme(Brightness b) {
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       iconColor: muted,
-      subtitleTextStyle: t.bodySmall?.copyWith(color: muted),
+      subtitleTextStyle: t.bodySmall?.copyWith(color: muted, height: 1.35),
+      minLeadingWidth: 24,
+      horizontalTitleGap: 16,
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: bg,
@@ -228,7 +230,11 @@ String compact(double v, String lang) {
   final a = v.abs();
   final sign = v < 0 ? '−' : '';
   String n;
-  if (a >= 1e6) {
+  if (a >= 1e12) {
+    n = '${(a / 1e12).toStringAsFixed(a >= 1e13 ? 0 : 1)}T';
+  } else if (a >= 1e9) {
+    n = '${(a / 1e9).toStringAsFixed(a >= 1e10 ? 0 : 2)}B';
+  } else if (a >= 1e6) {
     n = '${(a / 1e6).toStringAsFixed(a >= 1e7 ? 0 : 1)}M';
   } else if (a >= 1e3) {
     n = '${(a / 1e3).toStringAsFixed(a >= 1e5 ? 0 : 1)}K';

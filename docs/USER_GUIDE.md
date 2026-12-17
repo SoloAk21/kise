@@ -29,7 +29,7 @@ once a day while charging on Wi-Fi. The Backup page shows the file size and when
 **Back up now:** Settings > Backup > **Back up now to Google**, then **Google account and phone
 backup** > **Back up now**. The date under Google backup there shows when it last reached Google.
 
-**Want a second copy?** Settings > Backup > Automatic backup > pick a folder or Google Drive.
+**Want a second copy?** Settings > Files and export > **Back up now**, or **Automatic backup** to a folder or Google Drive. These files use the same key as the Google backup, so no passphrase: they open on any phone where your Google backup came back.
 
 ## New phone
 1. Sign in to the **same Google account**.

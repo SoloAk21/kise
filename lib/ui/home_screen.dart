@@ -38,11 +38,10 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
-        title: Row(mainAxisSize: MainAxisSize.min, children: [
-          const KiseLogo(size: 34),
-          const SizedBox(width: 10),
-          Text(l.appName),
-        ]),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [const KiseLogo(size: 34), const SizedBox(width: 10), Text(l.appName)],
+        ),
         actions: [
           IconButton(
             tooltip: s.hideAmounts ? l.showAmounts : l.hideAmounts,
@@ -70,7 +69,8 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 104),
           children: [
-            if (runway != null && perDay > 0) _RunwayLine(days: runway, perDay: perDay),
+            // Past 50 years the line says nothing useful, so it steps aside.
+            if (runway != null && perDay > 0 && runway < 50 * 365) _RunwayLine(days: runway, perDay: perDay),
             if (s.backupStale)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
@@ -104,12 +104,12 @@ class HomeScreen extends StatelessWidget {
                       onTap: () => openPage(context, const UnrecognisedScreen()),
                     ),
                   if (s.unparsedCount > 0)
-                  ListTile(
-                    leading: const Icon(Icons.error_outline),
-                    title: Text(l.unrecognisedBanner(s.unparsedCount)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => openPage(context, const UnrecognisedScreen()),
-                  ),
+                    ListTile(
+                      leading: const Icon(Icons.error_outline),
+                      title: Text(l.unrecognisedBanner(s.unparsedCount)),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openPage(context, const UnrecognisedScreen()),
+                    ),
                 ],
               ),
             ],
@@ -134,7 +134,9 @@ class HomeScreen extends StatelessWidget {
             ],
             if (s.packages.isNotEmpty) ...[
               SectionTitle(l.packagesTitle),
-              Group(children: [for (final p in s.packages.take(4)) _PackageTile(p: p, lang: lang)]),
+              Group(
+                children: [for (final p in s.packages.take(4)) _PackageTile(p: p, lang: lang)],
+              ),
             ],
             SectionTitle(
               l.recent,
@@ -206,7 +208,9 @@ class _RunwayLine extends StatelessWidget {
         ? l.nDays(days)
         : days < 90
         ? l.nWeeks(days ~/ 7)
-        : l.nMonths(days ~/ 30);
+        : days < 730
+        ? l.nMonths(days ~/ 30)
+        : l.nYears(days ~/ 365);
     final color = warn ? warningOf(context) : mutedOf(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -240,6 +244,7 @@ class _NetWorth extends StatelessWidget {
     final start = total - monthNet;
     final pct = start.abs() < 1 ? null : monthNet / start.abs() * 100;
     final up = monthNet >= 0;
+    final huge = accounts.isNotEmpty && total.abs() >= 1e9;
     const white = Kc.onBrand; // text on the brand-green card
     final soft = white.withValues(alpha: 0.7);
 
@@ -251,86 +256,94 @@ class _NetWorth extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Ink(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: Kc.brand,
-            ),
+            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: Kc.brand),
           ),
           child: InkWell(
             onTap: () => openPage(context, const WalletsScreen()),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(l.netWorth, style: theme.textTheme.bodyMedium?.copyWith(color: soft)),
-                      ),
-                      if (accounts.isNotEmpty && monthNet != 0)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: white.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            '${up ? '↑' : '↓'} ${compact(monthNet.abs(), lang)}'
-                            '${pct == null || amountsHidden ? '' : ' · ${pct.abs().toStringAsFixed(1)}%'}',
-                            style: theme.textTheme.labelMedium?.copyWith(color: white, fontWeight: FontWeight.w600),
-                          ),
+            child: CustomPaint(
+              painter: const _CardLines(),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(l.netWorth, style: theme.textTheme.bodyMedium?.copyWith(color: soft)),
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      accounts.isEmpty ? '—' : money(total, lang),
-                      style: theme.textTheme.displaySmall?.copyWith(color: white),
-                    ),
-                  ),
-                  if (accounts.isEmpty)
-                    Text(l.balanceUnknown, style: theme.textTheme.bodySmall?.copyWith(color: soft))
-                  else ...[
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      height: 44,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: accounts.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 8),
-                        itemBuilder: (_, i) {
-                          final a = accounts[i];
-                          return Container(
-                            padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                        if (accounts.isNotEmpty && monthNet != 0)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(22),
+                              color: white.withValues(alpha: 0.10),
+                              borderRadius: BorderRadius.circular(20),
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                ProviderBadge(a.providerId, size: 32),
-                                const SizedBox(width: 8),
-                                Text(
-                                  compact(a.balance!, lang),
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: white,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
+                            child: Text(
+                              '${up ? '↑' : '↓'} ${compact(monthNet.abs(), lang)}'
+                              '${pct == null || amountsHidden || pct.abs() >= 1000 ? '' : ' · ${pct.abs().toStringAsFixed(1)}%'}',
+                              style: theme.textTheme.labelMedium?.copyWith(color: white, fontWeight: FontWeight.w600),
                             ),
-                          );
-                        },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    // Up to hundreds of millions the full amount fits (shrinking a little if needed);
+                    // past a billion the big line says "1.25B ETB" and the exact amount sits below it.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        accounts.isEmpty ? '—' : (huge ? '${compact(total, lang)} ${currencyWord(lang)}' : money(total, lang)),
+                        maxLines: 1,
+                        style: theme.textTheme.displaySmall?.copyWith(color: white),
                       ),
                     ),
+                    if (huge && !amountsHidden)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(money(total, lang), style: theme.textTheme.bodySmall?.copyWith(color: soft)),
+                      ),
+                    if (accounts.isEmpty)
+                      Text(l.balanceUnknown, style: theme.textTheme.bodySmall?.copyWith(color: soft))
+                    else ...[
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        height: 44,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: accounts.length,
+                          separatorBuilder: (_, _) => const SizedBox(width: 8),
+                          itemBuilder: (_, i) {
+                            final a = accounts[i];
+                            return Container(
+                              padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ProviderBadge(a.providerId, size: 32),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    compact(a.balance!, lang),
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -338,6 +351,35 @@ class _NetWorth extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Fine lines on the balance card, like the guilloche on a bank card: quarter circles spreading
+/// from the bottom-right corner, faint enough that the numbers stay the only thing you read.
+class _CardLines extends CustomPainter {
+  const _CardLines();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = Kc.onBrand.withValues(alpha: 0.07);
+    final c = Offset(size.width * 1.02, size.height * 1.05);
+    for (var r = 36.0; r < size.width * 0.95; r += 13) {
+      canvas.drawCircle(c, r, paint);
+    }
+    // A second, wider set from the top left, crossing the first one softly.
+    final p2 = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = Kc.onBrand.withValues(alpha: 0.04);
+    final c2 = Offset(-size.width * 0.2, -size.height * 0.6);
+    for (var r = size.height * 0.7; r < size.width * 0.9; r += 18) {
+      canvas.drawCircle(c2, r, p2);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CardLines oldDelegate) => false;
 }
 
 /// Four round shortcuts under the balance: the things people do most.
@@ -481,7 +523,10 @@ class _PeriodsState extends State<_Periods> {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(compact(v, lang), style: color == theme.colorScheme.onSurface ? fig : fig?.copyWith(color: color)),
+            child: Text(
+              compact(v, lang),
+              style: color == theme.colorScheme.onSurface ? fig : fig?.copyWith(color: color),
+            ),
           ),
         ],
       ),
@@ -491,10 +536,7 @@ class _PeriodsState extends State<_Periods> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(
-          color: fillOf(context),
-          borderRadius: BorderRadius.circular(kRadius),
-        ),
+        decoration: BoxDecoration(color: fillOf(context), borderRadius: BorderRadius.circular(kRadius)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -553,10 +595,10 @@ class _PopupAskState extends State<_PopupAsk> {
   late final _life = AppLifecycleListener(onResume: _check);
 
   void _check() => Native.popupState().then((v) {
-        if (!mounted) return;
-        setState(() => _on = v);
-        if (v) AppScope.read(context).markPopupAsked();
-      });
+    if (!mounted) return;
+    setState(() => _on = v);
+    if (v) AppScope.read(context).markPopupAsked();
+  });
 
   @override
   void initState() {
@@ -577,27 +619,39 @@ class _PopupAskState extends State<_PopupAsk> {
     final l = L.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Group(margin: EdgeInsets.zero, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Icon(Icons.picture_in_picture_alt_outlined, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(width: 14),
-              Expanded(child: Text(l.popupAsk, style: Theme.of(context).textTheme.bodyLarge)),
-            ]),
-            const SizedBox(height: 8),
-            Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
-              TextButton(onPressed: AppScope.read(context).markPopupAsked, child: Text(l.notNow)),
-              FilledButton(
-                style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
-                onPressed: () => Native.setPopup(true),
-                child: Text(l.turnOn),
-              ),
-            ]),
-          ]),
-        ),
-      ]),
+      child: Group(
+        margin: EdgeInsets.zero,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.picture_in_picture_alt_outlined, color: Theme.of(context).colorScheme.primary),
+                    const SizedBox(width: 14),
+                    Expanded(child: Text(l.popupAsk, style: Theme.of(context).textTheme.bodyLarge)),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 8,
+                  children: [
+                    TextButton(onPressed: AppScope.read(context).markPopupAsked, child: Text(l.notNow)),
+                    FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
+                      onPressed: () => Native.setPopup(true),
+                      child: Text(l.turnOn),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -625,10 +679,13 @@ class _PackageTile extends StatelessWidget {
         PackageKind.other => Icons.speed,
       }),
       title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(status, style: soon ? TextStyle(color: negativeOf(context)) : null),
-        if (p.usedPct != null) ...[const SizedBox(height: 6), Meter(p.usedPct! / 100)],
-      ]),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(status, style: soon ? TextStyle(color: negativeOf(context)) : null),
+          if (p.usedPct != null) ...[const SizedBox(height: 6), Meter(p.usedPct! / 100)],
+        ],
+      ),
     );
   }
 }

@@ -45,7 +45,7 @@ class WalletsScreen extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l.netWorth, style: theme.textTheme.titleSmall),
             const SizedBox(height: 4),
-            Text(money(total, lang), style: theme.textTheme.headlineSmall),
+            FitLine(Text(money(total, lang), maxLines: 1, style: theme.textTheme.headlineSmall)),
             Text(l.accountsCount(s.accounts.length), style: theme.textTheme.bodySmall),
           ]),
         ),
@@ -65,9 +65,9 @@ class WalletsScreen extends StatelessWidget {
                     ].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
-                trailing: Text(a.balance == null ? '—' : money(a.balance!, lang),
+                trailing: FitAmount(Text(a.balance == null ? '—' : money(a.balance!, lang),
                     style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600, color: a.inTotal ? null : mutedOf(context))),
+                        fontWeight: FontWeight.w600, color: a.inTotal ? null : mutedOf(context)))),
                 onTap: () => openPage(context, AccountTxScreen(account: a)),
               ),
           ListTile(
@@ -106,7 +106,7 @@ class AccountTxScreen extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
         if (account.providerId != cashProvider.id)
           Group(children: [
-            SwitchListTile(
+            SwitchTile(
               secondary: const Icon(Icons.functions),
               title: Text(l.countInTotal),
               subtitle: Text(l.countInTotalBody),

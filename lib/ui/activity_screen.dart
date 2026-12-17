@@ -245,7 +245,11 @@ class _ActivityScreenState extends State<ActivityScreen> {
         if (_narrowed && list.isNotEmpty) _Totals(list: list),
         Expanded(
           child: list.isEmpty
-              ? ListView(children: [EmptyState(title: l.noTransactions, body: l.noTransactionsBody)])
+              ? ListView(children: [
+                  _narrowed
+                      ? EmptyState(icon: Icons.search_off, title: l.noMatches, body: l.noMatchesBody)
+                      : EmptyState(title: l.noTransactions, body: l.noTransactionsBody),
+                ])
               : ListView.builder(
                   padding: const EdgeInsets.only(bottom: 96),
                   itemCount: rows.length,

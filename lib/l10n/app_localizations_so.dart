@@ -451,7 +451,7 @@ class LSo extends L {
 
   @override
   String get backupDamaged =>
-      'Ereyga sirta ah waa khalad, ama faylka waa xumaaday.';
+      'Kaydkan ma furmin. Waxa laga yaabaa inuu ka yimid akoon Google oo kale, ama faylku waa xumaaday.';
 
   @override
   String get backupNewer => 'Kaydkan waxaa sameeyay nooc ka cusub oo Kise ah.';
@@ -1422,14 +1422,14 @@ class LSo extends L {
 
   @override
   String get faq7A =>
-      'Maya. Kise ma laha ogolaansho internet iyo akoon midna. Xogtaadu waxay ku qufulan tahay taleefankan; kaydkaaga adiga keliya ayaa furi kara, adigoo isticmaalaya erayga sirta ah.';
+      'Maya. Kise ma laha ogolaansho internet iyo akoon midna. Xogtaadu waxay ku qufulan tahay taleefankan. Kaydadkaagu waxay ku xiran yihiin fure ku socda oo keliya gudaha kaydka taleefanka Google ee si buuxda u sir ah, kaas oo uu furo qufulka shaashaddaada oo keliya.';
 
   @override
   String get faq8Q => 'Waan illoobay erayga sirta ah';
 
   @override
   String get faq8A =>
-      'Cidna ma soo celin karto, xataa horumariyaha. Haddii aad dooratay amniga taleefanka, Kise weli wuu ku furmaa faraha ama qufulka shaashadda; dami Kaydka Google oo dib u shid si aad u dooratid eray sir ah oo cusub. Haddii xogta lafteedu ku qufulan tahay erayga aad illowday, lama furi karo.';
+      'Cidna ma soo celin karto, xataa horumariyaha. Kaydadku ma isticmaalaan erey sir ah, sidaas darteed taleefan cusub ayay ugu soo laabanayaan akoonkaaga Google iyo qufulka shaashadda. Haddii aad dooratay erey sir ah oo Kise lagu furo oo aad illowdo, xogta taleefankan lama furi karo, laakiin kayd ayaa soo celin kara.';
 
   @override
   String get reportProblem => 'Soo sheeg dhibaato ama bangi maqan';
@@ -2128,7 +2128,7 @@ class LSo extends L {
 
   @override
   String get bkWhereGoogleBody =>
-      'Android wuxuu la koobiyeeyaa kaydka taleefanka (Dejinta > Google > Kayd > Xogta app-ka), badanaa maalintii hal mar marka uu ku dallacayo Wi-Fi. Waxa furi kara qufulka shaashaddaada oo keliya; Kise naftiisu internet ma galo.';
+      'Kaydka taleefankaaga (Settings › Google › Backup), qiyaastii maalintii mar marka Wi-Fi la joogo. Qufulka shaashaddaada oo keliya ayaa fura.';
 
   @override
   String get bkHowTitle => 'Hadda kaydi';
@@ -2159,4 +2159,32 @@ class LSo extends L {
   @override
   String get bkNew3 =>
       'Fur Kise. Wuxuu helayaa kaydka oo wax walba soo celinayaa, adigoon waxba qorin.';
+
+  @override
+  String get bkHelpTitle => 'Sida loo sameeyo';
+
+  @override
+  String get fullGuide => 'Hagaha oo dhan (PDF)';
+
+  @override
+  String get fullGuideBody =>
+      'Shaasad kasta oo lagu sharxay tusaalooyin iyo tallaabooyin';
+
+  @override
+  String nYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sano',
+      one: '1 sano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMatches => 'Wax la mid ah lama helin';
+
+  @override
+  String get noMatchesBody =>
+      'Isku day erayo yar, ama tirtir shaandheeyayaasha.';
 }

@@ -119,7 +119,7 @@ class _FeesScreenState extends State<FeesScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(l.feesPaid, style: theme.textTheme.labelLarge?.copyWith(color: mutedOf(context))),
               const SizedBox(height: 4),
-              Text(money(cur.total, lang), style: theme.textTheme.headlineMedium?.copyWith(color: red)),
+              FitLine(Text(money(cur.total, lang), maxLines: 1, style: theme.textTheme.headlineMedium?.copyWith(color: red))),
               const SizedBox(height: 6),
               Text(l.feesCount(cur.items.length), style: theme.textTheme.bodyMedium?.copyWith(color: mutedOf(context))),
               if (change != null && change.abs() >= 0.01) ...[

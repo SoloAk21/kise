@@ -231,7 +231,7 @@ class _CircleEditorState extends State<CircleEditor> {
               if (d != null) setState(() => _myTurn = d);
             },
           ),
-          SwitchListTile(
+          SwitchTile(
             contentPadding: EdgeInsets.zero,
             value: _received,
             onChanged: (v) => setState(() => _received = v),

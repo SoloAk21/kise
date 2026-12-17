@@ -440,7 +440,8 @@ class LTi extends L {
   String get notABackup => 'እዚ ፋይል ባክኣፕ ኪሴ ኣይኮነን።';
 
   @override
-  String get backupDamaged => 'መሕለፊ ቃል ጌጋ እዩ፡ ወይ እቲ ፋይል ተበላሽዩ።';
+  String get backupDamaged =>
+      'እዚ ባክኣፕ ኣይተኸፍተን። ካብ ካልእ ሕሳብ Google ክኸውን ይኽእል፡ ወይ እቲ ፋይል ተበላሽዩ እዩ።';
 
   @override
   String get backupNewer => 'እዚ ባክኣፕ ብሓድሽ ስሪት ኪሴ እዩ ተሰሪሑ።';
@@ -1395,14 +1396,14 @@ class LTi extends L {
 
   @override
   String get faq7A =>
-      'ኣይክእልን። ኪሴ ፍቓድ ኢንተርነትን ሕሳብን የብሉን። ሓበሬታኻ ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ፤ ባክኣፕካ ክኸፍቶ ዝኽእል ንስኻ ጥራይ ኢኻ፡ ብመሕለፊ ቃልካ።';
+      'ኣይክእልን። ኪሴ ፍቓድ ኢንተርነትን ሕሳብን የብሉን። ሓበሬታኻ ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ። ባክኣፕካ ኣብ ውሽጢ ካብ ጫፍ ክሳብ ጫፍ ዝተመስጠረ ባክኣፕ ስልኪ Google ጥራይ ብዝጓዓዝ መፍትሕ ይዕጾ፤ ንዕኡ ዝኸፍቶ መዕጸዊ ስክሪንካ ጥራይ እዩ።';
 
   @override
   String get faq8Q => 'መሕለፊ ቃለይ ረሲዐዮ';
 
   @override
   String get faq8A =>
-      'ዝኾነ ሰብ ክመልሶ ኣይክእልን፡ ሰራሒ ኣፕ እውን። ድሕንነት ስልኪ እንተመሪጽካ፡ ኪሴ ሕጂ እውን ብኣሻራ ወይ ብመዕጸዊ ስክሪን ይኽፈት፤ ባክኣፕ Google ኣጥፊእካ ዳግማይ ብምውላዕ ሓድሽ መሕለፊ ቃል ባክኣፕ ኣቐምጥ። እቲ ሓበሬታ ባዕሉ ብዝረሳዕካዮ ቃል እንተተዓጽዩ ግን ክኽፈት ኣይክእልን።';
+      'ዝኾነ ሰብ ክመልሶ ኣይክእልን፡ ሰራሒ ኣፕ እውን። ባክኣፕ መሕለፊ ቃል ኣይጥቀምን፤ ስለዚ ኣብ ሓድሽ ስልኪ ብሕሳብ Google ን መዕጸዊ ስክሪንካን ይምለስ። ንኪሴ ንምኽፋት መሕለፊ ቃል መሪጽካ እንተረሲዕካዮ፡ ኣብዚ ስልኪ ዘሎ ሓበሬታ ኣይኽፈትን፤ ግን ካብ ባክኣፕ ክትመልሶ ትኽእል።';
 
   @override
   String get reportProblem => 'ጸገም ወይ ዝጎደለ ባንኪ ሓብር';
@@ -2085,7 +2086,7 @@ class LTi extends L {
 
   @override
   String get bkWhereGoogleBody =>
-      'Android ምስ ዕቋር ስልክኹም ይቐድሖ (ምድላዋት > Google > ዕቋር > ዳታ ኣፕ)፡ መብዛሕትኡ ግዜ ኣብ መዓልቲ ሓደ ግዜ ኣብ Wi-Fi ክቐርብ ከሎ። ዝኸፍቶ መዐጸዊ ስክሪንኩም ጥራይ እዩ፤ ኪሴ ባዕሉ ኢንተርኔት ኣይኣቱን።';
+      'ምስ ባክኣፕ ስልክኻ (Settings › Google › Backup)፡ ኣብ መዓልቲ ሓደ ግዜ ኣቢሉ ብWi-Fi። ዝኸፍቶ መዕጸዊ ስክሪንካ ጥራይ እዩ።';
 
   @override
   String get bkHowTitle => 'ሕጂ ዕቋር ግበሩ';
@@ -2112,4 +2113,30 @@ class LTi extends L {
 
   @override
   String get bkNew3 => 'ኪሴ ክፈቱ። ነቲ ዕቋር ረኺቡ ኩሉ ይመልስ፡ ዝጽሓፍ የለን።';
+
+  @override
+  String get bkHelpTitle => 'ብኸመይ';
+
+  @override
+  String get fullGuide => 'ምሉእ መምርሒ (PDF)';
+
+  @override
+  String get fullGuideBody => 'ነፍሲ ወከፍ ገጽ ብኣብነትን ብስጉምትን ተገሊጹ';
+
+  @override
+  String nYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዓመታት',
+      one: '1 ዓመት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMatches => 'ዝሰማማዕ ነገር የለን';
+
+  @override
+  String get noMatchesBody => 'ውሑዳት ቃላት ፈትን፡ ወይ መጻረዪታት ኣጽሪ።';
 }
