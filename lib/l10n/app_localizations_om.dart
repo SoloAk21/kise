@@ -2105,4 +2105,12 @@ class LOm extends L {
   @override
   String get knownPayeesBody =>
       'Inshuraansiin, waajjirri mootummaa fi tajaajilli kaffaltii maallaqa keessan hin qabatan, kanaaf herrega hin ta\'an. Kaffaltiin isaaniif goone mallattoo isaanii agarsiisa, ramaddii sirrii keessas seena.';
+
+  @override
+  String get nameFromMessages => 'Ergaa baankii keessanii irraa';
+
+  @override
+  String nameClearToUseBank(String name) {
+    return 'Bilbila kana qofa irratti mul\'ata. Maqaa baankiin keessan isin ittiin waamu ($name) fayyadamuuf duwwaa dhiisaa.';
+  }
 }

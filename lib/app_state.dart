@@ -15,6 +15,7 @@ import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
 import 'core/model/models.dart';
+import 'core/owner_name.dart';
 import 'core/sms/providers.dart';
 import 'core/sms/telecom.dart';
 import 'data/database.dart';
@@ -168,6 +169,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _owner = null;
     spendingCap = null;
     phase = Phase.locked;
     notifyListeners();
@@ -236,6 +238,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = {for (final a in accounts) a.id: a};
     _detected = null;
     _people = null;
+    _owner = null;
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
     activeCalendar = r.getSetting('calendar') == 'ethiopian' ? CalendarKind.ethiopian : CalendarKind.gregorian;
@@ -303,11 +306,21 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// The name the person typed on their profile. Stays in the encrypted database on this phone.
-  String? get profileName {
+  /// The name on the profile: the one the person typed, or else the name their banks greet them
+  /// with (see core/owner_name.dart). Stays in the encrypted database on this phone.
+  String? get profileName => typedName ?? detectedName;
+
+  String? get typedName {
     final n = _repo?.getSetting('profile_name')?.trim();
     return n == null || n.isEmpty ? null : n;
   }
+
+  /// The person's name as their bank and wallet messages give it, or null.
+  String? get detectedName {
+    final n = _owner ??= ownerName(txs) ?? '';
+    return n.isEmpty ? null : n;
+  }
+  String? _owner;
 
   void setProfileName(String name) {
     final n = name.trim();
@@ -912,6 +925,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _owner = null;
     phase = Phase.onboarding;
     notifyListeners();
   }

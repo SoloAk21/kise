@@ -2089,4 +2089,12 @@ class LEn extends L {
   @override
   String get knownPayeesBody =>
       'Insurers, public offices and payment services don\'t hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.';
+
+  @override
+  String get nameFromMessages => 'From your bank messages';
+
+  @override
+  String nameClearToUseBank(String name) {
+    return 'Only shown on this phone. Leave it empty to use $name, the name your bank uses.';
+  }
 }

@@ -2058,4 +2058,12 @@ class LTi extends L {
   @override
   String get knownPayeesBody =>
       'ኢንሹራንሳት፡ ቤት ጽሕፈት መንግስትን ኣገልግሎት ክፍሊትን ገንዘብኩም ስለዘይሕዙ ሕሳብ ኣይኮኑን። ዝኸፈልኩምሎም ክፍሊት ኣርማኦም የርኢ፡ ኣብቲ ቅኑዕ ምድብ ድማ ይኣቱ።';
+
+  @override
+  String get nameFromMessages => 'ካብ ናይ ባንክ መልእኽትታትኩም';
+
+  @override
+  String nameClearToUseBank(String name) {
+    return 'ኣብዚ ስልኪ ጥራይ እዩ ዝርአ። ባንክኹም ዝጽውዓኩም ስም ($name) ንምጥቃም ባዶ ግደፍዎ።';
+  }
 }

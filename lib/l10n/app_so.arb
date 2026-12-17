@@ -575,5 +575,7 @@
   "kindGovernment": "Dowladda iyo adeegga dadweynaha",
   "kindGateway": "Adeegyada lacag bixinta",
   "knownPayees": "La aqoonsado markaad bixiso",
-  "knownPayeesBody": "Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah."
+  "knownPayeesBody": "Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah.",
+  "nameFromMessages": "Laga soo qaaday fariimaha bangigaaga",
+  "nameClearToUseBank": "Taleefankan oo keliya ayuu ka muuqdaa. Ka tag madhan si aad u isticmaasho {name}, magaca bangigaagu kuu yaqaan."
 }

@@ -2046,4 +2046,12 @@ class LAm extends L {
   @override
   String get knownPayeesBody =>
       'ኢንሹራንሶች፣ የመንግሥት ቢሮዎችና የክፍያ አገልግሎቶች ገንዘብዎን ስለማይይዙ ሂሳብ አይሆኑም። ለእነሱ የከፈሉት ክፍያ አርማቸውን ያሳያል፣ በትክክለኛው ምድብም ይገባል።';
+
+  @override
+  String get nameFromMessages => 'ከባንክ መልዕክቶችዎ የተወሰደ';
+
+  @override
+  String nameClearToUseBank(String name) {
+    return 'በዚህ ስልክ ላይ ብቻ ይታያል። ባንክዎ የሚጠራዎትን ስም ($name) ለመጠቀም ባዶ ይተዉት።';
+  }
 }

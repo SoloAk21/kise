@@ -2101,4 +2101,12 @@ class LSo extends L {
   @override
   String get knownPayeesBody =>
       'Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah.';
+
+  @override
+  String get nameFromMessages => 'Laga soo qaaday fariimaha bangigaaga';
+
+  @override
+  String nameClearToUseBank(String name) {
+    return 'Taleefankan oo keliya ayuu ka muuqdaa. Ka tag madhan si aad u isticmaasho $name, magaca bangigaagu kuu yaqaan.';
+  }
 }

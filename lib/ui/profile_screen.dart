@@ -29,7 +29,9 @@ class ProfileScreen extends StatelessWidget {
           autofocus: true,
           textCapitalization: TextCapitalization.words,
           maxLength: 40,
-          decoration: InputDecoration(helperText: l.nameOnlyHere),
+          decoration: InputDecoration(
+              helperText: s.detectedName == null ? l.nameOnlyHere : l.nameClearToUseBank(s.detectedName!),
+              helperMaxLines: 3),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
@@ -93,6 +95,10 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(name ?? l.addYourName,
                       style: theme.textTheme.headlineSmall?.copyWith(color: name == null ? green : null)),
+                  if (name != null && s.typedName == null) ...[
+                    const SizedBox(height: 2),
+                    Text(l.nameFromMessages, style: theme.textTheme.bodySmall?.copyWith(color: mutedOf(context))),
+                  ],
                   if (since != null) ...[
                     const SizedBox(height: 4),
                     Text(l.usingSince(shortDate(since, lang)),

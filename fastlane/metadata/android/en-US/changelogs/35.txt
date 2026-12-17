@@ -1,0 +1,1 @@
+Your profile now fills in your name by itself, from the name your banks greet you with and the full name on transfers between your own accounts. When banks spell it differently, the spelling seen most often is used. You can still type your own name; clear it to go back.

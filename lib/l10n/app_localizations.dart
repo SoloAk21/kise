@@ -3555,6 +3555,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Insurers, public offices and payment services don\'t hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.'**
   String get knownPayeesBody;
+
+  /// No description provided for @nameFromMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'From your bank messages'**
+  String get nameFromMessages;
+
+  /// No description provided for @nameClearToUseBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Only shown on this phone. Leave it empty to use {name}, the name your bank uses.'**
+  String nameClearToUseBank(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
