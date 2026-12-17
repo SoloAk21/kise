@@ -36,7 +36,8 @@ class Native {
   /// A statement drawn as a PDF by Android itself; returns the file's bytes.
   static Future<Uint8List> statementPdf({required String title, required String subtitle,
           required List<String> summary, required List<String> header, required List<List<String>> rows,
-          required List<double> widths, required List<bool> right, required String footer}) async =>
+          required List<double> widths, required List<bool> right, required String footer,
+          List<String> tones = const [], String owner = ''}) async =>
       (await _ch.invokeMethod<Uint8List>('pdf.statement', {
         'title': title,
         'subtitle': subtitle,
@@ -46,6 +47,8 @@ class Native {
         'widths': widths,
         'right': right,
         'footer': footer,
+        'tones': tones,
+        'owner': owner,
       }))!;
 
   /// Messages from exactly these senders received after [since] (phone package news).
@@ -167,6 +170,7 @@ class Native {
   /// What the SMS receiver needs while the app is closed: no financial data.
   /// Brand-green pop-up card over other apps: on only when switched on and "display over apps" is granted.
   static Future<void> openBackupSettings() => _ch.invokeMethod('backup.settings');
+  static Future<void> openLockSettings() => _ch.invokeMethod('lock.settings');
   static Future<bool> batteryOk() async => await _ch.invokeMethod<bool>('battery.ok') ?? true;
   static Future<void> openBatterySettings() => _ch.invokeMethod('battery.open');
   static Future<void> shareText(String subject, String text) =>

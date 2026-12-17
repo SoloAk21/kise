@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -475,10 +477,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (mounted) setState(() => _autoBackup = true);
               return;
             }
+            // No screen lock: Google can't lock the backup, so ask for one instead of a passphrase.
             if (!context.mounted) return;
-            final p = await askNewPassphrase(context, title: l.googleBackup, body: l.googleBackupHelp, action: l.save);
-            if (p != null) await _run(() => s.enableCloudBackup(p));
-            if (mounted) setState(() => _autoBackup = false);
+            final go = await showDialog<bool>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text(l.googleBackup),
+                content: Text(l.backupNeedsLock),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.setScreenLock)),
+                ],
+              ),
+            );
+            if (go == true) await Native.openLockSettings();
           },
         ),
         if (s.cloudBackupOn)
@@ -498,6 +510,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: Native.openBackupSettings,
         ),
       ]),
+      if (on) ...[
+        SectionTitle(l.bkWhereTitle),
+        Group(children: [
+          FutureBuilder<String>(
+            future: Native.cloudBackupPath(),
+            builder: (context, snap) {
+              final f = snap.data == null ? null : File(snap.data!);
+              final size = f != null && f.existsSync() ? f.lengthSync() : null;
+              return ListTile(
+                leading: const Icon(Icons.phone_android_outlined),
+                title: Text(l.bkWhereLocal),
+                subtitle: Text([
+                  'files/cloud/kise-latest.kise',
+                  if (size != null) '${(size / 1024).toStringAsFixed(0)} KB',
+                  if (s.lastCloudBackup != null) l.lastBackup(shortDate(s.lastCloudBackup!, lang)),
+                ].join(' · ')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.cloud_outlined),
+            title: Text(l.bkWhereGoogle),
+            subtitle: Text(l.bkWhereGoogleBody),
+          ),
+        ]),
+        SectionTitle(l.bkHowTitle),
+        Group(children: [
+          for (final (i, step) in [l.bkHow1, l.bkHow2, l.bkHow3].indexed)
+            ListTile(
+              leading: CircleAvatar(radius: 14, child: Text('${i + 1}', style: const TextStyle(fontSize: 13))),
+              title: Text(step),
+            ),
+        ]),
+        SectionTitle(l.bkNewPhoneTitle),
+        Group(children: [
+          for (final (i, step) in [l.bkNew1, l.bkNew2, l.bkNew3].indexed)
+            ListTile(
+              leading: CircleAvatar(radius: 14, child: Text('${i + 1}', style: const TextStyle(fontSize: 13))),
+              title: Text(step),
+            ),
+        ]),
+      ],
     ];
   }
 

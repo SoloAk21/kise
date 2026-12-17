@@ -6,6 +6,7 @@ import '../core/model/models.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import 'provider_logos.dart';
+import 'resume.dart';
 import 'theme.dart';
 
 /// Icons a category can use. Const references keep release icon tree-shaking working.
@@ -38,8 +39,15 @@ const categoryIcons = <String, IconData>{
 };
 
 /// Pushes [page] with the platform's standard transition.
-Future<T?> openPage<T>(BuildContext context, Widget page) =>
-    Navigator.push<T>(context, MaterialPageRoute(builder: (_) => page));
+/// Open pages are remembered so unlocking can bring the person back to the same page.
+Future<T?> openPage<T>(BuildContext context, Widget page) async {
+  Resume.pages.add(page);
+  try {
+    return await Navigator.push<T>(context, MaterialPageRoute(builder: (_) => page));
+  } finally {
+    Resume.pages.remove(page);
+  }
+}
 
 /// One or two capital letters for a person or payee, e.g. "Almaz Tesfaye" → "AT".
 String initialsOf(String name) {

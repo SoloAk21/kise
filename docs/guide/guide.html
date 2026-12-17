@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kise: the complete guide</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  :root { --green:#0E7A5A; --deep:#0B3B2C; --red:#C62E36; --ink:#101814; --muted:#66706B; --line:#E3E8E5; --tint:#E7F3EE; --page:#F1F4F2; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, "Noto Sans Ethiopic", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  h2 { font-size: 19pt; color: var(--deep); margin: 0 0 4mm; display: flex; align-items: center; gap: 3mm; }
+  h2 .n { display:inline-flex; width: 9mm; height: 9mm; border-radius: 50%; background: var(--green); color: #fff; font-size: 12pt; align-items: center; justify-content: center; flex: none; }
+  h3 { font-size: 12.5pt; color: var(--green); margin: 5mm 0 2mm; }
+  p { margin: 0 0 2.5mm; }
+  .muted { color: var(--muted); }
+  section { page-break-before: always; }
+  .lead { font-size: 11.5pt; color: var(--muted); margin-bottom: 5mm; }
+
+  /* Cover */
+  .cover { height: 263mm; border-radius: 6mm; background: linear-gradient(140deg, #0E7A5A 0%, #0B3B2C 100%); color: #fff; padding: 22mm 18mm; position: relative; overflow: hidden; }
+  .cover img.logo { width: 34mm; height: 34mm; border-radius: 50%; background: #fff; }
+  .cover h1 { font-size: 40pt; margin-top: 18mm; letter-spacing: -0.5px; }
+  .cover .am { font-size: 20pt; opacity: .85; margin-top: 2mm; }
+  .cover .sub { font-size: 14pt; opacity: .9; margin-top: 8mm; max-width: 140mm; }
+  .cover .chips { margin-top: 12mm; display: flex; flex-wrap: wrap; gap: 3mm; }
+  .cover .chip { border: 1px solid rgba(255,255,255,.35); border-radius: 20mm; padding: 2mm 5mm; font-size: 10pt; }
+  .cover .foot { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; display: flex; justify-content: space-between; font-size: 9.5pt; opacity: .85; }
+  .cover .ring { position: absolute; right: -40mm; top: 70mm; width: 150mm; height: 150mm; border-radius: 50%; border: 18mm solid rgba(255,255,255,.06); }
+
+  /* Contents */
+  .toc { columns: 2; column-gap: 10mm; margin-top: 4mm; }
+  .toc div { break-inside: avoid; display: flex; gap: 3mm; padding: 2.2mm 0; border-bottom: 1px solid var(--line); }
+  .toc b { color: var(--green); width: 7mm; }
+
+  /* Blocks */
+  .card { background: var(--page); border-radius: 4mm; padding: 4mm 5mm; margin: 3mm 0; break-inside: avoid; }
+  .tip { background: var(--tint); border-left: 1.2mm solid var(--green); border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { background: #FBEAEA; border-left: 1.2mm solid var(--red); border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .tip > b:first-child, .warn > b:first-child { display: block; margin-bottom: 1mm; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 2mm 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 1.6mm 0 1.6mm 10mm; break-inside: avoid; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1.4mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .path { font-weight: 600; color: var(--deep); background: var(--tint); border-radius: 1.5mm; padding: 0 1.5mm; white-space: nowrap; }
+  .sms { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #fff; border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 4mm; margin: 2mm 0; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: auto; }
+  th { background: var(--deep); color: #fff; text-align: left; padding: 2mm 3mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .3px; }
+  th:first-child { border-top-left-radius: 2mm; } th:last-child { border-top-right-radius: 2mm; }
+  td { padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #F4F8F6; }
+  .in { color: var(--green); font-weight: 700; } .out { color: var(--red); font-weight: 600; }
+  .row { display: flex; gap: 6mm; align-items: flex-start; }
+  .row > .text { flex: 1; }
+  .shot { width: 52mm; flex: none; border-radius: 4mm; border: 1px solid var(--line); }
+  .shots { display: flex; gap: 4mm; justify-content: center; margin: 3mm 0; break-inside: avoid; }
+  .shots figure { margin: 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+  .shots img { width: 52mm; border-radius: 4mm; border: 1px solid var(--line); display: block; margin-bottom: 1.5mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .kv { display: grid; grid-template-columns: 38mm 1fr; gap: 1.5mm 4mm; }
+  .kv b { color: var(--deep); }
+  .pill { display: inline-block; background: var(--green); color: #fff; border-radius: 10mm; padding: 0 2.5mm; font-size: 8.5pt; font-weight: 600; }
+  .doc-foot { margin-top: 8mm; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="ring"></div>
+  <img class="logo" src="img/logo.png" alt="Kise">
+  <h1>Kise: the complete guide</h1>
+  <div class="am">ኪሴ · "my pocket"</div>
+  <div class="sub">Every bank and wallet SMS on your phone, turned into balances, budgets, reports and statements. Private, offline, and on your phone only.</div>
+  <div class="chips">
+    <span class="chip">No internet permission</span>
+    <span class="chip">No account</span>
+    <span class="chip">Encrypted database</span>
+    <span class="chip">Amharic · Afaan Oromoo · ትግርኛ · Soomaali · English</span>
+  </div>
+  <div class="foot"><span>Version 1.0.0 (build 37)</span><span>github.com/SoloAk21/kise</span></div>
+</div>
+
+<!-- ======================= CONTENTS ======================= -->
+<section>
+  <h2>Contents</h2>
+  <div class="toc">
+    <div><b>1</b>What Kise is, and what it never does</div>
+    <div><b>2</b>Install and first start</div>
+    <div><b>3</b>How Kise reads your messages</div>
+    <div><b>4</b>Home</div>
+    <div><b>5</b>Activity: every payment</div>
+    <div><b>6</b>Plan: budgets, goals, repeating payments, loans</div>
+    <div><b>7</b>Reports, fees and your year</div>
+    <div><b>8</b>Accounts and net worth</div>
+    <div><b>9</b>Banks, wallets and other institutions</div>
+    <div><b>10</b>Alerts, pop-up card and scam warnings</div>
+    <div><b>11</b>Lock, privacy and hidden amounts</div>
+    <div><b>12</b>Backup: where it is and how to restore</div>
+    <div><b>13</b>Statements and files (PDF, Excel, CSV)</div>
+    <div><b>14</b>Importing a bank statement</div>
+    <div><b>15</b>Fixing things</div>
+    <div><b>16</b>Questions people ask</div>
+  </div>
+  <div class="tip" style="margin-top:8mm"><b>How to read this guide</b>Paths look like <span class="path">Settings › Backup</span>: open the first page, then tap the next item. Settings is the gear on your <b>Profile</b> page (tap your initials at the top right of Home). The examples use made-up names and amounts.</div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section>
+  <h2><span class="n">1</span>What Kise is, and what it never does</h2>
+  <p class="lead">Kise is a money tracker that builds itself from the SMS your banks and wallets already send you. You don't type anything to get started.</p>
+  <div class="grid2">
+    <div class="card"><b>Kise does</b>
+      <ul>
+        <li>Read bank and wallet SMS on this phone and turn them into transactions.</li>
+        <li>Keep a balance per account and a total (net worth).</li>
+        <li>Sort spending into categories and remember your corrections.</li>
+        <li>Track budgets, saving goals, repeating payments, loans and money between friends.</li>
+        <li>Make PDF statements and Excel files with the Kise logo.</li>
+        <li>Back up an encrypted copy through Android's own Google backup.</li>
+      </ul>
+    </div>
+    <div class="card"><b>Kise never does</b>
+      <ul>
+        <li>Go on the internet. The app has no internet permission at all, so it can't.</li>
+        <li>Ask for your bank PIN, password or account login.</li>
+        <li>Send money, pay, or touch your bank account in any way.</li>
+        <li>Show ads, track you, or send anything to a developer server (there is none).</li>
+        <li>Read personal SMS from people. Only messages from known bank and wallet senders are used.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>Your data stays in one place</b>Everything is kept in one database file on your phone, encrypted with ChaCha20. Its key is locked by your phone's own security chip (Android Keystore). Even a backup copy is locked before it leaves the app.</div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section>
+  <h2><span class="n">2</span>Install and first start</h2>
+  <p class="lead">Setup takes about two minutes. Each step explains itself on screen, and you can change every choice later.</p>
+  <ol class="steps">
+    <li><b>Install the APK.</b> Download <i>kise-1.0.0-arm64-v8a.apk</i> (most phones) from the GitHub release, open it and allow installing. Later updates install over it and keep your data.</li>
+    <li><b>Pick your language.</b> English, Amharic, Afaan Oromoo, Tigrinya or Somali. Change it any time in <span class="path">Settings › General</span>.</li>
+    <li><b>Allow SMS.</b> Kise finds your bank messages by itself, years back, in a few seconds.</li>
+    <li><b>Allow alerts.</b> Optional: a notice for every payment, and a warning when a message looks like a scam.</li>
+    <li><b>Protect Kise.</b> Choose <b>Phone security</b> (recommended: your fingerprint or screen lock opens Kise) or a <b>passphrase</b> of your own.</li>
+    <li><b>Google backup.</b> Leave it on. It uses your phone's screen lock, so there's no passphrase to remember. If your phone has no screen lock, Kise asks you to set one.</li>
+  </ol>
+  <div class="tip"><b>Example</b>Abebe installs Kise, allows SMS and sees his accounts appear at once (CBE, Bank of Abyssinia, Telebirr and one more) with their balances and 33 payments for this month. He didn't type a single number.</div>
+  <div class="shots"><figure><img src="img/home.png" alt="Home"><figcaption>Home after setup</figcaption></figure><figure><img src="img/lock.png" alt="Lock"><figcaption>Kise locked</figcaption></figure></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section>
+  <h2><span class="n">3</span>How Kise reads your messages</h2>
+  <p class="lead">Each message from a bank or wallet goes through five quick checks, all on your phone.</p>
+  <table>
+    <tr><th style="width:30mm">Step</th><th>What happens</th></tr>
+    <tr><td><b>1. Sort</b></td><td>Is it a payment, a phone package, a failed payment, a one-time code, an advert, or something else? Only payments become transactions. Codes and adverts are ignored.</td></tr>
+    <tr><td><b>2. Clean</b></td><td>Safety footers ("never share your PIN"), survey and Telegram links and extra spaces are removed. ETB, Birr, Br and ብር are all understood, in English and Amharic.</td></tr>
+    <tr><td><b>3. Pick the numbers</b></td><td>The amount (never the balance), the balance after, the service charge and VAT, the reference, who it was with, and the account's last digits.</td></tr>
+    <tr><td><b>4. Connect</b></td><td>Duplicates are dropped. A transfer between two of your own accounts is paired so it doesn't count as spending. Loans, phone packages and fees are tracked.</td></tr>
+    <tr><td><b>5. Confidence</b></td><td>If Kise isn't fully sure, the payment still counts but also shows under <b>To check</b> on Home, so you can confirm it with one tap.</td></tr>
+  </table>
+  <h3>Example: one CBE message</h3>
+  <div class="sms">Dear Abebe, your Account 1****5678 has been debited with ETB 400.00 to Almaz Tesfaye on 14/12/2026 at 22:15. Service charge ETB 0.53, VAT ETB 0.08. Your current balance is ETB 23,909.79. Ref FT26348XYZ. Never share your PIN.</div>
+  <table>
+    <tr><th>Field</th><th>What Kise saved</th></tr>
+    <tr><td>Account</td><td>CBE ••5678</td></tr>
+    <tr><td>Amount</td><td class="out">400.00 Birr out</td></tr>
+    <tr><td>Fees</td><td class="out">0.61 Birr (0.53 charge + 0.08 VAT)</td></tr>
+    <tr><td>Balance after</td><td>23,909.79 Birr</td></tr>
+    <tr><td>With</td><td>Almaz Tesfaye (added to <b>People</b>)</td></tr>
+    <tr><td>Category</td><td>Transfers out (change it once, and Kise remembers for Almaz)</td></tr>
+    <tr><td>Reference</td><td>FT26348XYZ</td></tr>
+  </table>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section>
+  <h2><span class="n">4</span>Home</h2>
+  <div class="row">
+    <div class="text">
+      <p class="lead">Home answers "how much do I have, and where is it going?" at a glance.</p>
+      <div class="kv">
+        <b>Net worth card</b><span>The total of every account you count, with this month's change. Tap an account chip to open it.</span>
+        <b>Runway line</b><span>"Lasts 4 months at 603 a day": how long your money lasts at your recent spending.</span>
+        <b>Quick buttons</b><span><b>Add</b> (cash or anything SMS missed), <b>Plan</b>, <b>Reports</b>, <b>Accounts</b>.</span>
+        <b>Budget card</b><span>What you spent this month, and what's left of your budgets.</span>
+        <b>Day · Week · Month</b><span>Money in (green), money out (red) and the net for the period.</span>
+        <b>Phone packages</b><span>Data, minutes and SMS left, from your 994 or Safaricom messages.</span>
+        <b>To check</b><span>Payments Kise wasn't fully sure about. Tap <b>Looks right</b> or fix them.</span>
+        <b>The eye</b><span>Hides every amount (handy in public). Tap again to show them.</span>
+        <b>Refresh</b><span>Reads new messages now. It also happens on its own when an SMS arrives.</span>
+      </div>
+    </div>
+    <img class="shot" src="img/home.png" alt="Home">
+  </div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section>
+  <h2><span class="n">5</span>Activity: every payment</h2>
+  <div class="row">
+    <div class="text">
+      <p class="lead">Every transaction, newest first, with the bank's logo and the category.</p>
+      <h3>Find anything</h3>
+      <table>
+        <tr><th>Type</th><th>Finds</th></tr>
+        <tr><td><b>almaz</b></td><td>Everything with Almaz</td></tr>
+        <tr><td><b>&gt;1000</b></td><td>Amounts above 1,000</td></tr>
+        <tr><td><b>&lt;500</b></td><td>Amounts below 500</td></tr>
+        <tr><td><b>Filters</b></td><td>A period and an account, with totals for the result</td></tr>
+      </table>
+      <h3>Open a payment to</h3>
+      <ul>
+        <li>Change the category or the note. Kise remembers it for that name next time.</li>
+        <li><b>Fix amount</b> if a message was read wrongly, or flip in and out.</li>
+        <li><b>Split</b> it across categories, or <b>with friends</b>: each share is added to People as money they owe you.</li>
+        <li><b>Open receipt</b>: the bank's receipt page, in your browser.</li>
+        <li>Delete it. It goes to Trash for 30 days, and <b>Undo</b> brings it back.</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/activity.png" alt="Activity">
+  </div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section>
+  <h2><span class="n">6</span>Plan: budgets, goals, repeating payments, loans</h2>
+  <div class="row">
+    <div class="text">
+      <h3>Monthly budgets</h3>
+      <ol class="steps">
+        <li>Open <b>Plan</b> and tap <b>Add budget</b>.</li>
+        <li>Pick a category, for example <i>Food &amp; groceries</i>, and type a limit: <b>6,000</b>.</li>
+        <li>Kise shows what's left and warns you at 80% and when you go over.</li>
+      </ol>
+      <h3>Saving goals</h3>
+      <p><b>Wallet balance</b> goals follow the balance of the accounts you pick (for example an emergency fund in a CBE savings account). <b>Saved by hand</b> goals grow when you add money to them yourself.</p>
+      <h3>Repeating payments</h3>
+      <p>Rent, school fees, subscriptions: payments that repeat every week or month are found by themselves and listed with the next expected date.</p>
+      <h3>Monthly spending cap and Equb &amp; Idir</h3>
+      <p><b>Cap monthly spending</b> sets one ceiling for the whole month, based on what you usually spend. <b>Equb &amp; Idir</b> keeps track of your Equb rounds and Idir fees in one place.</p>
+      <h3>Loans and People</h3>
+      <p>Money you lent or borrowed, with due dates and a reminder the day before. <b>People</b> shows, for each name, what was sent and received.</p>
+      <div class="tip"><b>Example</b>Hana lends Dawit 2,000 Birr due on the 30th. On the 29th Kise reminds her: "Dawit owes you 2,000 Birr · Due tomorrow".</div>
+    </div>
+    <img class="shot" src="img/plan.png" alt="Plan">
+  </div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section>
+  <h2><span class="n">7</span>Reports, fees and your year</h2>
+  <div class="row">
+    <div class="text">
+      <p class="lead">Where the money went, month by month.</p>
+      <ul>
+        <li><b>Spending by category</b> for any month, with the change from the month before.</li>
+        <li><b>Money in and out</b> over time, and the net.</li>
+        <li><b>Fees and VAT</b>: what service charges cost you each week, month or year, per bank, with the biggest charges listed. Many people are surprised by this page.</li>
+        <li><b>Your year with Kise</b>: the year in a few cards (most spent on, paid most to, biggest spending month, biggest single payment).</li>
+      </ul>
+      <p>Choose Gregorian or the Ethiopian calendar in <span class="path">Settings › General</span>. Months and dates follow it everywhere, including statements.</p>
+    </div>
+    <img class="shot" src="img/reports.png" alt="Reports">
+  </div>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section>
+  <h2><span class="n">8</span>Accounts and net worth</h2>
+  <p class="lead">An account is created by itself the first time a bank or wallet message arrives, using the last digits the message shows (for example CBE ••5678).</p>
+  <table>
+    <tr><th>You want to</th><th>Do this</th></tr>
+    <tr><td>Fix a balance that differs from the bank app</td><td><span class="path">Accounts › the account › pencil</span>, type what the bank shows. New messages carry on from it.</td></tr>
+    <tr><td>Leave an account out of the total (a shared SIM, a work account)</td><td>On the same page, turn off <b>Count in net worth</b>.</td></tr>
+    <tr><td>Rename it ("Salary", "Savings")</td><td>Pencil › name.</td></tr>
+    <tr><td>Keep track of cash</td><td><b>Count cash</b>: count the notes in your pocket and Kise keeps the cash balance. Add cash spending with <b>Add</b> on Home.</td></tr>
+  </table>
+  <div class="tip"><b>Why net worth is right</b>Kise uses the balance in each bank's latest message, not a sum of payments, so a missed SMS can't throw it off. A transfer from CBE to your own Telebirr moves money between your accounts and isn't counted as spending.</div>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section>
+  <h2><span class="n">9</span>Banks, wallets and other institutions</h2>
+  <div class="row">
+    <div class="text">
+      <p class="lead"><span class="path">Settings › Banks and wallets</span> lists every institution licensed by the National Bank of Ethiopia, grouped by type, each with its official logo (104 of them; a few small institutions that publish no logo get a coloured monogram).</p>
+      <table>
+        <tr><th>Group</th><th>Examples</th></tr>
+        <tr><td>Banks</td><td>CBE, Awash, Dashen, Bank of Abyssinia, Hibret, Wegagen, Nib, Zemen, Oromia, Bunna, Berhan, Abay, Enat, Amhara, Tsehay, Siinqee, Ahadu, Gadaa, Hijra, ZamZam, Goh Betoch, Addis, Lion (Anbesa), Global, Shabelle, Rammis, Sidama, Omo, Tsedey, DBE…</td></tr>
+        <tr><td>Microfinance</td><td>Amhara Credit &amp; Saving, Dedebit, Oromia Credit &amp; Saving, Omo, Vision Fund, Buusaa Gonofaa, Wasasa, Peace and many more</td></tr>
+        <tr><td>Wallets</td><td>Telebirr, M-PESA, CBE Birr, HelloCash, Amole, Kacha, YaYa, E-Birr, Vitabirr…</td></tr>
+      </table>
+      <h3>Recognised when you pay them</h3>
+      <p>Insurers (EIC, Nyala, Awash Insurance, Nile…), government offices (Revenue, Customs, Immigration, EEU, Water) and payment services (Chapa, ArifPay, SantimPay, EthSwitch) are never accounts. A payment to them gets their logo and lands in <b>Insurance</b>, <b>Taxes &amp; fees</b> or <b>Bills &amp; utilities</b>.</p>
+      <h3>My bank isn't read</h3>
+      <ol class="steps">
+        <li>Open <span class="path">Settings › Banks and wallets</span>.</li>
+        <li>Under <b>Found on your phone</b>, tap your bank's sender name.</li>
+        <li>Pick the bank (or <b>Another bank</b>). Its old messages are read at once.</li>
+      </ol>
+    </div>
+    <img class="shot" src="img/banks.png" alt="Banks and wallets">
+  </div>
+</section>
+
+<!-- ======================= 10 ======================= -->
+<section>
+  <h2><span class="n">10</span>Alerts, pop-up card and scam warnings</h2>
+  <ul>
+    <li><b>Payment alerts</b>: a short notice the moment money moves, with the new balance. Hidden on the lock screen when amounts are hidden.</li>
+    <li><b>Pop-up card</b> (<span class="path">Settings › Alerts</span>): a green Kise card over the screen when money moves, with <b>Open Kise</b>. Never on the lock screen.</li>
+    <li><b>Budget alerts</b> at 80% and when you go over.</li>
+    <li><b>Loan reminders</b> as a due date gets close ("Due tomorrow", "Due today").</li>
+    <li><b>Scam warnings</b>: a message that pretends to be a bank but comes from an ordinary number gets a red warning: "Banks never ask for your PIN or code by SMS. Don't tap links or reply."</li>
+  </ul>
+  <div class="tip"><b>Alerts late or missing?</b>Some phones stop apps in the background. Open <span class="path">Settings › Alerts › Keep alerts working</span> and follow the two steps (battery and notifications).</div>
+  <div class="warn"><b>Example of a scam Kise flags</b>From +251 9xx xxx xxx: "CBE: your account is blocked. Reply with your PIN to unblock it: bit.ly/…". Kise shows the red warning and doesn't record it as a payment.</div>
+</section>
+
+<!-- ======================= 11 ======================= -->
+<section>
+  <h2><span class="n">11</span>Lock, privacy and hidden amounts</h2>
+  <div class="row">
+    <div class="text">
+      <ul>
+        <li><b>App lock</b> (<span class="path">Settings › Privacy and security</span>): Kise asks for your fingerprint or screen lock when it opens.</li>
+        <li><b>Back where you were.</b> Switch apps for less than a minute and Kise opens without asking. After that it locks, and once you unlock (within 5 minutes) it takes you back to the same page, for example Settings › Backup, not Home.</li>
+        <li><b>Hide amounts</b>: every number shows as •••• until you tap the eye on Home. The home-screen widget and alerts follow it.</li>
+        <li><b>No screenshots</b> of Kise and a blank preview in the recent-apps list, so balances don't leak.</li>
+      </ul>
+      <div class="tip"><b>Example</b>You're in <span class="path">Settings › Backup</span> and switch to Telegram for three minutes. You come back, unlock with your fingerprint, and you're still on the Backup page. Tap back and you go to Profile, then Home, just like before.</div>
+    </div>
+    <img class="shot" src="img/lock.png" alt="Lock screen">
+  </div>
+</section>
+
+<!-- ======================= 12 ======================= -->
+<section>
+  <h2><span class="n">12</span>Backup: where it is and how to restore</h2>
+  <p class="lead">With Google backup on, there is nothing to remember: no passphrase. Google locks your backup with your phone's screen lock (PIN, pattern or password), end to end.</p>
+  <div class="row">
+    <div class="text">
+      <h3>Where your backup is</h3>
+      <table>
+        <tr><th style="width:34mm">Place</th><th>Details</th></tr>
+        <tr><td><b>On this phone</b></td><td>One encrypted file inside Kise's private folder: <b>files/cloud/kise-latest.kise</b>. Kise refreshes it every few hours and when you tap <b>Back up now to Google</b>. Size and date show on the Backup page.</td></tr>
+        <tr><td><b>In your Google account</b></td><td>Android copies that file with your phone backup (<span class="path">Settings › Google › Backup › App data</span>), usually once a day while charging on Wi-Fi. Only your screen lock opens it. Kise itself never goes online.</td></tr>
+      </table>
+      <h3>Back up now</h3>
+      <ol class="steps">
+        <li>Open <span class="path">Settings › Backup</span> and tap <b>Back up now to Google</b>. Kise saves a fresh encrypted copy on the phone.</li>
+        <li>Tap <b>Google account and phone backup</b>, then <b>Back up now</b>. Android sends it to your Google account.</li>
+        <li>Check the date under Google backup on that page: it shows when it last reached Google.</li>
+      </ol>
+    </div>
+    <img class="shot" src="img/backup.png" alt="Backup page">
+  </div>
+  <h3>On a new or reset phone</h3>
+  <ol class="steps">
+    <li>Sign in with the same Google account and restore your phone backup when the phone asks.</li>
+    <li>Enter your <b>old phone's</b> screen lock when Google asks for it.</li>
+    <li>Install and open Kise. It finds the backup and brings everything back, with nothing to type.</li>
+  </ol>
+  <div class="card"><b>A second copy you hold yourself</b><br>
+    <span class="path">Settings › Files and export › Back up now</span> saves a <b>.kise</b> file anywhere you choose (Downloads, a USB drive, Google Drive, or Telegram Saved Messages). <span class="path">Automatic backup</span> does it every day to a folder you pick. Restore it with <span class="path">Restore from backup</span>. These files are encrypted too.</div>
+  <div class="tip"><b>Used a backup passphrase before?</b>Nothing to do. Once your phone has a screen lock, Kise switches the Google backup to automatic by itself. Old <b>.kise</b> files made with a passphrase still open with that passphrase.</div>
+</section>
+
+<!-- ======================= 13 ======================= -->
+<section>
+  <h2><span class="n">13</span>Statements and files (PDF, Excel, CSV)</h2>
+  <p class="lead"><span class="path">Settings › Files and export</span>. Exports always show real amounts, even when amounts are hidden on screen.</p>
+  <table>
+    <tr><th style="width:34mm">File</th><th>What it looks like</th><th style="width:36mm">Good for</th></tr>
+    <tr><td><b>Statement (PDF)</b></td><td>A4. Green Kise header with the logo, the month and your name; four summary cards (in, out, fees, net); a table with a dark-green header that repeats on every page, striped rows, money in in green and money out in red; "Page 1 / 3" and the logo in the footer.</td><td>Printing, sending to family, a landlord or an accountant</td></tr>
+    <tr><td><b>Excel (.xlsx)</b></td><td>Kise logo and title at the top, a dark-green header row that stays in place as you scroll, filters on every column, striped rows, green and red amounts, real dates and numbers you can add up, prints landscape on one page width.</td><td>Your own sums, charts, a business book</td></tr>
+    <tr><td><b>CSV</b></td><td>Plain text table. <span class="out">Not encrypted.</span></td><td>Other apps</td></tr>
+    <tr><td><b>JSON</b></td><td>Everything, for developers.</td><td>Moving data</td></tr>
+  </table>
+  <h3>Make a PDF statement</h3>
+  <ol class="steps">
+    <li>Open <span class="path">Settings › Files and export › Statement (PDF)</span>.</li>
+    <li>Pick the month, for example <b>December 2026</b>.</li>
+    <li>Choose where to save it and tap <b>Save</b>. Open it from Files, or share it.</li>
+  </ol>
+  <div class="shots"><figure><img src="img/statement.png" style="width:120mm;border-radius:2mm" alt="Sample PDF statement"><figcaption>A real statement made by Kise on the test phone (made-up data)</figcaption></figure></div>
+  <div class="tip"><b>Note</b>The statement says "From your bank and wallet SMS. Not an official bank statement." For an official one, ask your bank.</div>
+</section>
+
+<!-- ======================= 14 ======================= -->
+<section>
+  <h2><span class="n">14</span>Importing a bank statement</h2>
+  <p class="lead">Your bank can give you a statement as PDF, Excel or CSV. Importing it adds what SMS missed, for example months before you installed Kise.</p>
+  <ol class="steps">
+    <li>Open <span class="path">Settings › Files and export › Import a statement</span> and pick the file.</li>
+    <li>If the PDF has a password (often your account number or date of birth), type it. Kise uses it only to read this file.</li>
+    <li>Check the preview, pick which account it belongs to, and tap <b>Import</b>.</li>
+    <li>Rows already in Kise from SMS are skipped, so nothing is counted twice.</li>
+  </ol>
+  <h3>Add a payment from a screenshot</h3>
+  <ol class="steps">
+    <li>In your gallery open the screenshot of a bank message or receipt, and use <b>Extract text</b> (or Google Lens).</li>
+    <li>Select the text and tap <b>Share › Kise</b>.</li>
+    <li>Kise reads it and opens a filled-in form. Check it and save.</li>
+  </ol>
+  <div class="tip"><b>PDF reading needs</b>Android 15, or Android 11 to 14 with the latest Google Play system update. Excel and CSV work on every phone.</div>
+</section>
+
+<!-- ======================= 15 ======================= -->
+<section>
+  <h2><span class="n">15</span>Fixing things</h2>
+  <table>
+    <tr><th style="width:62mm">Problem</th><th>Fix</th></tr>
+    <tr><td>Balance or net worth differs from the bank</td><td><span class="path">Accounts › the account › pencil</span> and type what your bank app shows. Not your account? Turn off <b>Count in net worth</b>.</td></tr>
+    <tr><td>Wrong category</td><td>Open the payment and pick the right one. Kise remembers it for that name.</td></tr>
+    <tr><td>Wrong amount, or in instead of out</td><td>Open it › <b>Fix amount</b>.</td></tr>
+    <tr><td>My bank isn't read</td><td><span class="path">Settings › Banks and wallets</span> › tap the sender under <b>Found on your phone</b> › pick the bank.</td></tr>
+    <tr><td>A bank I don't use is read</td><td>Turn its switch off in <span class="path">Settings › Banks and wallets</span>.</td></tr>
+    <tr><td>Alerts late or missing</td><td><span class="path">Settings › Alerts › Keep alerts working</span>.</td></tr>
+    <tr><td>Deleted something by mistake</td><td>Tap <b>Undo</b>, or <span class="path">Settings › Files and export › Trash</span> (kept 30 days).</td></tr>
+    <tr><td>A message Kise couldn't read</td><td><span class="path">Settings › Messages › Unrecognised messages</span> › <b>Copy without private details</b> and send it to the developer so the next update reads it. You can also add it by hand.</td></tr>
+    <tr><td>Wrong name on Profile</td><td>Kise takes your name from your bank messages (the spelling used most). Tap the pencil to type another; clear it to go back to the bank's.</td></tr>
+    <tr><td>Google backup asks for a screen lock</td><td>Tap <b>Set a screen lock</b>, choose a PIN, pattern or password, then come back. Backup turns on by itself.</td></tr>
+  </table>
+</section>
+
+<!-- ======================= 16 ======================= -->
+<section>
+  <h2><span class="n">16</span>Questions people ask</h2>
+  <div class="card"><b>Can Kise move my money or see my bank password?</b><br>No. It only reads the SMS your bank already sent you. It has no internet and never asks for a PIN.</div>
+  <div class="card"><b>What if I lose my phone?</b><br>Your data on the lost phone is encrypted and locked by its screen lock. On the new phone, restore your Google backup (section 12) and everything comes back.</div>
+  <div class="card"><b>Why does Kise need SMS permission?</b><br>That's how it reads bank and wallet messages. Personal messages are skipped: only messages from known bank and wallet senders are read.</div>
+  <div class="card"><b>Does it work without internet or mobile data?</b><br>Yes, always. SMS arrive without data, and Kise never goes online.</div>
+  <div class="card"><b>How big is it?</b><br>About 10 MB to download (the arm64 file). It reads thousands of messages in a few seconds, and only new ones after that.</div>
+  <div class="card"><b>How do I update?</b><br><span class="path">Settings › Help › Check for updates</span> opens the release page. Install the new APK over the old one; your data stays.</div>
+  <div class="card"><b>Where do I report a problem?</b><br>github.com/SoloAk21/kise/issues, or <span class="path">Settings › Help</span>.</div>
+  <div class="doc-foot"><span>Kise 1.0.0 (build 37) · GPL-3.0-or-later</span><span>Private by design: no internet permission, no account, no tracking.</span></div>
+</section>
+
+</body>
+</html>

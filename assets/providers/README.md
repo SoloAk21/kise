@@ -15,5 +15,21 @@ africains, awashins, bunnains, elig, nyala, tsehayins (insurers); mor, customs, 
 poessa, ethiopian (public bodies); arifpay, santimpay, addispay, yagoutpay, ethswitch (payment
 services). Sites that didn't answer or had no usable logo keep the monogram for now.
 
+Added later on 2026-12-17 (build 37), each checked by eye against the institution's name:
+- from the institution's own website: anbesa, gohbetoch, rammis, sidama, omo, siket, tsedey,
+  shabelle (banks); visionfund, avfs, debo, dire, amal, binget, eshet, gasha, gogiba, grand, harar,
+  lideta, liyu, meklit, midregeez, nisir, rays, sahal, tana, tirit, yegna, dynamic (microfinance);
+  eic, lion, nile, oromiains, zemenins, globalins, united, lucy, nibins (insurers); aarb, pssa,
+  esx (public bodies); chapa (payments). nbe is the National Bank's logo as shown on a licensed
+  institution's site; ethiotelecom from its own site.
+- Wikipedia's infobox logo: addis (Addis International Bank), ethiopost.
+- App Store icon published by the provider: halalpay (Hijra Bank), starpay (StarPay Financial
+  Service S.C).
+Still a monogram, because no website or published logo could be found: small regional
+microfinance institutions (adaday, afar, aggar, akufada, awraamba, bgmfi, bilale, buusaa, digaf,
+elsabi, gambella, harbu, kebronhill, kefita, kendil, kershi, lefayeda, marchiwa, mefthe,
+metemamen, onemfi, rama, semien, sheger, tesfa, torban, yemsirach, yeshewabirhan, dedebit),
+berhanins, nice, tolopay and traffic.
+
 The logos are trademarks of their owners and are used only to identify the institution a
 transaction came from or went to. Remove or replace a file if an owner asks.

@@ -23,6 +23,7 @@ import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
 import 'platform/native.dart';
 import 'security/key_manager.dart';
+import 'ui/resume.dart';
 import 'ui/theme.dart' show amountsHidden, money, timeOnly;
 
 // Top-level so the isolate closures capture nothing but their arguments.
@@ -147,6 +148,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void lock() {
+    Resume.save(); // Before the pages close, so unlocking can reopen them.
     rootNavigator.currentState?.popUntil((r) => r.isFirst);
     final repo = _repo, key = _dbKey;
     _repo = null;
@@ -699,6 +701,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       ..setSetting('last_cloud_backup', '');
     await runAutoBackupIfDue(force: true);
     notifyListeners();
+  }
+
+  /// Google backups made with a passphrase switch to automatic (nothing to remember) once the
+  /// phone has a screen lock that Google's end-to-end encrypted backup can use.
+  Future<void> upgradeCloudBackup() async {
+    if (!cloudBackupOn || await cloudBackupAutomatic || !await Native.autoBackupOk()) return;
+    await enableCloudBackup();
   }
 
   Future<void> disableCloudBackup() async {

@@ -16,8 +16,18 @@ hours. Check it any time in **Settings > Backup**:
 | You see | It means |
 |---|---|
 | Green: *Backed up automatically* | Safe. Nothing to remember. |
-| Green: *Locked with your backup passphrase* | Safe. Keep the passphrase written down. |
 | Red: *Not backed up* | Turn Google backup on. |
+
+No passphrase is needed: the copy is locked with a random key that only travels inside Google's
+end-to-end encrypted phone backup, which is opened with your phone's screen lock. If your phone has
+no PIN, pattern or password yet, Kise asks you to set one first (**Set a screen lock**).
+
+**Where it is:** on the phone in Kise's private folder (`files/cloud/kise-latest.kise`), and in your
+Google account with your phone backup (Settings on the phone > Google > Backup > App data), usually
+once a day while charging on Wi-Fi. The Backup page shows the file size and when it was last saved.
+
+**Back up now:** Settings > Backup > **Back up now to Google**, then **Google account and phone
+backup** > **Back up now**. The date under Google backup there shows when it last reached Google.
 
 **Want a second copy?** Settings > Backup > Automatic backup > pick a folder or Google Drive.
 

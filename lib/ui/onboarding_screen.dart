@@ -25,7 +25,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool? _alerts; // null: not asked yet
   bool _popup = false;
   bool _cloud = true; // Google backup is on unless the person turns it off.
-  String? _cloudPass;
   bool _autoOk = false;
   bool _battery = true; // Google's phone backup is end-to-end encrypted here: no passphrase needed.
   // Back from Android's "display over other apps" page: show whether it was allowed.
@@ -33,6 +32,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       onResume: () {
         Native.popupState().then((v) => mounted ? setState(() => _popup = v) : null);
         Native.batteryOk().then((v) => mounted ? setState(() => _battery = v) : null);
+        Native.autoBackupOk().then((v) => mounted ? setState(() => _autoOk = v) : null);
       });
 
   @override
@@ -76,8 +76,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() => _working = true);
     try {
       await AppScope.read(context).finishOnboarding(passphrase: _passMode ? _pass : null, appLock: _appLock && _canLock, alerts: _alerts,
-          backupPassphrase: !_cloud ? null : (_passMode ? _pass : _cloudPass),
-          autoBackup: _cloud && !_passMode && _autoOk);
+          autoBackup: _cloud && _autoOk);
     } catch (e) {
       if (!mounted) return;
       setState(() => _working = false);
@@ -94,7 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
       2 => (_alertsStep(l, theme), _alerts == null ? l.turnOn : l.next, !_asking),
       3 => (_protect(l, theme), l.next, !(_passMode && _pass == null)),
-      _ => (_backupStep(l, theme), l.getStarted, !_cloud || _passMode || _autoOk || _cloudPass != null),
+      _ => (_backupStep(l, theme), l.getStarted, true),
     };
     return Scaffold(
       appBar: AppBar(
@@ -286,12 +285,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onChanged: _working ? null : (v) => setState(() => _cloud = v),
         title: Text(l.googleBackup),
       ),
-      if (_cloud && _passMode) Text(l.backupStepSamePass, style: theme.textTheme.bodyMedium),
-      if (_cloud && !_passMode && _autoOk) Text(l.autoBackupNote, style: theme.textTheme.bodyMedium),
-      if (_cloud && !_passMode && !_autoOk) ...[
-        Text(l.backupStepNewPass, style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 12),
-        NewPassphraseFields(onChanged: (v) => setState(() => _cloudPass = v)),
+      // No passphrase to remember: Google's phone backup locks it with the phone's screen lock.
+      if (_cloud && _autoOk) Text(l.autoBackupNote, style: theme.textTheme.bodyMedium),
+      if (_cloud && !_autoOk) ...[
+        Text(l.backupNeedsLock, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            icon: const Icon(Icons.lock_outline),
+            label: Text(l.setScreenLock),
+            onPressed: () async {
+              await Native.openLockSettings();
+            },
+          ),
+        ),
       ],
     ]);
   }

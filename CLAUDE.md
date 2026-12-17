@@ -37,13 +37,15 @@ Flutter, Android only. GPL-3.0-or-later.
   date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
 
 ## Shared helpers (use these, don't re-write them)
-- Pages: `openPage(context, page)`; logo: `KiseLogo`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
+- Pages: `openPage(context, page)` (records open pages in `Resume`, so after an auto-lock within 5 min the Shell reopens the same tab and pages); logo: `KiseLogo`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
 - Dates: `daysBetween`, `dayStart`, `weekStart`, `monthStartIn`/`monthEndIn`, `addMonths` (`core/calendar`).
 - Money: `money()` / `compact()`; digits are tabular in every theme text style, so don't add `fontFeatures`.
 - Totals and lookups: `AppState.netWorth`, `fundedAccounts`, `category(id)`, `account(id)`,
   `detectedRecurring`, `peopleSummary` (cached per data change).
 - Database: `inTransaction(db, () { ... })` for multi-statement writes; settings via `get/set/deleteSetting`.
   UI and AppState never run SQL directly.
+- Screen lock: `Native.autoBackupOk()` (Android 9+ with a secure lock; Google backup needs it, no passphrase), `Native.openLockSettings()`.
+- Exports: `Statement.kt` draws the branded PDF; `xlsxFromRows` adds the logo, title and styles.
 - Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
 
 - Home-screen widget `KiseWidget.kt` shows text `AppState._syncWidget` formats (masked when amounts

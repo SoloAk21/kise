@@ -2113,4 +2113,55 @@ class LOm extends L {
   String nameClearToUseBank(String name) {
     return 'Bilbila kana qofa irratti mul\'ata. Maqaa baankiin keessan isin ittiin waamu ($name) fayyadamuuf duwwaa dhiisaa.';
   }
+
+  @override
+  String get backupNeedsLock =>
+      'Kuusaan Google bilbila kana irratti cufaa iskiriinii (PIN, pattern ykn jecha icciitii) barbaada. Google kuusaa sana ittiin cufa, kanaaf jecha icciitii yaadattan hin jiru.';
+
+  @override
+  String get setScreenLock => 'Cufaa iskiriinii qopheessaa';
+
+  @override
+  String get bkWhereTitle => 'Kuusaan keessan eessa jira';
+
+  @override
+  String get bkWhereLocal => 'Bilbila kana irra, kan icciitiin cufame';
+
+  @override
+  String get bkWhereGoogle => 'Herrega Google keessan keessa';
+
+  @override
+  String get bkWhereGoogleBody =>
+      'Android kuusaa bilbilaa wajjin ni garagalcha (Qindaa\'ina > Google > Kuusaa > Daataa appii), yeroo baay\'ee guyyaatti al tokko yeroo Wi-Fi irratti chaarjii godhu. Kan banu cufaa iskiriinii keessan qofa; Kise ofii isaatii interneetii hin seenu.';
+
+  @override
+  String get bkHowTitle => 'Amma kuusaa godhaa';
+
+  @override
+  String get bkHow1 =>
+      'Olitti «Amma walsimsiisi» tuqaa. Kise garagalcha haaraa icciitiin cufame bilbila kana irratti kuusa.';
+
+  @override
+  String get bkHow2 =>
+      '«Qindaa\'ina kuusaa Google» tuqaa, achiis «Amma kuusi». Android herrega Google keessaniitti erga.';
+
+  @override
+  String get bkHow3 =>
+      'Achitti guyyaa jala kuusaa Google jiru ilaalaa: yeroo dhumaaf Google ga\'e agarsiisa.';
+
+  @override
+  String get bkNewPhoneTitle =>
+      'Bilbila haaraa ykn kan irra deebi\'ame irratti';
+
+  @override
+  String get bkNew1 =>
+      'Herrega Google wal fakkaatuun seenaa, yeroo bilbilli gaafatu kuusaa bilbilaa deebisaa.';
+
+  @override
+  String get bkNew2 =>
+      'Yeroo Google gaafatu cufaa iskiriinii bilbila duraanii galchaa.';
+
+  @override
+  String get bkNew3 =>
+      'Kise banaa. Kuusaa argatee waan hunda deebisa, homaa barreessuu hin barbaachisu.';
 }

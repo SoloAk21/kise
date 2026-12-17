@@ -1,13 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../main.dart' show AppScope;
 import 'activity_screen.dart';
 import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart' show offerCloudRestore;
 import 'shared_text.dart';
+import 'resume.dart';
 import 'tx_screens.dart' show openAddTransaction;
+import 'widgets.dart' show openPage;
 import '../platform/native.dart';
 
 class Shell extends StatefulWidget {
@@ -22,8 +25,18 @@ class ShellState extends State<Shell> {
   @override
   void initState() {
     super.initState();
+    // Unlocked soon after locking: back to the tab and pages that were open.
+    final back = Resume.take();
+    if (back != null) index = back.tab;
+    Resume.tab = index;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (back != null && mounted) {
+        for (final p in back.pages) {
+          openPage(context, p);
+        }
+      }
       offerCloudRestore(context);
+      AppScope.read(context).upgradeCloudBackup();
       _takeAction();
     });
     Native.onAction = _takeAction;
@@ -49,7 +62,7 @@ class ShellState extends State<Shell> {
     if (a == 'activity') go(1);
   }
 
-  void go(int i) => setState(() => index = i);
+  void go(int i) => setState(() => Resume.tab = index = i);
 
   @override
   Widget build(BuildContext context) {

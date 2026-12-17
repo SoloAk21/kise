@@ -2109,4 +2109,54 @@ class LSo extends L {
   String nameClearToUseBank(String name) {
     return 'Taleefankan oo keliya ayuu ka muuqdaa. Ka tag madhan si aad u isticmaasho $name, magaca bangigaagu kuu yaqaan.';
   }
+
+  @override
+  String get backupNeedsLock =>
+      'Kaydka Google wuxuu u baahan yahay qufulka shaashadda (PIN, qaab ama furaha sirta) ee taleefankan. Google ayaa kaydka ku xira, sidaas darteed ma jiro eray sir ah oo aad xasuusato.';
+
+  @override
+  String get setScreenLock => 'Deji qufulka shaashadda';
+
+  @override
+  String get bkWhereTitle => 'Halka kaydkaagu yaal';
+
+  @override
+  String get bkWhereLocal => 'Taleefankan, isagoo qarsoon';
+
+  @override
+  String get bkWhereGoogle => 'Akoonkaaga Google';
+
+  @override
+  String get bkWhereGoogleBody =>
+      'Android wuxuu la koobiyeeyaa kaydka taleefanka (Dejinta > Google > Kayd > Xogta app-ka), badanaa maalintii hal mar marka uu ku dallacayo Wi-Fi. Waxa furi kara qufulka shaashaddaada oo keliya; Kise naftiisu internet ma galo.';
+
+  @override
+  String get bkHowTitle => 'Hadda kaydi';
+
+  @override
+  String get bkHow1 =>
+      'Taabo «Isku-dubbarid hadda» ee kor ku xusan. Kise wuxuu taleefankan ku kaydiyaa nuqul cusub oo qarsoon.';
+
+  @override
+  String get bkHow2 =>
+      'Taabo «Dejinta kaydka Google», kadib «Kaydi hadda». Android wuxuu u diraa akoonkaaga Google.';
+
+  @override
+  String get bkHow3 =>
+      'Halkaas ka eeg taariikhda ka hoosaysa kaydka Google: waxay muujinaysaa goortii ugu dambaysay ee uu gaadhay Google.';
+
+  @override
+  String get bkNewPhoneTitle => 'Taleefan cusub ama dib loo dejiyay';
+
+  @override
+  String get bkNew1 =>
+      'Ku gal isla akoonka Google, oo soo celi kaydka taleefanka markuu taleefanku weydiiyo.';
+
+  @override
+  String get bkNew2 =>
+      'Geli qufulka shaashadda taleefankii hore markuu Google weydiiyo.';
+
+  @override
+  String get bkNew3 =>
+      'Fur Kise. Wuxuu helayaa kaydka oo wax walba soo celinayaa, adigoon waxba qorin.';
 }

@@ -172,6 +172,15 @@ class MainActivity : FlutterFragmentActivity() {
                         alertPermission.launch(perms.toTypedArray())
                     }
                 "alerts.allowed" -> result.success(alertsAllowed())
+                "lock.settings" -> {
+                    // Where the person sets a PIN, pattern or password for the phone.
+                    try {
+                        startActivity(Intent(android.app.admin.DevicePolicyManager.ACTION_SET_NEW_PASSWORD))
+                    } catch (_: Exception) {
+                        startActivity(Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS))
+                    }
+                    result.success(null)
+                }
                 "backup.settings" -> {
                     // Google's backup page where it exists, otherwise the phone's Settings.
                     val google = Intent().setClassName(
@@ -279,6 +288,8 @@ class MainActivity : FlutterFragmentActivity() {
                             (call.argument<List<Number>>("widths") ?: emptyList()).map { it.toDouble() },
                             call.argument<List<Boolean>>("right") ?: emptyList(),
                             call.argument<String>("footer") ?: "",
+                            call.argument<List<String>>("tones") ?: emptyList(),
+                            call.argument<String>("owner") ?: "",
                         )
                     }, result)
                 }

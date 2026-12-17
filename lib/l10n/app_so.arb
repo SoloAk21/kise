@@ -577,5 +577,19 @@
   "knownPayees": "La aqoonsado markaad bixiso",
   "knownPayeesBody": "Shirkadaha caymiska, xafiisyada dowladda iyo adeegyada lacag bixinta lacagtaada ma hayaan, sidaas darteed koonto ma noqdaan. Lacag aad u bixisay waxay muujinaysaa astaantooda, waxayna gashaa qaybta saxda ah.",
   "nameFromMessages": "Laga soo qaaday fariimaha bangigaaga",
-  "nameClearToUseBank": "Taleefankan oo keliya ayuu ka muuqdaa. Ka tag madhan si aad u isticmaasho {name}, magaca bangigaagu kuu yaqaan."
+  "nameClearToUseBank": "Taleefankan oo keliya ayuu ka muuqdaa. Ka tag madhan si aad u isticmaasho {name}, magaca bangigaagu kuu yaqaan.",
+  "backupNeedsLock": "Kaydka Google wuxuu u baahan yahay qufulka shaashadda (PIN, qaab ama furaha sirta) ee taleefankan. Google ayaa kaydka ku xira, sidaas darteed ma jiro eray sir ah oo aad xasuusato.",
+  "setScreenLock": "Deji qufulka shaashadda",
+  "bkWhereTitle": "Halka kaydkaagu yaal",
+  "bkWhereLocal": "Taleefankan, isagoo qarsoon",
+  "bkWhereGoogle": "Akoonkaaga Google",
+  "bkWhereGoogleBody": "Android wuxuu la koobiyeeyaa kaydka taleefanka (Dejinta > Google > Kayd > Xogta app-ka), badanaa maalintii hal mar marka uu ku dallacayo Wi-Fi. Waxa furi kara qufulka shaashaddaada oo keliya; Kise naftiisu internet ma galo.",
+  "bkHowTitle": "Hadda kaydi",
+  "bkHow1": "Taabo «Isku-dubbarid hadda» ee kor ku xusan. Kise wuxuu taleefankan ku kaydiyaa nuqul cusub oo qarsoon.",
+  "bkHow2": "Taabo «Dejinta kaydka Google», kadib «Kaydi hadda». Android wuxuu u diraa akoonkaaga Google.",
+  "bkHow3": "Halkaas ka eeg taariikhda ka hoosaysa kaydka Google: waxay muujinaysaa goortii ugu dambaysay ee uu gaadhay Google.",
+  "bkNewPhoneTitle": "Taleefan cusub ama dib loo dejiyay",
+  "bkNew1": "Ku gal isla akoonka Google, oo soo celi kaydka taleefanka markuu taleefanku weydiiyo.",
+  "bkNew2": "Geli qufulka shaashadda taleefankii hore markuu Google weydiiyo.",
+  "bkNew3": "Fur Kise. Wuxuu helayaa kaydka oo wax walba soo celinayaa, adigoon waxba qorin."
 }

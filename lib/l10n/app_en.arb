@@ -1034,5 +1034,19 @@
   "knownPayeesBody": "Insurers, public offices and payment services don't hold your money, so they never become accounts. A payment to one shows its logo and goes to the right category.",
   "nameFromMessages": "From your bank messages",
   "nameClearToUseBank": "Only shown on this phone. Leave it empty to use {name}, the name your bank uses.",
-  "@nameClearToUseBank": {"placeholders": {"name": {"type": "String"}}}
+  "@nameClearToUseBank": {"placeholders": {"name": {"type": "String"}}},
+  "backupNeedsLock": "Google backup needs a screen lock (PIN, pattern or password) on this phone. Google then locks the backup with it, so there's no passphrase to remember.",
+  "setScreenLock": "Set a screen lock",
+  "bkWhereTitle": "Where your backup is",
+  "bkWhereLocal": "On this phone, encrypted",
+  "bkWhereGoogle": "In your Google account",
+  "bkWhereGoogleBody": "Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.",
+  "bkHowTitle": "Back up now",
+  "bkHow1": "Tap Back up now to Google above. Kise saves a fresh encrypted copy on this phone.",
+  "bkHow2": "Tap Google account and phone backup, then Back up now. Android sends it to your Google account.",
+  "bkHow3": "Check the date under Google backup there: it shows when it last reached Google.",
+  "bkNewPhoneTitle": "On a new or reset phone",
+  "bkNew1": "Sign in with the same Google account and restore your phone backup when the phone asks.",
+  "bkNew2": "Enter your old phone's screen lock when Google asks for it.",
+  "bkNew3": "Open Kise. It finds the backup and brings everything back, with nothing to type."
 }

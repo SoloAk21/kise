@@ -2054,4 +2054,50 @@ class LAm extends L {
   String nameClearToUseBank(String name) {
     return 'በዚህ ስልክ ላይ ብቻ ይታያል። ባንክዎ የሚጠራዎትን ስም ($name) ለመጠቀም ባዶ ይተዉት።';
   }
+
+  @override
+  String get backupNeedsLock =>
+      'የGoogle ምትኬ በዚህ ስልክ ላይ የማያ ገጽ መቆለፊያ (ፒን፣ ፓተርን ወይም የይለፍ ቃል) ይፈልጋል። Google ምትኬውን በዚያ ይቆልፋል፣ ስለዚህ የሚያስታውሱት የይለፍ ሐረግ የለም።';
+
+  @override
+  String get setScreenLock => 'የማያ ገጽ መቆለፊያ ያዘጋጁ';
+
+  @override
+  String get bkWhereTitle => 'ምትኬዎ የት ነው';
+
+  @override
+  String get bkWhereLocal => 'በዚህ ስልክ ላይ፣ ተመስጥሮ';
+
+  @override
+  String get bkWhereGoogle => 'በGoogle መለያዎ ውስጥ';
+
+  @override
+  String get bkWhereGoogleBody =>
+      'Android ከስልክ ምትኬዎ ጋር ይቀዳዋል (ቅንብሮች > Google > ምትኬ > የመተግበሪያ ውሂብ)፣ ብዙ ጊዜ በቀን አንድ ጊዜ በWi-Fi ላይ ሲሞላ። የሚከፍተው የማያ ገጽ መቆለፊያዎ ብቻ ነው፤ ኪሴ ራሱ ኢንተርኔት አይጠቀምም።';
+
+  @override
+  String get bkHowTitle => 'አሁን ምትኬ ያስቀምጡ';
+
+  @override
+  String get bkHow1 => 'ከላይ «አሁን አመሳስል»ን ይንኩ። ኪሴ አዲስ የተመሰጠረ ቅጂ በዚህ ስልክ ያስቀምጣል።';
+
+  @override
+  String get bkHow2 =>
+      '«የGoogle ምትኬ ቅንብሮች»ን ከዚያም «አሁን ምትኬ አስቀምጥ»ን ይንኩ። Android ወደ Google መለያዎ ይልከዋል።';
+
+  @override
+  String get bkHow3 =>
+      'እዚያ ከGoogle ምትኬ ስር ያለውን ቀን ይመልከቱ፤ መጨረሻ ወደ Google የደረሰበትን ጊዜ ያሳያል።';
+
+  @override
+  String get bkNewPhoneTitle => 'በአዲስ ወይም ዳግም በተጀመረ ስልክ';
+
+  @override
+  String get bkNew1 => 'በተመሳሳይ የGoogle መለያ ይግቡና ስልኩ ሲጠይቅ የስልክ ምትኬዎን ይመልሱ።';
+
+  @override
+  String get bkNew2 => 'Google ሲጠይቅ የቀድሞ ስልክዎን የማያ ገጽ መቆለፊያ ያስገቡ።';
+
+  @override
+  String get bkNew3 => 'ኪሴን ይክፈቱ። ምትኬውን አግኝቶ ሁሉንም ይመልሳል፤ ምንም መተየብ አያስፈልግም።';
 }

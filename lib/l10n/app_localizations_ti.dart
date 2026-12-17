@@ -2066,4 +2066,50 @@ class LTi extends L {
   String nameClearToUseBank(String name) {
     return 'ኣብዚ ስልኪ ጥራይ እዩ ዝርአ። ባንክኹም ዝጽውዓኩም ስም ($name) ንምጥቃም ባዶ ግደፍዎ።';
   }
+
+  @override
+  String get backupNeedsLock =>
+      'ናይ Google ዕቋር ኣብዚ ስልኪ መዐጸዊ ስክሪን (PIN፡ ፓተርን ወይ ቃለ-ምስጢር) የድልዮ። Google ነቲ ዕቋር ብእኡ ይዓጽዎ፡ ስለዚ እትዝክርዎ ቃለ-ምስጢር የለን።';
+
+  @override
+  String get setScreenLock => 'መዐጸዊ ስክሪን ኣዳልዉ';
+
+  @override
+  String get bkWhereTitle => 'ዕቋርኩም ኣበይ ኣሎ';
+
+  @override
+  String get bkWhereLocal => 'ኣብዚ ስልኪ፡ ተመስጢሩ';
+
+  @override
+  String get bkWhereGoogle => 'ኣብ ናይ Google ሕሳብኩም';
+
+  @override
+  String get bkWhereGoogleBody =>
+      'Android ምስ ዕቋር ስልክኹም ይቐድሖ (ምድላዋት > Google > ዕቋር > ዳታ ኣፕ)፡ መብዛሕትኡ ግዜ ኣብ መዓልቲ ሓደ ግዜ ኣብ Wi-Fi ክቐርብ ከሎ። ዝኸፍቶ መዐጸዊ ስክሪንኩም ጥራይ እዩ፤ ኪሴ ባዕሉ ኢንተርኔት ኣይኣቱን።';
+
+  @override
+  String get bkHowTitle => 'ሕጂ ዕቋር ግበሩ';
+
+  @override
+  String get bkHow1 => 'ኣብ ላዕሊ «ሕጂ ኣሰማምዕ» ጠውቑ። ኪሴ ሓድሽ ዝተመስጠረ ቅዳሕ ኣብዚ ስልኪ የቐምጥ።';
+
+  @override
+  String get bkHow2 =>
+      '«ምድላዋት ዕቋር Google» ጠውቑ፡ ድሕሪኡ «ሕጂ ዕቋር ግበር»። Android ናብ ናይ Google ሕሳብኩም ይሰዶ።';
+
+  @override
+  String get bkHow3 =>
+      'ኣብኡ ትሕቲ ዕቋር Google ዘሎ ዕለት ርኣዩ፤ ናብ Google ዝበጽሓሉ ናይ መወዳእታ ግዜ የርኢ።';
+
+  @override
+  String get bkNewPhoneTitle => 'ኣብ ሓድሽ ወይ ዳግማይ ዝተጀመረ ስልኪ';
+
+  @override
+  String get bkNew1 => 'ብተመሳሳሊ ናይ Google ሕሳብ እተዉ፡ ስልኪ ክሓትት ከሎ ዕቋር ስልክኹም ምለሱ።';
+
+  @override
+  String get bkNew2 => 'Google ክሓትት ከሎ መዐጸዊ ስክሪን ናይ ቀደም ስልክኹም ኣእትዉ።';
+
+  @override
+  String get bkNew3 => 'ኪሴ ክፈቱ። ነቲ ዕቋር ረኺቡ ኩሉ ይመልስ፡ ዝጽሓፍ የለን።';
 }

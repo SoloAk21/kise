@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,7 +53,14 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
         categoryName: cat,
         accountName: bank,
         header: [l.colDate, l.account, l.moneyIn, l.moneyOut, l.colFees, l.balanceAfter, l.colDetails, l.category,
-          l.reference, l.note]);
+          l.reference, l.note],
+        title: l.statementTitle(label),
+        subtitle: [
+          if (s.profileName != null) s.profileName!,
+          l.statementMade(DateFormat('yyyy-MM-dd HH:mm').format(now)),
+          l.statementFooter,
+        ].join('  ·  '),
+        logoPng: (await rootBundle.load('assets/brand/kise-logo-192.png')).buffer.asUint8List());
     return Native.saveFile('$file.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', bytes);
   }
 
@@ -69,7 +77,10 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
     }
     fees += t.fee + t.vat;
     rows.add([
-      DateFormat('dd/MM HH:mm').format(t.occurredAt),
+      // Messages without a time (imported rows) show the date alone.
+      t.occurredAt.hour == 0 && t.occurredAt.minute == 0
+          ? DateFormat('dd MMM yyyy').format(t.occurredAt)
+          : DateFormat('dd MMM yyyy  HH:mm').format(t.occurredAt),
       bank(t),
       [t.counterparty, cat(t.categoryId)].where((e) => e != null && e.isNotEmpty).join(' · '),
       credit ? n.format(t.amount) : '',
@@ -81,17 +92,20 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
   final bytes = await Native.statementPdf(
     title: l.statementTitle(label),
     subtitle: l.statementMade(DateFormat('yyyy-MM-dd HH:mm').format(now)),
+    // "Label<TAB>Value": drawn as summary cards.
     summary: [
-      '${l.moneyIn}: ${n.format(inc)} ${l.currency}',
-      '${l.moneyOut}: ${n.format(out)} ${l.currency}',
-      '${l.colFees}: ${n.format(fees)} ${l.currency}',
-      '${l.statementNet}: ${n.format(inc - out - fees)} ${l.currency}',
+      '${l.moneyIn}\t${n.format(inc)} ${l.currency}',
+      '${l.moneyOut}\t${n.format(out)} ${l.currency}',
+      '${l.colFees}\t${n.format(fees)} ${l.currency}',
+      '${l.statementNet}\t${n.format(inc - out - fees)} ${l.currency}',
     ],
     header: [l.colDate, l.account, l.colDetails, l.moneyIn, l.moneyOut, l.colFees, l.balanceAfter],
     rows: rows,
-    widths: const [11, 15, 30, 11, 11, 9, 13],
+    widths: const [14, 13, 29, 11, 11, 7, 15],
     right: const [false, false, false, true, true, true, true],
     footer: l.statementFooter,
+    tones: const ['muted', '', '', 'in', 'out', 'out', ''],
+    owner: s.profileName ?? '',
   );
   return Native.saveFile('$file.pdf', 'application/pdf', bytes);
 }

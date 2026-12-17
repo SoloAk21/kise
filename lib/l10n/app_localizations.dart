@@ -3567,6 +3567,90 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Only shown on this phone. Leave it empty to use {name}, the name your bank uses.'**
   String nameClearToUseBank(String name);
+
+  /// No description provided for @backupNeedsLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Google backup needs a screen lock (PIN, pattern or password) on this phone. Google then locks the backup with it, so there\'s no passphrase to remember.'**
+  String get backupNeedsLock;
+
+  /// No description provided for @setScreenLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock'**
+  String get setScreenLock;
+
+  /// No description provided for @bkWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your backup is'**
+  String get bkWhereTitle;
+
+  /// No description provided for @bkWhereLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone, encrypted'**
+  String get bkWhereLocal;
+
+  /// No description provided for @bkWhereGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'In your Google account'**
+  String get bkWhereGoogle;
+
+  /// No description provided for @bkWhereGoogleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.'**
+  String get bkWhereGoogleBody;
+
+  /// No description provided for @bkHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get bkHowTitle;
+
+  /// No description provided for @bkHow1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Back up now to Google above. Kise saves a fresh encrypted copy on this phone.'**
+  String get bkHow1;
+
+  /// No description provided for @bkHow2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Google account and phone backup, then Back up now. Android sends it to your Google account.'**
+  String get bkHow2;
+
+  /// No description provided for @bkHow3.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the date under Google backup there: it shows when it last reached Google.'**
+  String get bkHow3;
+
+  /// No description provided for @bkNewPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new or reset phone'**
+  String get bkNewPhoneTitle;
+
+  /// No description provided for @bkNew1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the same Google account and restore your phone backup when the phone asks.'**
+  String get bkNew1;
+
+  /// No description provided for @bkNew2.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your old phone\'s screen lock when Google asks for it.'**
+  String get bkNew2;
+
+  /// No description provided for @bkNew3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kise. It finds the backup and brings everything back, with nothing to type.'**
+  String get bkNew3;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

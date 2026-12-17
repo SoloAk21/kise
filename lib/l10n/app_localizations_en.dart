@@ -2097,4 +2097,54 @@ class LEn extends L {
   String nameClearToUseBank(String name) {
     return 'Only shown on this phone. Leave it empty to use $name, the name your bank uses.';
   }
+
+  @override
+  String get backupNeedsLock =>
+      'Google backup needs a screen lock (PIN, pattern or password) on this phone. Google then locks the backup with it, so there\'s no passphrase to remember.';
+
+  @override
+  String get setScreenLock => 'Set a screen lock';
+
+  @override
+  String get bkWhereTitle => 'Where your backup is';
+
+  @override
+  String get bkWhereLocal => 'On this phone, encrypted';
+
+  @override
+  String get bkWhereGoogle => 'In your Google account';
+
+  @override
+  String get bkWhereGoogleBody =>
+      'Android copies it with your phone backup (Settings > Google > Backup > App data), usually once a day while charging on Wi-Fi. Only your screen lock opens it; Kise itself never goes online.';
+
+  @override
+  String get bkHowTitle => 'Back up now';
+
+  @override
+  String get bkHow1 =>
+      'Tap Back up now to Google above. Kise saves a fresh encrypted copy on this phone.';
+
+  @override
+  String get bkHow2 =>
+      'Tap Google account and phone backup, then Back up now. Android sends it to your Google account.';
+
+  @override
+  String get bkHow3 =>
+      'Check the date under Google backup there: it shows when it last reached Google.';
+
+  @override
+  String get bkNewPhoneTitle => 'On a new or reset phone';
+
+  @override
+  String get bkNew1 =>
+      'Sign in with the same Google account and restore your phone backup when the phone asks.';
+
+  @override
+  String get bkNew2 =>
+      'Enter your old phone\'s screen lock when Google asks for it.';
+
+  @override
+  String get bkNew3 =>
+      'Open Kise. It finds the backup and brings everything back, with nothing to type.';
 }
