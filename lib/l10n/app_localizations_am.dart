@@ -1557,4 +1557,310 @@ class LAm extends L {
   @override
   String get findBankBody =>
       'ላኪውን ባንክዎ ብለው ይምረጡ፤ ኪሴ ከአሁን ጀምሮ ያነበዋል፣ የቆዩትንም ጭምር።';
+
+  @override
+  String get feesTitle => 'ክፍያዎችና ተ.እ.ታ';
+
+  @override
+  String get feesWeek => 'ሳምንት';
+
+  @override
+  String get feesMonth => 'ወር';
+
+  @override
+  String get feesYear => 'ዓመት';
+
+  @override
+  String get feesPaid => 'ለክፍያ የወጣ';
+
+  @override
+  String feesCount(int n) {
+    return 'በ$n ግብይቶች ላይ';
+  }
+
+  @override
+  String feesUp(String pct) {
+    return 'ካለፈው ጊዜ $pct% ይበልጣል';
+  }
+
+  @override
+  String feesDown(String pct) {
+    return 'ካለፈው ጊዜ $pct% ያነሰ';
+  }
+
+  @override
+  String get feesService => 'የአገልግሎት ክፍያና ቀረጥ';
+
+  @override
+  String get feesVat => 'ተ.እ.ታ';
+
+  @override
+  String get feesNone => 'በዚህ ጊዜ ምንም ክፍያ የለም።';
+
+  @override
+  String get feesBiggest => 'ትልልቅ ክፍያዎች';
+
+  @override
+  String get previous => 'ያለፈው';
+
+  @override
+  String get feesOpen => 'ክፍያዎች በሳምንት፣ በወርና በዓመት ምን ያህል እንዳስወጡዎት ይመልከቱ';
+
+  @override
+  String get undo => 'መልስ';
+
+  @override
+  String get movedToTrash => 'ወደ መጣያ ተዛውሯል';
+
+  @override
+  String get trash => 'መጣያ';
+
+  @override
+  String get emptyTrash => 'መጣያውን ባዶ ያድርጉ';
+
+  @override
+  String get emptyTrashBody => 'እነዚህ ግብይቶች ለዘለቄታው ይጠፋሉ።';
+
+  @override
+  String get trashEmpty => 'መጣያው ባዶ ነው';
+
+  @override
+  String get trashBody =>
+      'የተሰረዙ ግብይቶች እዚህ ለ30 ቀናት ይቆያሉ። አንዱን ሲመልሱ ቀሪ ሂሳብዎም አብሮ ይመለሳል።';
+
+  @override
+  String get restoreOne => 'መልስ';
+
+  @override
+  String get txRestored => 'ግብይቱ ተመልሷል';
+
+  @override
+  String daysLeft(int n) {
+    return '$n ቀናት ቀርተዋል';
+  }
+
+  @override
+  String trashRow(int n) {
+    return '$n የተሰረዙ፣ ለ30 ቀናት ይቆያሉ';
+  }
+
+  @override
+  String get packagesTitle => 'የስልክ ጥቅሎች';
+
+  @override
+  String packageEndsTitle(String name) {
+    return '$name ሊያልቅ ነው';
+  }
+
+  @override
+  String packageEndsAt(String time) {
+    return 'ከ$time በፊት ይጠቀሙበት ወይም ያድሱት';
+  }
+
+  @override
+  String packageUntil(String date) {
+    return 'እስከ $date';
+  }
+
+  @override
+  String packageUsed(int pct) {
+    return '$pct% ተጠቅመዋል';
+  }
+
+  @override
+  String packageLeft(String left) {
+    return '$left ቀርቷል';
+  }
+
+  @override
+  String get packagesNote => 'ከኦፕሬተርዎ መልዕክቶች የተወሰደ። ኪሴ ያነባቸዋል እንጂ ምንም አይልክም።';
+
+  @override
+  String get readPackages => 'የስልክ ጥቅሎችን አሳይ';
+
+  @override
+  String get readPackagesBody => 'የቀረ ዳታ፣ ደቂቃና መልዕክት ከ994 እና ከሳፋሪኮም መልዕክቶች';
+
+  @override
+  String get stopReadingBody =>
+      'አንዱን ሲያጠፉ ኪሴ መልዕክቶቹን ማንበብ ያቆማል፣ ማሳወቂያዎችንም ጨምሮ። የተቀመጠው ግን ይቆያል።';
+
+  @override
+  String get notRead => 'አይነበብም';
+
+  @override
+  String get loanChannel => 'የብድር ማስታወሻዎች';
+
+  @override
+  String loanDueLent(String person, String amount) {
+    return '$person $amount ይከፍልዎታል';
+  }
+
+  @override
+  String loanDueBorrowed(String person, String amount) {
+    return 'ለ$person $amount ይከፍላሉ';
+  }
+
+  @override
+  String loanDueIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'በ$n ቀናት ይደርሳል',
+      one: 'ነገ ይደርሳል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanDueToday => 'ዛሬ ይደርሳል';
+
+  @override
+  String get loanOverdue => 'የመክፈያ ቀኑ አልፏል';
+
+  @override
+  String get splitBill => 'ከጓደኞች ጋር ይካፈሉ';
+
+  @override
+  String get splitBillBody => 'የእያንዳንዱ ድርሻ እንደ ዕዳ በሰዎች ገጽ ይመዘገባል';
+
+  @override
+  String get splitNames => 'ማን ተካፈለ?';
+
+  @override
+  String get splitNamesHint => 'ስሞች፣ በኮማ ይለያዩ';
+
+  @override
+  String get splitIncludeMe => 'እኔም ድርሻዬን ከፍያለሁ';
+
+  @override
+  String splitEach(String amount) {
+    return 'እያንዳንዱ $amount';
+  }
+
+  @override
+  String splitDone(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ሰዎች እያንዳንዳቸው $amount ይከፍሉዎታል',
+      one: '1 ሰው $amount ይከፍልዎታል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share => 'አጋራ';
+
+  @override
+  String get lookBack => 'ወደኋላ ይመልከቱ';
+
+  @override
+  String get wrappedOpen => 'ዓመትዎ ከኪሴ ጋር';
+
+  @override
+  String get wrappedOpenBody => 'ገንዘብዎ የት እንደሄደ፣ በጥቂት ካርዶች';
+
+  @override
+  String wrappedTitle(String year) {
+    return '$year ከኪሴ ጋር';
+  }
+
+  @override
+  String get wrappedEmpty => 'በዚህ ዓመት ምንም አልተመዘገበም';
+
+  @override
+  String wrappedActive(int days, int count) {
+    return 'በ$days ቀናት $count ግብይቶች';
+  }
+
+  @override
+  String wrappedKept(String amount) {
+    return '$amount አስቀምጠዋል';
+  }
+
+  @override
+  String wrappedOver(String amount) {
+    return 'ከገባው $amount የበለጠ ወጥቷል';
+  }
+
+  @override
+  String get wrappedTopCategory => 'ብዙ ወጪ የሆነበት';
+
+  @override
+  String get wrappedTopPerson => 'ብዙ የከፈሉት ለ';
+
+  @override
+  String get wrappedBusiestMonth => 'ብዙ ወጪ የነበረበት ወር';
+
+  @override
+  String get wrappedBiggest => 'ትልቁ ነጠላ ክፍያ';
+
+  @override
+  String get currency => 'ብር';
+
+  @override
+  String get colDate => 'ቀን';
+
+  @override
+  String get colFees => 'ክፍያዎች';
+
+  @override
+  String get colDetails => 'ዝርዝር';
+
+  @override
+  String get statementWhich => 'የትኛው ወር?';
+
+  @override
+  String get statementAll => 'ሁሉንም';
+
+  @override
+  String statementTitle(String period) {
+    return 'የኪሴ መግለጫ · $period';
+  }
+
+  @override
+  String statementMade(String date) {
+    return 'በዚህ ስልክ የተዘጋጀ፣ $date';
+  }
+
+  @override
+  String get statementNet => 'ከክፍያ በኋላ የቀረ';
+
+  @override
+  String get statementFooter =>
+      'ከባንክና ከዋሌት መልዕክቶችዎ የተወሰደ። ይፋዊ የባንክ መግለጫ አይደለም።';
+
+  @override
+  String get exportPdf => 'መግለጫ (PDF)';
+
+  @override
+  String get exportPdfBody => 'አንድ ወር፣ ለማተም ወይም ለመላክ ዝግጁ';
+
+  @override
+  String get exportXlsx => 'ኤክሴል (.xlsx)';
+
+  @override
+  String get exportXlsxBody => 'አንድ ወር ወይም ሁሉንም፣ በትክክለኛ ቀንና ቁጥር';
+
+  @override
+  String get splitCategories => 'በምድቦች ይከፋፍሉ';
+
+  @override
+  String get splitCategoriesHint => 'ከአንድ በላይ ነገር ለሸፈነ ክፍያ';
+
+  @override
+  String get splitCategoriesBody =>
+      'ከገንዘቡ ከፊሉን ወደ ሌላ ምድብ ያዛውሩ። የቀረው ባለበት ይቆያል።';
+
+  @override
+  String get splitRest => 'የቀረው፣ ክፍያዎችን ጨምሮ';
+
+  @override
+  String get splitAddPart => 'ክፍል ያክሉ';
+
+  @override
+  String splitUpTo(String amount) {
+    return 'እስከ $amount';
+  }
 }

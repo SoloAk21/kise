@@ -67,6 +67,10 @@ RegExp _re(String p) => RegExp(p, caseSensitive: false, unicode: true);
 
 String _clean(String s) => s
     .replaceAll(RegExp(r'Link your Fayda[^\n]*', caseSensitive: false), '')
+    // Safety footers ("Alert: Awash Bank will never ask for your PIN, password, or OTP…") are not
+    // notices about this transaction; left in, they made whole alerts look like OTP messages.
+    .replaceAll(
+        RegExp(r'[^.\n]*(?:never ask|do not share|don.t share|never share)[^.\n]*\.?', caseSensitive: false), '')
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 
@@ -139,12 +143,13 @@ double? _amount(String body) {
 final _currencyFigure = _re('$_cur\\s*$_num|$_num\\s*$_cur');
 
 final _debitWords = _re(
-  r'(debited|have transferred|successfully transferred|transferred|have sent|you sent|have paid|you paid|'
+  r'(debited|have transferred|successfully transferred|successfully transfered|transferred|transfered|have sent|you sent|'
+  r'have paid|you paid|transfer of [\d,.]+ (?:etb|birr) to|is paid on [^.]{0,30}for loan|'
   r'withdrawal|withdrawn|recharged|repaid|purchase|debit transaction|payment of|'
   r'deposited etb [\d,.]+ to|ልከዋል|ከፍለዋል|ተቀንሷል)',
 );
 final _creditWords = _re(
-  r'(credited|have received|you received|received etb|received [\d,.]+|won etb|credit transaction|'
+  r'(credited|have received|you received|received etb|received [\d,.]+|won etb|credit transaction|has been disbursed|'
   r'reversed|refund|ተቀብለዋል|ገቢ ተደርጓል)',
 );
 
@@ -205,7 +210,7 @@ final _totalRes = <RegExp>[
 ];
 
 final _balanceRes = <RegExp>[
-  _re('balance(?: now)? (?:is|of)\\s*:?\\s*$_cur?\\s*$_num'),
+  _re('balance (?:is now|now is|is|of)\\s*:?\\s*$_cur?\\s*$_num'),
   _re('balance\\s*:\\s*$_cur?\\s*$_num'),
   _re('ቀሪ ሒሳብ(?:ዎ)?(?: ዎ)?\\s*$_num'),
   _re('ቀሪ ሂሳብ(?:ዎ)?\\s*$_num'),
@@ -258,18 +263,25 @@ String? _counterparty(String body, Direction dir) {
 
 final _refRes = <RegExp>[
   _re(r'transaction (?:number|no\.?|id) is\s*:?\s*([A-Z0-9]{6,})'),
-  _re(r'Transaction ID\s*:?\s*([A-Z0-9]{6,})'),
+  _re(r'(?:Transaction|Txn) ID\s*:?\s*([A-Z0-9]{6,})'),
   _re(r'መለያ ቁጥር\s*([A-Z0-9]{6,})'),
   _re(r'[?&](?:id|trx)=([A-Za-z0-9]{6,})'),
   _re(r'\b(FT[A-Z0-9]{8,})\b'),
   _re(r'\bRef(?:erence)?\.?(?:\s*No\.?)?\s*:?\s*([A-Z0-9]{6,})'),
-  _re(r'https?://\S+/([A-Za-z0-9][A-Za-z0-9_-]{5,})(?:/pdf)?(?=[\s.]|$)'),
+  _re(r'https?://\S+/-?([A-Za-z0-9][A-Za-z0-9_-]{5,})(?:/pdf)?(?=[\s.]|$)'),
 ];
 
+// Links that are the same in every message (the bank's Telegram, a survey, an app store page)
+// are not receipts; taken as a reference they made every later alert look like a duplicate.
+final _sharedLink = _re(r'https?://(?:t\.me|telegram|(?:www\.)?facebook|fb\.|shorturl|bit\.ly|tinyurl|instagram|'
+    r'tiktok|youtube|youtu\.be|twitter|x\.com|linkedin|play\.google|apps\.apple|wa\.me)\S*');
+
 String? _reference(String body) {
+  final b = body.replaceAll(_sharedLink, ' ');
   for (final r in _refRes) {
-    final m = r.firstMatch(body);
-    if (m != null) return m.group(1)!;
+    final m = r.firstMatch(b);
+    // A real reference has a digit in it; "awash_bank_official" or "survey" does not.
+    if (m != null && RegExp(r'\d').hasMatch(m.group(1)!)) return m.group(1)!;
   }
   return null;
 }

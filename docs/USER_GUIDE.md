@@ -29,6 +29,13 @@ hours. Check it any time in **Settings > Backup**:
 No Google backup? On the old phone tap **Back up now** and send the file to yourself (for
 example Telegram Saved Messages). On the new phone: **Settings > Backup > Restore from backup**.
 
+## Handy pages
+- **Fees and VAT** (Reports): what charges cost you each week, month or year, per bank.
+- **Phone packages** (Home): data, minutes and SMS left, from your 994 or Safaricom messages.
+- **Split** (open a payment): share it with friends, or across categories.
+- **Statements** (Settings > Files and export): a PDF for one month, or Excel for any period.
+- **Your year with Kise** (Reports): the year in a few cards.
+
 ## If something looks wrong
 | Problem | Fix |
 |---|---|
@@ -36,6 +43,8 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 | Wrong category | Open the transaction, pick the right one. Kise remembers. |
 | Alerts are late or missing | Settings > Alerts > **Keep alerts working**. |
 | My bank isn't read | Settings > **Banks and wallets** > tap your bank's sender under *Found on your phone* and pick the bank (or *Another bank*). Its old messages are read at once. |
+| A bank I don't use is read | Settings > **Banks and wallets** > turn its switch off. |
+| I deleted something by mistake | Tap **Undo**, or Settings > Files and export > **Trash** (kept 30 days). |
 
 More answers: **Settings > Help**. Report a problem: https://github.com/SoloAk21/kise/issues
 

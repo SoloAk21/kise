@@ -5,8 +5,10 @@ import '../core/calendar/calendar.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import 'fees_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
+import 'wrapped_screen.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
@@ -139,6 +141,23 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 ]),
               );
             }),
+        SectionTitle(l.lookBack),
+        Group(children: [
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(l.wrappedOpen),
+            subtitle: Text(l.wrappedOpenBody),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const WrappedScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(l.feesTitle),
+            subtitle: Text(l.feesOpen),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const FeesScreen()),
+          ),
+        ]),
         if (fees.isNotEmpty) ...[
           SectionTitle(l.feesByBank),
           Group(children: [

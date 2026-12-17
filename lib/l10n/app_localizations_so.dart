@@ -1603,4 +1603,316 @@ class LSo extends L {
   @override
   String get findBankBody =>
       'Diraha u calaamadee bangigaaga; Kise hadda wuu akhrin doonaa, kuwii horena.';
+
+  @override
+  String get feesTitle => 'Khidmadaha iyo VAT';
+
+  @override
+  String get feesWeek => 'Toddobaad';
+
+  @override
+  String get feesMonth => 'Bil';
+
+  @override
+  String get feesYear => 'Sannad';
+
+  @override
+  String get feesPaid => 'Lagu bixiyey khidmad';
+
+  @override
+  String feesCount(int n) {
+    return '$n dhaqdhaqaaq';
+  }
+
+  @override
+  String feesUp(String pct) {
+    return '$pct% ka badan wixii ka horreeyey';
+  }
+
+  @override
+  String feesDown(String pct) {
+    return '$pct% ka yar wixii ka horreeyey';
+  }
+
+  @override
+  String get feesService => 'Khidmadda adeegga iyo canshuuraha';
+
+  @override
+  String get feesVat => 'VAT';
+
+  @override
+  String get feesNone => 'Wax khidmad ah ma jirto muddadan.';
+
+  @override
+  String get feesBiggest => 'Khidmadaha ugu badan';
+
+  @override
+  String get previous => 'Kii hore';
+
+  @override
+  String get feesOpen =>
+      'Arag inta khidmaduhu kaa qaateen toddobaadkii, bishii iyo sannadkii';
+
+  @override
+  String get undo => 'Ka noqo';
+
+  @override
+  String get movedToTrash => 'Waxaa loo wareejiyey qashinka';
+
+  @override
+  String get trash => 'Qashinka';
+
+  @override
+  String get emptyTrash => 'Madhi qashinka';
+
+  @override
+  String get emptyTrashBody =>
+      'Dhaqdhaqaaqyadan si buuxda ayay u tirtirmi doonaan.';
+
+  @override
+  String get trashEmpty => 'Qashinku waa madhan yahay';
+
+  @override
+  String get trashBody =>
+      'Dhaqdhaqaaqyada la tirtiray halkan ayay joogaan 30 maalmood. Hal mid soo celi, haraagaaguna wuu soo noqonayaa.';
+
+  @override
+  String get restoreOne => 'Soo celi';
+
+  @override
+  String get txRestored => 'Dhaqdhaqaaqa waa la soo celiyey';
+
+  @override
+  String daysLeft(int n) {
+    return '$n maalmood ayaa haray';
+  }
+
+  @override
+  String trashRow(int n) {
+    return '$n la tirtiray, 30 maalmood ayay joogaan';
+  }
+
+  @override
+  String get packagesTitle => 'Xirmooyinka taleefanka';
+
+  @override
+  String packageEndsTitle(String name) {
+    return '$name dhawaan ayuu dhammaanayaa';
+  }
+
+  @override
+  String packageEndsAt(String time) {
+    return 'Isticmaal ama cusbooneysii ka hor $time';
+  }
+
+  @override
+  String packageUntil(String date) {
+    return 'Ilaa $date';
+  }
+
+  @override
+  String packageUsed(int pct) {
+    return '$pct% la isticmaalay';
+  }
+
+  @override
+  String packageLeft(String left) {
+    return '$left ayaa haray';
+  }
+
+  @override
+  String get packagesNote =>
+      'Waxaa laga soo qaatay fariimaha shirkaddaada. Kise wuu akhriyaa oo keliya, waxba ma diro.';
+
+  @override
+  String get readPackages => 'Muuji xirmooyinka taleefanka';
+
+  @override
+  String get readPackagesBody =>
+      'Xogta, daqiiqadaha iyo SMS-ka haray, fariimaha 994 iyo Safaricom';
+
+  @override
+  String get stopReadingBody =>
+      'Mid haddaad damiso, Kise wuu joojinayaa akhrinta fariimihiisa, digniinaha ay ku jiraan. Wixii horay loo keydiyey way sii jirayaan.';
+
+  @override
+  String get notRead => 'Lama akhriyo';
+
+  @override
+  String get loanChannel => 'Xasuusinta deynta';
+
+  @override
+  String loanDueLent(String person, String amount) {
+    return '$person wuxuu kugu leeyahay $amount';
+  }
+
+  @override
+  String loanDueBorrowed(String person, String amount) {
+    return 'Waxaad ku leedahay $person $amount';
+  }
+
+  @override
+  String loanDueIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n maalmood kadib',
+      one: 'Berri ayuu ku beegan yahay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanDueToday => 'Maanta ayuu ku beegan yahay';
+
+  @override
+  String get loanOverdue => 'Waqtigii bixinta waa dhaafay';
+
+  @override
+  String get splitBill => 'La qaybso saaxiibada';
+
+  @override
+  String get splitBillBody =>
+      'Qayb kasta waxaa lagu daraa Dadka sida lacag lagugu leeyahay';
+
+  @override
+  String get splitNames => 'Yaa la qaybsaday?';
+
+  @override
+  String get splitNamesHint => 'Magacyada, hakad ku kala saar';
+
+  @override
+  String get splitIncludeMe => 'Aniguna qaybtayda waan bixiyey';
+
+  @override
+  String splitEach(String amount) {
+    return '$amount midkiiba';
+  }
+
+  @override
+  String splitDone(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n qof ayaa midkiiba kugu leh $amount',
+      one: '1 qof ayaa kugu leh $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share => 'La wadaag';
+
+  @override
+  String get lookBack => 'Dib u eeg';
+
+  @override
+  String get wrappedOpen => 'Sannadkaaga Kise la jir';
+
+  @override
+  String get wrappedOpenBody => 'Meesha lacagtaadu aaday, dhowr kaar';
+
+  @override
+  String wrappedTitle(String year) {
+    return '$year Kise la jir';
+  }
+
+  @override
+  String get wrappedEmpty => 'Wax lama diiwaangelin sannadkan';
+
+  @override
+  String wrappedActive(int days, int count) {
+    return '$count dhaqdhaqaaq $days maalmood gudahood';
+  }
+
+  @override
+  String wrappedKept(String amount) {
+    return 'Waxaad haysay $amount';
+  }
+
+  @override
+  String wrappedOver(String amount) {
+    return '$amount ayaa ka badan inta soo gashay';
+  }
+
+  @override
+  String get wrappedTopCategory => 'Waxa ugu badan ee lagu kharashgareeyey';
+
+  @override
+  String get wrappedTopPerson => 'Kan ugu badan ee la siiyey';
+
+  @override
+  String get wrappedBusiestMonth => 'Bisha ugu kharashka badnayd';
+
+  @override
+  String get wrappedBiggest => 'Lacag bixinta keliya ee ugu weyn';
+
+  @override
+  String get currency => 'Birr';
+
+  @override
+  String get colDate => 'Taariikh';
+
+  @override
+  String get colFees => 'Khidmad';
+
+  @override
+  String get colDetails => 'Faahfaahin';
+
+  @override
+  String get statementWhich => 'Bishee?';
+
+  @override
+  String get statementAll => 'Dhammaan';
+
+  @override
+  String statementTitle(String period) {
+    return 'Warbixinta Kise · $period';
+  }
+
+  @override
+  String statementMade(String date) {
+    return 'Lagu sameeyey taleefankan, $date';
+  }
+
+  @override
+  String get statementNet => 'Inta harta khidmadda kadib';
+
+  @override
+  String get statementFooter =>
+      'Laga soo qaatay fariimaha bangiga iyo boorsada. Ma aha warbixin rasmi ah oo bangi.';
+
+  @override
+  String get exportPdf => 'Warbixin (PDF)';
+
+  @override
+  String get exportPdfBody => 'Hal bil, diyaar u ah daabacaad ama dirid';
+
+  @override
+  String get exportXlsx => 'Excel (.xlsx)';
+
+  @override
+  String get exportXlsxBody =>
+      'Hal bil ama dhammaan, taariikho iyo tirooyin dhab ah';
+
+  @override
+  String get splitCategories => 'U qaybi qaybaha';
+
+  @override
+  String get splitCategoriesHint => 'Lacag bixin ka badan hal shay daboolay';
+
+  @override
+  String get splitCategoriesBody =>
+      'Qayb ka mid ah lacagta u wareeji qayb kale. Inta kale meesheeda ayay joogtaa.';
+
+  @override
+  String get splitRest => 'Inta harta, khidmadaha ay ku jiraan';
+
+  @override
+  String get splitAddPart => 'Ku dar qayb';
+
+  @override
+  String splitUpTo(String amount) {
+    return 'Ilaa $amount';
+  }
 }

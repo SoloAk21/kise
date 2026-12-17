@@ -10,6 +10,7 @@ import 'recurring_screen.dart';
 import 'profile_screen.dart';
 import 'settings_screen.dart';
 import 'shell.dart';
+import '../core/sms/telecom.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'unrecognised_screen.dart';
@@ -122,6 +123,10 @@ class HomeScreen extends StatelessWidget {
                     ),
                 ],
               ),
+            ],
+            if (s.packages.isNotEmpty) ...[
+              SectionTitle(l.packagesTitle),
+              Group(children: [for (final p in s.packages.take(4)) _PackageTile(p: p, lang: lang)]),
             ],
             SectionTitle(
               l.recent,
@@ -584,6 +589,37 @@ class _PopupAskState extends State<_PopupAsk> {
             ]),
           ]),
         ),
+      ]),
+    );
+  }
+}
+
+/// One running phone package: what it is, how much is used or left, and when it ends.
+class _PackageTile extends StatelessWidget {
+  const _PackageTile({required this.p, required this.lang});
+  final PhonePackage p;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final exp = p.expires;
+    final soon = exp != null && exp.difference(DateTime.now()) < const Duration(hours: 3);
+    final status = [
+      if (p.left != null) l.packageLeft(p.left!) else if (p.usedPct != null) l.packageUsed(p.usedPct!),
+      if (exp != null) l.packageUntil('${dateOnly(exp, lang)} ${timeOnly(exp, lang)}'),
+    ].join(' · ');
+    return ListTile(
+      leading: Icon(switch (p.kind) {
+        PackageKind.data => Icons.signal_cellular_alt,
+        PackageKind.voice => Icons.call_outlined,
+        PackageKind.sms => Icons.sms_outlined,
+        PackageKind.other => Icons.speed,
+      }),
+      title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(status, style: soon ? TextStyle(color: negativeOf(context)) : null),
+        if (p.usedPct != null) ...[const SizedBox(height: 6), Meter(p.usedPct! / 100)],
       ]),
     );
   }

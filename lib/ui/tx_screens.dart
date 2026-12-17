@@ -64,6 +64,139 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
     super.dispose();
   }
 
+  /// Files part of a payment under other categories (shopping that was half food, half home).
+  Future<void> _splitCategories(Tx t) async {
+    final s = AppScope.read(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final parts = [...t.splits];
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, set) {
+        final used = parts.fold(0.0, (a, p) => a + p.$2);
+        final rest = t.amount - used;
+        String name(int? id) => s.category(id)?.label(lang) ?? l.noCategory;
+        return Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          child: ListView(shrinkWrap: true, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+              child: Text(l.splitCategories, style: Theme.of(ctx).textTheme.titleLarge),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              child: Text(l.splitCategoriesBody, style: TextStyle(color: mutedOf(ctx))),
+            ),
+            for (var i = 0; i < parts.length; i++)
+              ListTile(
+                title: Text(name(parts[i].$1)),
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(money(parts[i].$2, lang)),
+                  IconButton(
+                    tooltip: l.removeSender,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => set(() => parts.removeAt(i)),
+                  ),
+                ]),
+              ),
+            ListTile(
+              title: Text(name(t.categoryId)),
+              subtitle: Text(l.splitRest),
+              trailing: Text(money(rest + t.fee + t.vat, lang)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.add),
+              title: Text(l.splitAddPart),
+              enabled: rest > 0.004,
+              onTap: () async {
+                final c = await pickCategory(ctx, income: false, allowNone: false);
+                if (c == null || !ctx.mounted) return;
+                final ctrl = TextEditingController();
+                final v = await showDialog<double>(
+                  context: ctx,
+                  builder: (d) => AlertDialog(
+                    title: Text(name(c)),
+                    content: TextField(
+                      controller: ctrl,
+                      autofocus: true,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(labelText: l.amount, helperText: l.splitUpTo(money(rest, lang))),
+                    ),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(d), child: Text(l.cancel)),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(d, double.tryParse(ctrl.text.replaceAll(',', '').trim())),
+                        child: Text(l.save),
+                      ),
+                    ],
+                  ),
+                );
+                ctrl.dispose();
+                if (v == null || v <= 0) return;
+                set(() => parts.add((c, v > rest ? rest : (v * 100).roundToDouble() / 100)));
+              },
+            ),
+            const SizedBox(height: 16),
+          ]),
+        );
+      }),
+    );
+    if (!mounted) return;
+    s.mutate((r) => r.updateTx(t.copyWith(splits: parts)));
+  }
+
+  /// Splits a bill equally with friends: each friend's share becomes money they owe (People).
+  Future<void> _splitBill(Tx t) async {
+    final s = AppScope.read(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final names = TextEditingController();
+    var includeMe = true;
+    final people = await showDialog<List<String>>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, set) {
+        final list = names.text.split(RegExp(r'[,\n]')).map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+        final parts = list.length + (includeMe ? 1 : 0);
+        final share = parts == 0 ? 0.0 : (t.amount / parts * 100).roundToDouble() / 100;
+        return AlertDialog(
+          title: Text(l.splitBill),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            TextField(
+              controller: names,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l.splitNames, helperText: l.splitNamesHint),
+              onChanged: (_) => set(() {}),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: includeMe,
+              title: Text(l.splitIncludeMe),
+              onChanged: (v) => set(() => includeMe = v ?? true),
+            ),
+            if (list.isNotEmpty) Text(l.splitEach(money(share, lang))),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton(onPressed: list.isEmpty ? null : () => Navigator.pop(ctx, list), child: Text(l.save)),
+          ],
+        );
+      }),
+    );
+    names.dispose();
+    if (people == null || people.isEmpty || !mounted) return;
+    final share = (t.amount / (people.length + (includeMe ? 1 : 0)) * 100).roundToDouble() / 100;
+    final what = [t.counterparty ?? providerName(t.providerId, lang), shortDate(t.occurredAt, lang)].join(' · ');
+    s.mutate((r) {
+      for (final p in people) {
+        r.saveLoan(person: p, side: LoanSide.lent, amount: share, started: t.occurredAt, note: what);
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.splitDone(people.length, money(share, lang)))));
+  }
+
   Future<void> _changeCategory(Tx t) async {
     final s = AppScope.read(context);
     final l = L.of(context);
@@ -118,21 +251,17 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
         IconButton(
           tooltip: l.delete,
           icon: const Icon(Icons.delete_outline),
-          onPressed: () async {
-            final ok = await showDialog<bool>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                content: Text(l.deleteConfirm),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete)),
-                ],
-              ),
-            );
-            if (ok == true && context.mounted) {
-              Navigator.pop(context);
-              s.mutate((r) => r.deleteTx(t.id));
-            }
+          onPressed: () {
+            // Deleting is undoable: the transaction sits in the trash for 30 days.
+            final messenger = ScaffoldMessenger.of(context);
+            Navigator.pop(context);
+            s.mutate((r) => r.deleteTx(t.id));
+            messenger.showSnackBar(SnackBar(
+              content: Text(l.movedToTrash),
+              persist: false, // Goes away by itself; the trash keeps it 30 days anyway.
+              duration: const Duration(seconds: 6),
+              action: SnackBarAction(label: l.undo, onPressed: () => s.mutate((r) => r.restoreTx(t.id))),
+            ));
           },
         ),
       ]),
@@ -167,6 +296,34 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
             onTap: () => _changeCategory(t),
           ),
         ),
+        if (!credit) ...[
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.pie_chart_outline),
+              title: Text(l.splitCategories),
+              subtitle: Text(t.splits.isEmpty
+                  ? l.splitCategoriesHint
+                  : t.categoryParts
+                      .map((p) => '${s.category(p.$1)?.label(lang) ?? l.noCategory} ${money(p.$2, lang)}')
+                      .join(' · ')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _splitCategories(t),
+            ),
+          ),
+        ],
+        if (!credit) ...[
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.call_split),
+              title: Text(l.splitBill),
+              subtitle: Text(l.splitBillBody),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _splitBill(t),
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         TextField(
           controller: _note,

@@ -16,12 +16,13 @@ import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
 import 'core/model/models.dart';
 import 'core/sms/providers.dart';
+import 'core/sms/telecom.dart';
 import 'data/database.dart';
 import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
 import 'platform/native.dart';
 import 'security/key_manager.dart';
-import 'ui/theme.dart' show amountsHidden, money;
+import 'ui/theme.dart' show amountsHidden, money, timeOnly;
 
 // Top-level so the isolate closures capture nothing but their arguments.
 Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
@@ -341,13 +342,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// app language and the on/off and hide-amounts flags. Never balances or transactions.
   Future<void> syncAlerts() async {
     final lang = _lang;
+    final muted = mutedProviders;
     final l = lookupL(Locale(lang));
     await Native.configureAlerts(
       on: alertsOn,
       hide: amountsHidden,
       senders: {
         for (final p in providers)
-          for (final alias in p.senders) alias: '${p.id}\u0001${providerName(p.id, lang)}',
+          for (final alias in p.senders)
+            alias: '${muted.contains(p.id) ? 'muted' : p.id}\u0001${providerName(p.id, lang)}',
         for (final e in customSenders.entries) e.key: '${e.value}\u0001${providerName(e.value, lang)}',
       },
       publicText: l.alertPublic,
@@ -398,7 +401,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final sent = (r.getSetting('budget_alerts') ?? '').split(',').where((e) => e.startsWith('$month:')).toSet();
     var changed = false;
     for (final st in budgetStatus(txs, budgets, now)) {
-      final level = st.over ? 100 : st.ratio >= 0.9 ? 90 : 0;
+      final level = st.over ? 100 : st.ratio >= 0.8 ? 80 : 0;
       if (level == 0) continue;
       final tag = '$month:${st.budget.categoryId}:$level';
       if (sent.contains(tag)) continue;
@@ -414,6 +417,31 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       ).catchError((_) {});
     }
     if (changed) r.setSetting('budget_alerts', sent.join(','));
+  }
+
+  /// Reminds about a loan 7, 3 and 1 days before it is due, on the day, and once when overdue.
+  void _checkLoans() {
+    final r = _repo;
+    if (r == null || !alertsOn) return;
+    final lang = _lang;
+    final l = lookupL(Locale(lang));
+    final today = dayStart(DateTime.now());
+    final sent = (r.getSetting('loan_alerts') ?? '').split(',').where((e) => e.isNotEmpty).toSet();
+    var changed = false;
+    for (final loan in loans) {
+      if (loan.settled || loan.due == null) continue;
+      final days = daysBetween(today, dayStart(loan.due!));
+      final step = days < 0 ? -1 : const [0, 1, 3, 7].firstWhere((d) => days == d, orElse: () => 99);
+      if (step == 99) continue;
+      final tag = '${loan.id}:${loan.due!.millisecondsSinceEpoch ~/ 86400000}:$step';
+      if (!sent.add(tag)) continue;
+      changed = true;
+      final amount = money(loan.left, lang);
+      final title = loan.side == LoanSide.lent ? l.loanDueLent(loan.person, amount) : l.loanDueBorrowed(loan.person, amount);
+      final when = step < 0 ? l.loanOverdue : step == 0 ? l.loanDueToday : l.loanDueIn(step);
+      Native.budgetAlert(800000 + loan.id, l.loanChannel, title, when).catchError((_) {});
+    }
+    if (changed) r.setSetting('loan_alerts', sent.skip(sent.length > 80 ? sent.length - 80 : 0).join(','));
   }
 
   CalendarKind get calendar => activeCalendar;
@@ -473,6 +501,26 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     reload();
   }
 
+  /// Banks and wallets whose messages Kise has been told not to read.
+  Set<String> get mutedProviders =>
+      {...?_repo?.getSetting('muted_providers')?.split(',').where((e) => e.isNotEmpty)};
+
+  /// Stops or restarts reading one bank's messages. Restarting reads its old messages too.
+  Future<void> setProviderMuted(String id, bool muted) async {
+    final r = _repo;
+    if (r == null) return;
+    final set = mutedProviders..remove(id);
+    if (muted) set.add(id);
+    r.setSetting('muted_providers', set.join(','));
+    if (!muted) r.lastSmsId = 0;
+    await syncAlerts();
+    if (muted) {
+      reload();
+    } else {
+      await importNew();
+    }
+  }
+
   List<(String, String)> get customSenderList => _repo == null ? const [] : _customPairs(_repo!);
 
   /// The person corrects an account's balance; later messages carry on from it.
@@ -505,6 +553,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         reload();
       } while (_again);
       if (added > 0) _checkBudgets();
+      _checkLoans();
+      await loadPackages();
       return added;
     } finally {
       busy = false;
@@ -513,6 +563,43 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   bool _again = false;
+
+  /// Phone packages (data, minutes, SMS) still running, from the last 35 days of operator messages.
+  List<PhonePackage> packages = const [];
+
+  Future<void> loadPackages() async {
+    if (_repo == null || repo.getSetting('read_packages') == '0') {
+      packages = const [];
+      return;
+    }
+    try {
+      final now = DateTime.now();
+      final msgs = await Native.readRecentSms(since: now.subtract(const Duration(days: 35)), senders: telecomSenders);
+      packages = activePackages([for (final m in msgs) (m.body, m.date)], now);
+      _checkPackages(now);
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  /// One reminder a few hours before a package runs out, so it can be used up or renewed.
+  void _checkPackages(DateTime now) {
+    final r = _repo;
+    if (r == null || !alertsOn) return;
+    final sent = (r.getSetting('package_alerts') ?? '').split(',').where((e) => e.isNotEmpty).toSet();
+    final l = lookupL(Locale(_lang));
+    var changed = false;
+    for (final p in packages) {
+      final exp = p.expires;
+      if (exp == null || exp.difference(now) > const Duration(hours: 3) || exp.difference(p.seen).inHours < 20) continue;
+      final tag = '${p.name.hashCode}:${exp.millisecondsSinceEpoch ~/ 60000}';
+      if (!sent.add(tag)) continue;
+      changed = true;
+      Native.budgetAlert(900000 + p.name.hashCode % 9999, l.packagesTitle, l.packageEndsTitle(p.name),
+              l.packageEndsAt(timeOnly(exp, _lang)))
+          .catchError((_) {});
+    }
+    if (changed) r.setSetting('package_alerts', sent.skip(sent.length > 40 ? sent.length - 40 : 0).join(','));
+  }
 
   void mutate(void Function(Repository r) f) {
     f(repo);

@@ -15,6 +15,7 @@ import androidx.core.app.NotificationManagerCompat
 object BankSenders {
     private val separators = Regex("[\\s\\-_.]")
     private val phoneNumber = Regex("^\\+?\\d{9,}$")
+    private val notBank = Regex("gebeya|bet(?:ting)?$|betting|lotter|sport|games?$|promo|offer")
 
     fun normalize(s: String) = s.lowercase().replace(separators, "")
 
@@ -24,6 +25,7 @@ object BankSenders {
         if (s.isEmpty()) return null
         if (s in aliases) return s // Includes senders the person marked as their bank.
         if (phoneNumber.matches(s)) return null
+        if (notBank.containsMatchIn(s)) return null // Same rule as notBankSender in providers.dart.
         return aliases.firstOrNull { it.length >= 4 && !it.all(Char::isDigit) && s.startsWith(it) }
     }
 }
@@ -49,6 +51,7 @@ class SmsReceiver : BroadcastReceiver() {
                 if (Scam.looksLike(body)) Alerts.scam(context, cfg, sender)
                 continue
             }
+            if (cfg.ids[alias] == "muted") continue // The person told Kise to stop reading this sender.
             if (MainActivity.inForeground) continue // The open app imports it live instead.
             Alerts.show(context, cfg, cfg.names[alias] ?: sender, body, cfg.ids[alias])
         }

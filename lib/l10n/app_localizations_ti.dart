@@ -1570,4 +1570,309 @@ class LTi extends L {
   @override
   String get findBankBody =>
       'ነቲ ለኣኺ ባንከይ ኢልካ ምረጽ፤ ኪሴ ካብ ሕጂ ጀሚሩ የንብቦ፡ ነቶም ዝቐደሙ እውን።';
+
+  @override
+  String get feesTitle => 'ክፍሊትን ቫትን';
+
+  @override
+  String get feesWeek => 'ሰሙን';
+
+  @override
+  String get feesMonth => 'ወርሒ';
+
+  @override
+  String get feesYear => 'ዓመት';
+
+  @override
+  String get feesPaid => 'ንክፍሊት ዝወጸ';
+
+  @override
+  String feesCount(int n) {
+    return 'ኣብ $n ምንቅስቓሳት';
+  }
+
+  @override
+  String feesUp(String pct) {
+    return 'ካብ ዝሓለፈ እዋን $pct% ዝበዝሕ';
+  }
+
+  @override
+  String feesDown(String pct) {
+    return 'ካብ ዝሓለፈ እዋን $pct% ዝወሓደ';
+  }
+
+  @override
+  String get feesService => 'ክፍሊት ኣገልግሎትን ቀረጽን';
+
+  @override
+  String get feesVat => 'ቫት';
+
+  @override
+  String get feesNone => 'ኣብዚ እዋን ክፍሊት የለን።';
+
+  @override
+  String get feesBiggest => 'ዝዓበዩ ክፍሊታት';
+
+  @override
+  String get previous => 'ዝሓለፈ';
+
+  @override
+  String get feesOpen => 'ክፍሊታት ብሰሙን፡ ብወርሒን ብዓመትን ክንደይ ከም ዘውጽኡኻ ርአ';
+
+  @override
+  String get undo => 'መልስ';
+
+  @override
+  String get movedToTrash => 'ናብ መጕሓፍ ተሰጋጊሩ';
+
+  @override
+  String get trash => 'መጕሓፍ';
+
+  @override
+  String get emptyTrash => 'መጕሓፍ ኣጽሪ';
+
+  @override
+  String get emptyTrashBody => 'እዞም ምንቅስቓሳት ንሓዋሩ ክጠፍኡ እዮም።';
+
+  @override
+  String get trashEmpty => 'መጕሓፍ ባዶ እዩ';
+
+  @override
+  String get trashBody =>
+      'ዝተደምሰሱ ምንቅስቓሳት ኣብዚ ን30 መዓልቲ ይጸንሑ። ሓደ እንተ መሊስካ ተረፍ ሒሳብካ\'ውን ይምለስ።';
+
+  @override
+  String get restoreOne => 'መልስ';
+
+  @override
+  String get txRestored => 'ምንቅስቓስ ተመሊሱ';
+
+  @override
+  String daysLeft(int n) {
+    return '$n መዓልቲ ተሪፉ';
+  }
+
+  @override
+  String trashRow(int n) {
+    return '$n ዝተደምሰሱ፡ ን30 መዓልቲ ይጸንሑ';
+  }
+
+  @override
+  String get packagesTitle => 'ጥቕላላት ተሌፎን';
+
+  @override
+  String packageEndsTitle(String name) {
+    return '$name ቀልጢፉ ክውዳእ እዩ';
+  }
+
+  @override
+  String packageEndsAt(String time) {
+    return 'ቅድሚ $time ተጠቐመሉ ወይ ኣሐድሶ';
+  }
+
+  @override
+  String packageUntil(String date) {
+    return 'ክሳብ $date';
+  }
+
+  @override
+  String packageUsed(int pct) {
+    return '$pct% ተጠቒምካ';
+  }
+
+  @override
+  String packageLeft(String left) {
+    return '$left ተሪፉ';
+  }
+
+  @override
+  String get packagesNote => 'ካብ መልእኽትታት ኦፕሬተርካ። ኪሴ የንብቦም ጥራይ፡ ዝኾነ ነገር ኣይሰድድን።';
+
+  @override
+  String get readPackages => 'ጥቕላላት ተሌፎን ኣርኢ';
+
+  @override
+  String get readPackagesBody => 'ዝተረፈ ዳታ፡ ደቒቕን መልእኽትን ካብ 994ን ሳፋሪኮምን';
+
+  @override
+  String get stopReadingBody =>
+      'ሓደ እንተ ኣጥፋእካ ኪሴ መልእኽትታቱ ምንባብ የቋርጽ፡ ምልክታት\'ውን። እቲ ዝተዓቀበ ግን ይጸንሕ።';
+
+  @override
+  String get notRead => 'ኣይንበብን';
+
+  @override
+  String get loanChannel => 'መዘኻኸሪ ልቓሕ';
+
+  @override
+  String loanDueLent(String person, String amount) {
+    return '$person $amount ይግብኣካ';
+  }
+
+  @override
+  String loanDueBorrowed(String person, String amount) {
+    return 'ን$person $amount ትኸፍል';
+  }
+
+  @override
+  String loanDueIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'ኣብ $n መዓልቲ ይበጽሕ',
+      one: 'ጽባሕ ይበጽሕ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanDueToday => 'ሎሚ ይበጽሕ';
+
+  @override
+  String get loanOverdue => 'ዕለት ክፍሊት ሓሊፉ';
+
+  @override
+  String get splitBill => 'ምስ ኣዕሩኽ ተማቐል';
+
+  @override
+  String get splitBillBody => 'ነፍሲ ወከፍ ብጽሒት ከም ዝግብኣካ ገንዘብ ኣብ ሰባት ይምዝገብ';
+
+  @override
+  String get splitNames => 'መን ተማቒሉ?';
+
+  @override
+  String get splitNamesHint => 'ኣስማት፡ ብኮማ ፈልዮም';
+
+  @override
+  String get splitIncludeMe => 'ኣነ\'ውን ብጽሒተይ ከፊለ';
+
+  @override
+  String splitEach(String amount) {
+    return 'ነፍሲ ወከፍ $amount';
+  }
+
+  @override
+  String splitDone(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ሰባት ነፍሲ ወከፍ $amount ይግብኣካ',
+      one: '1 ሰብ $amount ይግብኣካ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share => 'ኣካፍል';
+
+  @override
+  String get lookBack => 'ንድሕሪት ጠምት';
+
+  @override
+  String get wrappedOpen => 'ዓመትካ ምስ ኪሴ';
+
+  @override
+  String get wrappedOpenBody => 'ገንዘብካ ናበይ ከም ዝኸደ፡ ብውሑዳት ካርድታት';
+
+  @override
+  String wrappedTitle(String year) {
+    return '$year ምስ ኪሴ';
+  }
+
+  @override
+  String get wrappedEmpty => 'ኣብዚ ዓመት ዋላ ሓንቲ ኣይተመዝገበትን';
+
+  @override
+  String wrappedActive(int days, int count) {
+    return 'ኣብ $days መዓልቲ $count ምንቅስቓሳት';
+  }
+
+  @override
+  String wrappedKept(String amount) {
+    return '$amount ኣቐሚጥካ';
+  }
+
+  @override
+  String wrappedOver(String amount) {
+    return 'ካብ ዝኣተወ $amount ዝበዝሐ ወጺኡ';
+  }
+
+  @override
+  String get wrappedTopCategory => 'ብዙሕ ዝወጽኣሉ';
+
+  @override
+  String get wrappedTopPerson => 'ብዙሕ ዝኸፈልካሉ';
+
+  @override
+  String get wrappedBusiestMonth => 'ብዙሕ ወጻኢ ዝነበሮ ወርሒ';
+
+  @override
+  String get wrappedBiggest => 'ዝዓበየ ሓደ ክፍሊት';
+
+  @override
+  String get currency => 'ብር';
+
+  @override
+  String get colDate => 'ዕለት';
+
+  @override
+  String get colFees => 'ክፍሊታት';
+
+  @override
+  String get colDetails => 'ዝርዝር';
+
+  @override
+  String get statementWhich => 'ኣየናይ ወርሒ?';
+
+  @override
+  String get statementAll => 'ኩሉ';
+
+  @override
+  String statementTitle(String period) {
+    return 'መግለጺ ኪሴ · $period';
+  }
+
+  @override
+  String statementMade(String date) {
+    return 'ኣብዚ ተሌፎን ዝተዳለወ፡ $date';
+  }
+
+  @override
+  String get statementNet => 'ድሕሪ ክፍሊት ዝተረፈ';
+
+  @override
+  String get statementFooter => 'ካብ መልእኽትታት ባንክን ዋሌትን። ወግዓዊ መግለጺ ባንክ ኣይኮነን።';
+
+  @override
+  String get exportPdf => 'መግለጺ (PDF)';
+
+  @override
+  String get exportPdfBody => 'ሓደ ወርሒ፡ ንምሕታም ወይ ንምልኣኽ ድሉው';
+
+  @override
+  String get exportXlsx => 'ኤክሰል (.xlsx)';
+
+  @override
+  String get exportXlsxBody => 'ሓደ ወርሒ ወይ ኩሉ፡ ብሓቀኛ ዕለትን ቍጽርን';
+
+  @override
+  String get splitCategories => 'ኣብ ምድባት ምቐል';
+
+  @override
+  String get splitCategoriesHint => 'ንልዕሊ ሓደ ነገር ዝሸፈነ ክፍሊት';
+
+  @override
+  String get splitCategoriesBody =>
+      'ክፋል ናይቲ መጠን ናብ ካልእ ምድብ ኣሰጋግር። እቲ ዝተረፈ ኣብ ቦታኡ ይጸንሕ።';
+
+  @override
+  String get splitRest => 'እቲ ዝተረፈ፡ ክፍሊታት ሓዊሱ';
+
+  @override
+  String get splitAddPart => 'ክፋል ወስኽ';
+
+  @override
+  String splitUpTo(String amount) {
+    return 'ክሳብ $amount';
+  }
 }

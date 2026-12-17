@@ -33,6 +33,37 @@ class Native {
     ];
   }
 
+  /// A statement drawn as a PDF by Android itself; returns the file's bytes.
+  static Future<Uint8List> statementPdf({required String title, required String subtitle,
+          required List<String> summary, required List<String> header, required List<List<String>> rows,
+          required List<double> widths, required List<bool> right, required String footer}) async =>
+      (await _ch.invokeMethod<Uint8List>('pdf.statement', {
+        'title': title,
+        'subtitle': subtitle,
+        'summary': summary,
+        'header': header,
+        'rows': rows,
+        'widths': widths,
+        'right': right,
+        'footer': footer,
+      }))!;
+
+  /// Messages from exactly these senders received after [since] (phone package news).
+  static Future<List<RawSms>> readRecentSms({required DateTime since, required List<String> senders}) async {
+    final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
+            'sms.recent', {'sinceMs': since.millisecondsSinceEpoch, 'senders': senders}) ??
+        const [];
+    return [
+      for (final m in list)
+        RawSms(
+          id: (m['id'] as num).toInt(),
+          address: m['address'] as String? ?? '',
+          body: m['body'] as String? ?? '',
+          date: DateTime.fromMillisecondsSinceEpoch((m['date'] as num).toInt()),
+        ),
+    ];
+  }
+
   static Future<List<RawSms>> readSms({required int sinceId, required List<String> senders}) async {
     final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
             'sms.read', {'sinceId': sinceId, 'senders': senders}) ??

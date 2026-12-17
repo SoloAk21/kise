@@ -119,6 +119,7 @@ class Tx {
     this.manual = false,
     this.excluded = false,
     this.smsId,
+    this.splits = const [],
   });
 
   final int id;
@@ -140,11 +141,32 @@ class Tx {
   final bool excluded;
   final int? smsId;
 
+  /// Parts of this payment filed under other categories; the rest stays under [categoryId].
+  final List<(int?, double)> splits;
+
+  /// Where the money went, by category: each split part, then the rest (with the charges)
+  /// under [categoryId].
+  List<(int?, double)> get categoryParts {
+    if (splits.isEmpty) return [(categoryId, amount + fee + vat)];
+    final rest = amount - splits.fold(0.0, (s, p) => s + p.$2);
+    return [...splits, if (rest + fee + vat > 0.004) (categoryId, rest + fee + vat)];
+  }
+
+  static List<(int?, double)> parseSplits(String? s) => [
+        for (final part in (s ?? '').split(';'))
+          if (part.contains(':'))
+            (int.tryParse(part.split(':')[0]), double.tryParse(part.split(':')[1]) ?? 0),
+      ];
+
+  static String? encodeSplits(List<(int?, double)> parts) =>
+      parts.isEmpty ? null : parts.map((p) => '${p.$1 ?? ''}:${p.$2}').join(';');
+
   /// Signed amount from the owner's point of view (charges included for debits).
   double get signed => direction == Direction.credit ? amount : -(amount + fee + vat);
 
   Tx copyWith({int? categoryId, bool clearCategory = false, String? note, bool? excluded,
-      double? amount, Direction? direction, String? counterparty, DateTime? occurredAt}) {
+      double? amount, Direction? direction, String? counterparty, DateTime? occurredAt,
+      List<(int?, double)>? splits}) {
     return Tx(
       id: id,
       accountId: accountId,
@@ -164,6 +186,7 @@ class Tx {
       manual: manual,
       excluded: excluded ?? this.excluded,
       smsId: smsId,
+      splits: splits ?? this.splits,
     );
   }
 }

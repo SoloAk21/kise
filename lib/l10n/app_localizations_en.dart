@@ -1590,4 +1590,315 @@ class LEn extends L {
   @override
   String get findBankBody =>
       'Mark the sender as your bank and Kise reads it from now on, old messages too.';
+
+  @override
+  String get feesTitle => 'Fees and VAT';
+
+  @override
+  String get feesWeek => 'Week';
+
+  @override
+  String get feesMonth => 'Month';
+
+  @override
+  String get feesYear => 'Year';
+
+  @override
+  String get feesPaid => 'Paid in charges';
+
+  @override
+  String feesCount(int n) {
+    return 'On $n transactions';
+  }
+
+  @override
+  String feesUp(String pct) {
+    return '$pct% more than the period before';
+  }
+
+  @override
+  String feesDown(String pct) {
+    return '$pct% less than the period before';
+  }
+
+  @override
+  String get feesService => 'Service charges and levies';
+
+  @override
+  String get feesVat => 'VAT';
+
+  @override
+  String get feesNone => 'No charges in this period.';
+
+  @override
+  String get feesBiggest => 'Biggest charges';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get feesOpen => 'See what charges cost you by week, month and year';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get movedToTrash => 'Moved to trash';
+
+  @override
+  String get trash => 'Trash';
+
+  @override
+  String get emptyTrash => 'Empty trash';
+
+  @override
+  String get emptyTrashBody => 'These transactions will be gone for good.';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get trashBody =>
+      'Deleted transactions stay here for 30 days. Restore one and your balance comes back too.';
+
+  @override
+  String get restoreOne => 'Restore';
+
+  @override
+  String get txRestored => 'Transaction restored';
+
+  @override
+  String daysLeft(int n) {
+    return '$n days left';
+  }
+
+  @override
+  String trashRow(int n) {
+    return '$n deleted, kept 30 days';
+  }
+
+  @override
+  String get packagesTitle => 'Phone packages';
+
+  @override
+  String packageEndsTitle(String name) {
+    return '$name ends soon';
+  }
+
+  @override
+  String packageEndsAt(String time) {
+    return 'Use it or renew before $time';
+  }
+
+  @override
+  String packageUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String packageUsed(int pct) {
+    return '$pct% used';
+  }
+
+  @override
+  String packageLeft(String left) {
+    return '$left left';
+  }
+
+  @override
+  String get packagesNote =>
+      'From your operator\'s messages. Kise only reads them, nothing is sent.';
+
+  @override
+  String get readPackages => 'Show phone packages';
+
+  @override
+  String get readPackagesBody =>
+      'Data, minutes and SMS left, from 994 and Safaricom messages';
+
+  @override
+  String get stopReadingBody =>
+      'Turn one off and Kise stops reading its messages, alerts included. What\'s already saved stays.';
+
+  @override
+  String get notRead => 'Not read';
+
+  @override
+  String get loanChannel => 'Loan reminders';
+
+  @override
+  String loanDueLent(String person, String amount) {
+    return '$person owes you $amount';
+  }
+
+  @override
+  String loanDueBorrowed(String person, String amount) {
+    return 'You owe $person $amount';
+  }
+
+  @override
+  String loanDueIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Due in $n days',
+      one: 'Due tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanDueToday => 'Due today';
+
+  @override
+  String get loanOverdue => 'The due date has passed';
+
+  @override
+  String get splitBill => 'Split with friends';
+
+  @override
+  String get splitBillBody =>
+      'Each share is added to People as money owed to you';
+
+  @override
+  String get splitNames => 'Who shared it?';
+
+  @override
+  String get splitNamesHint => 'Names, separated by commas';
+
+  @override
+  String get splitIncludeMe => 'I paid a share too';
+
+  @override
+  String splitEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String splitDone(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people owe you $amount each',
+      one: '1 person owes you $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get lookBack => 'Look back';
+
+  @override
+  String get wrappedOpen => 'Your year with Kise';
+
+  @override
+  String get wrappedOpenBody => 'Where your money went, in a few cards';
+
+  @override
+  String wrappedTitle(String year) {
+    return '$year with Kise';
+  }
+
+  @override
+  String get wrappedEmpty => 'Nothing recorded this year';
+
+  @override
+  String wrappedActive(int days, int count) {
+    return '$count transactions on $days days';
+  }
+
+  @override
+  String wrappedKept(String amount) {
+    return 'You kept $amount';
+  }
+
+  @override
+  String wrappedOver(String amount) {
+    return '$amount more out than in';
+  }
+
+  @override
+  String get wrappedTopCategory => 'Most spent on';
+
+  @override
+  String get wrappedTopPerson => 'Paid most to';
+
+  @override
+  String get wrappedBusiestMonth => 'Biggest spending month';
+
+  @override
+  String get wrappedBiggest => 'Biggest single payment';
+
+  @override
+  String get currency => 'Birr';
+
+  @override
+  String get colDate => 'Date';
+
+  @override
+  String get colFees => 'Fees';
+
+  @override
+  String get colDetails => 'Details';
+
+  @override
+  String get statementWhich => 'Which month?';
+
+  @override
+  String get statementAll => 'Everything';
+
+  @override
+  String statementTitle(String period) {
+    return 'Kise statement · $period';
+  }
+
+  @override
+  String statementMade(String date) {
+    return 'Made on this phone, $date';
+  }
+
+  @override
+  String get statementNet => 'Net after fees';
+
+  @override
+  String get statementFooter =>
+      'From your bank and wallet SMS. Not an official bank statement.';
+
+  @override
+  String get exportPdf => 'Statement (PDF)';
+
+  @override
+  String get exportPdfBody => 'One month, ready to print or send';
+
+  @override
+  String get exportXlsx => 'Excel (.xlsx)';
+
+  @override
+  String get exportXlsxBody =>
+      'A month or everything, with real dates and numbers';
+
+  @override
+  String get splitCategories => 'Split across categories';
+
+  @override
+  String get splitCategoriesHint =>
+      'For a payment that covered more than one thing';
+
+  @override
+  String get splitCategoriesBody =>
+      'Move part of the amount to another category. The rest stays where it is.';
+
+  @override
+  String get splitRest => 'The rest, charges included';
+
+  @override
+  String get splitAddPart => 'Add a part';
+
+  @override
+  String splitUpTo(String amount) {
+    return 'Up to $amount';
+  }
 }

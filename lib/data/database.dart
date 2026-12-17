@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:sqlite3/sqlite3.dart';
 
-const schemaVersion = 4;
+const schemaVersion = 6;
 
 /// Columns of every table. Backups are restored through this whitelist only.
 const tableColumns = <String, List<String>>{
@@ -14,7 +14,7 @@ const tableColumns = <String, List<String>>{
   'transactions': [
     'id', 'account_id', 'sms_id', 'provider', 'direction', 'kind', 'amount', 'fee', 'vat',
     'balance_after', 'counterparty', 'reference', 'occurred_at', 'category_id', 'note', 'raw',
-    'is_manual', 'is_excluded',
+    'is_manual', 'is_excluded', 'deleted_at', 'splits',
   ],
   'rules': ['id', 'pattern', 'category_id', 'priority'],
   'budgets': ['id', 'category_id', 'monthly_limit', 'rollover'],
@@ -27,7 +27,7 @@ const tableColumns = <String, List<String>>{
 };
 
 /// Values for columns added after schema 1, used when restoring an older backup.
-const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0, 'in_total': 1};
+const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0, 'in_total': 1, 'deleted_at': null, 'splits': null};
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS accounts(
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS transactions(
   amount REAL NOT NULL, fee REAL NOT NULL DEFAULT 0, vat REAL NOT NULL DEFAULT 0, balance_after REAL,
   counterparty TEXT, reference TEXT, occurred_at INTEGER NOT NULL,
   category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, note TEXT, raw TEXT,
-  is_manual INTEGER NOT NULL DEFAULT 0, is_excluded INTEGER NOT NULL DEFAULT 0,
+  is_manual INTEGER NOT NULL DEFAULT 0, is_excluded INTEGER NOT NULL DEFAULT 0, deleted_at INTEGER, splits TEXT,
   UNIQUE(provider, reference));
 CREATE INDEX IF NOT EXISTS tx_time ON transactions(occurred_at DESC);
 CREATE TABLE IF NOT EXISTS rules(
@@ -162,5 +162,14 @@ CREATE TABLE IF NOT EXISTS recurring(
   if (from < 4) {
     // An account can stay visible but out of net worth (someone else's SIM, an old account).
     db.execute('ALTER TABLE accounts ADD COLUMN in_total INTEGER NOT NULL DEFAULT 1;');
+  }
+  if (from < 5) {
+    // Deleting moves a transaction to the trash (time of deletion); -1 marks one emptied for good,
+    // kept so the message it came from is never imported again.
+    db.execute('ALTER TABLE transactions ADD COLUMN deleted_at INTEGER;');
+  }
+  if (from < 6) {
+    // One payment shared between categories: "categoryId:amount;categoryId:amount".
+    db.execute('ALTER TABLE transactions ADD COLUMN splits TEXT;');
   }
 }

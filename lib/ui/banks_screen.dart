@@ -67,6 +67,10 @@ class _BanksScreenState extends State<BanksScreen> {
     final muted = mutedOf(context);
     final own = s.customSenderList;
     final known = [...providers]..sort((a, b) => providerName(a.id, lang).compareTo(providerName(b.id, lang)));
+    final off = s.mutedProviders;
+    // Banks this phone uses (or that were turned off) first, so the switch you want is at the top.
+    final used = {for (final a in s.accounts) a.providerId, ...off};
+    final mine = [...known.where((p) => used.contains(p.id)), ...known.where((p) => !used.contains(p.id))];
     return Scaffold(
       appBar: AppBar(title: Text(l.secBanks)),
       body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
@@ -119,12 +123,19 @@ class _BanksScreenState extends State<BanksScreen> {
         ]),
         SectionTitle(l.supportedBanks(known.length)),
         Group(children: [
-          for (final p in _all ? known : known.take(6))
-            ListTile(
-              leading: ProviderBadge(p.id, size: 32),
+          ListTile(subtitle: Text(l.stopReadingBody)),
+          for (final p in _all ? mine : mine.take(used.length > 6 ? used.length : 6))
+            SwitchListTile(
+              secondary: ProviderBadge(p.id, size: 32),
               title: Text(providerName(p.id, lang)),
-              subtitle: Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
+              subtitle: off.contains(p.id)
+                  ? Text(l.notRead)
+                  : providerFullName(p.id, lang) == providerName(p.id, lang)
+                      ? null
+                      : Text(providerFullName(p.id, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
               dense: true,
+              value: !off.contains(p.id),
+              onChanged: (v) => s.setProviderMuted(p.id, !v),
             ),
           if (!_all)
             ListTile(

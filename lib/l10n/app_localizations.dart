@@ -2799,6 +2799,498 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Mark the sender as your bank and Kise reads it from now on, old messages too.'**
   String get findBankBody;
+
+  /// No description provided for @feesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and VAT'**
+  String get feesTitle;
+
+  /// No description provided for @feesWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get feesWeek;
+
+  /// No description provided for @feesMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get feesMonth;
+
+  /// No description provided for @feesYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get feesYear;
+
+  /// No description provided for @feesPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in charges'**
+  String get feesPaid;
+
+  /// No description provided for @feesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'On {n} transactions'**
+  String feesCount(int n);
+
+  /// No description provided for @feesUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% more than the period before'**
+  String feesUp(String pct);
+
+  /// No description provided for @feesDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% less than the period before'**
+  String feesDown(String pct);
+
+  /// No description provided for @feesService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service charges and levies'**
+  String get feesService;
+
+  /// No description provided for @feesVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get feesVat;
+
+  /// No description provided for @feesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No charges in this period.'**
+  String get feesNone;
+
+  /// No description provided for @feesBiggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest charges'**
+  String get feesBiggest;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @feesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See what charges cost you by week, month and year'**
+  String get feesOpen;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @movedToTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to trash'**
+  String get movedToTrash;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @emptyTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get emptyTrash;
+
+  /// No description provided for @emptyTrashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These transactions will be gone for good.'**
+  String get emptyTrashBody;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash is empty'**
+  String get trashEmpty;
+
+  /// No description provided for @trashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted transactions stay here for 30 days. Restore one and your balance comes back too.'**
+  String get trashBody;
+
+  /// No description provided for @restoreOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreOne;
+
+  /// No description provided for @txRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction restored'**
+  String get txRestored;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left'**
+  String daysLeft(int n);
+
+  /// No description provided for @trashRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} deleted, kept 30 days'**
+  String trashRow(int n);
+
+  /// No description provided for @packagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone packages'**
+  String get packagesTitle;
+
+  /// No description provided for @packageEndsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ends soon'**
+  String packageEndsTitle(String name);
+
+  /// No description provided for @packageEndsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it or renew before {time}'**
+  String packageEndsAt(String time);
+
+  /// No description provided for @packageUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String packageUntil(String date);
+
+  /// No description provided for @packageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% used'**
+  String packageUsed(int pct);
+
+  /// No description provided for @packageLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} left'**
+  String packageLeft(String left);
+
+  /// No description provided for @packagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your operator\'s messages. Kise only reads them, nothing is sent.'**
+  String get packagesNote;
+
+  /// No description provided for @readPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'Show phone packages'**
+  String get readPackages;
+
+  /// No description provided for @readPackagesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Data, minutes and SMS left, from 994 and Safaricom messages'**
+  String get readPackagesBody;
+
+  /// No description provided for @stopReadingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn one off and Kise stops reading its messages, alerts included. What\'s already saved stays.'**
+  String get stopReadingBody;
+
+  /// No description provided for @notRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read'**
+  String get notRead;
+
+  /// No description provided for @loanChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan reminders'**
+  String get loanChannel;
+
+  /// No description provided for @loanDueLent.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} owes you {amount}'**
+  String loanDueLent(String person, String amount);
+
+  /// No description provided for @loanDueBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {person} {amount}'**
+  String loanDueBorrowed(String person, String amount);
+
+  /// No description provided for @loanDueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Due tomorrow} other{Due in {n} days}}'**
+  String loanDueIn(int n);
+
+  /// No description provided for @loanDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get loanDueToday;
+
+  /// No description provided for @loanOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'The due date has passed'**
+  String get loanOverdue;
+
+  /// No description provided for @splitBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Split with friends'**
+  String get splitBill;
+
+  /// No description provided for @splitBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each share is added to People as money owed to you'**
+  String get splitBillBody;
+
+  /// No description provided for @splitNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Who shared it?'**
+  String get splitNames;
+
+  /// No description provided for @splitNamesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Names, separated by commas'**
+  String get splitNamesHint;
+
+  /// No description provided for @splitIncludeMe.
+  ///
+  /// In en, this message translates to:
+  /// **'I paid a share too'**
+  String get splitIncludeMe;
+
+  /// No description provided for @splitEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String splitEach(String amount);
+
+  /// No description provided for @splitDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person owes you {amount}} other{{n} people owe you {amount} each}}'**
+  String splitDone(int n, String amount);
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @lookBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Look back'**
+  String get lookBack;
+
+  /// No description provided for @wrappedOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year with Kise'**
+  String get wrappedOpen;
+
+  /// No description provided for @wrappedOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your money went, in a few cards'**
+  String get wrappedOpenBody;
+
+  /// No description provided for @wrappedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} with Kise'**
+  String wrappedTitle(String year);
+
+  /// No description provided for @wrappedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded this year'**
+  String get wrappedEmpty;
+
+  /// No description provided for @wrappedActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} transactions on {days} days'**
+  String wrappedActive(int days, int count);
+
+  /// No description provided for @wrappedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept {amount}'**
+  String wrappedKept(String amount);
+
+  /// No description provided for @wrappedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more out than in'**
+  String wrappedOver(String amount);
+
+  /// No description provided for @wrappedTopCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Most spent on'**
+  String get wrappedTopCategory;
+
+  /// No description provided for @wrappedTopPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid most to'**
+  String get wrappedTopPerson;
+
+  /// No description provided for @wrappedBusiestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest spending month'**
+  String get wrappedBusiestMonth;
+
+  /// No description provided for @wrappedBiggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest single payment'**
+  String get wrappedBiggest;
+
+  /// No description provided for @currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Birr'**
+  String get currency;
+
+  /// No description provided for @colDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get colDate;
+
+  /// No description provided for @colFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get colFees;
+
+  /// No description provided for @colDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get colDetails;
+
+  /// No description provided for @statementWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which month?'**
+  String get statementWhich;
+
+  /// No description provided for @statementAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get statementAll;
+
+  /// No description provided for @statementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise statement · {period}'**
+  String statementTitle(String period);
+
+  /// No description provided for @statementMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on this phone, {date}'**
+  String statementMade(String date);
+
+  /// No description provided for @statementNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net after fees'**
+  String get statementNet;
+
+  /// No description provided for @statementFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'From your bank and wallet SMS. Not an official bank statement.'**
+  String get statementFooter;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement (PDF)'**
+  String get exportPdf;
+
+  /// No description provided for @exportPdfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One month, ready to print or send'**
+  String get exportPdfBody;
+
+  /// No description provided for @exportXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel (.xlsx)'**
+  String get exportXlsx;
+
+  /// No description provided for @exportXlsxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A month or everything, with real dates and numbers'**
+  String get exportXlsxBody;
+
+  /// No description provided for @splitCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Split across categories'**
+  String get splitCategories;
+
+  /// No description provided for @splitCategoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a payment that covered more than one thing'**
+  String get splitCategoriesHint;
+
+  /// No description provided for @splitCategoriesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move part of the amount to another category. The rest stays where it is.'**
+  String get splitCategoriesBody;
+
+  /// No description provided for @splitRest.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest, charges included'**
+  String get splitRest;
+
+  /// No description provided for @splitAddPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a part'**
+  String get splitAddPart;
+
+  /// No description provided for @splitUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount}'**
+  String splitUpTo(String amount);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

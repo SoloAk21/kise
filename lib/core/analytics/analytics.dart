@@ -51,7 +51,9 @@ List<MapEntry<int?, double>> spendByCategory(Iterable<Tx> txs, DateTime month) {
   for (final t in txs) {
     if (!_counts(t) || t.direction != Direction.debit) continue;
     if (t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
-    map[t.categoryId] = (map[t.categoryId] ?? 0) + t.amount + t.fee + t.vat;
+    for (final (c, v) in t.categoryParts) {
+      map[c] = (map[c] ?? 0) + v;
+    }
   }
   return map.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 }
@@ -337,4 +339,49 @@ List<PersonSummary> people(Iterable<Tx> txs) {
   final out = [for (final v in map.values) PersonSummary(v.$1, v.$2, v.$3, v.$4, v.$5)];
   out.sort((a, b) => b.last.compareTo(a.last));
   return out;
+}
+
+/// A year at a glance ("Kise Wrapped"): totals, where money went, and a few highlights.
+class YearReview {
+  YearReview(this.from, this.to);
+  final DateTime from, to;
+  double income = 0, expense = 0, fees = 0;
+  int count = 0, days = 0;
+  final byCategory = <int?, double>{};
+  final byPerson = <String, double>{};
+  final byMonth = <DateTime, double>{};
+  Tx? biggest;
+  double get net => income - expense;
+  MapEntry<int?, double>? get topCategory => _top(byCategory);
+  MapEntry<String, double>? get topPerson => _top(byPerson);
+  MapEntry<DateTime, double>? get busiestMonth => _top(byMonth);
+  static MapEntry<K, double>? _top<K>(Map<K, double> m) =>
+      m.isEmpty ? null : m.entries.reduce((a, b) => b.value > a.value ? b : a);
+}
+
+YearReview yearInReview(Iterable<Tx> txs, DateTime from, DateTime to) {
+  final r = YearReview(from, to);
+  final active = <int>{};
+  for (final t in txs) {
+    if (!_counts(t) || t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
+    r.count++;
+    active.add(daysBetween(from, t.occurredAt));
+    r.fees += t.fee + t.vat;
+    if (t.direction == Direction.credit) {
+      r.income += t.amount;
+      continue;
+    }
+    final out = t.amount + t.fee + t.vat;
+    r.expense += out;
+    for (final (c, v) in t.categoryParts) {
+      r.byCategory[c] = (r.byCategory[c] ?? 0) + v;
+    }
+    final who = t.counterparty?.trim();
+    if (who != null && who.isNotEmpty) r.byPerson[who] = (r.byPerson[who] ?? 0) + out;
+    final m = monthStartIn(t.occurredAt);
+    r.byMonth[m] = (r.byMonth[m] ?? 0) + out;
+    if (r.biggest == null || t.amount > r.biggest!.amount) r.biggest = t;
+  }
+  r.days = active.length;
+  return r;
 }

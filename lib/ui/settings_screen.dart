@@ -15,7 +15,9 @@ import 'banks_screen.dart';
 import 'help_screen.dart';
 import 'manage_screens.dart';
 import 'passphrase_field.dart';
+import 'statement_export.dart';
 import 'theme.dart';
+import 'trash_screen.dart';
 import 'unrecognised_screen.dart';
 import 'widgets.dart';
 
@@ -213,7 +215,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _AreaTile(
           icon: Icons.folder_outlined,
           title: l.secFiles,
-          subtitle: '${l.exportCsv} · ${l.restore}',
+          subtitle: '${l.exportPdf} · ${l.exportXlsx} · ${l.trash}',
           onTap: () => go(SettingsPage.files),
         ),
       ]),
@@ -399,6 +401,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: Text(l.rescan),
           onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
         ),
+        SwitchListTile(
+          secondary: const Icon(Icons.signal_cellular_alt),
+          title: Text(l.readPackages),
+          subtitle: Text(l.readPackagesBody),
+          value: s.isOpen && s.repo.getSetting('read_packages') != '0',
+          onChanged: (v) async {
+            s.repo.setSetting('read_packages', v ? '1' : '0');
+            await s.loadPackages();
+            setState(() {});
+          },
+        ),
       ]),
       const SizedBox(height: 12),
       Group(children: [
@@ -493,6 +506,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return [
       Group(children: [
         ListTile(
+          leading: const Icon(Icons.delete_outline),
+          title: Text(l.trash),
+          subtitle: Text(l.trashRow(s.isOpen ? s.repo.trash().length : 0)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openPage(context, const TrashScreen()),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Group(children: [
+        ListTile(
           leading: const Icon(Icons.schedule),
           title: Text(l.autoBackup),
           subtitle: Text(
@@ -530,6 +553,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]),
       SectionTitle(l.exportSection),
       Group(children: [
+        ListTile(
+          leading: const Icon(Icons.picture_as_pdf_outlined),
+          title: Text(l.exportPdf),
+          subtitle: Text(l.exportPdfBody),
+          onTap: () => _run(() async {
+            if (await exportStatement(context, StatementFormat.pdf)) _snack(l.backupSaved);
+          }),
+        ),
+        ListTile(
+          leading: const Icon(Icons.grid_on_outlined),
+          title: Text(l.exportXlsx),
+          subtitle: Text(l.exportXlsxBody),
+          onTap: () => _run(() async {
+            if (await exportStatement(context, StatementFormat.xlsx)) _snack(l.backupSaved);
+          }),
+        ),
         ListTile(
           leading: const Icon(Icons.table_view_outlined),
           title: Text(l.exportCsv),

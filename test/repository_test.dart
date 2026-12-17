@@ -256,7 +256,7 @@ void main() {
       r.db.execute('ALTER TABLE goals DROP COLUMN kind;');
       r.db.execute('ALTER TABLE goals DROP COLUMN account_ids;');
       r.db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover;');
-      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total;');
+      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits;');
       r.db.execute('PRAGMA user_version = 1;');
       r.close();
       final again = openRepo();
@@ -339,7 +339,7 @@ void main() {
   test('a schema 2 database is upgraded in place', () {
     final key = Uint8List(32)..fillRange(0, 32, 7);
     var db = openDatabase('${dir.path}/t.db', key);
-    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; PRAGMA user_version = 2;');
+    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; PRAGMA user_version = 2;');
     db.close();
     final r = Repository(openDatabase('${dir.path}/t.db', key));
     r.seedIfEmpty();

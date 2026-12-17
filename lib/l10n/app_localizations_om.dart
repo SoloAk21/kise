@@ -1604,4 +1604,316 @@ class LOm extends L {
   @override
   String get findBankBody =>
       'Ergaa sana baankii keessan jedhaatii filadhaa; Kiseen amma irraa kaasee ni dubbisa, kan duraanii illee.';
+
+  @override
+  String get feesTitle => 'Kaffaltii tajaajilaa fi VAT';
+
+  @override
+  String get feesWeek => 'Torbee';
+
+  @override
+  String get feesMonth => 'Ji\'a';
+
+  @override
+  String get feesYear => 'Waggaa';
+
+  @override
+  String get feesPaid => 'Kaffaltii tajaajilaaf kan bahe';
+
+  @override
+  String feesCount(int n) {
+    return 'Daldala $n irratti';
+  }
+
+  @override
+  String feesUp(String pct) {
+    return 'Yeroo darbe caalaa %$pct';
+  }
+
+  @override
+  String feesDown(String pct) {
+    return 'Yeroo darbe gadi %$pct';
+  }
+
+  @override
+  String get feesService => 'Kaffaltii tajaajilaa fi gibira';
+
+  @override
+  String get feesVat => 'VAT';
+
+  @override
+  String get feesNone => 'Yeroo kanatti kaffaltiin hin jiru.';
+
+  @override
+  String get feesBiggest => 'Kaffaltii guddaa';
+
+  @override
+  String get previous => 'Kan duraa';
+
+  @override
+  String get feesOpen =>
+      'Kaffaltiin torbaniin, ji\'aan fi waggaan meeqa akka si baase ilaali';
+
+  @override
+  String get undo => 'Deebisi';
+
+  @override
+  String get movedToTrash => 'Gara kuusaa haqameetti ce\'eera';
+
+  @override
+  String get trash => 'Kuusaa haqame';
+
+  @override
+  String get emptyTrash => 'Kuusaa haqame qulqulleessi';
+
+  @override
+  String get emptyTrashBody => 'Daldalli kun guutummaatti badu.';
+
+  @override
+  String get trashEmpty => 'Kuusaan haqame duwwaa dha';
+
+  @override
+  String get trashBody =>
+      'Daldalli haqame guyyaa 30f asitti tura. Tokko yoo deebifte, haftee herregaa kees ni deebi\'a.';
+
+  @override
+  String get restoreOne => 'Deebisi';
+
+  @override
+  String get txRestored => 'Daldalli deebi\'eera';
+
+  @override
+  String daysLeft(int n) {
+    return 'Guyyaa $n hafe';
+  }
+
+  @override
+  String trashRow(int n) {
+    return '$n haqame, guyyaa 30 tura';
+  }
+
+  @override
+  String get packagesTitle => 'Paakeejii bilbilaa';
+
+  @override
+  String packageEndsTitle(String name) {
+    return '$name dhiyootti xumurama';
+  }
+
+  @override
+  String packageEndsAt(String time) {
+    return 'Sa\'aatii $time dura itti fayyadami ykn haaromsi';
+  }
+
+  @override
+  String packageUntil(String date) {
+    return 'Hanga $date';
+  }
+
+  @override
+  String packageUsed(int pct) {
+    return '%$pct itti fayyadamte';
+  }
+
+  @override
+  String packageLeft(String left) {
+    return '$left hafe';
+  }
+
+  @override
+  String get packagesNote =>
+      'Ergaa dhiyeessaa tajaajilaa keessanii irraa. Kise dubbisa malee homaa hin ergu.';
+
+  @override
+  String get readPackages => 'Paakeejii bilbilaa agarsiisi';
+
+  @override
+  String get readPackagesBody =>
+      'Daataa, daqiiqaa fi SMS hafe, ergaa 994 fi Safaricom irraa';
+
+  @override
+  String get stopReadingBody =>
+      'Tokko yoo dhaamsite, Kise ergaa isaa dubbisuu dhaabbata, beeksisa dabalatee. Kan duraan olkaa\'ame ni hafa.';
+
+  @override
+  String get notRead => 'Hin dubbifamu';
+
+  @override
+  String get loanChannel => 'Yaadachiisa liqii';
+
+  @override
+  String loanDueLent(String person, String amount) {
+    return '$person $amount siif kaffaluu qaba';
+  }
+
+  @override
+  String loanDueBorrowed(String person, String amount) {
+    return '${person}f $amount kaffaluu qabda';
+  }
+
+  @override
+  String loanDueIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Guyyaa $n keessatti ga\'a',
+      one: 'Boru ga\'a',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanDueToday => 'Har\'a ga\'a';
+
+  @override
+  String get loanOverdue => 'Guyyaan kaffaltii darbeera';
+
+  @override
+  String get splitBill => 'Hiriyoota waliin qoodi';
+
+  @override
+  String get splitBillBody =>
+      'Qoodni tokkoon tokkoon isaa akka liqii siif kaffalamuuf Namoota keessatti galmaa\'a';
+
+  @override
+  String get splitNames => 'Eenyutu qooddate?';
+
+  @override
+  String get splitNamesHint => 'Maqaalee, koomaan addaan baasi';
+
+  @override
+  String get splitIncludeMe => 'Anis qooda koo kaffaleera';
+
+  @override
+  String splitEach(String amount) {
+    return 'Tokkoon tokkoon $amount';
+  }
+
+  @override
+  String splitDone(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Namoonni $n tokkoon tokkoon $amount siif kaffaluu qabu',
+      one: 'Namni 1 $amount siif kaffaluu qaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share => 'Qoodi';
+
+  @override
+  String get lookBack => 'Duubatti ilaali';
+
+  @override
+  String get wrappedOpen => 'Waggaa kee Kise waliin';
+
+  @override
+  String get wrappedOpenBody =>
+      'Maallaqni kee eessa akka deeme, kaardii muraasaan';
+
+  @override
+  String wrappedTitle(String year) {
+    return '$year Kise waliin';
+  }
+
+  @override
+  String get wrappedEmpty => 'Waggaa kana homtuu hin galmoofne';
+
+  @override
+  String wrappedActive(int days, int count) {
+    return 'Guyyaa $days irratti daldala $count';
+  }
+
+  @override
+  String wrappedKept(String amount) {
+    return '$amount qusatte';
+  }
+
+  @override
+  String wrappedOver(String amount) {
+    return 'Kan gale caalaa $amount bahe';
+  }
+
+  @override
+  String get wrappedTopCategory => 'Baay\'inaan kan itti baasite';
+
+  @override
+  String get wrappedTopPerson => 'Baay\'inaan kan kaffalte';
+
+  @override
+  String get wrappedBusiestMonth => 'Ji\'a baasiin itti baay\'ate';
+
+  @override
+  String get wrappedBiggest => 'Kaffaltii tokko guddaa';
+
+  @override
+  String get currency => 'Birrii';
+
+  @override
+  String get colDate => 'Guyyaa';
+
+  @override
+  String get colFees => 'Kaffaltii';
+
+  @override
+  String get colDetails => 'Bal\'ina';
+
+  @override
+  String get statementWhich => 'Ji\'a kami?';
+
+  @override
+  String get statementAll => 'Hunda';
+
+  @override
+  String statementTitle(String period) {
+    return 'Ibsa Kise · $period';
+  }
+
+  @override
+  String statementMade(String date) {
+    return 'Bilbila kana irratti kan qophaa\'e, $date';
+  }
+
+  @override
+  String get statementNet => 'Kaffaltii booda kan hafe';
+
+  @override
+  String get statementFooter =>
+      'Ergaa baankii fi waalet keessanii irraa. Ibsa baankii seeraa miti.';
+
+  @override
+  String get exportPdf => 'Ibsa (PDF)';
+
+  @override
+  String get exportPdfBody => 'Ji\'a tokko, maxxansuuf ykn erguuf qophaa\'e';
+
+  @override
+  String get exportXlsx => 'Excel (.xlsx)';
+
+  @override
+  String get exportXlsxBody =>
+      'Ji\'a tokko ykn hunda, guyyaa fi lakkoofsa dhugaa waliin';
+
+  @override
+  String get splitCategories => 'Ramaddiiwwan gidduutti qoodi';
+
+  @override
+  String get splitCategoriesHint => 'Kaffaltii waan tokkoo ol kaffaleef';
+
+  @override
+  String get splitCategoriesBody =>
+      'Qaama maallaqaa gara ramaddii biraatti dabarsi. Kan hafe bakka isaa tura.';
+
+  @override
+  String get splitRest => 'Kan hafe, kaffaltii dabalatee';
+
+  @override
+  String get splitAddPart => 'Qaama dabali';
+
+  @override
+  String splitUpTo(String amount) {
+    return 'Hanga $amount';
+  }
 }

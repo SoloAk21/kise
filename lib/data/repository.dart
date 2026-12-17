@@ -2,6 +2,8 @@
 /// data set of one person is small enough that this stays fast.
 library;
 
+import 'dart:math' as math;
+
 import 'package:sqlite3/sqlite3.dart';
 
 import '../core/categorize/categorizer.dart';
@@ -34,6 +36,9 @@ class Repository {
   void setSetting(String key, String value) =>
       db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
           [key, value]);
+
+  /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
+  static const parserVersion = 31;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -118,6 +123,22 @@ class Repository {
         final moved = p.direction == Direction.credit ? known + p.amount : known - p.amount - p.fee - p.vat;
         if ((moved - stated).abs() < 0.015) return r['id'] as int;
       }
+      // No exact fit: charges the message didn't spell out (VAT, levies) leave a small gap. The
+      // account whose balance comes closest, within a few birr or 2% of the amount, is the one.
+      final tol = math.max(50.0, p.amount * 0.02);
+      int? best;
+      var bestGap = double.infinity;
+      for (final r in rows) {
+        final known = (r['balance'] as num?)?.toDouble();
+        if (known == null) continue;
+        final moved = p.direction == Direction.credit ? known + p.amount : known - p.amount;
+        final gap = (moved - stated).abs();
+        if (gap <= tol && gap < bestGap) {
+          best = r['id'] as int;
+          bestGap = gap;
+        }
+      }
+      if (best != null) return best;
     }
     final sorted = [...rows]..sort((a, b) => ((b['balance_at'] as int?) ?? 0).compareTo((a['balance_at'] as int?) ?? 0));
     return sorted.first['id'] as int;
@@ -158,6 +179,7 @@ class Repository {
   ImportResult importSms(List<RawSms> messages) {
     final cz = categorizer();
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
+    final muted = {...?getSetting('muted_providers')?.split(',')};
     // Oldest first, so balances always end on the newest message whatever order the phone gave.
     final ordered = [...messages]..sort((a, b) {
         final c = a.date.compareTo(b.date);
@@ -167,7 +189,7 @@ class Repository {
       for (final m in ordered) {
         if (m.id > maxId) maxId = m.id;
         final provider = providerForSender(m.address);
-        if (provider == null) continue;
+        if (provider == null || muted.contains(provider.id)) continue;
         final p = parseBody(provider.id, m.body);
         if (p == null) {
           if (_looksFinancial(m.body)) {
@@ -193,16 +215,27 @@ class Repository {
   bool _store(int smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
     final ms = at.millisecondsSinceEpoch;
     final exists = db.select(
-        'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) OR (provider = ? AND reference = ?)',
-        [smsId, ms, body, p.providerId, p.reference]);
+        // The same alert sent twice (banks do this, minutes apart) has the same amount and the same
+        // resulting balance; a shared reference only counts when the amount matches too.
+        'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) '
+        'OR (provider = ? AND reference = ? AND amount = ?) '
+        'OR (provider = ? AND direction = ? AND amount = ? AND balance_after = ? AND ABS(occurred_at - ?) < 1800000)',
+        [smsId, ms, body, p.providerId, p.reference, p.amount, p.providerId, p.direction.name, p.amount, p.balance, ms]);
     if (exists.isNotEmpty) return false;
+    // A reference reused for a different amount (a fee message, a bank that recycles numbers)
+    // is kept off this row: references are unique per provider.
+    final ref = p.reference != null &&
+            db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [p.providerId, p.reference])
+                .isNotEmpty
+        ? null
+        : p.reference;
     final acct = accountFor(p.providerId, p.accountHint, p: p, at: ms);
     final cat = cz.categorize(counterparty: p.counterparty, text: body, direction: p.direction, kind: p.kind);
     db.execute(
       'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
       'counterparty, reference, occurred_at, category_id, raw) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       [acct, smsId, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
-        p.counterparty, p.reference, ms, cat, body],
+        p.counterparty, ref, ms, cat, body],
     );
     _moveBalance(acct, ms, p);
     _touched.add(acct);
@@ -221,7 +254,7 @@ class Repository {
     const window = 15 * 60 * 1000;
     final match = db.select(
         'SELECT id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
-        'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND abs(amount - ?) < 0.005 '
+        'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND deleted_at IS NULL AND abs(amount - ?) < 0.005 '
         'AND occurred_at BETWEEN ? AND ? '
         'AND kind IN (\'transfer\', \'deposit\', \'withdrawal\') ORDER BY abs(occurred_at - ?) LIMIT 1',
         [id, acct, other.name, p.amount, ms - window, ms + window, ms]);
@@ -256,7 +289,7 @@ class Repository {
     final events = <(int, double?, double)>[]; // (time, stated balance, change)
     for (final r in db.select(
         'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
-        'WHERE account_id = ? AND is_manual = 0 ORDER BY occurred_at, id', [acct])) {
+        'WHERE account_id = ? AND is_manual = 0 AND deleted_at IS NULL ORDER BY occurred_at, id', [acct])) {
       final amount = (r['amount'] as num).toDouble();
       final change = r['direction'] == Direction.credit.name
           ? amount
@@ -291,6 +324,13 @@ class Repository {
   /// the provider's only numbered account, then rebuilds every balance.
   void reconcile() {
     inTransaction(db, () {
+      emptyTrash(all: false);
+      // The parser learned new formats or senders: read the whole inbox again once. Messages
+      // already imported are skipped by their id, so this only adds what was missed.
+      if ((int.tryParse(getSetting('parser_version') ?? '') ?? 0) < parserVersion) {
+        lastSmsId = 0;
+        setSetting('parser_version', '$parserVersion');
+      }
       if (getSetting('balance_v2') == null) {
         // A balance typed by the person carries a time no message has: keep it as an anchor.
         for (final a in db.select('SELECT id, balance, balance_at FROM accounts WHERE balance IS NOT NULL')) {
@@ -443,7 +483,26 @@ class Repository {
 
   // ---------------------------------------------------------------- transactions
   List<Tx> transactions() =>
-      db.select('SELECT * FROM transactions ORDER BY occurred_at DESC, id DESC').map(_tx).toList();
+      db.select('SELECT * FROM transactions WHERE deleted_at IS NULL ORDER BY occurred_at DESC, id DESC').map(_tx).toList();
+
+  /// Deleted transactions still in the trash, newest deletion first, with when each was deleted.
+  List<(Tx, DateTime)> trash() => db
+      .select('SELECT * FROM transactions WHERE deleted_at > 0 ORDER BY deleted_at DESC')
+      .map((r) => (_tx(r), DateTime.fromMillisecondsSinceEpoch(r['deleted_at'] as int)))
+      .toList();
+
+  void restoreTx(int id) {
+    final acct = db.select('SELECT account_id FROM transactions WHERE id = ?', [id]).firstOrNull?['account_id'] as int?;
+    db.execute('UPDATE transactions SET deleted_at = NULL WHERE id = ?', [id]);
+    if (acct != null) recomputeBalance(acct);
+  }
+
+  /// Empties the trash: everything in it, or only what was deleted more than 30 days ago.
+  void emptyTrash({bool all = true}) {
+    final cutoff = DateTime.now().subtract(const Duration(days: 30)).millisecondsSinceEpoch;
+    db.execute('UPDATE transactions SET deleted_at = -1, raw = NULL, note = NULL, counterparty = NULL '
+        'WHERE deleted_at > 0 ${all ? '' : 'AND deleted_at < $cutoff'}');
+  }
 
   Tx? transaction(int id) {
     final r = db.select('SELECT * FROM transactions WHERE id = ?', [id]);
@@ -464,12 +523,17 @@ class Repository {
 
   void updateTx(Tx t) => db.execute(
         'UPDATE transactions SET category_id = ?, note = ?, is_excluded = ?, amount = ?, direction = ?, '
-        'counterparty = ?, occurred_at = ? WHERE id = ?',
+        'counterparty = ?, occurred_at = ?, splits = ? WHERE id = ?',
         [t.categoryId, t.note, t.excluded ? 1 : 0, t.amount, t.direction.name, t.counterparty,
-          t.occurredAt.millisecondsSinceEpoch, t.id],
+          t.occurredAt.millisecondsSinceEpoch, Tx.encodeSplits(t.splits), t.id],
       );
 
-  void deleteTx(int id) => db.execute('DELETE FROM transactions WHERE id = ?', [id]);
+  /// Moves a transaction to the trash for 30 days. Its balance effect is undone at once.
+  void deleteTx(int id) {
+    final acct = db.select('SELECT account_id FROM transactions WHERE id = ?', [id]).firstOrNull?['account_id'] as int?;
+    db.execute('UPDATE transactions SET deleted_at = ? WHERE id = ?', [DateTime.now().millisecondsSinceEpoch, id]);
+    if (acct != null) recomputeBalance(acct);
+  }
 
   /// Applies [categoryId] to every transaction whose counterparty contains [pattern].
   int recategorize(String pattern, int categoryId) {
@@ -501,6 +565,7 @@ class Repository {
         manual: r['is_manual'] == 1,
         excluded: r['is_excluded'] == 1,
         smsId: r['sms_id'] as int?,
+        splits: Tx.parseSplits(r['splits'] as String?),
       );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);
@@ -550,7 +615,8 @@ class Repository {
     final out = <String, int>{};
     for (final r in db.select(
         'SELECT lower(trim(counterparty)) AS cp, category_id, count(*) AS n FROM transactions '
-        'WHERE counterparty IS NOT NULL AND category_id IS NOT NULL GROUP BY cp, category_id ORDER BY n DESC')) {
+        'WHERE counterparty IS NOT NULL AND category_id IS NOT NULL AND deleted_at IS NULL '
+        'GROUP BY cp, category_id ORDER BY n DESC')) {
       out.putIfAbsent(r['cp'] as String, () => r['category_id'] as int);
     }
     return out;

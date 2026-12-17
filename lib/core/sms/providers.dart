@@ -69,6 +69,8 @@ const providers = <Provider>[
   Provider('shabelle', 'Shabelle Bank', 'ሸበሌ ባንክ', ['shabelle', 'shabelleba', 'shabellebank'], 0xFF0277BD),
   Provider('tsedey', 'Tsedey Bank', 'ፀደይ ባንክ', ['tsedey', 'tsedeybank'], 0xFF558B2F),
   Provider('halalpay', 'HalalPay', 'ሀላል ፔይ', ['halalpay'], 0xFF43A047, isWallet: true),
+  Provider('visionfund', 'VisionFund Microfinance', 'ቪዥን ፈንድ ማይክሮፋይናንስ', ['visionfund', 'visionfundmfi'], 0xFFE65100,
+      short: 'VisionFund', shortAm: 'ቪዥን ፈንድ'),
 ];
 
 /// Pseudo-provider for transactions the user typed in.
@@ -126,6 +128,9 @@ String providerFullName(String id, [String lang = 'en']) {
 
 /// Finds the provider for an SMS sender address, or null for anything else
 /// (including every personal phone number).
+/// Brands that share a bank's name but send ads, bets or shop offers, not account alerts.
+final notBankSender = RegExp(r'gebeya|bet(?:ting)?$|betting|lotter|sport|games?$|promo|offer');
+
 Provider? providerForSender(String address) {
   final s = normalizeSender(address);
   if (s.isEmpty) return null;
@@ -137,7 +142,9 @@ Provider? providerForSender(String address) {
   for (final p in providers) {
     if (p.senders.contains(s)) return p;
   }
-  // Sender IDs such as "CBE-Alert" or "AwashBankSC": prefix match on longer aliases.
+  // Sender IDs such as "CBE-Alert" or "AwashBankSC": prefix match on longer aliases, but never a
+  // bank's betting, lottery or shop brand ("ZemenGEBEYA", "Zemen Betting").
+  if (notBankSender.hasMatch(s)) return null;
   for (final p in providers) {
     for (final alias in p.senders) {
       if (alias.length >= 4 && !RegExp(r'^\d+$').hasMatch(alias) && s.startsWith(alias)) return p;
