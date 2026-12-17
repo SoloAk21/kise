@@ -172,6 +172,18 @@ class Native {
   static Future<void> shareText(String subject, String text) =>
       _ch.invokeMethod('share.text', {'subject': subject, 'text': text});
   /// Only Kise's own GitHub pages; opens in the browser, Kise itself stays offline.
+  /// The text lines of a PDF statement, read by Android itself. Throws [PdfTextError] when the file
+  /// is locked ("password"), this phone cannot read PDF text ("unsupported") or it is damaged.
+  static Future<List<String>> pdfText(Uint8List bytes, {String? password}) async {
+    final r = await _ch.invokeMapMethod<String, Object?>('pdf.text', {'bytes': bytes, 'password': password});
+    final error = r?['error'] as String?;
+    if (error != null || r == null) throw PdfTextError(error ?? 'unreadable');
+    return (r['lines'] as List).cast<String>();
+  }
+
+  /// Opens a bank's receipt page in the browser (https only).
+  static Future<void> openReceipt(String url) => _ch.invokeMethod('open.receipt', {'url': url});
+
   static Future<void> openUrl(String url) => _ch.invokeMethod('open.url', {'url': url});
   static Future<String> appVersion() async => await _ch.invokeMethod<String>('app.version') ?? '';
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
@@ -198,4 +210,11 @@ class SenderHint {
   final int money;
   final String sample;
   final DateTime last;
+}
+
+class PdfTextError implements Exception {
+  const PdfTextError(this.reason);
+
+  /// "password", "unsupported" or "unreadable".
+  final String reason;
 }

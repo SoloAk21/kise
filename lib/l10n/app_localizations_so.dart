@@ -1915,4 +1915,165 @@ class LSo extends L {
   String splitUpTo(String amount) {
     return 'Ilaa $amount';
   }
+
+  @override
+  String get toCheck => 'Kuwa la hubinayo';
+
+  @override
+  String get checkThese => 'Kuwan hubi';
+
+  @override
+  String get checkTheseHelp =>
+      'Kise kuma hubsanayn kuwan. Mid fur si aad u saxdo, ama taabo Waa sax.';
+
+  @override
+  String checkTheseBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dhaqdhaqaaq oo la hubinayo',
+      one: '1 dhaqdhaqaaq oo la hubinayo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looksRight => 'Waa sax';
+
+  @override
+  String get notSure => 'Kise kuma hubsanayn kan';
+
+  @override
+  String get notSureBody => 'Hubi lacagta iyo in ay soo gashay ama baxday.';
+
+  @override
+  String get fixAmount => 'Sax lacagta';
+
+  @override
+  String openReceipt(String site) {
+    return 'Fur rasiidka ($site)';
+  }
+
+  @override
+  String get sharedTitle => 'Ku dar qoraalka la wadaagay';
+
+  @override
+  String get sharedBody =>
+      'Kise wuxuu ka akhriyay qoraalka aad wadaagtay. Hubi, kadib ku dar.';
+
+  @override
+  String get addIt => 'Ku dar';
+
+  @override
+  String get sharedAdded => 'Waa la daray';
+
+  @override
+  String get sharedDuplicate =>
+      'Hore ayuu Kise ugu jiray, markaa laba jeer laguma darin';
+
+  @override
+  String get sharedNotRead =>
+      'Kise kama akhrin karin lacag qoraalkaas. Halkan ku buuxi.';
+
+  @override
+  String get spanThisWeek => 'Toddobaadkan';
+
+  @override
+  String get spanThisMonth => 'Bishan';
+
+  @override
+  String get spanLastMonth => 'Bishii hore';
+
+  @override
+  String get spanThisYear => 'Sannadkan';
+
+  @override
+  String get statementImport => 'Soo geli bayaan bangi';
+
+  @override
+  String get statementImportShort => 'Soo gelin';
+
+  @override
+  String get statementImportBody =>
+      'PDF, Excel ama CSV bangigaaga. Kuwa horeba Kise ku jira waa laga boodaa.';
+
+  @override
+  String get statementNothing => 'Kise kama helin dhaqdhaqaaq faylkaas';
+
+  @override
+  String get statementPdfUnsupported =>
+      'Taleefankan kama akhrin karo qoraal PDF. Bangigaaga weydii Excel ama CSV.';
+
+  @override
+  String get statementLocked => 'Bayaankan waa xiran yahay';
+
+  @override
+  String get statementLockedBody =>
+      'Qor furaha uu bangigaagu bixiyay. Kise wuxuu u isticmaalaa oo kaliya akhrinta faylkan.';
+
+  @override
+  String get statementWrongPassword => 'Furahaas ma furin. Mar kale isku day.';
+
+  @override
+  String get statementPassword => 'Furaha bayaanka';
+
+  @override
+  String get statementOpen => 'Fur';
+
+  @override
+  String statementFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dhaqdhaqaaq ayaa la helay',
+      one: '1 dhaqdhaqaaq ayaa la helay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementInto => 'Ku dar akoonka';
+
+  @override
+  String statementNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cusub',
+      one: '1 cusub',
+      zero: 'Wax cusub ma jiro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAlready(int count) {
+    return '$count horeba Kise ugu jira SMS-kaaga';
+  }
+
+  @override
+  String get statementInKise => 'horeba Kise ku jira';
+
+  @override
+  String statementImportN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Soo geli $count',
+      one: 'Soo geli 1',
+      zero: 'Wax la geliyo ma jiro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dhaqdhaqaaq ayaa la daray',
+      one: '1 dhaqdhaqaaq ayaa la daray',
+    );
+    return '$_temp0';
+  }
 }

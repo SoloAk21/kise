@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../core/model/models.dart';
+import '../core/sms/parser.dart' show receiptUrl;
 import '../core/sms/providers.dart';
+import '../platform/native.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
@@ -62,6 +64,46 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
   void dispose() {
     _note.dispose();
     super.dispose();
+  }
+
+  /// Fixes the amount or direction the parser was unsure about.
+  Future<void> _correct(Tx t) async {
+    final s = AppScope.read(context);
+    final l = L.of(context);
+    final ctrl = TextEditingController(text: t.amount.toStringAsFixed(2));
+    var dir = t.direction;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => StatefulBuilder(
+        builder: (d, set) => AlertDialog(
+          title: Text(l.fixAmount),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            SegmentedButton<Direction>(
+              segments: [
+                ButtonSegment(value: Direction.debit, label: Text(l.spent)),
+                ButtonSegment(value: Direction.credit, label: Text(l.received)),
+              ],
+              selected: {dir},
+              onSelectionChanged: (v) => set(() => dir = v.first),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: ctrl,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: l.amount),
+            ),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(d, true), child: Text(l.save)),
+          ],
+        ),
+      ),
+    );
+    final v = double.tryParse(ctrl.text.replaceAll(',', '').trim());
+    ctrl.dispose();
+    if (ok != true || v == null || v <= 0 || !mounted) return;
+    s.mutate((r) => r.correctTx(t.id, amount: v, direction: dir));
   }
 
   /// Files part of a payment under other categories (shopping that was half food, half home).
@@ -237,6 +279,7 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
     final cat = s.category(t.categoryId);
     final acct = s.account(t.accountId);
     final credit = t.direction == Direction.credit;
+    final receipt = t.raw == null ? null : receiptUrl(t.raw!);
 
     Widget row(String k, String v) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
@@ -280,12 +323,45 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
         Text(money(credit ? t.amount : -t.amount, lang, signed: true),
             style: theme.textTheme.displaySmall?.copyWith(color: credit ? positiveOf(context) : negativeOf(context))),
         const SizedBox(height: 12),
+        if (t.needsReview) ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Icon(Icons.fact_check_outlined, color: negativeOf(context)),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(l.notSure, style: theme.textTheme.titleMedium)),
+                ]),
+                const SizedBox(height: 6),
+                Text(l.notSureBody),
+                Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  TextButton(onPressed: () => _correct(t), child: Text(l.fixAmount)),
+                  FilledButton.tonal(
+                    onPressed: () => s.mutate((r) => r.markReviewed(t.id)),
+                    child: Text(l.looksRight),
+                  ),
+                ]),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
         const SizedBox(height: 12),
         if (acct != null) row(l.account, accountLabel(acct, lang)),
         if (t.fee > 0) row(l.serviceCharge, money(t.fee, lang)),
         if (t.vat > 0) row(l.vat, money(t.vat, lang)),
         if (t.balanceAfter != null) row(l.balanceAfter, money(t.balanceAfter!, lang)),
         if (t.reference != null) row(l.reference, t.reference!),
+        if (receipt != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: Text(l.openReceipt(Uri.tryParse(receipt)?.host ?? '')),
+              onPressed: () => Native.openReceipt(receipt),
+            ),
+          ),
         const SizedBox(height: 8),
         Card(
           child: ListTile(

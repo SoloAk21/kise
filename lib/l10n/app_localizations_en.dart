@@ -1901,4 +1901,167 @@ class LEn extends L {
   String splitUpTo(String amount) {
     return 'Up to $amount';
   }
+
+  @override
+  String get toCheck => 'To check';
+
+  @override
+  String get checkThese => 'Check these';
+
+  @override
+  String get checkTheseHelp =>
+      'Kise wasn\'t fully sure about these. Open one to fix it, or tap Looks right.';
+
+  @override
+  String checkTheseBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions to check',
+      one: '1 transaction to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looksRight => 'Looks right';
+
+  @override
+  String get notSure => 'Kise wasn\'t sure about this one';
+
+  @override
+  String get notSureBody =>
+      'Check the amount and whether money came in or went out.';
+
+  @override
+  String get fixAmount => 'Fix amount';
+
+  @override
+  String openReceipt(String site) {
+    return 'Open receipt ($site)';
+  }
+
+  @override
+  String get sharedTitle => 'Add from shared text';
+
+  @override
+  String get sharedBody =>
+      'Kise read this from the text you shared. Check it, then add it.';
+
+  @override
+  String get addIt => 'Add';
+
+  @override
+  String get sharedAdded => 'Added';
+
+  @override
+  String get sharedDuplicate => 'Already in Kise, so it wasn\'t added twice';
+
+  @override
+  String get sharedNotRead =>
+      'Kise couldn\'t read an amount in that text. Fill it in here.';
+
+  @override
+  String get spanThisWeek => 'This week';
+
+  @override
+  String get spanThisMonth => 'This month';
+
+  @override
+  String get spanLastMonth => 'Last month';
+
+  @override
+  String get spanThisYear => 'This year';
+
+  @override
+  String get statementImport => 'Import a statement';
+
+  @override
+  String get statementImportShort => 'Import';
+
+  @override
+  String get statementImportBody =>
+      'PDF, Excel or CSV from your bank. Rows already in Kise are skipped.';
+
+  @override
+  String get statementNothing =>
+      'Kise couldn\'t find transactions in that file';
+
+  @override
+  String get statementPdfUnsupported =>
+      'This phone can\'t read text from PDFs. Ask your bank for Excel or CSV instead.';
+
+  @override
+  String get statementLocked => 'This statement is locked';
+
+  @override
+  String get statementLockedBody =>
+      'Type the password your bank gave for it. Kise uses it only to read this file.';
+
+  @override
+  String get statementWrongPassword =>
+      'That password didn\'t open it. Try again.';
+
+  @override
+  String get statementPassword => 'Statement password';
+
+  @override
+  String get statementOpen => 'Open';
+
+  @override
+  String statementFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions found',
+      one: '1 transaction found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementInto => 'Add to account';
+
+  @override
+  String statementNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+      one: '1 new',
+      zero: 'Nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAlready(int count) {
+    return '$count already in Kise from your SMS';
+  }
+
+  @override
+  String get statementInKise => 'already in Kise';
+
+  @override
+  String statementImportN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count',
+      one: 'Import 1',
+      zero: 'Nothing to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions added',
+      one: '1 transaction added',
+    );
+    return '$_temp0';
+  }
 }

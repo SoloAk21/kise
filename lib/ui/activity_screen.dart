@@ -5,11 +5,26 @@ import '../core/calendar/calendar.dart';
 import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import 'fees_screen.dart' show FeePeriod, feePeriodRange;
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
 
 enum _Filter { all, income, expense, uncategorised }
+
+/// Time spans for the Activity filter, in the calendar the user picked.
+enum _Span { all, thisWeek, thisMonth, lastMonth, thisYear }
+
+(DateTime, DateTime)? _spanRange(_Span s, DateTime now) => switch (s) {
+      _Span.all => null,
+      _Span.thisWeek => (weekStart(now), weekStart(now).add(const Duration(days: 7))),
+      _Span.thisMonth => (monthStartIn(now), monthEndIn(now)),
+      _Span.lastMonth => (addMonths(now, -1), monthStartIn(now)),
+      _Span.thisYear => feePeriodRange(FeePeriod.year, now, 0),
+    };
+
+/// ">1000" and "<500" typed in the search box set the amount range.
+final _amountToken = RegExp(r'([<>])\s*([\d][\d,]*(?:\.\d+)?)');
 
 class ActivityScreen extends StatefulWidget {
   const ActivityScreen({super.key});
@@ -23,8 +38,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
   bool _people = false;
   int? _account;
   double? _min, _max;
+  _Span _span = _Span.all;
 
-  bool get _extraFilters => _account != null || _min != null || _max != null;
+  bool get _extraFilters => _account != null || _min != null || _max != null || _span != _Span.all;
+  bool get _narrowed => _extraFilters || _filter != _Filter.all || _q.isNotEmpty;
 
   bool _matches(Tx t, AppScopeLookup cat) {
     switch (_filter) {
@@ -39,8 +56,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
     if (_account != null && t.accountId != _account) return false;
     if (_min != null && t.amount < _min!) return false;
     if (_max != null && t.amount > _max!) return false;
-    if (_q.isEmpty) return true;
-    final q = _q.toLowerCase();
+    final range = _spanRange(_span, DateTime.now());
+    if (range != null && (t.occurredAt.isBefore(range.$1) || !t.occurredAt.isBefore(range.$2))) return false;
+    var q = _q.toLowerCase();
+    for (final m in _amountToken.allMatches(q)) {
+      final v = double.tryParse(m[2]!.replaceAll(',', '')) ?? 0;
+      if (m[1] == '>' && t.amount <= v) return false;
+      if (m[1] == '<' && t.amount >= v) return false;
+    }
+    q = q.replaceAll(_amountToken, '').trim();
+    if (q.isEmpty) return true;
     return (t.counterparty ?? '').toLowerCase().contains(q) ||
         (t.note ?? '').toLowerCase().contains(q) ||
         (cat(t.categoryId) ?? '').toLowerCase().contains(q) ||
@@ -52,6 +77,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     final l = L.of(context);
     final lang = langOf(context);
     int? account = _account;
+    var span = _span;
     final min = TextEditingController(text: _min?.toStringAsFixed(0) ?? '');
     final max = TextEditingController(text: _max?.toStringAsFixed(0) ?? '');
     final apply = await showModalBottomSheet<bool>(
@@ -63,6 +89,17 @@ class _ActivityScreenState extends State<ActivityScreen> {
           padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(ctx).bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l.filters, style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final (v, label) in [
+                (_Span.all, l.filterAll),
+                (_Span.thisWeek, l.spanThisWeek),
+                (_Span.thisMonth, l.spanThisMonth),
+                (_Span.lastMonth, l.spanLastMonth),
+                (_Span.thisYear, l.spanThisYear),
+              ])
+                ChoiceChip(label: Text(label), selected: span == v, onSelected: (_) => set(() => span = v)),
+            ]),
             const SizedBox(height: 12),
             DropdownButtonFormField<int?>(
               initialValue: account,
@@ -106,6 +143,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     double? p(String v) => double.tryParse(v.replaceAll(',', ''));
     setState(() {
       _account = apply ? account : null;
+      _span = apply ? span : _Span.all;
       _min = apply ? p(min.text) : null;
       _max = apply ? p(max.text) : null;
     });
@@ -204,6 +242,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
               ),
           ]),
         ),
+        if (_narrowed && list.isNotEmpty) _Totals(list: list),
         Expanded(
           child: list.isEmpty
               ? ListView(children: [EmptyState(title: l.noTransactions, body: l.noTransactionsBody)])
@@ -227,6 +266,38 @@ class _ActivityScreenState extends State<ActivityScreen> {
 }
 
 typedef AppScopeLookup = String? Function(int? id);
+
+/// What the search or filter found, added up: the local answer to "how much did I spend on…".
+class _Totals extends StatelessWidget {
+  const _Totals({required this.list});
+  final List<Tx> list;
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final lang = langOf(context);
+    final theme = Theme.of(context);
+    var inSum = 0.0, outSum = 0.0;
+    for (final t in list) {
+      if (t.excluded) continue;
+      if (t.direction == Direction.credit) {
+        inSum += t.amount;
+      } else {
+        outSum += t.amount + t.fee + t.vat;
+      }
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+      child: Row(children: [
+        Expanded(child: Text(l.txnCount(list.length), style: theme.textTheme.labelLarge)),
+        if (inSum > 0)
+          Text('+${money(inSum, lang)}', style: theme.textTheme.labelLarge?.copyWith(color: positiveOf(context))),
+        if (inSum > 0 && outSum > 0) const SizedBox(width: 12),
+        if (outSum > 0)
+          Text('−${money(outSum, lang)}', style: theme.textTheme.labelLarge?.copyWith(color: negativeOf(context))),
+      ]),
+    );
+  }
+}
 
 class _PeopleList extends StatelessWidget {
   const _PeopleList({required this.query});

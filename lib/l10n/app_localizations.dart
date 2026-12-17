@@ -3291,6 +3291,222 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Up to {amount}'**
   String splitUpTo(String amount);
+
+  /// No description provided for @toCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get toCheck;
+
+  /// No description provided for @checkThese.
+  ///
+  /// In en, this message translates to:
+  /// **'Check these'**
+  String get checkThese;
+
+  /// No description provided for @checkTheseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise wasn\'t fully sure about these. Open one to fix it, or tap Looks right.'**
+  String get checkTheseHelp;
+
+  /// No description provided for @checkTheseBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction to check} other{{count} transactions to check}}'**
+  String checkTheseBanner(int count);
+
+  /// No description provided for @looksRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks right'**
+  String get looksRight;
+
+  /// No description provided for @notSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise wasn\'t sure about this one'**
+  String get notSure;
+
+  /// No description provided for @notSureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amount and whether money came in or went out.'**
+  String get notSureBody;
+
+  /// No description provided for @fixAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix amount'**
+  String get fixAmount;
+
+  /// No description provided for @openReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open receipt ({site})'**
+  String openReceipt(String site);
+
+  /// No description provided for @sharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from shared text'**
+  String get sharedTitle;
+
+  /// No description provided for @sharedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise read this from the text you shared. Check it, then add it.'**
+  String get sharedBody;
+
+  /// No description provided for @addIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addIt;
+
+  /// No description provided for @sharedAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get sharedAdded;
+
+  /// No description provided for @sharedDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Kise, so it wasn\'t added twice'**
+  String get sharedDuplicate;
+
+  /// No description provided for @sharedNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t read an amount in that text. Fill it in here.'**
+  String get sharedNotRead;
+
+  /// No description provided for @spanThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get spanThisWeek;
+
+  /// No description provided for @spanThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get spanThisMonth;
+
+  /// No description provided for @spanLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get spanLastMonth;
+
+  /// No description provided for @spanThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get spanThisYear;
+
+  /// No description provided for @statementImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a statement'**
+  String get statementImport;
+
+  /// No description provided for @statementImportShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get statementImportShort;
+
+  /// No description provided for @statementImportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, Excel or CSV from your bank. Rows already in Kise are skipped.'**
+  String get statementImportBody;
+
+  /// No description provided for @statementNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t find transactions in that file'**
+  String get statementNothing;
+
+  /// No description provided for @statementPdfUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t read text from PDFs. Ask your bank for Excel or CSV instead.'**
+  String get statementPdfUnsupported;
+
+  /// No description provided for @statementLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This statement is locked'**
+  String get statementLocked;
+
+  /// No description provided for @statementLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password your bank gave for it. Kise uses it only to read this file.'**
+  String get statementLockedBody;
+
+  /// No description provided for @statementWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password didn\'t open it. Try again.'**
+  String get statementWrongPassword;
+
+  /// No description provided for @statementPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement password'**
+  String get statementPassword;
+
+  /// No description provided for @statementOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get statementOpen;
+
+  /// No description provided for @statementFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction found} other{{count} transactions found}}'**
+  String statementFound(int count);
+
+  /// No description provided for @statementInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to account'**
+  String get statementInto;
+
+  /// No description provided for @statementNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing new} =1{1 new} other{{count} new}}'**
+  String statementNew(int count);
+
+  /// No description provided for @statementAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} already in Kise from your SMS'**
+  String statementAlready(int count);
+
+  /// No description provided for @statementInKise.
+  ///
+  /// In en, this message translates to:
+  /// **'already in Kise'**
+  String get statementInKise;
+
+  /// No description provided for @statementImportN.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to import} =1{Import 1} other{Import {count}}}'**
+  String statementImportN(int count);
+
+  /// No description provided for @statementAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction added} other{{count} transactions added}}'**
+  String statementAdded(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

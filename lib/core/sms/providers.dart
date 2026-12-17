@@ -153,6 +153,27 @@ Provider? providerForSender(String address) {
   return null;
 }
 
+/// The bank or wallet a piece of text is from (a shared receipt or screenshot text has no
+/// sender): the provider whose name appears in it, the longest name winning ("CBE Birr" over
+/// "CBE"). Cash when none does.
+String detectProvider(String text) {
+  final t = text.toLowerCase();
+  var best = cashProvider.id;
+  var bestLen = 0;
+  for (final p in providers) {
+    final names = {p.name, p.short, for (final a in p.senders) if (a.length >= 4 && !RegExp(r'^[\d+]+$').hasMatch(a)) a};
+    for (final n in names) {
+      final w = n.toLowerCase();
+      if (w.length <= bestLen) continue;
+      if (RegExp('(^|[^a-z])${RegExp.escape(w)}(\$|[^a-z])').hasMatch(t)) {
+        best = p.id;
+        bestLen = w.length;
+      }
+    }
+  }
+  return best;
+}
+
 /// All aliases, passed to the native SMS reader so that it only returns bank messages.
 List<String> allSenderAliases() => [for (final p in providers) ...p.senders, ...customSenders.keys];
 

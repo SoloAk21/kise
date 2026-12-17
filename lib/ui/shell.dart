@@ -6,6 +6,7 @@ import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart' show offerCloudRestore;
+import 'shared_text.dart';
 import 'tx_screens.dart' show openAddTransaction;
 import '../platform/native.dart';
 
@@ -39,6 +40,10 @@ class ShellState extends State<Shell> {
     final a = await Native.takeAction();
     if (!mounted || a == null) return;
     Navigator.of(context).popUntil((r) => r.isFirst);
+    if (a.startsWith('share:')) {
+      await openSharedText(context, a.substring(6));
+      return;
+    }
     if (a == 'add') openAddTransaction(context);
     if (a == 'plan') go(2);
     if (a == 'activity') go(1);

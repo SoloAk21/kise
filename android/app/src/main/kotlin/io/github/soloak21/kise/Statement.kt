@@ -96,3 +96,56 @@ object Statement {
         return out.toByteArray()
     }
 }
+
+/**
+ * The text of a PDF statement a bank gave the user, read by Android itself (PdfRenderer text
+ * extraction: Android 15+, or Android 11-14 with the PDF module update). No library and no
+ * network; the copy written to the cache for reading is deleted at once.
+ */
+object PdfText {
+    /** "lines" with the text lines, or "error": "password", "unsupported" or "unreadable". */
+    fun read(context: android.content.Context, bytes: ByteArray, password: String?): Map<String, Any> {
+        val sdk = android.os.Build.VERSION.SDK_INT
+        val preV = sdk in 30..34 &&
+            android.os.ext.SdkExtensions.getExtensionVersion(android.os.Build.VERSION_CODES.S) >= 13
+        if (sdk < 35 && !preV) return mapOf("error" to "unsupported")
+        val file = java.io.File(context.cacheDir, "statement-import.pdf")
+        return try {
+            file.writeBytes(bytes)
+            android.os.ParcelFileDescriptor.open(file, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+                mapOf("lines" to (if (sdk >= 35) readV(fd, password) else readPreV(fd, password)))
+            }
+        } catch (_: SecurityException) {
+            mapOf("error" to "password") // Locked with a password, or the wrong one was typed.
+        } catch (_: Exception) {
+            mapOf("error" to "unreadable")
+        } finally {
+            file.delete()
+        }
+    }
+
+    private fun params(password: String?) =
+        android.graphics.pdf.LoadParams.Builder().apply { if (!password.isNullOrEmpty()) setPassword(password) }.build()
+
+    @android.annotation.SuppressLint("NewApi")
+    private fun readV(fd: android.os.ParcelFileDescriptor, password: String?): List<String> {
+        val out = ArrayList<String>()
+        android.graphics.pdf.PdfRenderer(fd, params(password)).use { r ->
+            for (i in 0 until minOf(r.pageCount, 300)) {
+                r.openPage(i).use { page -> page.textContents.forEach { out.addAll(it.text.split('\n')) } }
+            }
+        }
+        return out
+    }
+
+    @android.annotation.SuppressLint("NewApi")
+    private fun readPreV(fd: android.os.ParcelFileDescriptor, password: String?): List<String> {
+        val out = ArrayList<String>()
+        android.graphics.pdf.PdfRendererPreV(fd, params(password)).use { r ->
+            for (i in 0 until minOf(r.pageCount, 300)) {
+                r.openPage(i).use { page -> page.textContents.forEach { out.addAll(it.text.split('\n')) } }
+            }
+        }
+        return out
+    }
+}

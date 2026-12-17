@@ -1916,4 +1916,168 @@ class LOm extends L {
   String splitUpTo(String amount) {
     return 'Hanga $amount';
   }
+
+  @override
+  String get toCheck => 'Kan ilaalamu';
+
+  @override
+  String get checkThese => 'Kanneen ilaali';
+
+  @override
+  String get checkTheseHelp =>
+      'Kise waa\'ee kanneenii guutummaatti mirkaneeffachuu hin dandeenye. Sirreessuuf bani, ykn Sirrii dha tuqi.';
+
+  @override
+  String checkTheseBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Daldala $count ilaalamuu qaban',
+      one: 'Daldala 1 ilaalamuu qabu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looksRight => 'Sirrii dha';
+
+  @override
+  String get notSure => 'Kise waa\'ee kanaa mirkanaa\'aa hin turre';
+
+  @override
+  String get notSureBody =>
+      'Maallaqaa fi galii moo baasii ta\'uu isaa mirkaneeffadhu.';
+
+  @override
+  String get fixAmount => 'Maallaqa sirreessi';
+
+  @override
+  String openReceipt(String site) {
+    return 'Nagahee bani ($site)';
+  }
+
+  @override
+  String get sharedTitle => 'Barreeffama qoodame irraa dabali';
+
+  @override
+  String get sharedBody =>
+      'Kise kana barreeffama ati qoodde irraa dubbise. Mirkaneeffadhuu dabali.';
+
+  @override
+  String get addIt => 'Dabali';
+
+  @override
+  String get sharedAdded => 'Dabalameera';
+
+  @override
+  String get sharedDuplicate =>
+      'Duraan Kise keessa jira, kanaaf si\'a lama hin dabalamne';
+
+  @override
+  String get sharedNotRead =>
+      'Kise barreeffama sana keessaa maallaqa dubbisuu hin dandeenye. As guuti.';
+
+  @override
+  String get spanThisWeek => 'Torban kana';
+
+  @override
+  String get spanThisMonth => 'Ji\'a kana';
+
+  @override
+  String get spanLastMonth => 'Ji\'a darbe';
+
+  @override
+  String get spanThisYear => 'Bara kana';
+
+  @override
+  String get statementImport => 'Ibsa baankii galchi';
+
+  @override
+  String get statementImportShort => 'Galchuu';
+
+  @override
+  String get statementImportBody =>
+      'PDF, Excel ykn CSV baankii kee irraa. Kanneen Kise keessa jiran ni darbamu.';
+
+  @override
+  String get statementNothing =>
+      'Kise faayila sana keessatti daldala argachuu hin dandeenye';
+
+  @override
+  String get statementPdfUnsupported =>
+      'Bilbilli kun PDF irraa barreeffama dubbisuu hin danda\'u. Qooda isaa Excel ykn CSV baankii kee gaafadhu.';
+
+  @override
+  String get statementLocked => 'Ibsi kun cufameera';
+
+  @override
+  String get statementLockedBody =>
+      'Jecha icciitii baankiin kee kenne galchi. Kise faayila kana dubbisuuf qofa itti fayyadama.';
+
+  @override
+  String get statementWrongPassword =>
+      'Jechi icciitii sun hin banne. Irra deebi\'ii yaali.';
+
+  @override
+  String get statementPassword => 'Jecha icciitii ibsaa';
+
+  @override
+  String get statementOpen => 'Bani';
+
+  @override
+  String statementFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Daldalli $count argame',
+      one: 'Daldalli 1 argame',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementInto => 'Herrega irratti dabali';
+
+  @override
+  String statementNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haaraa',
+      one: '1 haaraa',
+      zero: 'Waan haaraa hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAlready(int count) {
+    return '$count SMS kee irraa duraan Kise keessa jiru';
+  }
+
+  @override
+  String get statementInKise => 'duraan Kise keessa jira';
+
+  @override
+  String statementImportN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count galchi',
+      one: '1 galchi',
+      zero: 'Kan galchamu hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Daldalli $count dabalame',
+      one: 'Daldalli 1 dabalame',
+    );
+    return '$_temp0';
+  }
 }

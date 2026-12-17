@@ -117,15 +117,24 @@ class MainActivity : FlutterFragmentActivity() {
         super.onCreate(savedInstanceState)
         // Tapjacking: ignore touches while another app draws over Kise.
         window.decorView.filterTouchesWhenObscured = true
-        pendingAction = intent?.getStringExtra(EXTRA_ACTION)
+        pendingAction = actionOf(intent)
     }
 
-    // From the home-screen widget, app shortcuts and budget alerts: "add" or "plan".
+    // From the home-screen widget, app shortcuts and budget alerts: "add" or "plan". Text another
+    // app shares into Kise (a receipt, a screenshot's extracted text) comes as "share:<text>".
     private var pendingAction: String? = null
+
+    private fun actionOf(intent: Intent?): String? {
+        if (intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
+            val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.take(4000) ?: return null
+            return "share:$text"
+        }
+        return intent?.getStringExtra(EXTRA_ACTION)
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val a = intent.getStringExtra(EXTRA_ACTION) ?: return
+        val a = actionOf(intent) ?: return
         pendingAction = a
         channel?.invokeMethod("app.action", null)
     }
@@ -197,6 +206,15 @@ class MainActivity : FlutterFragmentActivity() {
                     startActivity(Intent.createChooser(send, call.argument<String>("subject")))
                     result.success(null)
                 }
+                "open.receipt" -> {
+                    // A bank's receipt page, opened by the user in their browser: Kise itself
+                    // has no network access.
+                    val url = call.argument<String>("url") ?: ""
+                    if (url.startsWith("https://")) {
+                        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {}
+                    }
+                    result.success(null)
+                }
                 "open.url" -> {
                     val url = call.argument<String>("url") ?: ""
                     if (url.startsWith("https://github.com/SoloAk21/kise")) {
@@ -244,6 +262,11 @@ class MainActivity : FlutterFragmentActivity() {
                 "sms.senders" -> {
                     val known = call.argument<List<String>>("known") ?: emptyList()
                     background({ findSenders(known.toSet()) }, result)
+                }
+                "pdf.text" -> {
+                    val bytes = call.argument<ByteArray>("bytes") ?: ByteArray(0)
+                    val password = call.argument<String>("password")
+                    background({ PdfText.read(this, bytes, password) }, result)
                 }
                 "pdf.statement" -> {
                     @Suppress("UNCHECKED_CAST")

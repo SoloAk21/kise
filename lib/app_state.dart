@@ -69,6 +69,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<RecurringItem> recurring = const [];
   int unparsedCount = 0;
 
+  /// Transactions the parser was not sure about, waiting for a look.
+  int reviewCount = 0;
+
   /// Overall monthly spending cap (all categories), or null.
   double? spendingCap;
 
@@ -228,6 +231,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     rules = r.rules();
     recurring = r.recurring();
     unparsedCount = r.unparsed().length;
+    reviewCount = txs.where((t) => t.needsReview && !t.excluded).length;
     _categoryById = {for (final c in categories) c.id: c};
     _accountById = {for (final a in accounts) a.id: a};
     _detected = null;

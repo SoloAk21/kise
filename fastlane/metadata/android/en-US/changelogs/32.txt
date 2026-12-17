@@ -1,0 +1,7 @@
+• Import bank statements: PDF, Excel or CSV, duplicates skipped
+• Share a bank message or screenshot text into Kise to add it
+• "To check": payments Kise wasn't sure about, with Fix amount
+• Open a payment's receipt page in your browser
+• Activity: period filter, >1000 or <500 search, totals
+• Fixed: telebirr credit repayments counted as money in; credit-line spending and received airtime no longer counted
+• Borrowing and repaying loans left out of money in/out

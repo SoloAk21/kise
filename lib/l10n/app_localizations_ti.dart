@@ -1875,4 +1875,162 @@ class LTi extends L {
   String splitUpTo(String amount) {
     return 'ክሳብ $amount';
   }
+
+  @override
+  String get toCheck => 'ዝረአዩ';
+
+  @override
+  String get checkThese => 'እዚኦም ርአዩ';
+
+  @override
+  String get checkTheseHelp =>
+      'Kise ብዛዕባ እዚኦም ምሉእ ብምሉእ ርግጸኛ ኣይነበረን። ንምእራም ክፈቶ፡ ወይ ቅኑዕ እዩ ጠውቕ።';
+
+  @override
+  String checkTheseBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዝረአዩ ልውውጣት',
+      one: '1 ዝረአ ልውውጥ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looksRight => 'ቅኑዕ እዩ';
+
+  @override
+  String get notSure => 'Kise ብዛዕባ እዚ ርግጸኛ ኣይነበረን';
+
+  @override
+  String get notSureBody => 'መጠኑን ኣታዊ ወይ ወጻኢ ምዃኑን ኣረጋግጹ።';
+
+  @override
+  String get fixAmount => 'መጠን ኣእርም';
+
+  @override
+  String openReceipt(String site) {
+    return 'ቅብሊት ክፈት ($site)';
+  }
+
+  @override
+  String get sharedTitle => 'ካብ ዝተማቐለ ጽሑፍ ወስኽ';
+
+  @override
+  String get sharedBody => 'Kise እዚ ካብቲ ዘማቐልኩሞ ጽሑፍ ኣንቢቡ። ኣረጋግጽኩም ወስኹ።';
+
+  @override
+  String get addIt => 'ወስኽ';
+
+  @override
+  String get sharedAdded => 'ተወሲኹ';
+
+  @override
+  String get sharedDuplicate => 'ድሮ ኣብ Kise ኣሎ፡ ስለዚ ክልተ ግዜ ኣይተወሰኸን';
+
+  @override
+  String get sharedNotRead => 'Kise ኣብቲ ጽሑፍ መጠን ገንዘብ ከንብብ ኣይከኣለን። ኣብዚ ምልኡ።';
+
+  @override
+  String get spanThisWeek => 'ኣብዚ ሰሙን';
+
+  @override
+  String get spanThisMonth => 'ኣብዚ ወርሒ';
+
+  @override
+  String get spanLastMonth => 'ዝሓለፈ ወርሒ';
+
+  @override
+  String get spanThisYear => 'ኣብዚ ዓመት';
+
+  @override
+  String get statementImport => 'መግለጺ ባንኪ ኣእቱ';
+
+  @override
+  String get statementImportShort => 'ምእታው';
+
+  @override
+  String get statementImportBody =>
+      'PDF፡ Excel ወይ CSV ካብ ባንክኹም። ኣብ Kise ዘለዉ ይሕለፉ።';
+
+  @override
+  String get statementNothing => 'Kise ኣብቲ ፋይል ልውውጣት ክረክብ ኣይከኣለን';
+
+  @override
+  String get statementPdfUnsupported =>
+      'እዚ ስልኪ ካብ PDF ጽሑፍ ከንብብ ኣይክእልን። ኣብ ክንዲኡ Excel ወይ CSV ካብ ባንክኹም ሕተቱ።';
+
+  @override
+  String get statementLocked => 'እዚ መግለጺ ተዓጽዩ ኣሎ';
+
+  @override
+  String get statementLockedBody =>
+      'ባንክኹም ዝሃበኩም ቃለ-ሕላፍ ኣእትዉ። Kise ነዚ ፋይል ንምንባብ ጥራይ ይጥቀመሉ።';
+
+  @override
+  String get statementWrongPassword => 'እቲ ቃለ-ሕላፍ ኣይከፈቶን። ደጊምኩም ፈትኑ።';
+
+  @override
+  String get statementPassword => 'ቃለ-ሕላፍ መግለጺ';
+
+  @override
+  String get statementOpen => 'ክፈት';
+
+  @override
+  String statementFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ልውውጣት ተረኺቦም',
+      one: '1 ልውውጥ ተረኺቡ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementInto => 'ናብ ሕሳብ ወስኽ';
+
+  @override
+  String statementNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሓደስቲ',
+      one: '1 ሓድሽ',
+      zero: 'ሓድሽ የለን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAlready(int count) {
+    return '$count ካብ ኤስኤምኤስኩም ድሮ ኣብ Kise ኣለዉ';
+  }
+
+  @override
+  String get statementInKise => 'ድሮ ኣብ Kise ኣሎ';
+
+  @override
+  String statementImportN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ኣእቱ',
+      one: '1 ኣእቱ',
+      zero: 'ዝኣቱ የለን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ልውውጣት ተወሲኾም',
+      one: '1 ልውውጥ ተወሲኹ',
+    );
+    return '$_temp0';
+  }
 }

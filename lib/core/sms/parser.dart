@@ -24,12 +24,23 @@ ParsedSms? parseBody(String providerId, String rawBody) {
   if (rawBody.length > 2000) return null; // Not a transaction alert; bounds regex work.
   final body = _clean(rawBody);
   if (_isNotice(body)) return null;
+  if (_notWalletMoney.hasMatch(body)) return null;
 
-  final amount = _amount(body);
+  final anchored = _first(body, _amountRes);
+  final amount = anchored ?? _fallbackAmount(body);
   if (amount == null || amount <= 0) return null;
 
   final direction = _direction(body);
   if (direction == null) return null;
+  final balance = _balance(body);
+  final reference = _reference(body);
+  // Unsure when the amount was found only as "some figure in the message" with nothing to check it
+  // against (no balance, no reference), or the direction came from a weak word such as "Dr" and no
+  // balance confirms it. Those are booked but shown for checking.
+  final strongVerb = _debitWords.hasMatch(body) || _creditWords.hasMatch(body);
+  final confidence = (anchored == null && balance == null && reference == null) || (!strongVerb && balance == null)
+      ? Confidence.medium
+      : Confidence.high;
 
   final counterparty = _counterparty(body, direction);
   var kind = _kind(body, direction);
@@ -50,11 +61,99 @@ ParsedSms? parseBody(String providerId, String rawBody) {
     amount: amount,
     fee: _round(fee),
     vat: _round(vat),
-    balance: _balance(body),
+    balance: balance,
     counterparty: counterparty,
-    reference: _reference(body),
+    reference: reference,
     accountHint: _accountHint(body, direction),
+    confidence: confidence,
   );
+}
+
+/// The bank's own link to this transaction's receipt (CBE, telebirr and others print one), never a
+/// link that is the same in every message (Telegram, surveys, app stores).
+String? receiptUrl(String body) {
+  for (final m in RegExp(r'https://[^\s,]+').allMatches(body)) {
+    var url = m.group(0)!;
+    while (url.endsWith('.') || url.endsWith(')')) {
+      url = url.substring(0, url.length - 1);
+    }
+    if (_sharedLink.hasMatch(url)) continue;
+    if (!RegExp(r'\d').hasMatch(url)) continue; // A receipt link carries the transaction's number.
+    return url;
+  }
+  return null;
+}
+
+const _months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/// The date and time written in a message or a statement line, if any. Ethiopian banks write the
+/// day first (16/12/2026), so day-first is assumed for slashed dates.
+DateTime? textDate(String text) {
+  int t(String? v) => int.tryParse(v ?? '') ?? 0;
+  DateTime? ok(int y, int mo, int d, int h, int mi, int sec) {
+    if (y < 100) y += 2000;
+    if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return null;
+    final v = DateTime(y, mo, d, h, mi, sec);
+    return v.month == mo ? v : null; // 31/02 is not a date.
+  }
+
+  const time = r'(?:[ T,]+(?:at\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?';
+  int hour(String? h, String? ampm) {
+    var v = t(h);
+    final a = ampm?.toLowerCase();
+    if (a == 'pm' && v < 12) v += 12;
+    if (a == 'am' && v == 12) v = 0;
+    return v;
+  }
+
+  var m = RegExp('\\b(\\d{4})-(\\d{1,2})-(\\d{1,2})$time', caseSensitive: false).firstMatch(text);
+  if (m != null) return ok(t(m[1]), t(m[2]), t(m[3]), hour(m[4], m[7]), t(m[5]), t(m[6]));
+  m = RegExp('\\b(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{2,4})$time', caseSensitive: false).firstMatch(text);
+  if (m != null) return ok(t(m[3]), t(m[2]), t(m[1]), hour(m[4], m[7]), t(m[5]), t(m[6]));
+  m = RegExp('\\b(\\d{1,2})[- ]([A-Za-z]{3})[A-Za-z]*[- ,]+(\\d{2,4})$time', caseSensitive: false).firstMatch(text);
+  if (m != null) {
+    final mo = _months.indexOf(m[2]!.toLowerCase()) + 1;
+    if (mo > 0) return ok(t(m[3]), mo, t(m[1]), hour(m[4], m[7]), t(m[5]), t(m[6]));
+  }
+  m = RegExp('\\b([A-Za-z]{3})[A-Za-z]* (\\d{1,2}),? (\\d{4})$time', caseSensitive: false).firstMatch(text);
+  if (m != null) {
+    final mo = _months.indexOf(m[1]!.toLowerCase()) + 1;
+    if (mo > 0) return ok(t(m[3]), mo, t(m[2]), hour(m[4], m[7]), t(m[5]), t(m[6]));
+  }
+  return null;
+}
+
+/// What kind of message a bank or wallet sent (stage 1 of the pipeline). [notice] is about money
+/// that does not move this account: spending on a credit line, airtime someone sent.
+enum SmsClass { transaction, notice, failed, security, promo, other }
+
+// Spending on a telebirr credit line (Endekise, Ethiotel Credit) leaves the wallet as it is: the
+// repayment later is what leaves it. Airtime someone bought for you is not money in the wallet.
+final _notWalletMoney = _re(r'\bused (?:ETB|Birr)\s*[\d,.]+ credit amount|'
+    r'received (?:ETB |Birr )?\s*[\d,.]+ (?:ETB |Birr )?airtime\b');
+
+final _failedRe = _re(r'\b(failed|unsuccessful|declined|insufficient|was not successful|could not be completed|'
+    r'not processed|rejected|cancelled|canceled)\b|አልተሳካም|አልተሳካ|ውድቅ');
+final _securityRe = _re(r'\b(otp|one[- ]time password|verification code|password|pin code|pin|security code|'
+    r'log ?in|logged in|new device)\b|የማረጋገጫ ኮድ|ሚስጥር ቁጥር|ፒን');
+final _promoRe = _re(r'\b(win|wins|winner|won|congratulations|offer|discount|promo|promotion|bonus|lottery|'
+    r'campaign|subscribe|download|click|visit|dial \*|free|cashback|chance|prize|survey)\b|ይሸለሙ|ቅናሽ|ሽልማት|ዕድል');
+
+/// Sorts a message from [providerId]. Only [SmsClass.other] messages that still mention money are
+/// worth showing as "couldn't read"; failed payments, codes and adverts move no money.
+SmsClass classifySms(String providerId, String body) {
+  if (parseBody(providerId, body) != null) return SmsClass.transaction;
+  return whyNotParsed(body);
+}
+
+/// The class of a message [parseBody] gave up on.
+SmsClass whyNotParsed(String rawBody) {
+  final body = _clean(rawBody);
+  if (_notWalletMoney.hasMatch(body)) return SmsClass.notice;
+  if (_securityRe.hasMatch(body)) return SmsClass.security;
+  if (_failedRe.hasMatch(body)) return SmsClass.failed;
+  if (_promoRe.hasMatch(body)) return SmsClass.promo;
+  return SmsClass.other;
 }
 
 // ---------------------------------------------------------------------------
@@ -118,15 +217,18 @@ final _amountRes = <RegExp>[
       'debited with|credited with|withdrawal of|debit transaction of|credit transaction of|'
       'transfer of|payment of|purchase of)\\s*$_cur\\s*$_num'),
   _re('credited by [^.]{1,80}? with\\s*$_cur\\s*$_num'),
+  // telebirr credit lines: "paid a credit amount of ETB 72.31", "The paid amount is ETB 4,556.00",
+  // "The credit amount is ETB 1,000.00".
+  _re('(?:credit amount of|paid amount is|credit amount is|loan of)\\s*$_cur\\s*$_num'),
+  _re('$_cur\\s*$_num\\s*is paid on'), // CBE Fast Loan: "ETB 5300.00 is paid on 12 Dec, 2026 for Loan Id"
+
   _re('(?:transfer of|sent|repaid|received|debited|credited|paid)\\s+$_num\\s*$_cur'),
   _re('(?:debited|credited)\\s+$_num'), // "debited 2000 on 2026-05-02"
   _re('$_num\\s*ብር\\s*(?:ለ|ከ)'), // M-PESA Amharic: "100.00 ብር ለ…" / "ከ…"
   _re('(?:received|credited)\\s+$_num'),
 ];
 
-double? _amount(String body) {
-  final v = _first(body, _amountRes);
-  if (v != null) return v;
+double? _fallbackAmount(String body) {
   // Fallback: first currency figure ("ETB 500" or "500 Birr") that is not a balance or a charge.
   for (final m in _currencyFigure.allMatches(body)) {
     final before = body.substring(0, m.start).toLowerCase();
@@ -146,11 +248,11 @@ final _debitWords = _re(
   r'(debited|have transferred|successfully transferred|successfully transfered|transferred|transfered|have sent|you sent|'
   r'have paid|you paid|transfer of [\d,.]+ (?:etb|birr) to|is paid on [^.]{0,30}for loan|'
   r'withdrawal|withdrawn|recharged|repaid|purchase|debit transaction|payment of|'
-  r'deposited etb [\d,.]+ to|ልከዋል|ከፍለዋል|ተቀንሷል)',
+  r'deposited etb [\d,.]+ to|paid a credit amount|credit amount has been paid|ልከዋል|ከፍለዋል|ተቀንሷል)',
 );
 final _creditWords = _re(
   r'(credited|have received|you received|received etb|received [\d,.]+|won etb|credit transaction|has been disbursed|'
-  r'reversed|refund|ተቀብለዋል|ገቢ ተደርጓል)',
+  r'reversed|refund|credit request with [^.]{0,40}is successful|ተቀብለዋል|ገቢ ተደርጓል)',
 );
 
 // Weaker words, used only when no verb above is present. Cover the shorter formats of
@@ -181,7 +283,9 @@ TxKind _kind(String body, Direction dir) {
     return TxKind.withdrawal;
   }
   if (b.contains('pay bill') || b.contains('bill payment') || b.contains('utility')) return TxKind.bill;
-  if (b.contains('repaid') || b.contains('loan')) return TxKind.loan;
+  if (b.contains('repaid') || b.contains('loan') || b.contains('credit amount') || b.contains('credit request')) {
+    return TxKind.loan;
+  }
   if (b.contains('merchant') || RegExp(r'\bpos\b').hasMatch(b) || b.contains('purchase') || b.contains('have paid')) {
     return TxKind.payment;
   }
@@ -198,6 +302,7 @@ final _feeRes = <RegExp>[
   _re('\\bcharge\\s*[-:]\\s*$_cur?\\s*$_num'),
   _re('disaster recovery(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('EDRRF\\s*[-:]?\\s*$_cur?\\s*$_num'),
+  _re('facilitation fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('የአገልግሎት ክፍያ(?:ው)?\\s*$_num'),
 ];
 

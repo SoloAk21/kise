@@ -20,16 +20,50 @@ class UnrecognisedScreen extends StatelessWidget {
     final lang = langOf(context);
     if (!s.isOpen) return const Scaffold();
     final items = s.repo.unparsed();
+    final check = s.txs.where((t) => t.needsReview && !t.excluded).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(l.unrecognised)),
-      body: items.isEmpty
+      appBar: AppBar(title: Text(l.toCheck)),
+      body: items.isEmpty && check.isEmpty
           ? ListView(children: [EmptyState(title: l.unrecognisedEmpty, body: '', icon: Icons.check_circle_outline)])
-          : ListView(padding: const EdgeInsets.all(16), children: [
-              Text(l.unrecognisedHelp),
-              const SizedBox(height: 12),
+          : ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+              if (check.isNotEmpty) ...[
+                SectionTitle(l.checkThese),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+                  child: Text(l.checkTheseHelp, style: TextStyle(color: mutedOf(context))),
+                ),
+                Group(children: [
+                  for (final t in check.take(100))
+                    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      TxTile(
+                        tx: t,
+                        category: s.category(t.categoryId),
+                        lang: lang,
+                        showDate: true,
+                        onTap: () => openTx(context, t.id),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 8, 6),
+                        child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                          TextButton(onPressed: () => openTx(context, t.id), child: Text(l.fixAmount)),
+                          TextButton(
+                            onPressed: () => s.mutate((r) => r.markReviewed(t.id)),
+                            child: Text(l.looksRight),
+                          ),
+                        ]),
+                      ),
+                    ]),
+                ]),
+              ],
+              if (items.isNotEmpty) ...[
+              SectionTitle(l.unrecognised),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+                child: Text(l.unrecognisedHelp, style: TextStyle(color: mutedOf(context))),
+              ),
               for (final (id, provider, body, at) in items)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                   child: Card(
                     child: Padding(
                       padding: const EdgeInsets.all(12),
@@ -74,6 +108,7 @@ class UnrecognisedScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              ],
             ]),
     );
   }

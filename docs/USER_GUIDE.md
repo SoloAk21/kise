@@ -35,6 +35,11 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 - **Split** (open a payment): share it with friends, or across categories.
 - **Statements** (Settings > Files and export): a PDF for one month, or Excel for any period.
 - **Your year with Kise** (Reports): the year in a few cards.
+- **To check** (Home, when there are any): payments Kise wasn't fully sure about. Tap **Looks right**, or open one and **Fix amount**.
+- **Import a statement** (Settings > Files and export): a PDF, Excel or CSV from your bank adds what SMS missed. Rows already in Kise are skipped.
+- **Add from a screenshot**: in your gallery use *Extract text* (or Lens), select the bank message, **Share > Kise**.
+- **Open receipt** (open a payment): the bank's receipt page, in your browser.
+- **Find anything** (Activity): type a name, or `>1000` / `<500` for amounts; Filters add a period and account, with totals.
 
 ## If something looks wrong
 | Problem | Fix |
@@ -44,6 +49,7 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 | Alerts are late or missing | Settings > Alerts > **Keep alerts working**. |
 | My bank isn't read | Settings > **Banks and wallets** > tap your bank's sender under *Found on your phone* and pick the bank (or *Another bank*). Its old messages are read at once. |
 | A bank I don't use is read | Settings > **Banks and wallets** > turn its switch off. |
+| A payment shows the wrong amount, or in instead of out | Open it > **Fix amount**. |
 | I deleted something by mistake | Tap **Undo**, or Settings > Files and export > **Trash** (kept 30 days). |
 
 More answers: **Settings > Help**. Report a problem: https://github.com/SoloAk21/kise/issues

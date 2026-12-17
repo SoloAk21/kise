@@ -1863,4 +1863,162 @@ class LAm extends L {
   String splitUpTo(String amount) {
     return 'እስከ $amount';
   }
+
+  @override
+  String get toCheck => 'የሚታዩ';
+
+  @override
+  String get checkThese => 'እነዚህን ይመልከቱ';
+
+  @override
+  String get checkTheseHelp =>
+      'Kise ስለነዚህ ሙሉ በሙሉ እርግጠኛ አልነበረም። ለማስተካከል ይክፈቱት፣ ወይም ትክክል ነው የሚለውን ይንኩ።';
+
+  @override
+  String checkTheseBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count የሚታዩ ግብይቶች',
+      one: '1 የሚታይ ግብይት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looksRight => 'ትክክል ነው';
+
+  @override
+  String get notSure => 'Kise ስለዚህ እርግጠኛ አልነበረም';
+
+  @override
+  String get notSureBody => 'ገንዘቡን እና ገቢ ወይም ወጪ መሆኑን ያረጋግጡ።';
+
+  @override
+  String get fixAmount => 'ገንዘቡን ያስተካክሉ';
+
+  @override
+  String openReceipt(String site) {
+    return 'ደረሰኙን ይክፈቱ ($site)';
+  }
+
+  @override
+  String get sharedTitle => 'ከተጋራ ጽሑፍ ያክሉ';
+
+  @override
+  String get sharedBody => 'Kise ይህን ካጋሩት ጽሑፍ አንብቧል። አረጋግጠው ያክሉት።';
+
+  @override
+  String get addIt => 'ያክሉ';
+
+  @override
+  String get sharedAdded => 'ታክሏል';
+
+  @override
+  String get sharedDuplicate => 'አስቀድሞ Kise ውስጥ አለ፣ ስለዚህ ሁለት ጊዜ አልታከለም';
+
+  @override
+  String get sharedNotRead => 'Kise በዚያ ጽሑፍ ውስጥ ገንዘብ ማንበብ አልቻለም። እዚህ ይሙሉት።';
+
+  @override
+  String get spanThisWeek => 'በዚህ ሳምንት';
+
+  @override
+  String get spanThisMonth => 'በዚህ ወር';
+
+  @override
+  String get spanLastMonth => 'ባለፈው ወር';
+
+  @override
+  String get spanThisYear => 'በዚህ ዓመት';
+
+  @override
+  String get statementImport => 'የባንክ መግለጫ ያስገቡ';
+
+  @override
+  String get statementImportShort => 'ማስገባት';
+
+  @override
+  String get statementImportBody =>
+      'PDF፣ Excel ወይም CSV ከባንክዎ። Kise ውስጥ ያሉት ይዘለላሉ።';
+
+  @override
+  String get statementNothing => 'Kise በዚያ ፋይል ውስጥ ግብይቶችን ማግኘት አልቻለም';
+
+  @override
+  String get statementPdfUnsupported =>
+      'ይህ ስልክ ከPDF ጽሑፍ ማንበብ አይችልም። በምትኩ Excel ወይም CSV ባንክዎን ይጠይቁ።';
+
+  @override
+  String get statementLocked => 'ይህ መግለጫ ተቆልፏል';
+
+  @override
+  String get statementLockedBody =>
+      'ባንክዎ የሰጠውን የይለፍ ቃል ያስገቡ። Kise ይህን ፋይል ለማንበብ ብቻ ይጠቀምበታል።';
+
+  @override
+  String get statementWrongPassword => 'ያ የይለፍ ቃል አልከፈተውም። እንደገና ይሞክሩ።';
+
+  @override
+  String get statementPassword => 'የመግለጫው የይለፍ ቃል';
+
+  @override
+  String get statementOpen => 'ክፈት';
+
+  @override
+  String statementFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ግብይቶች ተገኝተዋል',
+      one: '1 ግብይት ተገኝቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementInto => 'ወደ ሂሳብ ያክሉ';
+
+  @override
+  String statementNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count አዲስ',
+      one: '1 አዲስ',
+      zero: 'አዲስ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAlready(int count) {
+    return '$count ከኤስኤምኤስዎ አስቀድመው Kise ውስጥ አሉ';
+  }
+
+  @override
+  String get statementInKise => 'አስቀድሞ Kise ውስጥ አለ';
+
+  @override
+  String statementImportN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ያስገቡ',
+      one: '1 ያስገቡ',
+      zero: 'የሚገባ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ግብይቶች ታክለዋል',
+      one: '1 ግብይት ታክሏል',
+    );
+    return '$_temp0';
+  }
 }

@@ -13,6 +13,9 @@ TxKind kindFromName(String s) =>
     TxKind.values.firstWhere((k) => k.name == s, orElse: () => TxKind.other);
 
 /// Result of parsing one SMS. Amounts are in birr.
+/// How sure the parser is. Medium results are booked but listed under "Check these".
+enum Confidence { high, medium }
+
 class ParsedSms {
   const ParsedSms({
     required this.providerId,
@@ -25,6 +28,7 @@ class ParsedSms {
     this.counterparty,
     this.reference,
     this.accountHint,
+    this.confidence = Confidence.high,
   });
 
   final String providerId;
@@ -41,6 +45,8 @@ class ParsedSms {
 
   /// Masked account number as the bank prints it, e.g. `1**4449`.
   final String? accountHint;
+
+  final Confidence confidence;
 
   double get totalCharges => fee + vat;
 
@@ -120,6 +126,7 @@ class Tx {
     this.excluded = false,
     this.smsId,
     this.splits = const [],
+    this.needsReview = false,
   });
 
   final int id;
@@ -143,6 +150,9 @@ class Tx {
 
   /// Parts of this payment filed under other categories; the rest stays under [categoryId].
   final List<(int?, double)> splits;
+
+  /// The parser was not sure about this one; shown under "Check these".
+  final bool needsReview;
 
   /// Where the money went, by category: each split part, then the rest (with the charges)
   /// under [categoryId].
@@ -187,6 +197,7 @@ class Tx {
       excluded: excluded ?? this.excluded,
       smsId: smsId,
       splits: splits ?? this.splits,
+      needsReview: needsReview,
     );
   }
 }

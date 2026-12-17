@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:sqlite3/sqlite3.dart';
 
 import '../core/categorize/categorizer.dart';
+import '../core/csv/statement_import.dart' show StatementRow;
 import '../core/model/models.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
@@ -38,7 +39,7 @@ class Repository {
           [key, value]);
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 31;
+  static const parserVersion = 32;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -192,7 +193,7 @@ class Repository {
         if (provider == null || muted.contains(provider.id)) continue;
         final p = parseBody(provider.id, m.body);
         if (p == null) {
-          if (_looksFinancial(m.body)) {
+          if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
             db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)',
                 [m.id, provider.id, m.body, m.date.millisecondsSinceEpoch]);
             if (db.updatedRows > 0) unrec++;
@@ -212,7 +213,116 @@ class Repository {
   }
 
   /// Saves one parsed message. False when it is already stored.
-  bool _store(int smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
+  /// Adds a transaction from text the user shared into Kise (a receipt, an extracted screenshot).
+  /// False when it is already stored, for example because its SMS came in too.
+  bool importText(String text, ParsedSms p, DateTime at) {
+    var added = false;
+    inTransaction(db, () {
+      added = _store(null, text, at, p, categorizer());
+      for (final id in _touched) {
+        recomputeBalance(id);
+      }
+      _touched.clear();
+    });
+    return added;
+  }
+
+  /// Which statement rows are already in Kise for [accountId]: same reference, or the same amount
+  /// and direction within a day either side (a statement has dates; the SMS has the time).
+  Set<int> statementDuplicates(List<StatementRow> rows, int accountId) {
+    final dup = <int>{};
+    for (var i = 0; i < rows.length; i++) {
+      final r = rows[i];
+      final ms = r.at.millisecondsSinceEpoch;
+      final hit = db.select(
+          'SELECT 1 FROM transactions WHERE account_id = ? AND deleted_at IS NULL AND ('
+          '(reference IS NOT NULL AND reference = ?) OR '
+          '(direction = ? AND ABS(amount - ?) < 0.01 AND ABS(occurred_at - ?) < 129600000)) LIMIT 1',
+          [accountId, r.reference, r.direction.name, r.amount, ms]);
+      if (hit.isNotEmpty) dup.add(i);
+    }
+    return dup;
+  }
+
+  /// Adds the statement rows that are not duplicates to [accountId]. Returns how many were added.
+  /// The account's balance still comes from its SMS and any balance the user set; statement rows
+  /// only add the movements the phone never got a message for.
+  int importStatement(List<StatementRow> rows, int accountId) {
+    final provider =
+        db.select('SELECT provider FROM accounts WHERE id = ?', [accountId]).firstOrNull?['provider'] as String?;
+    if (provider == null) return 0;
+    var added = 0;
+    inTransaction(db, () {
+      final skip = statementDuplicates(rows, accountId);
+      final cz = categorizer();
+      for (var i = 0; i < rows.length; i++) {
+        if (skip.contains(i)) continue;
+        final r = rows[i];
+        final details = r.details == null ? null : (r.details!.length > 60 ? r.details!.substring(0, 60) : r.details);
+        final cat = cz.categorize(counterparty: details, text: r.details ?? '', direction: r.direction, kind: TxKind.other);
+        db.execute(
+          'INSERT INTO transactions(account_id, provider, direction, kind, amount, counterparty, reference, '
+          'occurred_at, category_id) VALUES (?,?,?,?,?,?,?,?,?)',
+          [accountId, provider, r.direction.name, TxKind.other.name, r.amount, details, r.reference,
+            r.at.millisecondsSinceEpoch, cat],
+        );
+        added++;
+      }
+      recomputeBalance(accountId);
+    });
+    return added;
+  }
+
+  /// Corrects what the parser got wrong; the account balance follows.
+  void correctTx(int id, {required double amount, required Direction direction}) {
+    final acct = db.select('SELECT account_id FROM transactions WHERE id = ?', [id]).firstOrNull?['account_id'] as int?;
+    // review = -1: corrected by the person, so a later parser update never reads it again.
+    db.execute('UPDATE transactions SET amount = ?, direction = ?, review = -1 WHERE id = ?', [amount, direction.name, id]);
+    if (acct != null) recomputeBalance(acct);
+  }
+
+  /// After a parser update, reads the stored messages again: a format read the wrong way before
+  /// (a credit-line repayment taken as money in) is corrected, and a message now known not to move
+  /// the account (spending on a credit line, airtime received) is removed for good.
+  /// Rows the person corrected themselves are left alone.
+  void _reparseStored() {
+    final touched = <int>{};
+    final cz = categorizer();
+    for (final r in db.select('SELECT id, account_id, provider, direction, kind, amount, fee, vat, raw FROM transactions '
+        'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL')) {
+      final p = parseBody(r['provider'] as String, r['raw'] as String);
+      final acct = r['account_id'] as int?;
+      if (p == null) {
+        // Only what is now known not to move money goes; anything else stays as it was.
+        if (whyNotParsed(r['raw'] as String) == SmsClass.notice) {
+          db.execute('UPDATE transactions SET deleted_at = -1 WHERE id = ?', [r['id']]);
+          if (acct != null) touched.add(acct);
+        }
+        continue;
+      }
+      final turned = p.direction.name != r['direction'];
+      if (!turned && p.kind.name == r['kind'] && p.amount == (r['amount'] as num).toDouble() &&
+          p.fee == (r['fee'] as num).toDouble() && p.vat == (r['vat'] as num).toDouble()) {
+        continue;
+      }
+      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ? WHERE id = ?',
+          [p.direction.name, p.kind.name, p.amount, p.fee, p.vat, r['id']]);
+      if (p.kind == TxKind.loan && r['kind'] != 'loan') {
+        db.execute('UPDATE transactions SET is_excluded = 1 WHERE id = ?', [r['id']]);
+      }
+      if (turned) {
+        // An income category on money that went out (or the other way round) is wrong too.
+        final cat = cz.categorize(counterparty: p.counterparty, text: r['raw'] as String, direction: p.direction, kind: p.kind);
+        db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [cat, r['id']]);
+      }
+      if (acct != null) touched.add(acct);
+    }
+    for (final a in touched) {
+      recomputeBalance(a);
+    }
+  }
+
+  bool _store(int? smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
     final ms = at.millisecondsSinceEpoch;
     final exists = db.select(
         // The same alert sent twice (banks do this, minutes apart) has the same amount and the same
@@ -231,11 +341,14 @@ class Repository {
         : p.reference;
     final acct = accountFor(p.providerId, p.accountHint, p: p, at: ms);
     final cat = cz.categorize(counterparty: p.counterparty, text: body, direction: p.direction, kind: p.kind);
+    // Borrowed money is not income, and paying it back is not new spending (what it bought was
+    // counted when it was spent), so loan messages are left out of totals like a move between your
+    // own accounts. Balances still move, and the person can count one again on its page.
     db.execute(
       'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
-      'counterparty, reference, occurred_at, category_id, raw) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      'counterparty, reference, occurred_at, category_id, raw, review, is_excluded) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       [acct, smsId, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
-        p.counterparty, ref, ms, cat, body],
+        p.counterparty, ref, ms, cat, body, p.confidence == Confidence.medium ? 1 : 0, p.kind == TxKind.loan ? 1 : 0],
     );
     _moveBalance(acct, ms, p);
     _touched.add(acct);
@@ -329,6 +442,7 @@ class Repository {
       // already imported are skipped by their id, so this only adds what was missed.
       if ((int.tryParse(getSetting('parser_version') ?? '') ?? 0) < parserVersion) {
         lastSmsId = 0;
+        _reparseStored();
         setSetting('parser_version', '$parserVersion');
       }
       if (getSetting('balance_v2') == null) {
@@ -465,7 +579,11 @@ class Repository {
     var n = 0;
     for (final (id, provider, body, at) in unparsed()) {
       final p = parseBody(provider, body);
-      if (p == null) continue;
+      if (p == null) {
+        // Failed payments, codes and adverts move no money: no need to show them.
+        if (whyNotParsed(body) != SmsClass.other) dismissUnparsed(id);
+        continue;
+      }
       if (_store(id, body, at, p, cz)) n++;
       dismissUnparsed(id);
     }
@@ -478,6 +596,9 @@ class Repository {
       .select('SELECT * FROM unparsed ORDER BY received_at DESC')
       .map((r) => (r['sms_id'] as int, r['provider'] as String, r['body'] as String, _date(r['received_at'])!))
       .toList();
+
+  /// The user looked at a transaction the parser was not sure about and it is right.
+  void markReviewed(int id) => db.execute('UPDATE transactions SET review = 0 WHERE id = ?', [id]);
 
   void dismissUnparsed(int smsId) => db.execute('DELETE FROM unparsed WHERE sms_id = ?', [smsId]);
 
@@ -523,7 +644,7 @@ class Repository {
 
   void updateTx(Tx t) => db.execute(
         'UPDATE transactions SET category_id = ?, note = ?, is_excluded = ?, amount = ?, direction = ?, '
-        'counterparty = ?, occurred_at = ?, splits = ? WHERE id = ?',
+        'counterparty = ?, occurred_at = ?, splits = ?, review = 0 WHERE id = ?',
         [t.categoryId, t.note, t.excluded ? 1 : 0, t.amount, t.direction.name, t.counterparty,
           t.occurredAt.millisecondsSinceEpoch, Tx.encodeSplits(t.splits), t.id],
       );
@@ -566,6 +687,7 @@ class Repository {
         excluded: r['is_excluded'] == 1,
         smsId: r['sms_id'] as int?,
         splits: Tx.parseSplits(r['splits'] as String?),
+        needsReview: r['review'] == 1,
       );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);

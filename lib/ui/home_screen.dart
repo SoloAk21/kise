@@ -92,10 +92,18 @@ class HomeScreen extends StatelessWidget {
             _QuickActions(shell: shell),
             const SizedBox(height: 12),
             _AllowanceCard(cap: s.spendingCap, onTap: () => shell?.go(2)),
-            if (s.unparsedCount > 0) ...[
+            if (s.unparsedCount > 0 || s.reviewCount > 0) ...[
               const SizedBox(height: 12),
               Group(
                 children: [
+                  if (s.reviewCount > 0)
+                    ListTile(
+                      leading: const Icon(Icons.fact_check_outlined),
+                      title: Text(l.checkTheseBanner(s.reviewCount)),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openPage(context, const UnrecognisedScreen()),
+                    ),
+                  if (s.unparsedCount > 0)
                   ListTile(
                     leading: const Icon(Icons.error_outline),
                     title: Text(l.unrecognisedBanner(s.unparsedCount)),

@@ -16,6 +16,7 @@ import 'help_screen.dart';
 import 'manage_screens.dart';
 import 'passphrase_field.dart';
 import 'statement_export.dart';
+import 'statement_import.dart';
 import 'theme.dart';
 import 'trash_screen.dart';
 import 'unrecognised_screen.dart';
@@ -172,7 +173,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           icon: Icons.sms_outlined,
           title: l.secMessages,
           subtitle: _sms == true ? l.allowed : l.notAllowed,
-          badge: s.unparsedCount,
+          badge: s.unparsedCount + s.reviewCount,
           onTap: () => go(SettingsPage.messages),
         ),
         _AreaTile(
@@ -215,7 +216,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _AreaTile(
           icon: Icons.folder_outlined,
           title: l.secFiles,
-          subtitle: '${l.exportPdf} · ${l.exportXlsx} · ${l.trash}',
+          subtitle: '${l.exportPdf} · ${l.exportXlsx} · ${l.statementImportShort}',
           onTap: () => go(SettingsPage.files),
         ),
       ]),
@@ -423,9 +424,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: () => openPage(context, const BanksScreen()),
         ),
         ListTile(
-          leading: const Icon(Icons.help_outline),
-          title: Text(l.unrecognised),
-          trailing: s.unparsedCount > 0 ? Badge(label: Text('${s.unparsedCount}')) : const Icon(Icons.chevron_right),
+          leading: const Icon(Icons.fact_check_outlined),
+          title: Text(l.toCheck),
+          trailing: s.unparsedCount + s.reviewCount > 0
+              ? Badge(label: Text('${s.unparsedCount + s.reviewCount}'))
+              : const Icon(Icons.chevron_right),
           onTap: () => openPage(context, const UnrecognisedScreen()),
         ),
       ]),
@@ -511,6 +514,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           subtitle: Text(l.trashRow(s.isOpen ? s.repo.trash().length : 0)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => openPage(context, const TrashScreen()),
+        ),
+        ListTile(
+          leading: const Icon(Icons.upload_file_outlined),
+          title: Text(l.statementImport),
+          subtitle: Text(l.statementImportBody),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => importStatementFile(context),
         ),
       ]),
       const SizedBox(height: 12),
