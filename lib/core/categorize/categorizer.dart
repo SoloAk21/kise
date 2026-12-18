@@ -26,28 +26,139 @@ const builtinCategories = <(String, String, String, int, bool)>[
   ('Charity & faith', 'ምጽዋትና እምነት', 'church', 0xFF7B1FA2, false),
   ('Insurance', 'ኢንሹራንስ', 'shield', 0xFF0D47A1, false),
   ('Taxes & fees', 'ግብርና የመንግሥት ክፍያዎች', 'gavel', 0xFF5D4037, false),
+  ('Other spending', 'ሌላ ወጪ', 'more_horiz', 0xFF78909C, false),
 ];
 
 /// Keyword hints mapped to built-in category names. Matched case-insensitively as whole
 /// words against the counterparty and the message text ("rent" must not match "current").
 const _hints = <String, List<String>>{
-  'Airtime & internet': ['ethio telecom', 'ethiotelecom', 'safaricom', 'airtime', 'data package', 'recharg',
-    'packages', 'wifi', 'internet', 'የአየር ሰዓት'],
-  'Car & fuel': ['fuel', 'petrol', 'benzine', 'benzene', 'diesel', 'total energies', 'totalenergies', 'oil libya',
-    'ola energy', 'noc', 'nile petroleum', 'yetebaberut', 'gas station', 'parking', 'car wash', 'garage', 'spare parts',
-    'tyre', 'tire', 'ቤንዚን', 'ነዳጅ', 'ናፍጣ'],
-  'Transport': ['ride', 'feres', 'zayride', 'taxi', 'yango', 'ethiopian airlines', 'airline', 'bus ticket',
-    'selam bus', 'sky bus', 'golden bus', 'abay bus', 'light rail', 'ትራንስፖርት', 'ታክሲ'],
-  'Charity & faith': ['church', 'mosque', 'masjid', 'monastery', 'charity', 'donation', 'donate', 'tithe', 'zakat',
-    'sadaqa', 'orphanage', 'mekedonia', 'ቤተ ክርስቲያን', 'ቤተክርስቲያን', 'ገዳም', 'መስጊድ', 'ስዕለት', 'አስራት', 'ምጽዋት'],
-  'Bills & utilities': ['electric', 'eelpa', 'eeu', 'water', 'aawsa', 'dstv', 'gotv', 'startimes', 'canal+',
-    'pay bill', 'bill payment', 'utility'],
+  'Airtime & internet': [
+    'ethio telecom',
+    'ethiotelecom',
+    'safaricom',
+    'airtime',
+    'data package',
+    'recharg',
+    'packages',
+    'package',
+    'bundle',
+    'postpaid',
+    'prepaid',
+    'wifi',
+    'internet',
+    'የአየር ሰዓት',
+  ],
+  'Car & fuel': [
+    'fuel',
+    'petrol',
+    'benzine',
+    'benzene',
+    'diesel',
+    'total energies',
+    'totalenergies',
+    'oil libya',
+    'ola energy',
+    'noc',
+    'nile petroleum',
+    'yetebaberut',
+    'gas station',
+    'parking',
+    'car wash',
+    'garage',
+    'spare parts',
+    'tyre',
+    'tire',
+    'ቤንዚን',
+    'ነዳጅ',
+    'ናፍጣ',
+  ],
+  'Transport': [
+    'ride',
+    'feres',
+    'zayride',
+    'taxi',
+    'yango',
+    'ethiopian airlines',
+    'airline',
+    'bus ticket',
+    'selam bus',
+    'sky bus',
+    'golden bus',
+    'abay bus',
+    'light rail',
+    'ትራንስፖርት',
+    'ታክሲ',
+  ],
+  'Charity & faith': [
+    'church',
+    'mosque',
+    'masjid',
+    'monastery',
+    'charity',
+    'donation',
+    'donate',
+    'tithe',
+    'zakat',
+    'sadaqa',
+    'orphanage',
+    'mekedonia',
+    'ቤተ ክርስቲያን',
+    'ቤተክርስቲያን',
+    'ገዳም',
+    'መስጊድ',
+    'ስዕለት',
+    'አስራት',
+    'ምጽዋት',
+  ],
+  'Bills & utilities': [
+    'electric',
+    'eelpa',
+    'eeu',
+    'water',
+    'aawsa',
+    'dstv',
+    'gotv',
+    'startimes',
+    'canal+',
+    'pay bill',
+    'bill payment',
+    'utility',
+  ],
   'Insurance': ['insurance', 'premium', 'policy no', 'ኢንሹራንስ', 'መድን'],
-  'Taxes & fees': ['tax', 'eras', 'ministry of revenue', 'revenue bureau', 'traffic', 'customs', 'immigration',
-    'passport', 'penalty', 'ግብር', 'ቀረጥ'],
-  'Food & groceries': ['supermarket', 'shoa', 'queens', 'restaurant', 'cafe', 'bakery', 'kaldis', 'tomoca',
-    'safeway', 'fresh corner', 'friendship', 'mini market', 'butcher', 'pizza', 'burger', 'gebeya', 'beu',
-    'deliveraddis', 'zmall'],
+  'Taxes & fees': [
+    'tax',
+    'eras',
+    'ministry of revenue',
+    'revenue bureau',
+    'traffic',
+    'customs',
+    'immigration',
+    'passport',
+    'penalty',
+    'ግብር',
+    'ቀረጥ',
+  ],
+  'Food & groceries': [
+    'supermarket',
+    'shoa',
+    'queens',
+    'restaurant',
+    'cafe',
+    'bakery',
+    'kaldis',
+    'tomoca',
+    'safeway',
+    'fresh corner',
+    'friendship',
+    'mini market',
+    'butcher',
+    'pizza',
+    'burger',
+    'gebeya',
+    'beu',
+    'deliveraddis',
+    'zmall',
+  ],
   'Shopping': ['shop', 'store', 'boutique', 'mall', 'electronics', 'fashion', 'merchant'],
   'Health': ['pharmacy', 'pharma', 'hospital', 'clinic', 'medical', 'diagnostic', 'laboratory', 'dental'],
   'Education': ['school', 'university', 'college', 'tuition', 'academy', 'training', 'exam'],
@@ -60,17 +171,22 @@ class Categorizer {
   /// [learned] maps a lower-case counterparty to the category used most for it so far,
   /// so a person you once filed under "Family & gifts" stays there.
   Categorizer({required List<Rule> rules, required List<Category> categories, Map<String, int> learned = const {}})
-      : _rules = [...rules]..sort((a, b) => b.priority.compareTo(a.priority)),
-        _byName = {for (final c in categories) c.name: c.id},
-        _income = {for (final c in categories) c.id: c.isIncome},
-        _learned = learned;
+    : _rules = [...rules]..sort((a, b) => b.priority.compareTo(a.priority)),
+      _byName = {for (final c in categories) c.name: c.id},
+      _income = {for (final c in categories) c.id: c.isIncome},
+      _learned = learned;
 
   static final Map<String, RegExp> _hintRes = {
     for (final e in _hints.entries)
-      e.key: RegExp(e.value.map((k) {
-        final w = RegExp.escape(k.trim());
-        return RegExp(r'^[a-z]').hasMatch(k) ? '\\b$w\\b' : w;
-      }).join('|'), caseSensitive: false),
+      e.key: RegExp(
+        e.value
+            .map((k) {
+              final w = RegExp.escape(k.trim());
+              return RegExp(r'^[a-z]').hasMatch(k) ? '\\b$w\\b' : w;
+            })
+            .join('|'),
+        caseSensitive: false,
+      ),
   };
 
   final List<Rule> _rules;
@@ -82,9 +198,10 @@ class Categorizer {
   /// in them ("ethiotelecom" in every telebirr receipt link) must not decide the category.
   static final _link = RegExp(r'(https?://|www\.)\S+', caseSensitive: false);
   static final _boilerplate = RegExp(
-      r'\b(thank you|thanks for|dial|call|visit|download|for more|link your|fayda|click|to check|'
-      r'customer service|contact)\b',
-      caseSensitive: false);
+    r'\b(thank you|thanks for|dial|call|visit|download|for more|link your|fayda|click|to check|'
+    r'customer service|contact)\b',
+    caseSensitive: false,
+  );
   static final _sentence = RegExp(r'[^.!]+[.!]?');
 
   // Each sentence is looked at once; a pattern tried at every position was quadratic.
@@ -98,8 +215,13 @@ class Categorizer {
   /// party's name; the category this party was filed under before; a hint in the message itself;
   /// then the kind of transaction. [legacy] reproduces the order used up to build 28, only to tell
   /// which saved categories Kise chose (and may now improve) from ones the person picked.
-  int? categorize({required String? counterparty, required String text, required Direction direction,
-      required TxKind kind, bool legacy = false}) {
+  int? categorize({
+    required String? counterparty,
+    required String text,
+    required Direction direction,
+    required TxKind kind,
+    bool legacy = false,
+  }) {
     final cp = (counterparty ?? '').toLowerCase();
     final body = (legacy ? text : clean(text)).toLowerCase();
     final hay = '$cp $body';
@@ -136,6 +258,17 @@ class Categorizer {
       if (h != null) return h;
       if (learned != null) return learned;
     } else {
+      // Cash from an agent or ATM and airtime are what they are, whatever the shop is called
+      // ("Abel Shop" is an agent, not shopping).
+      if (learned == null && direction == Direction.debit) {
+        final sure = switch (kind) {
+          TxKind.withdrawal => 'Cash withdrawal',
+          TxKind.airtime => 'Airtime & internet',
+          _ => null,
+        };
+        final id = sure == null ? null : _byName[sure];
+        if (id != null) return id;
+      }
       final h = (cp.isEmpty ? null : hint(cp)) ?? learned ?? hint(body);
       if (h != null) return h;
     }
@@ -149,7 +282,7 @@ class Categorizer {
         TxKind.withdrawal => 'Cash withdrawal',
         TxKind.bill => 'Bills & utilities',
         TxKind.transfer => 'Transfers out',
-        _ => null,
+        _ => legacy ? null : 'Other spending',
       };
     }
     return byKind == null ? null : _byName[byKind];

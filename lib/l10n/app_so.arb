@@ -597,5 +597,6 @@
   "fullGuideBody": "Shaasad kasta oo lagu sharxay tusaalooyin iyo tallaabooyin",
   "nYears": "{count, plural, =1{1 sano} other{{count} sano}}",
   "noMatches": "Wax la mid ah lama helin",
-  "noMatchesBody": "Isku day erayo yar, ama tirtir shaandheeyayaasha."
+  "noMatchesBody": "Isku day erayo yar, ama tirtir shaandheeyayaasha.",
+  "loanPayment": "Amaah"
 }

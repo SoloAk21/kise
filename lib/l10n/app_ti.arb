@@ -597,5 +597,6 @@
   "fullGuideBody": "ነፍሲ ወከፍ ገጽ ብኣብነትን ብስጉምትን ተገሊጹ",
   "nYears": "{count, plural, =1{1 ዓመት} other{{count} ዓመታት}}",
   "noMatches": "ዝሰማማዕ ነገር የለን",
-  "noMatchesBody": "ውሑዳት ቃላት ፈትን፡ ወይ መጻረዪታት ኣጽሪ።"
+  "noMatchesBody": "ውሑዳት ቃላት ፈትን፡ ወይ መጻረዪታት ኣጽሪ።",
+  "loanPayment": "ልቓሕ"
 }

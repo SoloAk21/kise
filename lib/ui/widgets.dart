@@ -36,6 +36,7 @@ const categoryIcons = <String, IconData>{
   'label': Icons.label_outline,
   'shield': Icons.shield_outlined,
   'gavel': Icons.gavel_outlined,
+  'more_horiz': Icons.more_horiz,
 };
 
 /// Pushes [page] with the platform's standard transition.
@@ -210,7 +211,7 @@ class TxTile extends StatelessWidget {
     final title = tx.counterparty?.isNotEmpty == true ? tx.counterparty! : providerName(tx.providerId, lang);
     final payee = credit ? null : payeeFor(tx.counterparty);
     final subtitle = [
-      category?.label(lang) ?? L.of(context).noCategory,
+      category?.label(lang) ?? (tx.kind == TxKind.loan ? L.of(context).loanPayment : L.of(context).noCategory),
       showDate ? shortDate(tx.occurredAt, lang) : timeOnly(tx.occurredAt, lang),
     ].where((s) => s.isNotEmpty).join(' · ');
     return ListTile(

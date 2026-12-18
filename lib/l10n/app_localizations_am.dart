@@ -2127,4 +2127,7 @@ class LAm extends L {
 
   @override
   String get noMatchesBody => 'ያነሱ ቃላት ይሞክሩ፣ ወይም ማጣሪያዎቹን ያጽዱ።';
+
+  @override
+  String get loanPayment => 'ብድር';
 }

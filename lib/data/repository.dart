@@ -32,8 +32,8 @@ class Repository {
   // Screens read settings on every build: keep them in memory, read from SQLite once.
   Map<String, String>? _settings;
   Map<String, String> get _settingsMap => _settings ??= {
-        for (final r in db.select('SELECT key, value FROM settings')) r['key'] as String: r['value'] as String,
-      };
+    for (final r in db.select('SELECT key, value FROM settings')) r['key'] as String: r['value'] as String,
+  };
 
   String? getSetting(String key) => _settingsMap[key];
 
@@ -43,13 +43,15 @@ class Repository {
   }
 
   void setSetting(String key, String value) {
-    db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-        [key, value]);
+    db.execute('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [
+      key,
+      value,
+    ]);
     _settings?[key] = value;
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 32;
+  static const parserVersion = 33;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -59,7 +61,8 @@ class Repository {
     final n = db.select('SELECT count(*) AS n FROM categories').first['n'] as int;
     if (n > 0) return;
     final st = db.prepare(
-        'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)');
+      'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)',
+    );
     for (final c in builtinCategories) {
       st.execute([c.$1, c.$2, c.$3, c.$4, c.$5 ? 1 : 0]);
     }
@@ -84,8 +87,9 @@ class Repository {
   /// message, gives the balance the message states.
   int accountFor(String providerId, String? rawHint, {ParsedSms? p, int? at}) {
     final hint = normalizeHint(rawHint);
-    final all = db.select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id',
-        [providerId]);
+    final all = db.select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id', [
+      providerId,
+    ]);
     if (hint.isEmpty) {
       if (all.length == 1) return all.first['id'] as int;
       if (all.isNotEmpty) {
@@ -110,8 +114,11 @@ class Repository {
         return id;
       }
     }
-    db.execute('INSERT INTO accounts(provider, label, number_hint) VALUES (?, ?, ?)',
-        [providerId, _label(providerId, hint), hint]);
+    db.execute('INSERT INTO accounts(provider, label, number_hint) VALUES (?, ?, ?)', [
+      providerId,
+      _label(providerId, hint),
+      hint,
+    ]);
     return db.lastInsertRowId;
   }
 
@@ -119,8 +126,11 @@ class Repository {
   void _setHint(int id, String providerId, String hint) {
     final old = db.select('SELECT label, number_hint FROM accounts WHERE id = ?', [id]).first;
     final auto = old['label'] == _label(providerId, old['number_hint'] as String);
-    db.execute('UPDATE accounts SET number_hint = ?${auto ? ', label = ?' : ''} WHERE id = ?',
-        [hint, if (auto) _label(providerId, hint), id]);
+    db.execute('UPDATE accounts SET number_hint = ?${auto ? ', label = ?' : ''} WHERE id = ?', [
+      hint,
+      if (auto) _label(providerId, hint),
+      id,
+    ]);
   }
 
   /// Picks among [rows] the account this message continues: its balance moved by the message
@@ -151,7 +161,8 @@ class Repository {
       }
       if (best != null) return best;
     }
-    final sorted = [...rows]..sort((a, b) => ((b['balance_at'] as int?) ?? 0).compareTo((a['balance_at'] as int?) ?? 0));
+    final sorted = [...rows]
+      ..sort((a, b) => ((b['balance_at'] as int?) ?? 0).compareTo((a['balance_at'] as int?) ?? 0));
     return sorted.first['id'] as int;
   }
 
@@ -162,16 +173,18 @@ class Repository {
 
   List<Account> accounts({bool includeHidden = false}) => db
       .select('SELECT * FROM accounts ${includeHidden ? '' : 'WHERE is_hidden = 0'} ORDER BY provider, id')
-      .map((r) => Account(
-            id: r['id'] as int,
-            providerId: r['provider'] as String,
-            label: r['label'] as String,
-            numberHint: r['number_hint'] as String,
-            balance: (r['balance'] as num?)?.toDouble(),
-            balanceAt: _date(r['balance_at']),
-            hidden: r['is_hidden'] == 1,
-            inTotal: r['in_total'] != 0,
-          ))
+      .map(
+        (r) => Account(
+          id: r['id'] as int,
+          providerId: r['provider'] as String,
+          label: r['label'] as String,
+          numberHint: r['number_hint'] as String,
+          balance: (r['balance'] as num?)?.toDouble(),
+          balanceAt: _date(r['balance_at']),
+          hidden: r['is_hidden'] == 1,
+          inTotal: r['in_total'] != 0,
+        ),
+      )
       .toList();
 
   void updateAccount(int id, {String? label, bool? hidden, double? balance, bool? inTotal}) {
@@ -192,7 +205,8 @@ class Repository {
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
     final muted = {...?getSetting('muted_providers')?.split(',')};
     // Oldest first, so balances always end on the newest message whatever order the phone gave.
-    final ordered = [...messages]..sort((a, b) {
+    final ordered = [...messages]
+      ..sort((a, b) {
         final c = a.date.compareTo(b.date);
         return c != 0 ? c : a.id.compareTo(b.id);
       });
@@ -204,8 +218,12 @@ class Repository {
         final p = parseBody(provider.id, m.body);
         if (p == null) {
           if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
-            db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)',
-                [m.id, provider.id, m.body, m.date.millisecondsSinceEpoch]);
+            db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)', [
+              m.id,
+              provider.id,
+              m.body,
+              m.date.millisecondsSinceEpoch,
+            ]);
             if (db.updatedRows > 0) unrec++;
           }
           continue;
@@ -245,10 +263,11 @@ class Repository {
       final r = rows[i];
       final ms = r.at.millisecondsSinceEpoch;
       final hit = db.select(
-          'SELECT 1 FROM transactions WHERE account_id = ? AND deleted_at IS NULL AND ('
-          '(reference IS NOT NULL AND reference = ?) OR '
-          '(direction = ? AND ABS(amount - ?) < 0.01 AND ABS(occurred_at - ?) < 129600000)) LIMIT 1',
-          [accountId, r.reference, r.direction.name, r.amount, ms]);
+        'SELECT 1 FROM transactions WHERE account_id = ? AND deleted_at IS NULL AND ('
+        '(reference IS NOT NULL AND reference = ?) OR '
+        '(direction = ? AND ABS(amount - ?) < 0.01 AND ABS(occurred_at - ?) < 129600000)) LIMIT 1',
+        [accountId, r.reference, r.direction.name, r.amount, ms],
+      );
       if (hit.isNotEmpty) dup.add(i);
     }
     return dup;
@@ -269,12 +288,26 @@ class Repository {
         if (skip.contains(i)) continue;
         final r = rows[i];
         final details = r.details == null ? null : (r.details!.length > 60 ? r.details!.substring(0, 60) : r.details);
-        final cat = cz.categorize(counterparty: details, text: r.details ?? '', direction: r.direction, kind: TxKind.other);
+        final cat = cz.categorize(
+          counterparty: details,
+          text: r.details ?? '',
+          direction: r.direction,
+          kind: TxKind.other,
+        );
         db.execute(
           'INSERT INTO transactions(account_id, provider, direction, kind, amount, counterparty, reference, '
           'occurred_at, category_id) VALUES (?,?,?,?,?,?,?,?,?)',
-          [accountId, provider, r.direction.name, TxKind.other.name, r.amount, details, r.reference,
-            r.at.millisecondsSinceEpoch, cat],
+          [
+            accountId,
+            provider,
+            r.direction.name,
+            TxKind.other.name,
+            r.amount,
+            details,
+            r.reference,
+            r.at.millisecondsSinceEpoch,
+            cat,
+          ],
         );
         added++;
       }
@@ -287,7 +320,11 @@ class Repository {
   void correctTx(int id, {required double amount, required Direction direction}) {
     final acct = db.select('SELECT account_id FROM transactions WHERE id = ?', [id]).firstOrNull?['account_id'] as int?;
     // review = -1: corrected by the person, so a later parser update never reads it again.
-    db.execute('UPDATE transactions SET amount = ?, direction = ?, review = -1 WHERE id = ?', [amount, direction.name, id]);
+    db.execute('UPDATE transactions SET amount = ?, direction = ?, review = -1 WHERE id = ?', [
+      amount,
+      direction.name,
+      id,
+    ]);
     if (acct != null) recomputeBalance(acct);
   }
 
@@ -298,8 +335,11 @@ class Repository {
   void _reparseStored() {
     final touched = <int>{};
     final cz = categorizer();
-    for (final r in db.select('SELECT id, account_id, provider, direction, kind, amount, fee, vat, raw FROM transactions '
-        'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL')) {
+    for (final r in db.select(
+      'SELECT id, account_id, provider, direction, kind, amount, fee, vat, raw, counterparty, '
+      'category_id FROM transactions '
+      'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL',
+    )) {
       final p = parseBody(r['provider'] as String, r['raw'] as String);
       final acct = r['account_id'] as int?;
       if (p == null) {
@@ -311,18 +351,33 @@ class Repository {
         continue;
       }
       final turned = p.direction.name != r['direction'];
-      if (!turned && p.kind.name == r['kind'] && p.amount == (r['amount'] as num).toDouble() &&
-          p.fee == (r['fee'] as num).toDouble() && p.vat == (r['vat'] as num).toDouble()) {
+      _fillDetails(r, p, cz);
+      if (!turned &&
+          p.kind.name == r['kind'] &&
+          p.amount == (r['amount'] as num).toDouble() &&
+          p.fee == (r['fee'] as num).toDouble() &&
+          p.vat == (r['vat'] as num).toDouble()) {
         continue;
       }
-      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ? WHERE id = ?',
-          [p.direction.name, p.kind.name, p.amount, p.fee, p.vat, r['id']]);
+      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ? WHERE id = ?', [
+        p.direction.name,
+        p.kind.name,
+        p.amount,
+        p.fee,
+        p.vat,
+        r['id'],
+      ]);
       if (p.kind == TxKind.loan && r['kind'] != 'loan') {
         db.execute('UPDATE transactions SET is_excluded = 1 WHERE id = ?', [r['id']]);
       }
       if (turned) {
         // An income category on money that went out (or the other way round) is wrong too.
-        final cat = cz.categorize(counterparty: p.counterparty, text: r['raw'] as String, direction: p.direction, kind: p.kind);
+        final cat = cz.categorize(
+          counterparty: p.counterparty,
+          text: r['raw'] as String,
+          direction: p.direction,
+          kind: p.kind,
+        );
         db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [cat, r['id']]);
       }
       if (acct != null) touched.add(acct);
@@ -332,21 +387,44 @@ class Repository {
     }
   }
 
+  /// A name or category the parser can now read is filled in where the row had none, and a
+  /// category Kise chose is chosen again when the kind of transaction changed. Anything the
+  /// person set stays.
+  void _fillDetails(Row r, ParsedSms p, Categorizer cz) {
+    final raw = r['raw'] as String;
+    final oldCp = r['counterparty'] as String?;
+    final cp = oldCp ?? p.counterparty;
+    if (oldCp == null && p.counterparty != null) {
+      db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [p.counterparty, r['id']]);
+    }
+    final cat = r['category_id'] as int?;
+    final oldDir = Direction.values.byName(r['direction'] as String);
+    final oldKind = TxKind.values.byName(r['kind'] as String);
+    final auto = cat == null || cat == cz.categorize(counterparty: oldCp, text: raw, direction: oldDir, kind: oldKind);
+    if (!auto) return;
+    final now = cz.categorize(counterparty: cp, text: raw, direction: p.direction, kind: p.kind);
+    if (now != null && now != cat) db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
+  }
+
   bool _store(int? smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
     final ms = at.millisecondsSinceEpoch;
     final exists = db.select(
-        // The same alert sent twice (banks do this, minutes apart) has the same amount and the same
-        // resulting balance; a shared reference only counts when the amount matches too.
-        'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) '
-        'OR (provider = ? AND reference = ? AND amount = ?) '
-        'OR (provider = ? AND direction = ? AND amount = ? AND balance_after = ? AND ABS(occurred_at - ?) < 1800000)',
-        [smsId, ms, body, p.providerId, p.reference, p.amount, p.providerId, p.direction.name, p.amount, p.balance, ms]);
+      // The same alert sent twice (banks do this, minutes apart) has the same amount and the same
+      // resulting balance; a shared reference only counts when the amount matches too.
+      'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) '
+      'OR (provider = ? AND reference = ? AND amount = ?) '
+      'OR (provider = ? AND direction = ? AND amount = ? AND balance_after = ? AND ABS(occurred_at - ?) < 1800000)',
+      [smsId, ms, body, p.providerId, p.reference, p.amount, p.providerId, p.direction.name, p.amount, p.balance, ms],
+    );
     if (exists.isNotEmpty) return false;
     // A reference reused for a different amount (a fee message, a bank that recycles numbers)
     // is kept off this row: references are unique per provider.
-    final ref = p.reference != null &&
-            db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [p.providerId, p.reference])
-                .isNotEmpty
+    final ref =
+        p.reference != null &&
+            db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [
+              p.providerId,
+              p.reference,
+            ]).isNotEmpty
         ? null
         : p.reference;
     final acct = accountFor(p.providerId, p.accountHint, p: p, at: ms);
@@ -357,8 +435,24 @@ class Repository {
     db.execute(
       'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, fee, vat, balance_after, '
       'counterparty, reference, occurred_at, category_id, raw, review, is_excluded) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-      [acct, smsId, p.providerId, p.direction.name, p.kind.name, p.amount, p.fee, p.vat, p.balance,
-        p.counterparty, ref, ms, cat, body, p.confidence == Confidence.medium ? 1 : 0, p.kind == TxKind.loan ? 1 : 0],
+      [
+        acct,
+        smsId,
+        p.providerId,
+        p.direction.name,
+        p.kind.name,
+        p.amount,
+        p.fee,
+        p.vat,
+        p.balance,
+        p.counterparty,
+        ref,
+        ms,
+        cat,
+        body,
+        p.confidence == Confidence.medium ? 1 : 0,
+        p.kind == TxKind.loan ? 1 : 0,
+      ],
     );
     _moveBalance(acct, ms, p);
     _touched.add(acct);
@@ -376,11 +470,12 @@ class Repository {
     final other = p.direction == Direction.credit ? Direction.debit : Direction.credit;
     const window = 15 * 60 * 1000;
     final match = db.select(
-        'SELECT id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
-        'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND deleted_at IS NULL AND abs(amount - ?) < 0.005 '
-        'AND occurred_at BETWEEN ? AND ? '
-        'AND kind IN (\'transfer\', \'deposit\', \'withdrawal\') ORDER BY abs(occurred_at - ?) LIMIT 1',
-        [id, acct, other.name, p.amount, ms - window, ms + window, ms]);
+      'SELECT id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
+      'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND deleted_at IS NULL AND abs(amount - ?) < 0.005 '
+      'AND occurred_at BETWEEN ? AND ? '
+      'AND kind IN (\'transfer\', \'deposit\', \'withdrawal\') ORDER BY abs(occurred_at - ?) LIMIT 1',
+      [id, acct, other.name, p.amount, ms - window, ms + window, ms],
+    );
     if (match.isEmpty) return;
     db.execute('UPDATE transactions SET is_excluded = 1 WHERE id IN (?, ?)', [id, match.first['id']]);
   }
@@ -411,8 +506,10 @@ class Repository {
   void recomputeBalance(int acct) {
     final events = <(int, double?, double)>[]; // (time, stated balance, change)
     for (final r in db.select(
-        'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
-        'WHERE account_id = ? AND is_manual = 0 AND deleted_at IS NULL ORDER BY occurred_at, id', [acct])) {
+      'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
+      'WHERE account_id = ? AND is_manual = 0 AND deleted_at IS NULL ORDER BY occurred_at, id',
+      [acct],
+    )) {
       final amount = (r['amount'] as num).toDouble();
       final change = r['direction'] == Direction.credit.name
           ? amount
@@ -450,6 +547,10 @@ class Repository {
       emptyTrash(all: false);
       // The parser learned new formats or senders: read the whole inbox again once. Messages
       // already imported are skipped by their id, so this only adds what was missed.
+      if (getSetting('categories_v5') == null) {
+        _addNewCategories(from: const [], to: const []); // "Other spending"
+        setSetting('categories_v5', '1');
+      }
       if ((int.tryParse(getSetting('parser_version') ?? '') ?? 0) < parserVersion) {
         lastSmsId = 0;
         _reparseStored();
@@ -460,8 +561,10 @@ class Repository {
         for (final a in db.select('SELECT id, balance, balance_at FROM accounts WHERE balance IS NOT NULL')) {
           final at = a['balance_at'] as int?;
           if (at == null) continue;
-          final fromSms = db.select('SELECT 1 FROM transactions WHERE account_id = ? AND occurred_at = ? LIMIT 1',
-              [a['id'], at]);
+          final fromSms = db.select('SELECT 1 FROM transactions WHERE account_id = ? AND occurred_at = ? LIMIT 1', [
+            a['id'],
+            at,
+          ]);
           if (fromSms.isEmpty) setSetting('anchor_${a['id']}', '${a['balance']}|$at');
         }
         setSetting('balance_v2', '1');
@@ -480,7 +583,8 @@ class Repository {
             if (other['id'] == keep['id'] || gone.contains(other['id'])) continue;
             final k = keep['number_hint'] as String, o = other['number_hint'] as String;
             // Only merge when exactly one longer account matches the shorter mask.
-            if (o.length < k.length && k.endsWith(o) &&
+            if (o.length < k.length &&
+                k.endsWith(o) &&
                 numbered.where((n) => n['id'] != other['id'] && (n['number_hint'] as String).endsWith(o)).length == 1) {
               _mergeAccount(other['id'] as int, keep['id'] as int);
               gone.add(other['id'] as int);
@@ -516,11 +620,14 @@ class Repository {
   /// Adds built-in categories that came with an update (Car & fuel, Charity & faith), then moves
   /// the transactions Kise had filed under the broader one: fuel out of Transport, gifts to a
   /// church out of Transfers out.
-  void _addNewCategories({List<String> from = const ['Transport', 'Transfers out'],
-      List<String> to = const ['Car & fuel', 'Charity & faith']}) {
+  void _addNewCategories({
+    List<String> from = const ['Transport', 'Transfers out'],
+    List<String> to = const ['Car & fuel', 'Charity & faith'],
+  }) {
     final have = {for (final r in db.select('SELECT name FROM categories')) r['name'] as String};
     final st = db.prepare(
-        'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)');
+      'INSERT INTO categories(name, name_am, icon, color, is_income, is_builtin) VALUES (?, ?, ?, ?, ?, 1)',
+    );
     for (final c in builtinCategories) {
       if (!have.contains(c.$1)) st.execute([c.$1, c.$2, c.$3, c.$4, c.$5 ? 1 : 0]);
     }
@@ -529,12 +636,17 @@ class Repository {
     final fromIds = {for (final n in from) ids[n], null};
     final toIds = {for (final n in to) ids[n]};
     final cz = categorizer();
-    for (final r in db.select('SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-        "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'")) {
+    for (final r in db.select(
+      'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+      "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'",
+    )) {
       if (!fromIds.contains(r['category_id'])) continue;
       final now = cz.categorize(
-          counterparty: r['counterparty'] as String?, text: r['raw'] as String, direction: Direction.debit,
-          kind: TxKind.values.byName(r['kind'] as String));
+        counterparty: r['counterparty'] as String?,
+        text: r['raw'] as String,
+        direction: Direction.debit,
+        kind: TxKind.values.byName(r['kind'] as String),
+      );
       if (now != null && toIds.contains(now)) {
         db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
       }
@@ -544,8 +656,10 @@ class Repository {
   /// Files again, with the better rules, the transactions whose category Kise chose. One the
   /// person picked (it differs from what Kise would have chosen) is never touched.
   void _refileCategories() {
-    final rows = db.select('SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-        'WHERE is_manual = 0 AND raw IS NOT NULL');
+    final rows = db.select(
+      'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+      'WHERE is_manual = 0 AND raw IS NOT NULL',
+    );
     if (rows.isEmpty) return;
     final old = categorizer();
     final auto = <Row>[];
@@ -554,7 +668,12 @@ class Repository {
       final dir = Direction.values.byName(r['direction'] as String);
       final kind = TxKind.values.byName(r['kind'] as String);
       final was = old.categorize(
-          counterparty: r['counterparty'] as String?, text: r['raw'] as String, direction: dir, kind: kind, legacy: true);
+        counterparty: r['counterparty'] as String?,
+        text: r['raw'] as String,
+        direction: dir,
+        kind: kind,
+        legacy: true,
+      );
       if (was == r['category_id']) {
         auto.add(r);
       } else if (r['counterparty'] != null && r['category_id'] != null) {
@@ -569,8 +688,11 @@ class Repository {
     final cz = Categorizer(rules: rules(), categories: categories(), learned: learned);
     for (final r in auto) {
       final now = cz.categorize(
-          counterparty: r['counterparty'] as String?, text: r['raw'] as String,
-          direction: Direction.values.byName(r['direction'] as String), kind: TxKind.values.byName(r['kind'] as String));
+        counterparty: r['counterparty'] as String?,
+        text: r['raw'] as String,
+        direction: Direction.values.byName(r['direction'] as String),
+        kind: TxKind.values.byName(r['kind'] as String),
+      );
       if (now != r['category_id']) db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
     }
   }
@@ -619,8 +741,10 @@ class Repository {
   void dismissUnparsed(int smsId) => db.execute('DELETE FROM unparsed WHERE sms_id = ?', [smsId]);
 
   // ---------------------------------------------------------------- transactions
-  List<Tx> transactions() =>
-      db.select('SELECT * FROM transactions WHERE deleted_at IS NULL ORDER BY occurred_at DESC, id DESC').map(_tx).toList();
+  List<Tx> transactions() => db
+      .select('SELECT * FROM transactions WHERE deleted_at IS NULL ORDER BY occurred_at DESC, id DESC')
+      .map(_tx)
+      .toList();
 
   /// Deleted transactions still in the trash, newest deletion first, with when each was deleted.
   List<(Tx, DateTime)> trash() => db
@@ -637,8 +761,10 @@ class Repository {
   /// Empties the trash: everything in it, or only what was deleted more than 30 days ago.
   void emptyTrash({bool all = true}) {
     final cutoff = DateTime.now().subtract(const Duration(days: 30)).millisecondsSinceEpoch;
-    db.execute('UPDATE transactions SET deleted_at = -1, raw = NULL, note = NULL, counterparty = NULL '
-        'WHERE deleted_at > 0 ${all ? '' : 'AND deleted_at < $cutoff'}');
+    db.execute(
+      'UPDATE transactions SET deleted_at = -1, raw = NULL, note = NULL, counterparty = NULL '
+      'WHERE deleted_at > 0 ${all ? '' : 'AND deleted_at < $cutoff'}',
+    );
   }
 
   Tx? transaction(int id) {
@@ -646,24 +772,48 @@ class Repository {
     return r.isEmpty ? null : _tx(r.first);
   }
 
-  int addManual({required Direction direction, required double amount, required DateTime at,
-      int? categoryId, String? counterparty, String? note}) {
+  int addManual({
+    required Direction direction,
+    required double amount,
+    required DateTime at,
+    int? categoryId,
+    String? counterparty,
+    String? note,
+  }) {
     final acct = accountFor('cash', null);
     db.execute(
       'INSERT INTO transactions(account_id, provider, direction, kind, amount, occurred_at, category_id, '
       'counterparty, note, is_manual) VALUES (?,?,?,?,?,?,?,?,?,1)',
-      [acct, 'cash', direction.name, TxKind.other.name, amount, at.millisecondsSinceEpoch, categoryId,
-        counterparty, note],
+      [
+        acct,
+        'cash',
+        direction.name,
+        TxKind.other.name,
+        amount,
+        at.millisecondsSinceEpoch,
+        categoryId,
+        counterparty,
+        note,
+      ],
     );
     return db.lastInsertRowId;
   }
 
   void updateTx(Tx t) => db.execute(
-        'UPDATE transactions SET category_id = ?, note = ?, is_excluded = ?, amount = ?, direction = ?, '
-        'counterparty = ?, occurred_at = ?, splits = ?, review = 0 WHERE id = ?',
-        [t.categoryId, t.note, t.excluded ? 1 : 0, t.amount, t.direction.name, t.counterparty,
-          t.occurredAt.millisecondsSinceEpoch, Tx.encodeSplits(t.splits), t.id],
-      );
+    'UPDATE transactions SET category_id = ?, note = ?, is_excluded = ?, amount = ?, direction = ?, '
+    'counterparty = ?, occurred_at = ?, splits = ?, review = 0 WHERE id = ?',
+    [
+      t.categoryId,
+      t.note,
+      t.excluded ? 1 : 0,
+      t.amount,
+      t.direction.name,
+      t.counterparty,
+      t.occurredAt.millisecondsSinceEpoch,
+      Tx.encodeSplits(t.splits),
+      t.id,
+    ],
+  );
 
   /// Moves a transaction to the trash for 30 days. Its balance effect is undone at once.
   void deleteTx(int id) {
@@ -674,57 +824,63 @@ class Repository {
 
   /// Applies [categoryId] to every transaction whose counterparty contains [pattern].
   int recategorize(String pattern, int categoryId) {
-    db.execute(
-      "UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\'",
-      [categoryId, '%${_escapeLike(pattern.toLowerCase())}%'],
-    );
+    db.execute("UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\'", [
+      categoryId,
+      '%${_escapeLike(pattern.toLowerCase())}%',
+    ]);
     return db.updatedRows;
   }
 
   static String _escapeLike(String s) => s.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
 
   Tx _tx(Row r) => Tx(
-        id: r['id'] as int,
-        accountId: r['account_id'] as int?,
-        providerId: r['provider'] as String,
-        direction: directionFromName(r['direction'] as String),
-        kind: kindFromName(r['kind'] as String),
-        amount: (r['amount'] as num).toDouble(),
-        fee: (r['fee'] as num).toDouble(),
-        vat: (r['vat'] as num).toDouble(),
-        balanceAfter: (r['balance_after'] as num?)?.toDouble(),
-        counterparty: r['counterparty'] as String?,
-        reference: r['reference'] as String?,
-        occurredAt: _date(r['occurred_at'])!,
-        categoryId: r['category_id'] as int?,
-        note: r['note'] as String?,
-        raw: r['raw'] as String?,
-        manual: r['is_manual'] == 1,
-        excluded: r['is_excluded'] == 1,
-        smsId: r['sms_id'] as int?,
-        splits: Tx.parseSplits(r['splits'] as String?),
-        needsReview: r['review'] == 1,
-      );
+    id: r['id'] as int,
+    accountId: r['account_id'] as int?,
+    providerId: r['provider'] as String,
+    direction: directionFromName(r['direction'] as String),
+    kind: kindFromName(r['kind'] as String),
+    amount: (r['amount'] as num).toDouble(),
+    fee: (r['fee'] as num).toDouble(),
+    vat: (r['vat'] as num).toDouble(),
+    balanceAfter: (r['balance_after'] as num?)?.toDouble(),
+    counterparty: r['counterparty'] as String?,
+    reference: r['reference'] as String?,
+    occurredAt: _date(r['occurred_at'])!,
+    categoryId: r['category_id'] as int?,
+    note: r['note'] as String?,
+    raw: r['raw'] as String?,
+    manual: r['is_manual'] == 1,
+    excluded: r['is_excluded'] == 1,
+    smsId: r['sms_id'] as int?,
+    splits: Tx.parseSplits(r['splits'] as String?),
+    needsReview: r['review'] == 1,
+  );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);
 
   // ---------------------------------------------------------------- categories & rules
   List<Category> categories() => db
       .select('SELECT * FROM categories ORDER BY is_income, name')
-      .map((r) => Category(
-            id: r['id'] as int,
-            name: r['name'] as String,
-            nameAm: r['name_am'] as String,
-            icon: r['icon'] as String,
-            color: r['color'] as int,
-            isIncome: r['is_income'] == 1,
-            builtin: r['is_builtin'] == 1,
-          ))
+      .map(
+        (r) => Category(
+          id: r['id'] as int,
+          name: r['name'] as String,
+          nameAm: r['name_am'] as String,
+          icon: r['icon'] as String,
+          color: r['color'] as int,
+          isIncome: r['is_income'] == 1,
+          builtin: r['is_builtin'] == 1,
+        ),
+      )
       .toList();
 
   int addCategory(String name, {required String icon, required int color, bool income = false}) {
-    db.execute('INSERT INTO categories(name, icon, color, is_income) VALUES (?, ?, ?, ?)',
-        [name, icon, color, income ? 1 : 0]);
+    db.execute('INSERT INTO categories(name, icon, color, is_income) VALUES (?, ?, ?, ?)', [
+      name,
+      icon,
+      color,
+      income ? 1 : 0,
+    ]);
     return db.lastInsertRowId;
   }
 
@@ -732,9 +888,14 @@ class Repository {
 
   List<Rule> rules() => db
       .select('SELECT * FROM rules ORDER BY priority DESC, id')
-      .map((r) => Rule(
-          id: r['id'] as int, pattern: r['pattern'] as String, categoryId: r['category_id'] as int,
-          priority: r['priority'] as int))
+      .map(
+        (r) => Rule(
+          id: r['id'] as int,
+          pattern: r['pattern'] as String,
+          categoryId: r['category_id'] as int,
+          priority: r['priority'] as int,
+        ),
+      )
       .toList();
 
   void addRule(String pattern, int categoryId) {
@@ -752,9 +913,10 @@ class Repository {
   Map<String, int> _learnedCategories() {
     final out = <String, int>{};
     for (final r in db.select(
-        'SELECT lower(trim(counterparty)) AS cp, category_id, count(*) AS n FROM transactions '
-        'WHERE counterparty IS NOT NULL AND category_id IS NOT NULL AND deleted_at IS NULL '
-        'GROUP BY cp, category_id ORDER BY n DESC')) {
+      'SELECT lower(trim(counterparty)) AS cp, category_id, count(*) AS n FROM transactions '
+      'WHERE counterparty IS NOT NULL AND category_id IS NOT NULL AND deleted_at IS NULL '
+      'GROUP BY cp, category_id ORDER BY n DESC',
+    )) {
       out.putIfAbsent(r['cp'] as String, () => r['category_id'] as int);
     }
     return out;
@@ -763,42 +925,59 @@ class Repository {
   // ---------------------------------------------------------------- budgets & goals
   List<Budget> budgets() => db
       .select('SELECT * FROM budgets ORDER BY id')
-      .map((r) => Budget(
-          id: r['id'] as int, categoryId: r['category_id'] as int,
-          monthlyLimit: (r['monthly_limit'] as num).toDouble(), rollover: r['rollover'] == 1))
+      .map(
+        (r) => Budget(
+          id: r['id'] as int,
+          categoryId: r['category_id'] as int,
+          monthlyLimit: (r['monthly_limit'] as num).toDouble(),
+          rollover: r['rollover'] == 1,
+        ),
+      )
       .toList();
 
   void setBudget(int categoryId, double limit, {bool rollover = false}) => db.execute(
-      'INSERT INTO budgets(category_id, monthly_limit, rollover) VALUES (?, ?, ?) '
-      'ON CONFLICT(category_id) DO UPDATE SET monthly_limit = excluded.monthly_limit, rollover = excluded.rollover',
-      [categoryId, limit, rollover ? 1 : 0]);
+    'INSERT INTO budgets(category_id, monthly_limit, rollover) VALUES (?, ?, ?) '
+    'ON CONFLICT(category_id) DO UPDATE SET monthly_limit = excluded.monthly_limit, rollover = excluded.rollover',
+    [categoryId, limit, rollover ? 1 : 0],
+  );
 
   void deleteBudget(int id) => db.execute('DELETE FROM budgets WHERE id = ?', [id]);
 
   List<Goal> goals() => db
       .select('SELECT * FROM goals ORDER BY id')
-      .map((r) => Goal(
-            id: r['id'] as int,
-            name: r['name'] as String,
-            target: (r['target'] as num).toDouble(),
-            saved: (r['saved'] as num).toDouble(),
-            deadline: _date(r['deadline']),
-            kind: r['kind'] == 'balance' ? GoalKind.balance : GoalKind.manual,
-            accountIds: [
-              for (final p in (r['account_ids'] as String).split(','))
-                if (int.tryParse(p) != null) int.parse(p),
-            ],
-          ))
+      .map(
+        (r) => Goal(
+          id: r['id'] as int,
+          name: r['name'] as String,
+          target: (r['target'] as num).toDouble(),
+          saved: (r['saved'] as num).toDouble(),
+          deadline: _date(r['deadline']),
+          kind: r['kind'] == 'balance' ? GoalKind.balance : GoalKind.manual,
+          accountIds: [
+            for (final p in (r['account_ids'] as String).split(','))
+              if (int.tryParse(p) != null) int.parse(p),
+          ],
+        ),
+      )
       .toList();
 
-  void saveGoal({int? id, required String name, required double target, double saved = 0, DateTime? deadline,
-      GoalKind kind = GoalKind.manual, List<int> accountIds = const []}) {
+  void saveGoal({
+    int? id,
+    required String name,
+    required double target,
+    double saved = 0,
+    DateTime? deadline,
+    GoalKind kind = GoalKind.manual,
+    List<int> accountIds = const [],
+  }) {
     final args = [name, target, saved, deadline?.millisecondsSinceEpoch, kind.name, accountIds.join(',')];
     if (id == null) {
       db.execute('INSERT INTO goals(name, target, saved, deadline, kind, account_ids) VALUES (?, ?, ?, ?, ?, ?)', args);
     } else {
-      db.execute('UPDATE goals SET name = ?, target = ?, saved = ?, deadline = ?, kind = ?, account_ids = ? WHERE id = ?',
-          [...args, id]);
+      db.execute(
+        'UPDATE goals SET name = ?, target = ?, saved = ?, deadline = ?, kind = ?, account_ids = ? WHERE id = ?',
+        [...args, id],
+      );
     }
   }
 
@@ -807,27 +986,47 @@ class Repository {
   // ---------------------------------------------------------------- loans & groups
   List<Loan> loans() => db
       .select('SELECT * FROM loans ORDER BY (amount - repaid <= 0.005), coalesce(due, started)')
-      .map((r) => Loan(
-            id: r['id'] as int,
-            person: r['person'] as String,
-            side: r['side'] == 'borrowed' ? LoanSide.borrowed : LoanSide.lent,
-            amount: (r['amount'] as num).toDouble(),
-            repaid: (r['repaid'] as num).toDouble(),
-            started: _date(r['started'])!,
-            due: _date(r['due']),
-            note: r['note'] as String?,
-          ))
+      .map(
+        (r) => Loan(
+          id: r['id'] as int,
+          person: r['person'] as String,
+          side: r['side'] == 'borrowed' ? LoanSide.borrowed : LoanSide.lent,
+          amount: (r['amount'] as num).toDouble(),
+          repaid: (r['repaid'] as num).toDouble(),
+          started: _date(r['started'])!,
+          due: _date(r['due']),
+          note: r['note'] as String?,
+        ),
+      )
       .toList();
 
-  void saveLoan({int? id, required String person, required LoanSide side, required double amount,
-      double repaid = 0, required DateTime started, DateTime? due, String? note}) {
-    final args = [person.trim(), side.name, amount, repaid, started.millisecondsSinceEpoch,
-      due?.millisecondsSinceEpoch, (note ?? '').trim().isEmpty ? null : note!.trim()];
+  void saveLoan({
+    int? id,
+    required String person,
+    required LoanSide side,
+    required double amount,
+    double repaid = 0,
+    required DateTime started,
+    DateTime? due,
+    String? note,
+  }) {
+    final args = [
+      person.trim(),
+      side.name,
+      amount,
+      repaid,
+      started.millisecondsSinceEpoch,
+      due?.millisecondsSinceEpoch,
+      (note ?? '').trim().isEmpty ? null : note!.trim(),
+    ];
     if (id == null) {
       db.execute('INSERT INTO loans(person, side, amount, repaid, started, due, note) VALUES (?,?,?,?,?,?,?)', args);
     } else {
-      db.execute('UPDATE loans SET person = ?, side = ?, amount = ?, repaid = ?, started = ?, due = ?, note = ? '
-          'WHERE id = ?', [...args, id]);
+      db.execute(
+        'UPDATE loans SET person = ?, side = ?, amount = ?, repaid = ?, started = ?, due = ?, note = ? '
+        'WHERE id = ?',
+        [...args, id],
+      );
     }
   }
 
@@ -835,31 +1034,57 @@ class Repository {
 
   List<Circle> circles() => db
       .select('SELECT * FROM circles ORDER BY kind, id')
-      .map((r) => Circle(
-            id: r['id'] as int,
-            name: r['name'] as String,
-            kind: r['kind'] == 'idir' ? CircleKind.idir : CircleKind.equb,
-            amount: (r['amount'] as num).toDouble(),
-            intervalDays: r['interval_days'] as int,
-            anchor: _date(r['anchor'])!,
-            members: r['members'] as int,
-            myTurn: _date(r['my_turn']),
-            paid: r['paid'] as int,
-            received: r['received'] == 1,
-          ))
+      .map(
+        (r) => Circle(
+          id: r['id'] as int,
+          name: r['name'] as String,
+          kind: r['kind'] == 'idir' ? CircleKind.idir : CircleKind.equb,
+          amount: (r['amount'] as num).toDouble(),
+          intervalDays: r['interval_days'] as int,
+          anchor: _date(r['anchor'])!,
+          members: r['members'] as int,
+          myTurn: _date(r['my_turn']),
+          paid: r['paid'] as int,
+          received: r['received'] == 1,
+        ),
+      )
       .toList();
 
-  void saveCircle({int? id, required String name, required CircleKind kind, required double amount,
-      required int intervalDays, required DateTime anchor, int members = 1, DateTime? myTurn, int paid = 0,
-      bool received = false}) {
-    final args = [name.trim(), kind.name, amount, intervalDays, anchor.millisecondsSinceEpoch, members,
-      myTurn?.millisecondsSinceEpoch, paid, received ? 1 : 0];
+  void saveCircle({
+    int? id,
+    required String name,
+    required CircleKind kind,
+    required double amount,
+    required int intervalDays,
+    required DateTime anchor,
+    int members = 1,
+    DateTime? myTurn,
+    int paid = 0,
+    bool received = false,
+  }) {
+    final args = [
+      name.trim(),
+      kind.name,
+      amount,
+      intervalDays,
+      anchor.millisecondsSinceEpoch,
+      members,
+      myTurn?.millisecondsSinceEpoch,
+      paid,
+      received ? 1 : 0,
+    ];
     if (id == null) {
-      db.execute('INSERT INTO circles(name, kind, amount, interval_days, anchor, members, my_turn, paid, received) '
-          'VALUES (?,?,?,?,?,?,?,?,?)', args);
+      db.execute(
+        'INSERT INTO circles(name, kind, amount, interval_days, anchor, members, my_turn, paid, received) '
+        'VALUES (?,?,?,?,?,?,?,?,?)',
+        args,
+      );
     } else {
-      db.execute('UPDATE circles SET name = ?, kind = ?, amount = ?, interval_days = ?, anchor = ?, members = ?, '
-          'my_turn = ?, paid = ?, received = ? WHERE id = ?', [...args, id]);
+      db.execute(
+        'UPDATE circles SET name = ?, kind = ?, amount = ?, interval_days = ?, anchor = ?, members = ?, '
+        'my_turn = ?, paid = ?, received = ? WHERE id = ?',
+        [...args, id],
+      );
     }
   }
 
@@ -868,29 +1093,44 @@ class Repository {
   // ---------------------------------------------------------------- recurring
   List<RecurringItem> recurring() => db
       .select('SELECT * FROM recurring ORDER BY id')
-      .map((r) => RecurringItem(
-            id: r['id'] as int,
-            name: r['name'] as String,
-            amount: (r['amount'] as num).toDouble(),
-            intervalDays: r['interval_days'] as int,
-            anchor: _date(r['anchor'])!,
-            status: r['status'] == 'dismissed' ? RecurringStatus.dismissed : RecurringStatus.active,
-            manual: r['is_manual'] == 1,
-          ))
+      .map(
+        (r) => RecurringItem(
+          id: r['id'] as int,
+          name: r['name'] as String,
+          amount: (r['amount'] as num).toDouble(),
+          intervalDays: r['interval_days'] as int,
+          anchor: _date(r['anchor'])!,
+          status: r['status'] == 'dismissed' ? RecurringStatus.dismissed : RecurringStatus.active,
+          manual: r['is_manual'] == 1,
+        ),
+      )
       .toList();
 
   /// Adds or updates (matched by [id], else by name for detected items) a recurring payment.
-  void saveRecurring({int? id, required String name, required double amount, required int intervalDays,
-      required DateTime anchor, RecurringStatus status = RecurringStatus.active, bool manual = false}) {
+  void saveRecurring({
+    int? id,
+    required String name,
+    required double amount,
+    required int intervalDays,
+    required DateTime anchor,
+    RecurringStatus status = RecurringStatus.active,
+    bool manual = false,
+  }) {
     final args = [name.trim(), amount, intervalDays, anchor.millisecondsSinceEpoch, status.name, manual ? 1 : 0];
     if (id == null && !manual) {
       db.execute('DELETE FROM recurring WHERE lower(name) = lower(?) AND is_manual = 0', [name.trim()]);
     }
     if (id == null) {
-      db.execute('INSERT INTO recurring(name, amount, interval_days, anchor, status, is_manual) VALUES (?,?,?,?,?,?)', args);
+      db.execute(
+        'INSERT INTO recurring(name, amount, interval_days, anchor, status, is_manual) VALUES (?,?,?,?,?,?)',
+        args,
+      );
     } else {
-      db.execute('UPDATE recurring SET name = ?, amount = ?, interval_days = ?, anchor = ?, status = ?, is_manual = ? '
-          'WHERE id = ?', [...args, id]);
+      db.execute(
+        'UPDATE recurring SET name = ?, amount = ?, interval_days = ?, anchor = ?, status = ?, is_manual = ? '
+        'WHERE id = ?',
+        [...args, id],
+      );
     }
   }
 
@@ -899,16 +1139,22 @@ class Repository {
   // ---------------------------------------------------------------- snapshot (backup)
   /// Settings that must never travel in a backup (security material).
   static const _localOnlySettings = {
-    'last_sms_id', 'auto_backup_uri', 'last_auto_backup', 'auto_backup_key', 'auto_backup_salt',
-    'auto_backup_kdf', 'auto_backup_days', 'cloud_backup', 'last_cloud_backup', 'alerts',
+    'last_sms_id',
+    'auto_backup_uri',
+    'last_auto_backup',
+    'auto_backup_key',
+    'auto_backup_salt',
+    'auto_backup_kdf',
+    'auto_backup_days',
+    'cloud_backup',
+    'last_cloud_backup',
+    'alerts',
   };
 
   Map<String, dynamic> snapshot() {
     final tables = <String, dynamic>{};
     for (final e in tableColumns.entries) {
-      var rows = db.select('SELECT ${e.value.join(', ')} FROM ${e.key}').map((r) => {
-            for (final c in e.value) c: r[c],
-          });
+      var rows = db.select('SELECT ${e.value.join(', ')} FROM ${e.key}').map((r) => {for (final c in e.value) c: r[c]});
       if (e.key == 'settings') rows = rows.where((r) => !_localOnlySettings.contains(r['key']));
       tables[e.key] = rows.toList();
     }
@@ -927,29 +1173,41 @@ class Repository {
       inTransaction(db, () {
         for (final name in tableColumns.keys) {
           if (name == 'settings') {
-            db.execute('DELETE FROM settings WHERE key NOT IN (${_localOnlySettings.map((_) => '?').join(',')})',
-                _localOnlySettings.toList());
+            db.execute(
+              'DELETE FROM settings WHERE key NOT IN (${_localOnlySettings.map((_) => '?').join(',')})',
+              _localOnlySettings.toList(),
+            );
           } else {
             db.execute('DELETE FROM $name');
           }
         }
         // Insert parents before children.
-        for (final name in ['categories', 'accounts', 'transactions', 'rules', 'budgets', 'goals', 'recurring', 'unparsed',
-          'loans', 'circles', 'settings']) {
+        for (final name in [
+          'categories',
+          'accounts',
+          'transactions',
+          'rules',
+          'budgets',
+          'goals',
+          'recurring',
+          'unparsed',
+          'loans',
+          'circles',
+          'settings',
+        ]) {
           final rows = tables[name];
           if (rows == null) continue;
           if (rows is! List) throw const FormatException('Bad table');
           final cols = tableColumns[name]!;
           final st = db.prepare(
-              'INSERT OR REPLACE INTO $name(${cols.join(', ')}) VALUES (${cols.map((_) => '?').join(', ')})');
+            'INSERT OR REPLACE INTO $name(${cols.join(', ')}) VALUES (${cols.map((_) => '?').join(', ')})',
+          );
           try {
             for (final row in rows) {
               if (row is! Map) throw const FormatException('Bad row');
               if (name == 'settings' && _localOnlySettings.contains(row['key'])) continue;
               // Backups from an older schema lack newer columns: use their defaults.
-              st.execute([
-                for (final c in cols) row.containsKey(c) ? _sqlValue(row[c]) : columnDefaults[c],
-              ]);
+              st.execute([for (final c in cols) row.containsKey(c) ? _sqlValue(row[c]) : columnDefaults[c]]);
             }
           } finally {
             st.close();

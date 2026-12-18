@@ -3687,6 +3687,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Try fewer words, or clear the filters.'**
   String get noMatchesBody;
+
+  /// No description provided for @loanPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get loanPayment;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

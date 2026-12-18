@@ -597,5 +597,6 @@
   "fullGuideBody": "እያንዳንዱ ገጽ በምሳሌና በደረጃዎች ተብራርቷል",
   "nYears": "{count, plural, =1{1 ዓመት} other{{count} ዓመታት}}",
   "noMatches": "የሚዛመድ ነገር የለም",
-  "noMatchesBody": "ያነሱ ቃላት ይሞክሩ፣ ወይም ማጣሪያዎቹን ያጽዱ።"
+  "noMatchesBody": "ያነሱ ቃላት ይሞክሩ፣ ወይም ማጣሪያዎቹን ያጽዱ።",
+  "loanPayment": "ብድር"
 }

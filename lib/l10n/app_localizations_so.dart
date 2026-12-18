@@ -2187,4 +2187,7 @@ class LSo extends L {
   @override
   String get noMatchesBody =>
       'Isku day erayo yar, ama tirtir shaandheeyayaasha.';
+
+  @override
+  String get loanPayment => 'Amaah';
 }

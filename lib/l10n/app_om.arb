@@ -597,5 +597,6 @@
   "fullGuideBody": "Fuulli hundi fakkeenyaa fi tarkaanfiidhaan ibsameera",
   "nYears": "{count, plural, =1{waggaa 1} other{waggaa {count}}}",
   "noMatches": "Wanti walsimu hin jiru",
-  "noMatchesBody": "Jechoota muraasa yaali, ykn calaltuu haqi."
+  "noMatchesBody": "Jechoota muraasa yaali, ykn calaltuu haqi.",
+  "loanPayment": "Liqii"
 }

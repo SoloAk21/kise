@@ -2174,4 +2174,7 @@ class LEn extends L {
 
   @override
   String get noMatchesBody => 'Try fewer words, or clear the filters.';
+
+  @override
+  String get loanPayment => 'Loan';
 }

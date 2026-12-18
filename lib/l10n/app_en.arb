@@ -1247,5 +1247,6 @@
   "nYears": "{count, plural, =1{1 year} other{{count} years}}",
   "@nYears": {"placeholders": {"count": {"type": "int"}}},
   "noMatches": "Nothing matches",
-  "noMatchesBody": "Try fewer words, or clear the filters."
+  "noMatchesBody": "Try fewer words, or clear the filters.",
+  "loanPayment": "Loan"
 }

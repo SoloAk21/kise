@@ -2139,4 +2139,7 @@ class LTi extends L {
 
   @override
   String get noMatchesBody => 'ውሑዳት ቃላት ፈትን፡ ወይ መጻረዪታት ኣጽሪ።';
+
+  @override
+  String get loanPayment => 'ልቓሕ';
 }

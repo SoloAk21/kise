@@ -2191,4 +2191,7 @@ class LOm extends L {
 
   @override
   String get noMatchesBody => 'Jechoota muraasa yaali, ykn calaltuu haqi.';
+
+  @override
+  String get loanPayment => 'Liqii';
 }
