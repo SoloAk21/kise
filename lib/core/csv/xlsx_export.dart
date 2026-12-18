@@ -10,9 +10,15 @@ import 'dart:typed_data';
 import '../model/models.dart';
 
 /// Transactions as an Excel workbook, newest first, the same columns as the CSV export.
-Uint8List transactionsToXlsx(List<Tx> txs, {required String Function(int? categoryId) categoryName,
-    required String Function(Tx t) accountName, required List<String> header, String? title, String? subtitle,
-    List<int>? logoPng}) {
+Uint8List transactionsToXlsx(
+  List<Tx> txs, {
+  required String Function(int? categoryId) categoryName,
+  required String Function(Tx t) accountName,
+  required List<String> header,
+  String? title,
+  String? subtitle,
+  List<int>? logoPng,
+}) {
   final rows = <List<Object?>>[
     header,
     for (final t in txs)
@@ -29,12 +35,14 @@ Uint8List transactionsToXlsx(List<Tx> txs, {required String Function(int? catego
         t.note,
       ],
   ];
-  return xlsxFromRows(rows,
-      widths: const [18, 16, 14, 14, 11, 15, 30, 20, 20, 26],
-      title: title,
-      subtitle: subtitle,
-      logoPng: logoPng,
-      tones: const {2: 'in', 3: 'out', 4: 'out'});
+  return xlsxFromRows(
+    rows,
+    widths: const [18, 16, 14, 14, 11, 15, 30, 20, 20, 26],
+    title: title,
+    subtitle: subtitle,
+    logoPng: logoPng,
+    tones: const {2: 'in', 3: 'out', 4: 'out'},
+  );
 }
 
 String _esc(String s) => s
@@ -60,19 +68,26 @@ double _serial(DateTime d) =>
 /// [rows]: the header row first, then data. With a [title], the logo (if [logoPng]), the title
 /// and [subtitle] sit above the table. [tones]: columns whose numbers are money in ("in", green)
 /// or money out ("out", red).
-Uint8List xlsxFromRows(List<List<Object?>> rows,
-    {List<double> widths = const [], String? title, String? subtitle, List<int>? logoPng,
-    Map<int, String> tones = const {}}) {
+Uint8List xlsxFromRows(
+  List<List<Object?>> rows, {
+  List<double> widths = const [],
+  String? title,
+  String? subtitle,
+  List<int>? logoPng,
+  Map<int, String> tones = const {},
+}) {
   final top = title == null ? 0 : 4; // Rows above the table: title, subtitle, a gap.
   final headerRow = top + 1;
   final cols = rows.isEmpty ? 1 : rows.map((r) => r.length).reduce((a, b) => a > b ? a : b);
   final last = top + rows.length;
-  final sheet = StringBuffer('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-      '<sheetViews><sheetView workbookViewId="0" showGridLines="0">'
-      '<pane ySplit="$headerRow" topLeftCell="A${headerRow + 1}" activePane="bottomLeft" state="frozen"/>'
-      '</sheetView></sheetViews>');
+  final sheet = StringBuffer(
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    '<sheetViews><sheetView workbookViewId="0" showGridLines="0">'
+    '<pane ySplit="$headerRow" topLeftCell="A${headerRow + 1}" activePane="bottomLeft" state="frozen"/>'
+    '</sheetView></sheetViews>',
+  );
   if (widths.isNotEmpty) {
     sheet.write('<cols>');
     for (var i = 0; i < widths.length; i++) {
@@ -83,11 +98,15 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
   sheet.write('<sheetData>');
   if (title != null) {
     final x = logoPng == null ? 'A' : 'B';
-    sheet.write('<row r="1" ht="30" customHeight="1"><c r="${x}1" t="inlineStr" s="4"><is><t xml:space="preserve">'
-        '${_esc(title)}</t></is></c></row>');
+    sheet.write(
+      '<row r="1" ht="30" customHeight="1"><c r="${x}1" t="inlineStr" s="4"><is><t xml:space="preserve">'
+      '${_esc(title)}</t></is></c></row>',
+    );
     if (subtitle != null) {
-      sheet.write('<row r="2" ht="18" customHeight="1"><c r="${x}2" t="inlineStr" s="5"><is><t xml:space="preserve">'
-          '${_esc(subtitle)}</t></is></c></row>');
+      sheet.write(
+        '<row r="2" ht="18" customHeight="1"><c r="${x}2" t="inlineStr" s="5"><is><t xml:space="preserve">'
+        '${_esc(subtitle)}</t></is></c></row>',
+      );
     }
   }
   for (var r = 0; r < rows.length; r++) {
@@ -104,13 +123,19 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
         sheet.write('<c r="$ref" s="${stripe ? 9 : 8}"/>');
       } else if (v is num) {
         final tone = tones[c];
-        final st = tone == 'in' ? 6 : tone == 'out' ? 7 : 2;
+        final st = tone == 'in'
+            ? 6
+            : tone == 'out'
+            ? 7
+            : 2;
         sheet.write('<c r="$ref" s="${stripe ? st + 8 : st}"><v>$v</v></c>');
       } else if (v is DateTime) {
         sheet.write('<c r="$ref" s="${stripe ? 11 : 3}"><v>${_serial(v)}</v></c>');
       } else {
-        sheet.write('<c r="$ref" t="inlineStr" s="${stripe ? 9 : 8}"><is><t xml:space="preserve">'
-            '${_esc(v.toString())}</t></is></c>');
+        sheet.write(
+          '<c r="$ref" t="inlineStr" s="${stripe ? 9 : 8}"><is><t xml:space="preserve">'
+          '${_esc(v.toString())}</t></is></c>',
+        );
       }
     }
     sheet.write('</row>');
@@ -125,7 +150,8 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
   // Styles: 0 plain, 1 header (white bold on green), 2 number, 3 date, 4 title, 5 subtitle,
   // 6 money in, 7 money out, 8 text; 9-11 and 14-15 are the striped versions of 8, 2, 3, 6, 7.
   String x(int n, int f, int l, int b, [String a = '']) {
-    final attrs = 'numFmtId="$n" fontId="$f" fillId="$l" borderId="$b" xfId="0" applyNumberFormat="1" '
+    final attrs =
+        'numFmtId="$n" fontId="$f" fillId="$l" borderId="$b" xfId="0" applyNumberFormat="1" '
         'applyFont="1" applyFill="1" applyBorder="1"';
     return a.isEmpty ? '<xf $attrs/>' : '<xf $attrs applyAlignment="1"><alignment $a/></xf>';
   }
@@ -148,7 +174,8 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
     x(4, 4, 3, 2),
     x(4, 5, 3, 2),
   ].join();
-  final styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  final styles =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
       '<numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd hh:mm"/></numFmts>'
       '<fonts count="6">'
@@ -172,7 +199,8 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
       '</styleSheet>';
   final withLogo = logoPng != null && title != null;
   final files = <String, String>{
-    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '[Content_Types].xml':
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
         '<Default Extension="xml" ContentType="application/xml"/>'
@@ -180,17 +208,20 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
         '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
         '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
         '${withLogo ? '<Default Extension="png" ContentType="image/png"/>'
-            '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : ''}'
+                  '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : ''}'
         '</Types>',
-    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '_rels/.rels':
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
         '</Relationships>',
-    'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    'xl/workbook.xml':
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
         '<sheets><sheet name="Kise" sheetId="1" r:id="rId1"/></sheets></workbook>',
-    'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    'xl/_rels/workbook.xml.rels':
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
         '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
@@ -198,16 +229,19 @@ Uint8List xlsxFromRows(List<List<Object?>> rows,
     'xl/styles.xml': styles,
     'xl/worksheets/sheet1.xml': sheet.toString(),
     if (withLogo) ...{
-      'xl/worksheets/_rels/sheet1.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      'xl/worksheets/_rels/sheet1.xml.rels':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
           '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
           '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" '
           'Target="../drawings/drawing1.xml"/></Relationships>',
-      'xl/drawings/_rels/drawing1.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      'xl/drawings/_rels/drawing1.xml.rels':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
           '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
           '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
           'Target="../media/logo.png"/></Relationships>',
       // The logo: 44 x 44 points in the top-left corner, beside the title.
-      'xl/drawings/drawing1.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      'xl/drawings/drawing1.xml':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
           '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" '
           'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
           'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'

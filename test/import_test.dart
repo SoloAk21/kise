@@ -226,6 +226,24 @@ void main() {
           isNull);
     });
 
+    test('an update fills in names and categories older versions left blank', () {
+      final r = open();
+      const siinqee = 'Dear Solomon, Your outstanding credit amount has been paid successfully. The paid amount is ETB '
+          '1,052.00, your monthly outstanding amount is ETB 0.00 Thank you for using telebirr Ethio telecom in '
+          'partnership with Siinqee Bank';
+      const received = 'Dear Solomon You have received ETB 500.00 from Biniam Daniel(2519****2966) on 17/12/2026 '
+          '09:39:29. Your transaction number is DLH6OFVHWM. Your current E-Money Account balance is ETB 4,027.69.';
+      r.importSms([sms(1, '127', siinqee), sms(2, '127', received)]);
+      r.db.execute('UPDATE transactions SET category_id = NULL, counterparty = NULL');
+      r.setSetting('parser_version', '33');
+      r.reconcile();
+      final names = {for (final c in r.categories()) c.id: c.name};
+      final got = {for (final t in r.transactions()) t.amount: (t.counterparty, names[t.categoryId])};
+      expect(got[1052.0], ('Siinqee Bank', 'Loan repayment'));
+      expect(got[500.0], ('Biniam Daniel', 'Money received'));
+      r.close();
+    });
+
     test('rows stored the old way are corrected after the update', () {
       final r = open();
       r.importSms([sms(1, '127', repaid), sms(2, '127', used)]);

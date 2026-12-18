@@ -24,13 +24,20 @@ class KdfParams {
   /// Bounds accepted when reading a file, so a hostile header cannot make the
   /// phone allocate gigabytes or spin for hours.
   bool get isSane =>
-      memoryKiB >= 1024 && memoryKiB <= 262144 && iterations >= 1 && iterations <= 20 &&
-      parallelism >= 1 && parallelism <= 8;
+      memoryKiB >= 1024 &&
+      memoryKiB <= 262144 &&
+      iterations >= 1 &&
+      iterations <= 20 &&
+      parallelism >= 1 &&
+      parallelism <= 8;
 
   Map<String, int> toJson() => {'m': memoryKiB, 't': iterations, 'p': parallelism};
 
   static KdfParams fromJson(Map<String, dynamic> j) => KdfParams(
-      memoryKiB: (j['m'] as num).toInt(), iterations: (j['t'] as num).toInt(), parallelism: (j['p'] as num).toInt());
+    memoryKiB: (j['m'] as num).toInt(),
+    iterations: (j['t'] as num).toInt(),
+    parallelism: (j['p'] as num).toInt(),
+  );
 }
 
 final Random _rng = Random.secure();
@@ -39,12 +46,7 @@ Uint8List randomBytes(int n) => Uint8List.fromList(List<int>.generate(n, (_) => 
 
 /// Derives a 256-bit key from [passphrase] with Argon2id.
 Future<SecretKey> deriveKey(String passphrase, List<int> salt, KdfParams p) {
-  final algo = Argon2id(
-    parallelism: p.parallelism,
-    memory: p.memoryKiB,
-    iterations: p.iterations,
-    hashLength: 32,
-  );
+  final algo = Argon2id(parallelism: p.parallelism, memory: p.memoryKiB, iterations: p.iterations, hashLength: 32);
   return algo.deriveKey(secretKey: SecretKey(utf8.encode(passphrase)), nonce: salt);
 }
 
@@ -64,7 +66,11 @@ Future<Uint8List> open(SecretKey key, List<int> sealed, {List<int> aad = const [
   final nonce = sealed.sublist(0, 12);
   final mac = Mac(sealed.sublist(sealed.length - 16));
   final ct = sealed.sublist(12, sealed.length - 16);
-  final plain = await _aes.decrypt(SecretBox(ct, nonce: nonce, mac: mac), secretKey: key, aad: aad);
+  final plain = await _aes.decrypt(
+    SecretBox(ct, nonce: nonce, mac: mac),
+    secretKey: key,
+    aad: aad,
+  );
   return Uint8List.fromList(plain);
 }
 
@@ -74,8 +80,7 @@ String generateRecoveryKey({int groups = 6}) {
   const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   final parts = <String>[];
   for (var g = 0; g < groups; g++) {
-    parts.add(String.fromCharCodes(
-        List.generate(4, (_) => alphabet.codeUnitAt(_rng.nextInt(alphabet.length)))));
+    parts.add(String.fromCharCodes(List.generate(4, (_) => alphabet.codeUnitAt(_rng.nextInt(alphabet.length)))));
   }
   return parts.join('-');
 }

@@ -6,11 +6,9 @@ enum Direction { debit, credit }
 
 enum TxKind { transfer, payment, deposit, withdrawal, airtime, bill, loan, other }
 
-Direction directionFromName(String s) =>
-    Direction.values.firstWhere((d) => d.name == s, orElse: () => Direction.debit);
+Direction directionFromName(String s) => Direction.values.firstWhere((d) => d.name == s, orElse: () => Direction.debit);
 
-TxKind kindFromName(String s) =>
-    TxKind.values.firstWhere((k) => k.name == s, orElse: () => TxKind.other);
+TxKind kindFromName(String s) => TxKind.values.firstWhere((k) => k.name == s, orElse: () => TxKind.other);
 
 /// Result of parsing one SMS. Amounts are in birr.
 /// How sure the parser is. Medium results are booked but listed under "Check these".
@@ -163,10 +161,9 @@ class Tx {
   }
 
   static List<(int?, double)> parseSplits(String? s) => [
-        for (final part in (s ?? '').split(';'))
-          if (part.contains(':'))
-            (int.tryParse(part.split(':')[0]), double.tryParse(part.split(':')[1]) ?? 0),
-      ];
+    for (final part in (s ?? '').split(';'))
+      if (part.contains(':')) (int.tryParse(part.split(':')[0]), double.tryParse(part.split(':')[1]) ?? 0),
+  ];
 
   static String? encodeSplits(List<(int?, double)> parts) =>
       parts.isEmpty ? null : parts.map((p) => '${p.$1 ?? ''}:${p.$2}').join(';');
@@ -174,9 +171,17 @@ class Tx {
   /// Signed amount from the owner's point of view (charges included for debits).
   double get signed => direction == Direction.credit ? amount : -(amount + fee + vat);
 
-  Tx copyWith({int? categoryId, bool clearCategory = false, String? note, bool? excluded,
-      double? amount, Direction? direction, String? counterparty, DateTime? occurredAt,
-      List<(int?, double)>? splits}) {
+  Tx copyWith({
+    int? categoryId,
+    bool clearCategory = false,
+    String? note,
+    bool? excluded,
+    double? amount,
+    Direction? direction,
+    String? counterparty,
+    DateTime? occurredAt,
+    List<(int?, double)>? splits,
+  }) {
     return Tx(
       id: id,
       accountId: accountId,
@@ -420,6 +425,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Insurance': 'Inshuraansii',
     'Taxes & fees': 'Gibiraa fi kaffaltii mootummaa',
     'Other spending': 'Baasii biraa',
+    'Loan repayment': 'Liqii deebisuu',
+    'Loan received': 'Liqii argame',
   },
   'ti': {
     'Food & groceries': 'መግብን ሸቐጥን',
@@ -442,6 +449,8 @@ const _builtinNames = <String, Map<String, String>>{
     'Insurance': 'ኢንሹራንስ',
     'Taxes & fees': 'ግብርን ክፍሊታት መንግስትን',
     'Other spending': 'ካልእ ወጻኢ',
+    'Loan repayment': 'ክፍሊት ልቓሕ',
+    'Loan received': 'ዝተረኽበ ልቓሕ',
   },
   'so': {
     'Food & groceries': 'Cunto iyo raashin',
@@ -464,5 +473,7 @@ const _builtinNames = <String, Map<String, String>>{
     'Insurance': 'Caymis',
     'Taxes & fees': 'Canshuur iyo khidmadaha dowladda',
     'Other spending': 'Kharash kale',
+    'Loan repayment': 'Bixinta amaahda',
+    'Loan received': 'Amaah la helay',
   },
 };

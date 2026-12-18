@@ -37,6 +37,8 @@ const categoryIcons = <String, IconData>{
   'shield': Icons.shield_outlined,
   'gavel': Icons.gavel_outlined,
   'more_horiz': Icons.more_horiz,
+  'credit_score': Icons.credit_score_outlined,
+  'request_quote': Icons.request_quote_outlined,
 };
 
 /// Pushes [page] with the platform's standard transition.

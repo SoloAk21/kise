@@ -27,6 +27,8 @@ const builtinCategories = <(String, String, String, int, bool)>[
   ('Insurance', 'ኢንሹራንስ', 'shield', 0xFF0D47A1, false),
   ('Taxes & fees', 'ግብርና የመንግሥት ክፍያዎች', 'gavel', 0xFF5D4037, false),
   ('Other spending', 'ሌላ ወጪ', 'more_horiz', 0xFF78909C, false),
+  ('Loan repayment', 'የብድር ክፍያ', 'credit_score', 0xFF6A1B9A, false),
+  ('Loan received', 'የተገኘ ብድር', 'request_quote', 0xFF4527A0, true),
 ];
 
 /// Keyword hints mapped to built-in category names. Matched case-insensitively as whole
@@ -260,6 +262,10 @@ class Categorizer {
     } else {
       // Cash from an agent or ATM and airtime are what they are, whatever the shop is called
       // ("Abel Shop" is an agent, not shopping).
+      if (learned == null && kind == TxKind.loan) {
+        final id = _byName[direction == Direction.credit ? 'Loan received' : 'Loan repayment'];
+        if (id != null) return id;
+      }
       if (learned == null && direction == Direction.debit) {
         final sure = switch (kind) {
           TxKind.withdrawal => 'Cash withdrawal',

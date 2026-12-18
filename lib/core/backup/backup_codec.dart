@@ -56,14 +56,16 @@ class BackupCodec {
     DateTime? now,
     String app = 'kise',
   }) async {
-    final header = utf8.encode(jsonEncode({
-      'v': version,
-      'kdf': 'argon2id',
-      ...kdf.toJson(),
-      'salt': base64Encode(salt),
-      'created': (now ?? DateTime.now()).toUtc().toIso8601String(),
-      'app': app,
-    }));
+    final header = utf8.encode(
+      jsonEncode({
+        'v': version,
+        'kdf': 'argon2id',
+        ...kdf.toJson(),
+        'salt': base64Encode(salt),
+        'created': (now ?? DateTime.now()).toUtc().toIso8601String(),
+        'app': app,
+      }),
+    );
     final prefix = BytesBuilder()
       ..add(ascii.encode(magic))
       ..add(_u32(header.length))
@@ -78,8 +80,11 @@ class BackupCodec {
   /// Reads the unencrypted header (to show the date before asking for the passphrase).
   static BackupInfo inspect(Uint8List file) {
     final (h, _) = _split(file);
-    return BackupInfo(DateTime.tryParse(h['created'] as String? ?? ''), h['app'] as String? ?? '',
-        KdfParams.fromJson(h));
+    return BackupInfo(
+      DateTime.tryParse(h['created'] as String? ?? ''),
+      h['app'] as String? ?? '',
+      KdfParams.fromJson(h),
+    );
   }
 
   static Future<Map<String, dynamic>> decode(Uint8List file, String passphrase) async {

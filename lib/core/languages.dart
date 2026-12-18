@@ -1,11 +1,5 @@
 /// The app's languages, each named in itself.
-const kLanguages = [
-  ('en', 'English'),
-  ('am', 'አማርኛ'),
-  ('om', 'Afaan Oromoo'),
-  ('ti', 'ትግርኛ'),
-  ('so', 'Soomaali'),
-];
+const kLanguages = [('en', 'English'), ('am', 'አማርኛ'), ('om', 'Afaan Oromoo'), ('ti', 'ትግርኛ'), ('so', 'Soomaali')];
 
 String languageName(String code) => kLanguages.firstWhere((x) => x.$1 == code, orElse: () => kLanguages.first).$2;
 

@@ -215,15 +215,19 @@ Map<String, Uint8List> _unzip(Uint8List b) {
 enum _Col { date, details, debit, credit, amount, balance, reference, type }
 
 final _headerWords = <_Col, RegExp>{
-  _Col.date: RegExp(r'^(?:value |posting |transaction |txn |trans\.? |book(?:ing)? )?date|^date|ቀን', caseSensitive: false),
+  _Col.date: RegExp(
+    r'^(?:value |posting |transaction |txn |trans\.? |book(?:ing)? )?date|^date|ቀን',
+    caseSensitive: false,
+  ),
   _Col.debit: RegExp(r'debit|withdraw|money out|^out\b|paid out|\bdr\b|ወጪ|^ገንዘብ ወጪ', caseSensitive: false),
   _Col.credit: RegExp(r'credit|deposit|money in|^in\b|paid in|\bcr\b|ገቢ', caseSensitive: false),
   _Col.balance: RegExp(r'balance|ቀሪ', caseSensitive: false),
   _Col.amount: RegExp(r'^amount|^amt|መጠን|ገንዘብ$', caseSensitive: false),
   _Col.reference: RegExp(r'ref|transaction id|txn id|receipt|ማጣቀሻ', caseSensitive: false),
   _Col.details: RegExp(
-      r'desc|narrat|detail|particular|remark|reason|counterpart|payee|beneficiary|memo|name|ዝርዝር|መግለጫ',
-      caseSensitive: false),
+    r'desc|narrat|detail|particular|remark|reason|counterpart|payee|beneficiary|memo|name|ዝርዝር|መግለጫ',
+    caseSensitive: false,
+  ),
   _Col.type: RegExp(r'^(?:type|direction|dr ?/ ?cr|cr ?/ ?dr|d/c)$', caseSensitive: false),
 };
 
@@ -237,7 +241,16 @@ List<StatementRow> rowsFromTable(List<List<String>> table) {
       final name = table[h][i].trim();
       if (name.isEmpty || name.length > 40) continue;
       // Type first ("Dr/Cr" must not be read as a debit column), then the rest in order.
-      for (final c in [_Col.type, _Col.date, _Col.balance, _Col.debit, _Col.credit, _Col.amount, _Col.reference, _Col.details]) {
+      for (final c in [
+        _Col.type,
+        _Col.date,
+        _Col.balance,
+        _Col.debit,
+        _Col.credit,
+        _Col.amount,
+        _Col.reference,
+        _Col.details,
+      ]) {
         if (cols.containsKey(c)) continue;
         if (_headerWords[c]!.hasMatch(name)) {
           cols[c] = i;
@@ -287,14 +300,16 @@ List<StatementRow> _rows(Iterable<List<String>> data, Map<_Col, int> cols) {
       }
     }
     if (dir == null || value == null) continue;
-    out.add(StatementRow(
-      at: at,
-      amount: value,
-      direction: dir,
-      details: cell(r, _Col.details),
-      balance: _money(cell(r, _Col.balance)),
-      reference: cell(r, _Col.reference),
-    ));
+    out.add(
+      StatementRow(
+        at: at,
+        amount: value,
+        direction: dir,
+        details: cell(r, _Col.details),
+        balance: _money(cell(r, _Col.balance)),
+        reference: cell(r, _Col.reference),
+      ),
+    );
   }
   return out;
 }
@@ -316,9 +331,15 @@ double? _money(String? s) {
 // ---------------------------------------------------------------- PDF text lines
 
 final _figure = RegExp(r'(?<![\d.])-?\d{1,3}(?:,\d{3})*\.\d{2}(?!\d|\.\d)|(?<![\d.,])-?\d+\.\d{2}(?!\d|\.\d)');
-final _openingRe = RegExp(r'opening|brought forward|balance b/?f|beginning balance|previous balance', caseSensitive: false);
+final _openingRe = RegExp(
+  r'opening|brought forward|balance b/?f|beginning balance|previous balance',
+  caseSensitive: false,
+);
 final _pdfRef = RegExp(r'\b(FT[A-Z0-9]{8,}|[A-Z]{2,}[0-9][A-Z0-9]{6,})\b');
-final _debitHint = RegExp(r'\b(dr|debit|withdraw\w*|transfer to|paid|payment|purchase|charge|fee)\b', caseSensitive: false);
+final _debitHint = RegExp(
+  r'\b(dr|debit|withdraw\w*|transfer to|paid|payment|purchase|charge|fee)\b',
+  caseSensitive: false,
+);
 final _creditHint = RegExp(r'\b(cr|credit|deposit\w*|transfer from|received|salary|interest)\b', caseSensitive: false);
 
 /// Reads the lines of a PDF statement. A transaction line has a date and a figure with cents; with
@@ -335,8 +356,13 @@ List<StatementRow> rowsFromLines(List<String> lines) {
     if (at == null) {
       if (raw.isNotEmpty && figures.isEmpty && line.trim().length > 2) {
         final last = raw.removeLast();
-        raw.add((at: last.at, amount: last.amount, balance: last.balance, text: '${last.text} ${line.trim()}',
-            signed: last.signed));
+        raw.add((
+          at: last.at,
+          amount: last.amount,
+          balance: last.balance,
+          text: '${last.text} ${line.trim()}',
+          signed: last.signed,
+        ));
       }
       continue;
     }
@@ -346,8 +372,13 @@ List<StatementRow> rowsFromLines(List<String> lines) {
     }
     if (figures.isEmpty) continue;
     final amount = figures.length >= 2 ? figures[figures.length - 2] : figures.single;
-    raw.add((at: at, amount: amount.abs(), balance: figures.length >= 2 ? figures.last : null, text: line.trim(),
-        signed: amount < 0));
+    raw.add((
+      at: at,
+      amount: amount.abs(),
+      balance: figures.length >= 2 ? figures.last : null,
+      text: line.trim(),
+      signed: amount < 0,
+    ));
   }
   if (raw.isEmpty) return const [];
 
@@ -377,17 +408,22 @@ List<StatementRow> rowsFromLines(List<String> lines) {
     if (dir == null || r.amount <= 0) continue;
     final details = r.text
         .replaceAll(_figure, ' ')
-        .replaceAll(RegExp(r'\b\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}\b|\b\d{1,2}[- ][A-Za-z]{3}[A-Za-z]*[- ,]+\d{2,4}\b'), ' ')
+        .replaceAll(
+          RegExp(r'\b\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}\b|\b\d{1,2}[- ][A-Za-z]{3}[A-Za-z]*[- ,]+\d{2,4}\b'),
+          ' ',
+        )
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
-    rows.add(StatementRow(
-      at: r.at,
-      amount: r.amount,
-      direction: dir,
-      details: details.isEmpty ? null : (details.length > 120 ? details.substring(0, 120) : details),
-      balance: r.balance,
-      reference: _pdfRef.firstMatch(r.text)?[1],
-    ));
+    rows.add(
+      StatementRow(
+        at: r.at,
+        amount: r.amount,
+        direction: dir,
+        details: details.isEmpty ? null : (details.length > 120 ? details.substring(0, 120) : details),
+        balance: r.balance,
+        reference: _pdfRef.firstMatch(r.text)?[1],
+      ),
+    );
   }
   return rows;
 }

@@ -11,9 +11,10 @@ final _link = RegExp(r'https?://\S+');
 String redactSms(String body) {
   var s = body.replaceAll(_link, 'LINK');
   s = s.replaceAllMapped(_reference, (_) => 'REF');
-  s = s.replaceAllMapped(_name, (m) => const {'ETB', 'Birr', 'CBE', 'BOA', 'REF', 'LINK'}.contains(m[2]!.split(' ').first)
-      ? m[0]!
-      : '${m[1]} NAME');
+  s = s.replaceAllMapped(
+    _name,
+    (m) => const {'ETB', 'Birr', 'CBE', 'BOA', 'REF', 'LINK'}.contains(m[2]!.split(' ').first) ? m[0]! : '${m[1]} NAME',
+  );
   // Account and phone numbers (plain or partly masked). Amounts have a decimal point or comma
   // and are kept, as are dates and times.
   s = s.replaceAllMapped(_ownAccount, (m) {

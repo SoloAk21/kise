@@ -41,8 +41,8 @@ MonthSummary summarize(Iterable<Tx> txs, DateTime month) {
 
 /// Summaries for the [count] months ending with [last], oldest first.
 List<MonthSummary> lastMonths(Iterable<Tx> txs, DateTime last, int count) => [
-      for (var i = count - 1; i >= 0; i--) summarize(txs, addMonths(last, -i)),
-    ];
+  for (var i = count - 1; i >= 0; i--) summarize(txs, addMonths(last, -i)),
+];
 
 /// Spending per category id (null = uncategorised) in [month], largest first.
 List<MapEntry<int?, double>> spendByCategory(Iterable<Tx> txs, DateTime month) {
@@ -79,10 +79,13 @@ List<BudgetStatus> budgetStatus(Iterable<Tx> txs, List<Budget> budgets, DateTime
   final active = hasRollover && summarize(txs, addMonths(month, -1)).expense > 0;
   return [
     for (final b in budgets)
-      BudgetStatus(b, spend[b.categoryId] ?? 0,
-          carried: b.rollover && active
-              ? (b.monthlyLimit - (before[b.categoryId] ?? 0)).clamp(0, b.monthlyLimit).toDouble()
-              : 0),
+      BudgetStatus(
+        b,
+        spend[b.categoryId] ?? 0,
+        carried: b.rollover && active
+            ? (b.monthlyLimit - (before[b.categoryId] ?? 0)).clamp(0, b.monthlyLimit).toDouble()
+            : 0,
+      ),
   ];
 }
 
@@ -99,8 +102,7 @@ Map<String, double> feesByProvider(Iterable<Tx> txs, {DateTime? month}) {
 }
 
 class Recurring {
-  const Recurring(this.counterparty, this.amount, this.intervalDays, this.lastDate, this.count,
-      {this.confidence = 1});
+  const Recurring(this.counterparty, this.amount, this.intervalDays, this.lastDate, this.count, {this.confidence = 1});
   final String counterparty;
   final double amount;
   final int intervalDays;
@@ -151,8 +153,16 @@ List<Recurring> detectRecurring(Iterable<Tx> txs) {
     if (interval == null) continue;
     final seen = ((recent.length - 2) / 4).clamp(0.0, 1.0);
     final conf = 0.55 + 0.2 * (1 - amountDev / 0.15) + 0.15 * (1 - gapDev) + 0.1 * seen;
-    out.add(Recurring(recent.last.counterparty!, avg, interval, recent.last.occurredAt, g.length,
-        confidence: conf.clamp(0.0, 1.0)));
+    out.add(
+      Recurring(
+        recent.last.counterparty!,
+        avg,
+        interval,
+        recent.last.occurredAt,
+        g.length,
+        confidence: conf.clamp(0.0, 1.0),
+      ),
+    );
   }
   out.sort((a, b) => b.confidence.compareTo(a.confidence));
   return out;
@@ -196,8 +206,7 @@ PeriodSummary thisWeek(Iterable<Tx> txs, DateTime now) {
   return summarizeRange(txs, w, w.add(const Duration(days: 7)));
 }
 
-PeriodSummary thisMonth(Iterable<Tx> txs, DateTime now) =>
-    summarizeRange(txs, monthStart(now), nextMonth(now));
+PeriodSummary thisMonth(Iterable<Tx> txs, DateTime now) => summarizeRange(txs, monthStart(now), nextMonth(now));
 
 // ---------------------------------------------------------------- spending pace
 

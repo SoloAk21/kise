@@ -51,7 +51,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 33;
+  static const parserVersion = 34;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -547,9 +547,9 @@ class Repository {
       emptyTrash(all: false);
       // The parser learned new formats or senders: read the whole inbox again once. Messages
       // already imported are skipped by their id, so this only adds what was missed.
-      if (getSetting('categories_v5') == null) {
-        _addNewCategories(from: const [], to: const []); // "Other spending"
-        setSetting('categories_v5', '1');
+      if (getSetting('categories_v6') == null) {
+        _addNewCategories(from: const [], to: const []); // Other spending, Loan repayment, Loan received
+        setSetting('categories_v6', '1');
       }
       if ((int.tryParse(getSetting('parser_version') ?? '') ?? 0) < parserVersion) {
         lastSmsId = 0;

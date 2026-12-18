@@ -138,7 +138,9 @@ enum SmsClass { transaction, notice, failed, security, promo, other }
 // repayment later is what leaves it. Airtime someone bought for you is not money in the wallet.
 final _notWalletMoney = _re(
   r'\bused (?:ETB|Birr)\s*[\d,.]+ credit amount|'
-  r'received (?:ETB |Birr )?\s*[\d,.]+ (?:ETB |Birr )?airtime\b',
+  r'received (?:ETB |Birr )?\s*[\d,.]+ (?:ETB |Birr )?airtime\b|'
+  // Offers and limits: what could be borrowed, not what was.
+  r'\b(?:credit|loan) limit is\b|\beligible\b|\byou can borrow\b|\bborrow up to\b',
 );
 
 final _failedRe = _re(
@@ -244,7 +246,10 @@ final _noticeRe = _re(
   r'insufficient|declined|was not successful|could not be completed)\b',
 );
 
-bool _isNotice(String body) => _noticeRe.hasMatch(body);
+final _reversal = _re(r'\b(reversal|reversed|refund(?:ed)?)\b');
+
+// "Credited … as reversal of a failed transaction" is money back, not a failure.
+bool _isNotice(String body) => _noticeRe.hasMatch(body) && !_reversal.hasMatch(body);
 
 // Amount: the figure attached to the main verb, never the balance or the charge.
 final _amountRes = <RegExp>[
@@ -254,6 +259,7 @@ final _amountRes = <RegExp>[
     'transfer of|payment of|purchase of)\\s*$_cur\\s*$_num',
   ),
   _re('credited by [^.]{1,80}? with\\s*$_cur\\s*$_num'),
+  _re('received (?:a |an )?(?:salary|payment|refund|cashback|bonus) of\\s*$_cur?\\s*$_num'),
   _re('(?:debited|credited) (?:by )?$_cur\\s*$_num'), // "debited by ETB 450.00", "debited ETB 1,000.00"
   _re('$_cur\\s*$_num\\s*(?:sent to|has been (?:debited|credited|deposited)|ገቢ)'), // M-PESA, Awash, CBE Amharic
   // telebirr credit lines: "paid a credit amount of ETB 72.31", "The paid amount is ETB 4,556.00",
@@ -288,7 +294,7 @@ final _currencyFigure = _re('$_cur\\s*$_num|$_num\\s*$_cur');
 
 final _debitWords = _re(
   r'(debited|have transferred|successfully transferred|successfully transfered|transferred|transfered|have sent|you sent|'
-  r'have paid|you paid|[\d,.]+ sent to|transfer of [\d,.]+ (?:etb|birr) to|is paid on [^.]{0,30}for loan|'
+  r'have paid|you paid|[\d,.]+ sent to|transfer of [\d,.]+ (?:etb|birr) (?:to|was successful)|is paid on [^.]{0,30}for loan|'
   r'withdrawal|withdrawn|recharged|repaid|purchase|debit transaction|payment of|'
   r'deposited etb [\d,.]+ to|paid a credit amount|credit amount has been paid|ልከዋል|ከፍለዋል|ተቀንሷል)',
 );
@@ -326,11 +332,17 @@ TxKind _kind(String body, Direction dir) {
   if (_atm.hasMatch(b) || b.contains('withdraw') || b.contains('cash out') || b.contains('agent')) {
     return TxKind.withdrawal;
   }
-  if (b.contains('pay bill') || b.contains('bill payment') || b.contains('utility')) return TxKind.bill;
+  if (b.contains('pay bill') || b.contains('bill payment') || b.contains('utility') || _bill.hasMatch(b)) {
+    return TxKind.bill;
+  }
   if (b.contains('repaid') || b.contains('loan') || b.contains('credit amount') || b.contains('credit request')) {
     return TxKind.loan;
   }
-  if (b.contains('merchant') || _pos.hasMatch(b) || b.contains('purchase') || b.contains('have paid')) {
+  if (b.contains('merchant') ||
+      _pos.hasMatch(b) ||
+      b.contains('purchase') ||
+      b.contains('have paid') ||
+      b.contains('paid to')) {
     return TxKind.payment;
   }
   if (b.contains('transfer') ||
@@ -350,6 +362,7 @@ final _feeRes = <RegExp>[
   _re('disaster recovery(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('EDRRF\\s*[-:]?\\s*$_cur?\\s*$_num'),
   _re('facilitation fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
+  _re('transaction fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('transaction cost,?\\s*$_cur?\\s*$_num'),
   _re('የአገልግሎት ክፍያ(?:ው)?\\s*$_num'),
 ];
@@ -393,23 +406,37 @@ final _package = _re(r'for package\s+(.{2,60}?)\s+purchase');
 final _counterpartyRes = <RegExp>[
   _package, // telebirr: "paid ETB 2.00 for package Telegram Two hours Package 480MB purchase made for …"
   _re(r'to (?:[^()]{0,40}? )?account \S+ \(([^)]{2,60})\)'), // CBE, telebirr to a bank or wallet account
-  _re(r'from account \S+ \(([^)]{2,60})\)'), // CBE transfer in
+  _re(r'from (?:[^()]{0,40}? )?account \S+ \(([^)]{2,60})\)'), // CBE, telebirr: money in from an account
   _re(r'credited by ([^.]{2,60}?) with'),
   _re(r'(?:transferred|transfered|sent) (?:ETB|Birr)?\s*[\d,.]+ (?:ETB |Birr )?to ([^(.]{2,60}?)\s*(?:\(|\.| on )'),
   _re(r'(?:ETB|Birr)\s*[\d,.]+ sent to ([^.]{2,60}?) on '), // M-PESA
-  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+ (?:from|by) ([^.,(]{2,60}?)(?:\s*\(|,|\.| on |$)'),
-  _re(r'goods purchased from [\d\s-]*([^.]{2,60}?) on '), // telebirr merchant
+  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+ (?:via \S+ )?(?:from|by) ([^.,(]{2,60}?)(?:\s*\(|,|\.| on |$)'),
+  _re(r'goods purchased from [\d\s-]*([^.]{2,60}?)(?: on |\.|$)'), // telebirr merchant
+  _re(r'loan of (?:ETB|Birr)\s*[\d,.]+ from ([^.(]{2,40}?)\s*(?:\(|\.| on |$)'),
+  _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?by transaction number \S+ from ([^.]{2,60}?) to your'),
+  _re(
+    r'received (?:a |an )?(?:salary|payment|refund|cashback|bonus) of (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?from ([^(.]{2,60}?)\s*(?:\(|\.| on )',
+  ),
+  _re(r'(?:^|\s)ከ\s*([^\d(.።]{2,40}?)\s*\('), // telebirr Amharic: ከ NAME(2519…) … ተቀብለዋል
+  _re(r'(?:^|\s)ለ\s*([^\d(.።]{2,40}?)\s*\('), // telebirr Amharic: ለ NAME(2519…) … ልከዋል
   _re(r'from agent ([^.(]{2,60}?)\s*(?:\(|\.| on )'),
   _re(r'To \([^)]*\) - ([^.]{2,60}?) by'), // Awash wallet
   _re(r'Transfer of [\d,.]+ ETB to ([^-]{2,60}?) -'),
-  _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?from ([^(.]{2,60}?)\s*(?:\(|\.| on )'),
-  _re(r'paid (?:ETB )?[\d,.]+ (?:ETB )?to (?:pay bill for )?([^.]{2,60}?) on'),
+  _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?from ([^(.]{2,60}?)\s*(?:\(|\.| on | to your )'),
+  _re(r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?to (?:pay bill for )?(?:\d+ - )?([^.(]{2,60}?)\s*(?:\(| on |\.|$)'),
+  _re(r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?for (.{2,60}?) bill\b'),
+  _re(r'\bpaid to ([^.(]{2,60}?)\s*(?:\(|\.| on |$)'),
   _re(r'\btransfer to ([A-Z][^.(]{1,58}?)\s*(?:\.|\(| on |$)'),
-  _re(r"\b(?:purchase )?at ([A-Z][A-Za-z0-9 .&'-]{1,58}?)\s*(?:\(POS\)|\.| on |$)"), // card payment at a shop
+  _re(r'\bto [\d*xX]{4,} - ([^.]{2,60}?)(?: on |\.|$)'),
+  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+[^.]{0,80}? by ([^.]{2,60}?)(?:\.|,| on |$)'),
+  _re(
+    r"\b(?:purchase )?at ([A-Z][A-Za-z0-9 .&'-]{1,58}?)\s*(?:\(POS\)|\.| on | was | using |$)",
+  ), // card payment at a shop
   _re(r'deposited (?:ETB )?[\d,.]+ to [\d*]+ - ([^.]{2,60}?) on'),
   _re(r'ብር ለ\s*([^\d*]{2,60}?)\s+[\d*]{5,}'), // M-PESA Amharic
   _re(r'\bto ([A-Z][A-Za-z .&-]{1,58}?) on '),
   _re(r'\bfrom ([A-Z][A-Za-z .&-]{1,58}?) on '),
+  _re(r'in partnership with ([A-Z][A-Za-z]+(?: (?!Bank\b)[A-Z][A-Za-z]+){0,3}(?: Bank)?)'), // telebirr credit products
 ];
 
 String? _counterparty(String body, Direction dir) {
@@ -419,14 +446,20 @@ String? _counterparty(String body, Direction dir) {
     final name = tidyName(m.group(1)!);
     if (name.isEmpty || _maskedOnly.hasMatch(name)) continue;
     final low = name.toLowerCase();
-    if (low.startsWith('your ') || low.startsWith('atm') || !_letter.hasMatch(name)) continue;
+    if (low.startsWith('your ') || !_letter.hasMatch(name) || _channel.hasMatch(name)) continue;
     return name;
   }
   return null;
 }
 
+final _bill = RegExp(r'\bbills?\b');
+// How the money moved, not who sent it: never a name.
+final _channel = _re(
+  r'^(?:mobile banking|internet banking|online banking|ussd|branch|teller|cash|transfer|own account)$|\batm\b',
+);
 final _nonCap = RegExp(r'[^A-Z]');
 final _letter = RegExp(r'[A-Za-z\u1200-\u137F]');
+final _leadId = RegExp(r'^(?:(?:merchant|agent|till)\s+)?[\d*xX+]{3,}\s*-?\s*', caseSensitive: false);
 final _trailId = RegExp(r'(?:\s*\([^)]*\)?|\s+\+?[\d*xX]{5,}|[\s,;:-]+)$');
 final _acronyms = {
   'CBE',
@@ -458,7 +491,7 @@ final _acronyms = {
 /// "Biniam Daniel(2519****2966)"), single spaces, and words in capitals only when the bank shouted
 /// the whole name ("SHOA SUPERMARKET" becomes "Shoa Supermarket"; "CBE" stays).
 String tidyName(String raw) {
-  var n = raw.replaceAll(_spaces, ' ').trim();
+  var n = raw.replaceAll(_spaces, ' ').trim().replaceFirst(_leadId, '').trim();
   for (var i = 0; i < 4; i++) {
     final t = n.replaceFirst(_trailId, '').trim();
     if (t == n) break;
@@ -478,6 +511,8 @@ String tidyName(String raw) {
 
 final _refRes = <RegExp>[
   _re(r'transaction (?:number|no\.?|id) is\s*:?\s*([A-Z0-9]{6,})'),
+  _re(r'transaction number\s*:?\s*([A-Z0-9]{6,})'),
+  _re(r'የግብይት ቁጥር(?:ዎ)?\s*([A-Z0-9]{6,})'),
   _re(r'(?:Transaction|Txn) ID\s*:?\s*([A-Z0-9]{6,})'),
   _re(r'መለያ ቁጥር\s*([A-Z0-9]{6,})'),
   _re(r'[?&](?:id|trx)=([A-Za-z0-9]{6,})'),

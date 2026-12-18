@@ -13,15 +13,66 @@ final _greeting = RegExp(r"\bDear\s+([A-Za-z][A-Za-z'.-]+(?:[ \t]+[A-Za-z][A-Za-
 
 /// Greeting words that are not a name.
 const _notNames = {
-  'customer', 'customers', 'valued', 'esteemed', 'sir', 'madam', 'client', 'member', 'user', 'subscriber',
-  'account', 'holder', 'beneficiary', 'mr', 'mrs', 'ms', 'w/ro', 'ato', 'all', 'you', 'your', 'card',
+  'customer',
+  'customers',
+  'valued',
+  'esteemed',
+  'sir',
+  'madam',
+  'client',
+  'member',
+  'user',
+  'subscriber',
+  'account',
+  'holder',
+  'beneficiary',
+  'mr',
+  'mrs',
+  'ms',
+  'w/ro',
+  'ato',
+  'all',
+  'you',
+  'your',
+  'card',
 };
 
 /// Words that end a name in a greeting ("Dear Abel your Account ...", "Dear Abel You have ...").
 const _stop = {
-  'your', 'you', 'the', 'have', 'has', 'thank', 'thanks', 'we', 'a', 'an', 'transaction', 'account', 'etb',
-  'birr', 'on', 'at', 'with', 'is', 'from', 'to', 'for', 'this', 'congratulations', 'welcome', 'please',
-  'kindly', 'successfully', 'dear', 'and', 'of', 'in', 'via', 'by', 'payment',
+  'your',
+  'you',
+  'the',
+  'have',
+  'has',
+  'thank',
+  'thanks',
+  'we',
+  'a',
+  'an',
+  'transaction',
+  'account',
+  'etb',
+  'birr',
+  'on',
+  'at',
+  'with',
+  'is',
+  'from',
+  'to',
+  'for',
+  'this',
+  'congratulations',
+  'welcome',
+  'please',
+  'kindly',
+  'successfully',
+  'dear',
+  'and',
+  'of',
+  'in',
+  'via',
+  'by',
+  'payment',
 };
 
 String _title(String w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1).toLowerCase();
@@ -104,9 +155,7 @@ String? ownerName(Iterable<Tx> txs) {
       }
     }
     // Most common spelling inside the winning group.
-    first = (counts.entries.where((e) => _alike(e.key, first!)).toList()..sort((a, b) => b.value - a.value))
-        .first
-        .key;
+    first = (counts.entries.where((e) => _alike(e.key, first!)).toList()..sort((a, b) => b.value - a.value)).first.key;
   }
 
   // Full name: greetings that give more than the first name, plus people the person paid or was paid by
