@@ -51,7 +51,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 36;
+  static const parserVersion = 37;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -76,6 +76,40 @@ class Repository {
     final masked = RegExp(r'[*xX•]+(\d+)\D*$').firstMatch(hint);
     final digits = masked?.group(1) ?? hint.replaceAll(RegExp(r'\D'), '');
     return digits.length <= 4 ? digits : digits.substring(digits.length - 4);
+  }
+
+  /// The fullest form of an account number seen so far, from the masked forms banks print.
+  /// Masks of the same length are laid over each other, so "1000****4669" and "1*****234669"
+  /// give "100012**4669"; a longer or more complete form replaces a shorter one. Digits only,
+  /// with "*" for a hidden digit. Returns [old] when [raw] adds nothing or disagrees with it.
+  static String mergeNumber(String old, String? raw) {
+    if (raw == null) return old;
+    final n = raw.replaceAll(RegExp(r'[xX•]'), '*').replaceAll(RegExp(r'[^0-9*]'), '');
+    if (!RegExp(r'\d').hasMatch(n) || n.length < 4) return old;
+    int shown(String x) => x.replaceAll('*', '').length;
+    if (old.isEmpty) return n;
+    if (old.length == n.length) {
+      final b = StringBuffer();
+      for (var i = 0; i < n.length; i++) {
+        final a = old[i], c = n[i];
+        if (a != '*' && c != '*' && a != c) return shown(n) > shown(old) ? n : old; // a different account
+        b.write(a == '*' ? c : a);
+      }
+      return b.toString();
+    }
+    return shown(n) > shown(old) ? n : old;
+  }
+
+  /// Learns the account's number from a message: the merged mask goes to `acct_seen_<id>`, and a
+  /// number the bank printed in full becomes the card number unless the person typed one.
+  void learnNumber(int acct, String? raw) {
+    final old = getSetting('acct_seen_$acct') ?? '';
+    final best = mergeNumber(old, raw);
+    if (best == old) return;
+    setSetting('acct_seen_$acct', best);
+    if (!best.contains('*') && best.length >= 8 && (getSetting('acct_number_$acct') ?? '').isEmpty) {
+      setSetting('acct_number_$acct', best);
+    }
   }
 
   /// Two hints name the same account when one ends with the other: banks mask the same number
@@ -351,6 +385,7 @@ class Repository {
         }
         continue;
       }
+      if (acct != null) learnNumber(acct, p.accountHint);
       final turned = p.direction.name != r['direction'];
       _fillDetails(r, p, cz);
       if (!turned &&
@@ -453,6 +488,7 @@ class Repository {
         ? null
         : p.reference;
     final acct = accountFor(p.providerId, p.accountHint, p: p, at: ms);
+    learnNumber(acct, p.accountHint);
     final cat = cz.categorize(counterparty: p.counterparty, text: body, direction: p.direction, kind: p.kind);
     // Borrowed money is not income, and paying it back is not new spending (what it bought was
     // counted when it was spent), so loan messages are left out of totals like a move between your
@@ -733,6 +769,12 @@ class Repository {
     final anchor = getSetting('anchor_$from');
     if (anchor != null && getSetting('anchor_$into') == null) setSetting('anchor_$into', anchor);
     deleteSetting('anchor_$from');
+    final seen = mergeNumber(getSetting('acct_seen_$into') ?? '', getSetting('acct_seen_$from'));
+    if (seen.isNotEmpty) setSetting('acct_seen_$into', seen);
+    final typed = getSetting('acct_number_$from');
+    if (typed != null && (getSetting('acct_number_$into') ?? '').isEmpty) setSetting('acct_number_$into', typed);
+    deleteSetting('acct_seen_$from');
+    deleteSetting('acct_number_$from');
     db.execute('DELETE FROM accounts WHERE id = ?', [from]);
   }
 

@@ -527,10 +527,15 @@ String? _counterparty(String body, String low, Direction dir) {
 }
 
 final _offerRe = _lo(
-  r'\boffers?\b|\bup to (?:etb|birr|br)\b|\bup to [\d,.]+ ?(?:etb|birr|br)\b|\blimit (?:has been |is )?(?:increased|raised|upgraded)|'
+  r'\boffers?\b|\bup to (?:etb|birr|br)|\bup to [\d,.]+ ?(?:etb|birr|br)\b|\blimit (?:has been |is )?(?:increased|raised|upgraded)|'
+  r'\bdiscount on\b|\bon (?:purchases|payments|transfers) (?:above|over|of)\b|\bper (?:day|week|share)\b|'
+  // Not done yet: "will be debited on 13 Jan", "is about to", a quote or a reminder.
+  r'\bwill be (?:debited|credited|charged|deducted|transferred|paid|withdrawn)\b|\babout to (?:send|pay|transfer)\b|'
   r'\bis now available\b|\byou can (?:now )?(?:get|borrow|receive|apply)\b|\bdial \*[\d*]+#? (?:to|and)\b|'
   r'\bbeing processed\b|\bwill be notified\b|\bvalid (?:until|till)\b|\bnext time\b|'
-  r'እስከ [\d,.]+ ?ብር|ያግኙ|ይደውሉ',
+  r'\bdownload\b|\b(?:play ?store|app ?store)\b|\bfor more (?:info|information|details)\b|onelink\.to|'
+  // Amharic adverts tell you what to do: download, borrow, open, become, transfer, deposit.
+  r'እስከ [\d,.]+ ?ብር|ያግኙ|ይደውሉ|ያውርዱ|መተግበሪያ|ለበለጠ መረጃ|መበደር|ይበደሩ|ተጠቃሚ ይሁኑ|ደረጃዎች|ያድርጉ|ያስተላልፉ|ያስገቡ|ይክፈቱ|ዕድልዎን|ዕድሉ',
 );
 final _bill = RegExp(r'\bbills?\b');
 final _moneyBack = RegExp(r'\b(?:refund(?:ed)?|revers(?:al|ed)|cashback|cash back)\b');
@@ -614,7 +619,8 @@ final _refRes = <RegExp>[
 // are not receipts; taken as a reference they made every later alert look like a duplicate.
 final _sharedLink = _re(
   r'https?://(?:t\.me|telegram|(?:www\.)?facebook|fb\.|shorturl|bit\.ly|tinyurl|instagram|'
-  r'tiktok|youtube|youtu\.be|twitter|x\.com|linkedin|play\.google|apps\.apple|wa\.me)\S*',
+  r'tiktok|youtube|youtu\.be|twitter|x\.com|linkedin|play\.google|apps\.apple|wa\.me|onelink\.to|'
+  r'app\.link|page\.link|bit\.do|rb\.gy|cutt\.ly)\S*',
 );
 
 String? _reference(String body) {
@@ -634,6 +640,7 @@ final _ownAcctRes = <RegExp>[
   _re('your (?:telebirr )?$_acctWord([0-9][0-9*xX]{3,})'),
   _re("\\b$_acctWord([0-9][0-9*xX]{3,})'?\\s*(?:has|is|was)\\b"),
   _re(r'A/C No\.?\s*([0-9*xX]{4,})'),
+  _re(r'ሂሳብ ቁጥር(?:ዎ|ዎት)?\s*:?\s*([0-9][0-9*xX]{3,})'),
 ];
 final _fromAcctRe = _re('from $_acctWord([0-9][0-9*xX]{3,})');
 

@@ -141,27 +141,39 @@ object Alerts {
         RegexOption.IGNORE_CASE
     )
     private val figure = Regex(
-        "(?:ETB|Birr|Br\\.?)\\s*(\\d[\\d,]*(?:\\.\\d+)?)|(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ETB|Birr|ብር)",
+        "(?:ETB|Birr|Br\\.?|ብር)\\s*(\\d[\\d,]*(?:\\.\\d+)?)|(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ETB|Birr|ብር)",
         RegexOption.IGNORE_CASE
     )
+    // Adverts, announcements and look-alikes: they name a sum but move nothing. Kept in step with
+    // _offerRe and _promoRe in lib/core/sms/parser.dart; only used when the message has neither a
+    // balance nor a transaction number, which every real alert carries.
     private val offer = Regex(
-        "\\boffers?\\b|\\bup to (?:etb|birr|br)\\b|\\bup to [\\d,.]+ ?(?:etb|birr|br)\\b|limit (?:has been |is )?(?:increased|raised)|" +
+        "\\boffers?\\b|\\bup to (?:etb|birr|br)|\\bup to [\\d,.]+ ?(?:etb|birr|br)\\b|limit (?:has been |is )?(?:increased|raised|upgraded)|" +
+            "\\bdiscount\\b|\\bon (?:purchases|payments|transfers) (?:above|over|of)\\b|\\bper (?:day|week|share)\\b|" +
+            "\\bwill be (?:debited|credited|charged|deducted|transferred|paid|withdrawn)\\b|\\babout to (?:send|pay|transfer)\\b|" +
             "is now available|you can (?:now )?(?:get|borrow|receive|apply)|dial \\*[\\d*]+#? (?:to|and)\\b|being processed|" +
-            "will be notified|valid (?:until|till)|next time|eligible|borrow up to|እስከ [\\d,.]+ ?ብር|ያግኙ|ይደውሉ",
+            "will be notified|valid (?:until|till)|next time|eligible|borrow|\\b(?:win|wins|winner|won|bonus|lottery|prize|" +
+            "promo|promotion|campaign|download|survey|chance|reward|gift|invite|refer)\\b|has requested|requested .{0,20}from you|" +
+            "reply (?:1|yes)|waiting for approval|is due|due on|on hold|remind|cancell?ed|rejected|exchange rate|interest rate|" +
+            "statement|maintenance|beware|fraud|limit of|reached your|play ?store|app ?store|for more info|onelink\\.to|" +
+            "እስከ [\\d,.]+ ?ብር|ያግኙ|ይደውሉ|ይሸለሙ|ቅናሽ|ሽልማት|ስጦታ|ገደብ|ይከፈላል|ያውርዱ|መተግበሪያ|ለበለጠ መረጃ|መበደር|ይበደሩ|" +
+            "ተጠቃሚ ይሁኑ|ደረጃዎች|ያድርጉ|ያስተላልፉ|ያስገቡ|ይክፈቱ|ዕድል",
         RegexOption.IGNORE_CASE
     )
     private val txNumber = Regex(
         "transaction (?:number|no\\.?|id)|txn id|\\bref(?:erence)?\\b|\\bFT[A-Z0-9]{8,}|የግብይት ቁጥር", RegexOption.IGNORE_CASE
     )
+    private val moneyBack = Regex("revers|refund", RegexOption.IGNORE_CASE)
     private val creditWords = Regex(
         "credited|received|deposited (?:in)?to your|deposited (?:etb |birr )?[\\d,.]+ (?:etb |birr )?to your|has been deposited|refund|reversed|cashback|ተቀብለዋል|ገቢ",
         RegexOption.IGNORE_CASE
     )
     private val debitWords = Regex(
-        "debited|transferred|sent|paid|withdraw|recharged|purchase|ልከዋል|ከፍለዋል|ተቀንሷል",
+        "debited|\\bdebit\\b|transferr?ed|sent|paid|withdraw|recharged|purchase|bought|deducted|ልከዋል|ከፍለዋል|ተቀንሷል",
         RegexOption.IGNORE_CASE
     )
-    private val skipBefore = listOf("balance", "charge", "vat", "fee", "total")
+    // Whole words only: "recharged" is the sum itself, "service charge" is not.
+    private val skipBefore = Regex("\\b(?:balance|charges?|vat|fees?|total)\\b", RegexOption.IGNORE_CASE)
     private val balanceFigure = Regex(
         "balance[^\\d]{0,40}?(\\d[\\d,]*(?:\\.\\d+)?)", RegexOption.IGNORE_CASE
     )
@@ -225,19 +237,20 @@ object Alerts {
     fun summary(body: String): String? = parse(body)?.let { "${if (it.credit) "+" else "−"} ${it.amount}" }
 
     fun parse(body: String): Parsed? {
-        if (body.length > 2000 || notice.containsMatchIn(body)) return null
+        // "Reversal of a failed transaction" is money back, not a failure.
+        if (body.length > 2000 || (notice.containsMatchIn(body) && !moneyBack.containsMatchIn(body))) return null
         val amount = figure.findAll(body).firstOrNull { m ->
             val tail = body.substring(maxOf(0, m.range.first - 30), m.range.first).lowercase()
-            skipBefore.none { tail.contains(it) }
+            !skipBefore.containsMatchIn(tail)
         }?.let { it.groupValues[1].ifEmpty { it.groupValues[2] } } ?: return null
         val c = creditWords.find(body)?.range?.first ?: Int.MAX_VALUE
         val d = debitWords.find(body)?.range?.first ?: Int.MAX_VALUE
         if (c == Int.MAX_VALUE && d == Int.MAX_VALUE) return null
         val value = etb(amount) ?: return null
         val balance = balanceFigure.find(body)?.groupValues?.get(1)?.let(::etb)
-        // Adverts and offers ("a loan offer of ETB 5,000", "borrow up to ETB 15,000") name a sum but
-        // move nothing; a real alert carries a balance or a transaction number.
-        if (balance == null && !txNumber.containsMatchIn(body) && offer.containsMatchIn(body)) return null
+        // Adverts, announcements and look-alikes name a sum but move nothing; a real alert carries a
+        // transaction number. ("Minimum balance ETB 100" in an advert is not a balance.)
+        if (!txNumber.containsMatchIn(body) && offer.containsMatchIn(body)) return null
         val credit = c < d
         val who = party.findAll(body).firstOrNull { m ->
             // Money in names the sender ("from"), money out the receiver ("to").

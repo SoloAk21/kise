@@ -422,6 +422,16 @@ void main() {
       ('telebirr', 'Dear Customer, your loan of ETB 1,000.00 is due on 20/12/2026. Please repay on time.'),
       ('cbe', 'Dear Customer, your transfer of ETB 300.00 failed due to insufficient balance.'),
       ('telebirr', 'Dear Solomon, your monthly outstanding amount is ETB 1,052.00. Please pay before 30/12/2026.'),
+      // Real Apollo (BoA) adverts a user received, 2026-12-18: they name 100,000 birr and words like
+      // "deposit" and "transfer", but tell you what to do; nothing moved.
+      (
+        'boa',
+        'ውድ ደንበኛችን! \n\nወደ 100,000 ብር ብድር የሚያደርስዎትን ጉዞ በ3 ቀላል ደረጃዎች ይጀምሩ፦\n\n\n1. ገንዘብ ገቢ ያድርጉ: ከTelebirr ወይም ከሌላ ባንክ ወደ Bank of Abyssinia የስልክ ቁጥርዎን እንደ አካውንት ተጠቅመው ያስተላልፉ (ወይም በአቢሲንያ ባንክ ቅርንጫፍ በጥሬ ገንዘብ ያስገቡ)።\n2. ግብይት ይፈጽሙ: በአፖሎ መተግበሪያ ክፍያዎችን እና ዝውውሮችን ያካሂዱ።\n3. ዕድልዎን ይክፈቱ: የሂሳብ እንቅስቃሴዎን በማሳደግ የብድር ተጠቃሚ ይሁኑ!\nአፖሎ መተግበሪያውን ከከፕሌይስቶር ወይም ከአፕ ስቶር ያውርዱ ወይም ከታች ያለውን ሊንክ በመጫን ያውርዱ https://onelink.to/apollo\nለበለጠ መረጃ 8397/3',
+      ),
+      (
+        'boa',
+        'እስከ 100,000 ብር ለመበደር ሚስጥሩ ቀላል ነው!  \n\nብዙዎች የአፖሎ ሂሳብ ከከፈቱ በኋላ  ወዲያው 100,000 ብር መበደር እንደሚችሉ ያስባሉ። እውነታው ግን ይሄ ሳይሆን መደበኛ የወጪና ገቢ እንቅስቃሴ ያሳዩ፣ እንዲሁም የመጀመሪያ ዙር ብድርዎን ከቀኑ በፊት ይክፈሉ። ይህን ካደረጉ እስከ 100,000 ብር ብድር ማግኘት ቀላል ነው! ዕድሉ በእጅዎ ነው!\nመተግበሪያውን ያውርዱና የአገልግሎቱ ተጠቃሚ ይሁኑ።   \nhttps://onelink.to/pf962z',
+      ),
     ]) {
       expect(parseBody(prov, body), isNull, reason: body);
     }

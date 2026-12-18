@@ -345,6 +345,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// digits. Kept in the encrypted database like everything else.
   String? accountNumber(int id) => _repo?.getSetting('acct_number_$id');
 
+  /// The fullest form of the number the bank's messages showed, "100012**4669" (digits, * hidden).
+  String accountSeen(int id) => _repo?.getSetting('acct_seen_$id') ?? '';
+
   void setAccountNumber(int id, String number) {
     final n = number.replaceAll(RegExp(r'\s'), '');
     n.isEmpty ? repo.deleteSetting('acct_number_$id') : repo.setSetting('acct_number_$id', n);

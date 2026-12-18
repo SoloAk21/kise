@@ -1,0 +1,3 @@
+- Bank adverts and announcements (Apollo loan adverts in Amharic, telebirr, Amole and others) are no longer counted as money in or out, and the pop-up ignores them too. Tested on 50,000 mixed messages.
+- Wallet cards use each bank's own colours from its logo, with a faint logo mark. BoA keeps its yellow.
+- Kise pieces together the fullest account number your bank's messages show.

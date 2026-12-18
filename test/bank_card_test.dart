@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kise/core/model/models.dart';
+import 'package:kise/core/sms/parser.dart';
 import 'package:kise/core/sms/providers.dart';
+import 'package:kise/data/repository.dart';
 import 'package:kise/l10n/app_localizations.dart';
 import 'package:kise/main.dart' show kiseLocalizationsDelegates;
 import 'package:kise/ui/bank_card.dart';
@@ -14,6 +16,43 @@ void main() {
     expect(cardNumber('', null), '');
     expect(cardNumber('', '0911223344'), '0911 2233 44');
     expect(cardNumber('6556', '1000223346556'), '1000 2233 4655 6');
+    expect(cardNumber('4669', null, '1000****4669'), '1000 •••• 4669');
+    expect(cardNumber('4669', null, '1000**234669'), '1000 •• 23 4669');
+    expect(cardNumber('5678', null, '1*****5678'), '1 •••• 5678');
+    expect(cardNumber('1755', null, '1*******1755'), '1 •••• 1755');
+    expect(cardNumber('1755', null, '********1755'), '•••• •••• 1755');
+  });
+
+  test('the fullest account number is pieced together from the masks banks print', () {
+    var n = Repository.mergeNumber('', '1000****4669');
+    expect(n, '1000****4669');
+    n = Repository.mergeNumber(n, '1*****234669');
+    expect(n, '1000**234669');
+    n = Repository.mergeNumber(n, '100012xxxxxx');
+    expect(n, '100012234669');
+    expect(Repository.mergeNumber(n, '4669'), n, reason: 'a shorter form adds nothing');
+    expect(Repository.mergeNumber('1*******1755', '2*******9999'), '1*******1755', reason: 'another account');
+    expect(Repository.mergeNumber('', '1000123456789'), '1000123456789');
+  });
+
+  test('Amharic messages give the account number too', () {
+    final p = parseSms('CBE', 'ውድ ደንበኛችን ሂሳብ ቁጥርዎ 1000****4669 በ ብር 440.66 ገቢ ተደርጓል። ቀሪ ሂሳብዎ ብር 493.00 ነው።');
+    expect(p?.accountHint, '1000****4669');
+  });
+
+  test('every card keeps its text readable and its brand colour', () {
+    for (final p in providers) {
+      final pal = CardPalette.of(p.id, p.color);
+      for (final c in [pal.top, pal.bottom]) {
+        final x = pal.ink.computeLuminance(), y = c.computeLuminance();
+        final contrast = (x > y ? x + 0.05 : y + 0.05) / (x > y ? y + 0.05 : x + 0.05);
+        expect(contrast, greaterThan(4.5), reason: '${p.id} ${c.toARGB32().toRadixString(16)}');
+      }
+    }
+    // Light brands keep their colour with dark text instead of turning brown.
+    expect(CardPalette.of('boa', 0).top, const Color(0xFFF0AB2E));
+    expect(CardPalette.of('boa', 0).ink.computeLuminance(), lessThan(0.1));
+    expect(CardPalette.of('cbe', 0).ink, Colors.white);
   });
 
   test('white text stays readable on every bank colour', () {

@@ -78,13 +78,19 @@ class _WalletsScreenState extends State<WalletsScreen> {
               initial: i,
               onChanged: (v) => setState(() => _index = v),
               builder: (context, k) => _Tappable(
-                label: _cardLabel(context, cards[k], s.hideAmounts ? null : s.accountNumber(cards[k].id)),
+                label: _cardLabel(
+                  context,
+                  cards[k],
+                  s.hideAmounts ? null : s.accountNumber(cards[k].id),
+                  s.hideAmounts ? '' : s.accountSeen(cards[k].id),
+                ),
                 onTap: () => openPage(context, AccountTxScreen(account: cards[k])),
                 child: BankCard(
                   account: cards[k],
                   lang: lang,
                   holder: holder,
                   fullNumber: s.accountNumber(cards[k].id),
+                  seenNumber: s.accountSeen(cards[k].id),
                   hideNumber: s.hideAmounts,
                 ),
               ),
@@ -108,12 +114,12 @@ class _WalletsScreenState extends State<WalletsScreen> {
 }
 
 /// A card as one button for TalkBack: what it is, its number and balance, and that it opens.
-String _cardLabel(BuildContext context, Account a, String? full) {
+String _cardLabel(BuildContext context, Account a, String? full, String seen) {
   final l = L.of(context);
   final lang = langOf(context);
   final p = providerById(a.providerId) ?? cashProvider;
   final kind = p.id == cashProvider.id ? l.cardCash : (p.isWallet ? l.cardWallet : l.cardBank);
-  final number = cardNumber(a.numberHint, full);
+  final number = cardNumber(a.numberHint, full, seen);
   return l.a11yCard(
     providerFullName(p.id, lang),
     kind,
@@ -154,7 +160,7 @@ class _CardDetails extends StatelessWidget {
     final a = account;
     final isCash = a.providerId == cashProvider.id;
     final full = s.accountNumber(a.id);
-    final shown = s.hideAmounts ? cardNumber(a.numberHint, null) : cardNumber(a.numberHint, full);
+    final shown = s.hideAmounts ? cardNumber(a.numberHint, null) : cardNumber(a.numberHint, full, s.accountSeen(a.id));
 
     Future<void> editNumber() async {
       final c = TextEditingController(text: full ?? '');
@@ -335,6 +341,7 @@ class AccountTxScreen extends StatelessWidget {
               lang: lang,
               holder: s.profileName,
               fullNumber: s.accountNumber(account.id),
+              seenNumber: s.accountSeen(account.id),
               hideNumber: s.hideAmounts,
             ),
           ),
