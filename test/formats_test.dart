@@ -433,4 +433,6 @@ void main() {
     expect(tidyName('CBE BOLE BRANCH'), 'CBE Bole Branch');
     expect(tidyName('Selam  Awoke '), 'Selam Awoke');
   });
+
+  test('every name rule has its quick check', () => expect(counterpartyKeysAligned, isTrue));
 }

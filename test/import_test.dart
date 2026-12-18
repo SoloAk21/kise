@@ -12,10 +12,15 @@ import 'package:kise/data/database.dart';
 import 'package:kise/data/repository.dart';
 
 final t0 = DateTime(2026, 12, 1, 9);
-RawSms sms(int id, String from, String body) =>
-    RawSms(id: id, address: from, body: body, date: t0.add(Duration(hours: id)));
+RawSms sms(int id, String from, String body) => RawSms(
+  id: id,
+  address: from,
+  body: body,
+  date: t0.add(Duration(hours: id)),
+);
 
-const teleSent = 'Dear Abebe You have transferred ETB 260.00 to Selam Awoke (2519****9626) on 09/12/2026 08:07:05. '
+const teleSent =
+    'Dear Abebe You have transferred ETB 260.00 to Selam Awoke (2519****9626) on 09/12/2026 08:07:05. '
     'Your transaction number is DJ90L0YWR6. The service fee is ETB 1.74 and 15% VAT on the service fee is ETB 0.26. '
     'Your current E-Money Account balance is ETB 6,338.90. To download your payment information please click this '
     'link: https://transactioninfo.ethiotelecom.et/receipt/DJ90L0YWR6. Thank you for using telebirr';
@@ -29,11 +34,15 @@ void main() {
   group('message classes and confidence', () {
     test('failed payments, codes and adverts are told apart', () {
       expect(classifySms('telebirr', teleSent), SmsClass.transaction);
-      expect(classifySms('cbe', 'Your transfer of ETB 500.00 to Selam failed due to insufficient balance.'),
-          SmsClass.failed);
+      expect(
+        classifySms('cbe', 'Your transfer of ETB 500.00 to Selam failed due to insufficient balance.'),
+        SmsClass.failed,
+      );
       expect(classifySms('cbe', 'Your OTP for CBE Birr is 123456. Do not share it.'), SmsClass.security);
-      expect(classifySms('telebirr', 'Send money with telebirr and win ETB 10,000 in our holiday campaign!'),
-          SmsClass.promo);
+      expect(
+        classifySms('telebirr', 'Send money with telebirr and win ETB 10,000 in our holiday campaign!'),
+        SmsClass.promo,
+      );
       expect(classifySms('telebirr', 'ውድ ደንበኛ ክፍያዎ አልተሳካም። ETB 200.00'), SmsClass.failed);
     });
 
@@ -75,8 +84,10 @@ void main() {
     test('the receipt link is kept, shared links are not', () {
       expect(receiptUrl(teleSent), 'https://transactioninfo.ethiotelecom.et/receipt/DJ90L0YWR6');
       expect(receiptUrl('Credited ETB 5. Join us https://t.me/awash_bank_official 2026'), isNull);
-      expect(receiptUrl('See https://apps.cbe.com.et:100/?id=FT26341ABCDE12345678.'),
-          'https://apps.cbe.com.et:100/?id=FT26341ABCDE12345678');
+      expect(
+        receiptUrl('See https://apps.cbe.com.et:100/?id=FT26341ABCDE12345678.'),
+        'https://apps.cbe.com.et:100/?id=FT26341ABCDE12345678',
+      );
     });
 
     test('dates in the usual bank formats', () {
@@ -111,10 +122,14 @@ void main() {
 
   group('statement import', () {
     test('CSV with debit and credit columns, quotes and semicolons', () {
-      final rows = rowsFromTable(parseDelimited('Bank statement\n'
+      final rows = rowsFromTable(
+        parseDelimited(
+          'Bank statement\n'
           'Date;Description;Debit;Credit;Balance\n'
           '01/12/2026;"Transfer to Selam; rent";1,500.00;;3,500.00\n'
-          '02/12/2026;Salary;;20,000.00;23,500.00\n'));
+          '02/12/2026;Salary;;20,000.00;23,500.00\n',
+        ),
+      );
       expect(rows, hasLength(2));
       expect(rows[0].direction, Direction.debit);
       expect(rows[0].amount, 1500);
@@ -124,28 +139,69 @@ void main() {
     });
 
     test('signed amounts and a Dr/Cr column', () {
-      final rows = rowsFromTable(parseDelimited('Txn Date\tNarrative\tAmount\tDr/Cr\n'
-          '2026-12-01\tATM\t500.00\tDR\n2026-12-02\tRefund\t(20.00)\t\n2026-12-03\tDeposit\t100\tCR\n'));
+      final rows = rowsFromTable(
+        parseDelimited(
+          'Txn Date\tNarrative\tAmount\tDr/Cr\n'
+          '2026-12-01\tATM\t500.00\tDR\n2026-12-02\tRefund\t(20.00)\t\n2026-12-03\tDeposit\t100\tCR\n',
+        ),
+      );
       expect(rows.map((r) => r.direction), [Direction.debit, Direction.debit, Direction.credit]);
       expect(rows.map((r) => r.amount), [500, 20, 100]);
     });
 
     test("Kise's own CSV and Excel exports read back", () {
       final txs = [
-        Tx(id: 1, accountId: 1, providerId: 'cbe', direction: Direction.debit, kind: TxKind.payment, amount: 120,
-            fee: 2, occurredAt: DateTime(2026, 12, 5, 10, 30), counterparty: 'Shoa', reference: 'FT1234567890'),
-        Tx(id: 2, accountId: 1, providerId: 'cbe', direction: Direction.credit, kind: TxKind.transfer, amount: 900,
-            occurredAt: DateTime(2026, 12, 6, 8), counterparty: 'Meron'),
+        Tx(
+          id: 1,
+          accountId: 1,
+          providerId: 'cbe',
+          direction: Direction.debit,
+          kind: TxKind.payment,
+          amount: 120,
+          fee: 2,
+          occurredAt: DateTime(2026, 12, 5, 10, 30),
+          counterparty: 'Shoa',
+          reference: 'FT1234567890',
+        ),
+        Tx(
+          id: 2,
+          accountId: 1,
+          providerId: 'cbe',
+          direction: Direction.credit,
+          kind: TxKind.transfer,
+          amount: 900,
+          occurredAt: DateTime(2026, 12, 6, 8),
+          counterparty: 'Meron',
+        ),
       ];
-      final csv = rowsFromTable(parseDelimited(
-          transactionsToCsv(txs, categoryName: (_) => '', providerName: (p) => p)));
+      final csv = rowsFromTable(
+        parseDelimited(transactionsToCsv(txs, categoryName: (_) => '', providerName: (p) => p)),
+      );
       expect(csv.map((r) => (r.direction, r.amount)), [(Direction.debit, 120.0), (Direction.credit, 900.0)]);
       expect(csv.first.at, DateTime(2026, 12, 5, 10, 30));
       expect(csv.first.reference, 'FT1234567890');
 
-      final xlsx = rowsFromTable(parseXlsx(transactionsToXlsx(txs,
-          categoryName: (_) => '', accountName: (_) => 'CBE',
-          header: const ['Date', 'Account', 'In', 'Out', 'Fees', 'Balance', 'Details', 'Category', 'Reference', 'Note'])));
+      final xlsx = rowsFromTable(
+        parseXlsx(
+          transactionsToXlsx(
+            txs,
+            categoryName: (_) => '',
+            accountName: (_) => 'CBE',
+            header: const [
+              'Date',
+              'Account',
+              'In',
+              'Out',
+              'Fees',
+              'Balance',
+              'Details',
+              'Category',
+              'Reference',
+              'Note',
+            ],
+          ),
+        ),
+      );
       expect(xlsx.map((r) => (r.direction, r.amount)), [(Direction.debit, 120.0), (Direction.credit, 900.0)]);
       expect(xlsx.first.at, DateTime(2026, 12, 5, 10, 30));
     });
@@ -171,8 +227,12 @@ void main() {
     test('rows its SMS already brought in are skipped, the rest are added', () {
       final r = open();
       r.importSms([
-        sms(1, 'CBE', 'Dear Abebe your Account 1*****4449 has been debited with ETB 1,000.00 on 01/12/2026. '
-            'Your Current Balance is ETB 4,000.00. Thank you for Banking with CBE!'),
+        sms(
+          1,
+          'CBE',
+          'Dear Abebe your Account 1*****4449 has been debited with ETB 1,000.00 on 01/12/2026. '
+              'Your Current Balance is ETB 4,000.00. Thank you for Banking with CBE!',
+        ),
       ]);
       final acct = r.accounts().single.id;
       final rows = [
@@ -200,16 +260,20 @@ void main() {
   });
 
   group('telebirr credit lines', () {
-    const repaid = 'Dear Abebe have successfully paid a credit amount of  ETB 72.31 on 2026-12-08 09:51:48. '
+    const repaid =
+        'Dear Abebe have successfully paid a credit amount of  ETB 72.31 on 2026-12-08 09:51:48. '
         'Your current outstanding credit amount ETB 0.00  Thank you for using telebirr Ethio telecom';
-    const used = 'Dear Abebe transaction is successfully completed using Endekise. You have used ETB 449.29 credit '
+    const used =
+        'Dear Abebe transaction is successfully completed using Endekise. You have used ETB 449.29 credit '
         'amount on this transaction. The service fee is ETB 11.23 and the daily fee will be 3.15 depending on your '
         'credit limit. Your outstanding amount is ETB 460.52 with due date of 2027-01-07 00:00:00. Your Contract '
         'number is 38202602. Thank you for using telebirr';
-    const lent = 'Dear Abebe, Your credit request with AB12CD34 contract number is successful. The credit amount is '
+    const lent =
+        'Dear Abebe, Your credit request with AB12CD34 contract number is successful. The credit amount is '
         'ETB 1,000.00 and facilitation fee ETB 20.00 with due date 20/12/2026. Your current available credit limit '
         'ETB1,440.89. Thank you for using telebirr';
-    const paidOff = 'Dear Abebe, Your outstanding credit amount has been paid successfully.  The paid amount is ETB '
+    const paidOff =
+        'Dear Abebe, Your outstanding credit amount has been paid successfully.  The paid amount is ETB '
         '4,556.00, your monthly outstanding amount is ETB 0.00. Thank you for using telebirr';
 
     test('repaying is money out, borrowing is money in, spending on credit moves no wallet money', () {
@@ -222,16 +286,20 @@ void main() {
       expect(r3.confidence, Confidence.high);
       expect(parseSms('127', used), isNull);
       expect(classifySms('telebirr', used), SmsClass.notice);
-      expect(parseSms('127', 'Dear Abebe have received ETB 100.00 airtime from telebirr agent 12345 on 12/11/2026.'),
-          isNull);
+      expect(
+        parseSms('127', 'Dear Abebe have received ETB 100.00 airtime from telebirr agent 12345 on 12/11/2026.'),
+        isNull,
+      );
     });
 
     test('an update fills in names and categories older versions left blank', () {
       final r = open();
-      const siinqee = 'Dear Solomon, Your outstanding credit amount has been paid successfully. The paid amount is ETB '
+      const siinqee =
+          'Dear Solomon, Your outstanding credit amount has been paid successfully. The paid amount is ETB '
           '1,052.00, your monthly outstanding amount is ETB 0.00 Thank you for using telebirr Ethio telecom in '
           'partnership with Siinqee Bank';
-      const received = 'Dear Solomon You have received ETB 500.00 from Biniam Daniel(2519****2966) on 17/12/2026 '
+      const received =
+          'Dear Solomon You have received ETB 500.00 from Biniam Daniel(2519****2966) on 17/12/2026 '
           '09:39:29. Your transaction number is DLH6OFVHWM. Your current E-Money Account balance is ETB 4,027.69.';
       r.importSms([sms(1, '127', siinqee), sms(2, '127', received)]);
       r.db.execute('UPDATE transactions SET category_id = NULL, counterparty = NULL');
@@ -244,13 +312,42 @@ void main() {
       r.close();
     });
 
+    test('an update fixes names older versions cut short, and keeps names the person typed', () {
+      final r = open();
+      r.importSms([
+        sms(
+          1,
+          '127',
+          'ውድ ደንበኛችን ለ ከበደ ግርማ(2519****8272) 270.00 ብር ልከዋል። የግብይት ቁጥርዎ DGV4DZFPQA ነው። ቀሪ ሂሳብዎ 4,840.00 ብር ነው።',
+        ),
+        sms(
+          2,
+          'CBE',
+          'Dear Kidist your Account 1*******4669 has been debited with ETB 1,839.00 at FRESH CORNER CMC (POS) '
+              'on 04/12/2026. Your Current Balance is ETB 27439.00.',
+        ),
+        sms(3, '127', teleSent),
+      ]);
+      r.db.execute("UPDATE transactions SET counterparty = 'በደ ግርማ' WHERE amount = 270");
+      r.db.execute("UPDATE transactions SET counterparty = 'Fresh Corner Cmc' WHERE amount = 1839");
+      r.db.execute("UPDATE transactions SET counterparty = 'My sister' WHERE amount = 260");
+      r.setSetting('parser_version', '34');
+      r.reconcile();
+      final got = {for (final t in r.transactions()) t.amount: t.counterparty};
+      expect(got, {270.0: 'ከበደ ግርማ', 1839.0: 'Fresh Corner CMC', 260.0: 'My sister'});
+      r.close();
+    });
+
     test('rows stored the old way are corrected after the update', () {
       final r = open();
       r.importSms([sms(1, '127', repaid), sms(2, '127', used)]);
       // As an older parser stored them: the repayment as money in, the credit spending as a row.
       r.db.execute("UPDATE transactions SET direction = 'credit', kind = 'other' WHERE amount = 72.31");
-      r.db.execute('INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, occurred_at, raw) '
-          "SELECT account_id, 2, 'telebirr', 'credit', 'other', 449.29, occurred_at, ? FROM transactions LIMIT 1", [used]);
+      r.db.execute(
+        'INSERT INTO transactions(account_id, sms_id, provider, direction, kind, amount, occurred_at, raw) '
+        "SELECT account_id, 2, 'telebirr', 'credit', 'other', 449.29, occurred_at, ? FROM transactions LIMIT 1",
+        [used],
+      );
       r.setSetting('parser_version', '31');
       r.reconcile();
       final txs = r.transactions();

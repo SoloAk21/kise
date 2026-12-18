@@ -165,7 +165,7 @@ const _hints = <String, List<String>>{
   'Health': ['pharmacy', 'pharma', 'hospital', 'clinic', 'medical', 'diagnostic', 'laboratory', 'dental'],
   'Education': ['school', 'university', 'college', 'tuition', 'academy', 'training', 'exam'],
   'Rent & home': ['rent', 'house rent', 'ኪራይ', 'condominium'],
-  'Bank fees': ['annual fee', 'maintenance fee', 'sms fee', 'card fee'],
+  'Bank fees': ['annual fee', 'maintenance fee', 'sms fee', 'card fee', 'sms service', 'sms charge', 'ledger fee'],
   'Salary': ['salary', 'payroll', 'ደመወዝ', 'wage', 'per diem'],
 };
 

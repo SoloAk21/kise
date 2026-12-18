@@ -51,7 +51,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 34;
+  static const parserVersion = 35;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -393,10 +393,8 @@ class Repository {
   void _fillDetails(Row r, ParsedSms p, Categorizer cz) {
     final raw = r['raw'] as String;
     final oldCp = r['counterparty'] as String?;
-    final cp = oldCp ?? p.counterparty;
-    if (oldCp == null && p.counterparty != null) {
-      db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [p.counterparty, r['id']]);
-    }
+    final cp = _betterName(oldCp, p.counterparty) ?? oldCp;
+    if (cp != oldCp) db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [cp, r['id']]);
     final cat = r['category_id'] as int?;
     final oldDir = Direction.values.byName(r['direction'] as String);
     final oldKind = TxKind.values.byName(r['kind'] as String);
@@ -406,6 +404,17 @@ class Repository {
     if (now != null && now != cat) db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
   }
 
+  /// The name a newer parser reads, when it fixes what an older one stored: a blank name, a
+  /// first letter cut off ("በደ ግርማ" for "ከበደ ግርማ") or letters cased wrongly ("Cmc" for "CMC").
+  /// A name the person typed themselves looks nothing like these and is kept.
+  static String? _betterName(String? old, String? now) {
+    if (now == null || now == old) return null;
+    if (old == null) return now;
+    if (now.toLowerCase() == old.toLowerCase()) return now;
+    if (now.length - old.length <= 2 && now.length > old.length && now.endsWith(old)) return now;
+    return null;
+  }
+
   bool _store(int? smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
     final ms = at.millisecondsSinceEpoch;
     final exists = db.select(
@@ -413,8 +422,23 @@ class Repository {
       // resulting balance; a shared reference only counts when the amount matches too.
       'SELECT 1 FROM transactions WHERE sms_id = ? OR (occurred_at = ? AND raw = ?) '
       'OR (provider = ? AND reference = ? AND amount = ?) '
-      'OR (provider = ? AND direction = ? AND amount = ? AND balance_after = ? AND ABS(occurred_at - ?) < 1800000)',
-      [smsId, ms, body, p.providerId, p.reference, p.amount, p.providerId, p.direction.name, p.amount, p.balance, ms],
+      // A time range, and "+provider" so SQLite uses the time index: written as ABS(…) < x, or led
+      // by the provider, every new message scanned all earlier ones and big inboxes crawled.
+      'OR (+provider = ? AND direction = ? AND amount = ? AND balance_after = ? AND occurred_at > ? AND occurred_at < ?)',
+      [
+        smsId,
+        ms,
+        body,
+        p.providerId,
+        p.reference,
+        p.amount,
+        p.providerId,
+        p.direction.name,
+        p.amount,
+        p.balance,
+        ms - 1800000,
+        ms + 1800000,
+      ],
     );
     if (exists.isNotEmpty) return false;
     // A reference reused for a different amount (a fee message, a bank that recycles numbers)

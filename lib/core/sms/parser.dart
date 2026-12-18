@@ -23,27 +23,27 @@ ParsedSms? parseSms(String sender, String body) {
 ParsedSms? parseBody(String providerId, String rawBody) {
   if (rawBody.length > 2000) return null; // Not a transaction alert; bounds regex work.
   final body = _clean(rawBody);
-  if (_isNotice(body)) return null;
-  if (_notWalletMoney.hasMatch(body)) return null;
+  final low = body.toLowerCase();
+  if (_isNotice(low)) return null;
+  if (_notWalletMoney.hasMatch(low)) return null;
 
   final anchored = _first(body, _amountRes);
   final amount = anchored ?? _fallbackAmount(body);
   if (amount == null || amount <= 0) return null;
 
-  final direction = _direction(body);
+  final (direction, strongVerb) = _direction(low);
   if (direction == null) return null;
   final balance = _balance(body);
   final reference = _reference(body);
   // Unsure when the amount was found only as "some figure in the message" with nothing to check it
   // against (no balance, no reference), or the direction came from a weak word such as "Dr" and no
   // balance confirms it. Those are booked but shown for checking.
-  final strongVerb = _debitWords.hasMatch(body) || _creditWords.hasMatch(body);
   final confidence = (anchored == null && balance == null && reference == null) || (!strongVerb && balance == null)
       ? Confidence.medium
       : Confidence.high;
 
-  final counterparty = _counterparty(body, direction);
-  var kind = _kind(body, direction);
+  final counterparty = _counterparty(body, low, direction);
+  var kind = _kind(low, direction);
   // "Credited by Selam Bekele with ETB …": money from a named person is a transfer.
   if (kind == TxKind.other && counterparty != null) kind = TxKind.transfer;
 
@@ -136,9 +136,9 @@ enum SmsClass { transaction, notice, failed, security, promo, other }
 
 // Spending on a telebirr credit line (Endekise, Ethiotel Credit) leaves the wallet as it is: the
 // repayment later is what leaves it. Airtime someone bought for you is not money in the wallet.
-final _notWalletMoney = _re(
-  r'\bused (?:ETB|Birr)\s*[\d,.]+ credit amount|'
-  r'received (?:ETB |Birr )?\s*[\d,.]+ (?:ETB |Birr )?airtime\b|'
+final _notWalletMoney = _lo(
+  r'\bused (?:etb|birr)\s*[\d,.]+ credit amount|'
+  r'received (?:etb |birr )?\s*[\d,.]+ (?:etb |birr )?airtime\b|'
   // Offers and limits: what could be borrowed, not what was.
   r'\b(?:credit|loan) limit is\b|\beligible\b|\byou can borrow\b|\bborrow up to\b',
 );
@@ -156,6 +156,13 @@ final _promoRe = _re(
   r'campaign|subscribe|download|click|visit|dial \*|free|cashback|chance|prize|survey)\b|ይሸለሙ|ቅናሽ|ሽልማት|ዕድል',
 );
 
+// Money set aside or a payment coming up: nothing moved yet. Only used once reading gave up, so a
+// repayment that also says "your next due date is …" is still read.
+final _heldOrDue = _lo(
+  r'\b(?:is|are|has been|have been) (?:locked|on hold|held|blocked)\b|\b(?:is|are|will be) due\b|'
+  r'\bdue (?:date|on)\b|\bplease (?:repay|pay)\b|\bremind',
+);
+
 /// Sorts a message from [providerId]. Only [SmsClass.other] messages that still mention money are
 /// worth showing as "couldn't read"; failed payments, codes and adverts move no money.
 SmsClass classifySms(String providerId, String body) {
@@ -166,7 +173,8 @@ SmsClass classifySms(String providerId, String body) {
 /// The class of a message [parseBody] gave up on.
 SmsClass whyNotParsed(String rawBody) {
   final body = _clean(rawBody);
-  if (_notWalletMoney.hasMatch(body)) return SmsClass.notice;
+  final low = body.toLowerCase();
+  if (_notWalletMoney.hasMatch(low) || _heldOrDue.hasMatch(low)) return SmsClass.notice;
   if (_securityRe.hasMatch(body)) return SmsClass.security;
   if (_failedRe.hasMatch(body)) return SmsClass.failed;
   if (_promoRe.hasMatch(body)) return SmsClass.promo;
@@ -195,7 +203,11 @@ final _maskedOnly = RegExp(r'^[\d*\s]+$');
 const _num = r'(-?\d[\d,]*(?:\.\d+)?|\.\d+)';
 const _cur = r'(?:ETB|Birr|Br\.?|ብር)';
 
-RegExp _re(String p) => RegExp(p, caseSensitive: false, unicode: true);
+RegExp _re(String p) => RegExp(p, caseSensitive: false);
+
+/// For patterns run on the lower-cased message: case-sensitive matching is several times faster, and
+/// these run on every message.
+RegExp _lo(String p) => RegExp(p);
 
 String _clean(String s) {
   var t = s;
@@ -241,12 +253,12 @@ double _sumAll(String body, List<RegExp> res) {
   return sum;
 }
 
-final _noticeRe = _re(
+final _noticeRe = _lo(
   r'\b(otp|one[- ]time password|verification code|password|pin code|failed|unsuccessful|'
   r'insufficient|declined|was not successful|could not be completed)\b',
 );
 
-final _reversal = _re(r'\b(reversal|reversed|refund(?:ed)?)\b');
+final _reversal = _lo(r'\b(reversal|reversed|refund(?:ed)?)\b');
 
 // "Credited … as reversal of a failed transaction" is money back, not a failure.
 bool _isNotice(String body) => _noticeRe.hasMatch(body) && !_reversal.hasMatch(body);
@@ -290,43 +302,52 @@ double? _fallbackAmount(String body) {
   return null;
 }
 
-final _currencyFigure = _re('$_cur\\s*$_num|$_num\\s*$_cur');
+// A figure after a currency, or before one; never letters glued on ("D9SF6BR7VH" is a reference,
+// not 6 birr).
+final _currencyFigure = _re('(?<![A-Za-z0-9])$_cur\\s*$_num|(?<![A-Za-z0-9])$_num\\s*$_cur(?![A-Za-z])');
 
-final _debitWords = _re(
+final _debitWords = _lo(
   r'(debited|have transferred|successfully transferred|successfully transfered|transferred|transfered|have sent|you sent|'
   r'have paid|you paid|[\d,.]+ sent to|transfer of [\d,.]+ (?:etb|birr) (?:to|was successful)|is paid on [^.]{0,30}for loan|'
   r'withdrawal|withdrawn|recharged|repaid|purchase|debit transaction|payment of|'
-  r'deposited etb [\d,.]+ to|paid a credit amount|credit amount has been paid|ልከዋል|ከፍለዋል|ተቀንሷል)',
+  r'deposited etb [\d,.]+ to (?!your)|paid a credit amount|credit amount has been paid|ልከዋል|ከፍለዋል|ተቀንሷል)',
 );
-final _creditWords = _re(
+final _creditWords = _lo(
   r'(credited|have received|you received|received etb|received [\d,.]+|won etb|credit transaction|has been disbursed|'
-  r'reversed|refund|credit request with [^.]{0,40}is successful|ተቀብለዋል|ገቢ ተደርጓል)',
+  r'reversed|refund|deposited etb [\d,.]+ to your|credit request with [^.]{0,40}is successful|ተቀብለዋል|ገቢ ተደርጓል)',
 );
 
 // Weaker words, used only when no verb above is present. Cover the shorter formats of
 // smaller banks ("Amt ETB 500.00 Cr", "ETB 300 has been deposited to your account").
-final _weakDebitWords = _re(
+final _weakDebitWords = _lo(
   r'(\bdr\.?\b|\bdebit\b|withdrew|cash ?out|purchased|bought|spent|deducted|charged|'
   r'ወጪ|ተከፍሏል|ተላልፏል|ተቀናሽ)',
 );
-final _weakCreditWords = _re(
+final _weakCreditWords = _lo(
   r'(\bcr\.?\b|\bcredit\b|deposited (?:in)?to your|has been deposited|cash deposit|deposit of|'
   r'salary|loaded|added to your|ገቢ|ተቀማጭ)',
 );
 
-/// The verb that appears first in the message decides the direction.
-Direction? _direction(String body) {
-  final d = _debitWords.firstMatch(body) ?? (_creditWords.hasMatch(body) ? null : _weakDebitWords.firstMatch(body));
-  final c = _creditWords.firstMatch(body) ?? (_debitWords.hasMatch(body) ? null : _weakCreditWords.firstMatch(body));
-  if (d == null && c == null) return null;
-  if (d == null) return Direction.credit;
-  if (c == null) return Direction.debit;
-  return c.start < d.start ? Direction.credit : Direction.debit;
+/// The verb that appears first in the lower-cased message decides the direction; also whether a
+/// strong verb ("debited", "received") was there, or only a weak one ("Dr", "salary").
+(Direction?, bool) _direction(String low) {
+  final sd = _debitWords.firstMatch(low), sc = _creditWords.firstMatch(low);
+  final d = sd ?? (sc != null ? null : _weakDebitWords.firstMatch(low));
+  final c = sc ?? (sd != null ? null : _weakCreditWords.firstMatch(low));
+  final strong = sd != null || sc != null;
+  if (d == null && c == null) return (null, false);
+  if (d == null) return (Direction.credit, strong);
+  if (c == null) return (Direction.debit, strong);
+  return (c.start < d.start ? Direction.credit : Direction.debit, strong);
 }
 
-TxKind _kind(String body, Direction dir) {
-  final b = body.toLowerCase();
-  if (b.contains('airtime') || b.contains('recharg') || b.contains('የአየር ሰዓት') || _package.hasMatch(body)) {
+TxKind _kind(String low, Direction dir) {
+  final b = low;
+  // Money coming back (a refund, a reversed payment, cashback) is not a transfer from someone.
+  if (dir == Direction.credit && _moneyBack.hasMatch(b)) return TxKind.other;
+  // Cash paid in, at a branch or to an agent: a deposit, even though an agent is named.
+  if (dir == Direction.credit && b.contains('deposit')) return TxKind.deposit;
+  if (b.contains('airtime') || b.contains('recharg') || b.contains('የአየር ሰዓት') || _package.hasMatch(b)) {
     return TxKind.airtime;
   }
   if (_atm.hasMatch(b) || b.contains('withdraw') || b.contains('cash out') || b.contains('agent')) {
@@ -410,20 +431,24 @@ final _counterpartyRes = <RegExp>[
   _re(r'credited by ([^.]{2,60}?) with'),
   _re(r'(?:transferred|transfered|sent) (?:ETB|Birr)?\s*[\d,.]+ (?:ETB |Birr )?to ([^(.]{2,60}?)\s*(?:\(|\.| on )'),
   _re(r'(?:ETB|Birr)\s*[\d,.]+ sent to ([^.]{2,60}?) on '), // M-PESA
-  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+ (?:via \S+ )?(?:from|by) ([^.,(]{2,60}?)(?:\s*\(|,|\.| on |$)'),
+  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+ (?:via \S+ )?(?:from|by) ([^.,(]{2,60}?)(?:\s*\(|,|\.| on | for |$)'),
   _re(r'goods purchased from [\d\s-]*([^.]{2,60}?)(?: on |\.|$)'), // telebirr merchant
   _re(r'loan of (?:ETB|Birr)\s*[\d,.]+ from ([^.(]{2,40}?)\s*(?:\(|\.| on |$)'),
   _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?by transaction number \S+ from ([^.]{2,60}?) to your'),
   _re(
     r'received (?:a |an )?(?:salary|payment|refund|cashback|bonus) of (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?from ([^(.]{2,60}?)\s*(?:\(|\.| on )',
   ),
-  _re(r'(?:^|\s)ከ\s*([^\d(.።]{2,40}?)\s*\('), // telebirr Amharic: ከ NAME(2519…) … ተቀብለዋል
-  _re(r'(?:^|\s)ለ\s*([^\d(.።]{2,40}?)\s*\('), // telebirr Amharic: ለ NAME(2519…) … ልከዋል
   _re(r'from agent ([^.(]{2,60}?)\s*(?:\(|\.| on )'),
   _re(r'To \([^)]*\) - ([^.]{2,60}?) by'), // Awash wallet
   _re(r'Transfer of [\d,.]+ ETB to ([^-]{2,60}?) -'),
   _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?from ([^(.]{2,60}?)\s*(?:\(|\.| on | to your )'),
-  _re(r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?to (?:pay bill for )?(?:\d+ - )?([^.(]{2,60}?)\s*(?:\(| on |\.|$)'),
+  _re(
+    r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?to (?:pay bill for )?(?:\d+ - )?([^.(]{2,60}?)\s*(?:\(| on | for |\.|$)',
+  ),
+  // "paid ETB 15,000.00 for house rent to Kebede Alemu (2519…)"
+  _re(r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?for [^.]{2,30}? to ([^.(]{2,60}?)\s*(?:\(| on |\.|$)'),
+  // "received ETB 25,430.50 … via Western Union from JOHN SMITH to your account"
+  _re(r'\bfrom ([A-Za-z][^.(]{1,58}?) to your (?:account|wallet)'),
   _re(r'paid (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?for (.{2,60}?) bill\b'),
   _re(r'\bpaid to ([^.(]{2,60}?)\s*(?:\(|\.| on |$)'),
   _re(r'\btransfer to ([A-Z][^.(]{1,58}?)\s*(?:\.|\(| on |$)'),
@@ -439,24 +464,75 @@ final _counterpartyRes = <RegExp>[
   _re(r'in partnership with ([A-Z][A-Za-z]+(?: (?!Bank\b)[A-Z][A-Za-z]+){0,3}(?: Bank)?)'), // telebirr credit products
 ];
 
-String? _counterparty(String body, Direction dir) {
-  for (final r in _counterpartyRes) {
+/// For each rule above, a word the lower-cased message must contain for the rule to be worth trying
+/// (null: always try). Skipping rules that cannot match keeps tens of thousands of messages fast.
+const _counterpartyKeys = <String?>[
+  'package',
+  'account',
+  'account',
+  'credited by',
+  null,
+  'sent to',
+  'credited with',
+  'goods purchased',
+  'loan of',
+  'by transaction number',
+  'received',
+  'from agent',
+  ') - ',
+  'transfer of',
+  'received',
+  'paid',
+  'paid',
+  'to your',
+  'bill',
+  'paid to',
+  'transfer to',
+  ' - ',
+  'credited with',
+  'at ',
+  'deposited',
+  'ብር ለ',
+  'to ',
+  'from ',
+  'partnership',
+];
+
+/// Every counterparty rule has a key (a test checks), or rules and keys would drift apart.
+bool get counterpartyKeysAligned => _counterpartyKeys.length == _counterpartyRes.length;
+
+// telebirr Amharic: "ከ NAME(2519…) … ተቀብለዋል" (from), "ለ NAME(2519…) … ልከዋል" (to). Which particle to look
+// for follows the direction, so a name that itself starts with ከ or ለ is never cut.
+final _amFrom = _re(r'(?:^|\s)ከ\s*([^\d(.።]{2,40}?)\s*\(');
+final _amTo = _re(r'(?:^|\s)ለ\s*([^\d(.።]{2,40}?)\s*\(');
+
+String? _counterparty(String body, String low, Direction dir) {
+  for (var i = 0; i <= _counterpartyRes.length; i++) {
+    final key = i < _counterpartyKeys.length ? _counterpartyKeys[i] : null;
+    if (key != null && !low.contains(key)) continue;
+    final r = i < _counterpartyRes.length ? _counterpartyRes[i] : (dir == Direction.credit ? _amFrom : _amTo);
     final m = r.firstMatch(body);
     if (m == null) continue;
     final name = tidyName(m.group(1)!);
     if (name.isEmpty || _maskedOnly.hasMatch(name)) continue;
-    final low = name.toLowerCase();
-    if (low.startsWith('your ') || !_letter.hasMatch(name) || _channel.hasMatch(name)) continue;
+    final n = name.toLowerCase();
+    if (n.startsWith('your ') || !_letter.hasMatch(name) || _channel.hasMatch(name)) continue;
     return name;
   }
   return null;
 }
 
 final _bill = RegExp(r'\bbills?\b');
+final _moneyBack = RegExp(r'\b(?:refund(?:ed)?|revers(?:al|ed)|cashback|cash back)\b');
 // How the money moved, not who sent it: never a name.
 final _channel = _re(
-  r'^(?:mobile banking|internet banking|online banking|ussd|branch|teller|cash|transfer|own account)$|\batm\b',
+  r'^(?:mobile banking|internet banking|online banking|ussd|branch|teller|cash|transfer|own account)$|\batm\b|'
+  r'^cash (?:deposit|withdrawal)\b',
 );
+final _vowel = RegExp('[AEIOUY]');
+final _twoCaps = RegExp('[A-Z]{2}');
+final _lower = RegExp('[a-z]');
+final _capsRun = RegExp(r'\b[A-Z]{3,}\s+[A-Z]{3,}\b');
 final _nonCap = RegExp(r'[^A-Z]');
 final _letter = RegExp(r'[A-Za-z\u1200-\u137F]');
 final _leadId = RegExp(r'^(?:(?:merchant|agent|till)\s+)?[\d*xX+]{3,}\s*-?\s*', caseSensitive: false);
@@ -497,11 +573,14 @@ String tidyName(String raw) {
     if (t == n) break;
     n = t;
   }
-  if (n.contains(RegExp('[A-Z]{2}')) && !n.contains(RegExp('[a-z]'))) {
+  // All in capitals, or two capitalised words in a row ("SAMUEL GEBREMEDHIN Shop"): shouting, not
+  // acronyms, so each word gets a capital first letter. One short word like CMC stays.
+  if ((n.contains(_twoCaps) && !n.contains(_lower)) || n.contains(_capsRun)) {
     n = n
         .split(' ')
         .map((w) {
           if (w.isEmpty || _acronyms.contains(w.replaceAll(_nonCap, '')) || w.contains(_digit)) return w;
+          if (w.length <= 4 && !w.contains(_vowel)) return w; // CMC, PLC, BGI: letters, not a word
           return w[0] + w.substring(1).toLowerCase();
         })
         .join(' ');

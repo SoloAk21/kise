@@ -103,7 +103,20 @@ String ethMonthName(int month, String lang, {bool short = false}) {
 
 /// Start of the month containing [d] in [cal] (defaults to [activeCalendar]).
 DateTime monthStartIn(DateTime d, [CalendarKind? cal]) {
-  if ((cal ?? activeCalendar) == CalendarKind.gregorian) return DateTime(d.year, d.month);
+  final c = cal ?? activeCalendar;
+  // Remembered per calendar day: building a local DateTime asks the system for the time zone, and
+  // charts and the year review call this for every one of tens of thousands of transactions.
+  final key = (d.year * 10000 + d.month * 100 + d.day) * 2 + c.index;
+  final hit = _monthStarts[key];
+  if (hit != null) return hit;
+  if (_monthStarts.length > 20000) _monthStarts.clear();
+  return _monthStarts[key] = _monthStart(d, c);
+}
+
+final _monthStarts = <int, DateTime>{};
+
+DateTime _monthStart(DateTime d, CalendarKind c) {
+  if (c == CalendarKind.gregorian) return DateTime(d.year, d.month);
   final e = EthDate.fromGregorian(d);
   // Pagume is short; it is folded into Nehase so a "month" is never just 5 days.
   final m = e.month == 13 ? 12 : e.month;
