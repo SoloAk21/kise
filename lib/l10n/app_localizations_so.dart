@@ -511,6 +511,26 @@ class LSo extends L {
   String get dismiss => 'Iska daa';
 
   @override
+  String get teachKise => 'Bar Kise';
+
+  @override
+  String get teachKiseHelp =>
+      'Dooro waxa fariintani sheegayso. Hadda kadib Kise fariimaha sidan oo kale ah si isku mid ah ayuu u akhrin doonaa.';
+
+  @override
+  String get teachAmount => 'Tirada lacagtu waa kee?';
+
+  @override
+  String get teachBalance => 'Haraagu waa kee? (haddii uu muuqdo)';
+
+  @override
+  String get noneShown => 'Ma jiro';
+
+  @override
+  String get teachSaved =>
+      'Waa la keydiyay. Kise wuu akhrin doonaa fariimaha sidan oo kale ah.';
+
+  @override
   String get rescan => 'Raadi fariimo cusub';
 
   @override

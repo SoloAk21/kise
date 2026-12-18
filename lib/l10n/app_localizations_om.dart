@@ -512,6 +512,25 @@ class LOm extends L {
   String get dismiss => 'Dhiisi';
 
   @override
+  String get teachKise => 'Kise barsiisi';
+
+  @override
+  String get teachKiseHelp =>
+      'Ergaan kun maal akka jedhu filadhu. Kise amma booda ergaa akkasii haaluma kanaan dubbisa.';
+
+  @override
+  String get teachAmount => 'Lakkoofsi maallaqaa isa kami?';
+
+  @override
+  String get teachBalance => 'Lakkoofsi haftee isa kami? (yoo jiraate)';
+
+  @override
+  String get noneShown => 'Hin jiru';
+
+  @override
+  String get teachSaved => 'Olkaa\'ameera. Kise ergaa akkasii ni dubbisa.';
+
+  @override
   String get rescan => 'Ergaa haaraa barbaadi';
 
   @override

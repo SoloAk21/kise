@@ -507,6 +507,25 @@ class LEn extends L {
   String get dismiss => 'Dismiss';
 
   @override
+  String get teachKise => 'Teach Kise';
+
+  @override
+  String get teachKiseHelp =>
+      'Pick what this message says. Kise will read messages like it the same way from now on.';
+
+  @override
+  String get teachAmount => 'Which figure is the amount?';
+
+  @override
+  String get teachBalance => 'Which figure is the balance? (if shown)';
+
+  @override
+  String get noneShown => 'None';
+
+  @override
+  String get teachSaved => 'Saved. Kise will read messages like this one.';
+
+  @override
   String get rescan => 'Check for new messages';
 
   @override

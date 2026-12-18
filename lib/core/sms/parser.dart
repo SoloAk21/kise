@@ -56,10 +56,14 @@ ParsedSms? parseBody(String providerId, String rawBody) {
   if (fee == 0 && vat == 0 && total != null && total > amount) {
     fee = _round(total - amount); // "Including Service Charge + VAT … your total is ETB X"
   }
+  // VAT is 15 % of the service charge, so a message that prints only the VAT ("To 1000… In Commercial
+  // Bank of Ethiopia VAT: 2.25") still tells the charge: 15.00.
+  if (fee == 0 && vat > 0) fee = _round(vat / 0.15);
   // "debited with ETB 40,011.50 including Service charge 10.00 and VAT 1.50": the charges are
   // inside the figure, so what was sent is 40,000.00. Counting them again overstated spending.
   var net = amount;
-  if (anchored != null && fee + vat > 0 && fee + vat < amount && _including.hasMatch(body)) {
+  // CBE also writes "transferred ETB 300.61 … with total of ETB 300.61": the total is the figure.
+  if (anchored != null && fee + vat > 0 && fee + vat < amount && (_including.hasMatch(body) || total == amount)) {
     net = _round(amount - fee - vat);
   }
   // A plain debit that carries a transfer charge is money sent to another account or wallet.
@@ -141,7 +145,9 @@ enum SmsClass { transaction, notice, failed, security, promo, other }
 // repayment later is what leaves it. Airtime someone bought for you is not money in the wallet.
 final _notWalletMoney = _lo(
   r'\bused (?:etb|birr)\s*[\d,.]+ credit amount|'
-  r'received (?:etb |birr )?\s*[\d,.]+ (?:etb |birr )?airtime\b|'
+  r'received (?:etb|birr|br\.?)?\s*[\d,.]+\s*(?:etb|birr|br\.?)?\s*airtime\b|\bhave successfully activated\b|'
+  // Reward points, lottery tickets and the airtime-only bonus account are not wallet money.
+  r'\breceived \d+ (?:points?|lottery tickets?)\b|\bbonus account balance\b|\bhave got (?:etb|birr) ?[\d,.]+ bonus\b|'
   // Offers and limits: what could be borrowed, not what was.
   r'\b(?:credit|loan) limit is\b|\beligible\b|\byou can borrow\b|\bborrow up to\b',
 );
@@ -163,6 +169,7 @@ final _promoRe = _re(
 // repayment that also says "your next due date is …" is still read.
 final _heldOrDue = _lo(
   r'\b(?:is|are|has been|have been) (?:locked|on hold|held|blocked)\b|\b(?:is|are|will be) due\b|'
+  r'\boutstanding credit balance is\b|'
   r'\bdue (?:date|on)\b|\bplease (?:repay|pay)\b|\bremind',
 );
 
@@ -318,7 +325,7 @@ final _debitWords = _lo(
 );
 final _creditWords = _lo(
   r'(credited|have received|you received|received etb|received [\d,.]+|won etb|credit transaction|has been disbursed|'
-  r'reversed|refund|deposited etb [\d,.]+ to your|credit request with [^.]{0,40}is successful|ተቀብለዋል|ገቢ ተደርጓል)',
+  r'reversed|refund|transaction is made to your account|deposited etb [\d,.]+ to your|credit request with [^.]{0,40}is successful|ተቀብለዋል|ገቢ ተደርጓል)',
 );
 
 // Weaker words, used only when no verb above is present. Cover the shorter formats of
@@ -382,10 +389,15 @@ TxKind _kind(String low, Direction dir) {
 }
 
 final _feeRes = <RegExp>[
-  _re('service (?:charge|fee)\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
+  _re('service (?:charge|fee)(?:\\s*\\(including[^)]{0,20}\\))?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('\\bcharge\\s*[-:]\\s*$_cur?\\s*$_num'),
-  _re('disaster recovery(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
-  _re('EDRRF\\s*[-:]?\\s*$_cur?\\s*$_num'),
+  // CBE: "including Service charge ETB1.75ETB0.09": the second figure is the disaster levy.
+  _re('service charge\\s*$_cur\\s*[\\d,]+(?:\\.\\d+)?\\s*$_cur\\s*$_num'),
+  _re('\\bS\\.\\s?charge\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'), // CBE: "debited with a S.charge of ETB 0.50"
+  // Awash: "with charge of 9.00 VAT: 1.35", "Charge 5.00 VAT: 0.75" (never "Service charge" again).
+  _re('(?<!service )(?<!S\\.)(?<!S\\. )\\bcharge\\s+(?:of\\s+)?$_cur?\\s*(\\d[\\d,]*(?:\\.\\d+)?)'),
+  _re('disaster (?:recovery|fund)(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
+  _re('ED[DR]RF\\s*[-:]?\\s*$_cur?\\s*$_num'),
   _re('facilitation fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('transaction fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('transaction cost,?\\s*$_cur?\\s*$_num'),
@@ -393,7 +405,8 @@ final _feeRes = <RegExp>[
 ];
 
 final _vatRes = <RegExp>[
-  _re('VAT(?:\\s*\\(\\d+%\\))?(?:\\s+on the service (?:fee|charge))?\\s*(?:of|is|-|:)?\\s*$_cur?\\s*$_num'),
+  // Never "VAT" inside a reference ("DU891F5VAT 20").
+  _re('(?<![A-Za-z0-9])VAT(?![A-Za-z])(?:\\s*\\(\\d+%\\))?(?:\\s+on the service (?:fee|charge))?\\s*(?:of|is|-|:)?\\s*$_cur?\\s*$_num'),
 ];
 
 final _totalRes = <RegExp>[_re('total (?:of|is|amount of|amount is)\\s*$_cur?\\s*$_num')];
@@ -402,6 +415,7 @@ final _balanceRes = <RegExp>[
   _re('balance (?:is now|now is|is|of)\\s*:?\\s*$_cur?\\s*$_num'),
   _re('balance\\s*:\\s*$_cur?\\s*$_num'),
   _re('balance\\s+$_cur\\s*$_num'),
+  _re('\\bavailable bal\\.?\\s*(?:is|:)\\s*$_cur?\\s*$_num'), // Tsehay: "The A/c Available Bal. is Birr 100.00"
   _re('ቀሪ ሒሳብ(?:ዎ)?(?: ዎ)?\\s*$_cur?\\s*$_num'),
   _re('ቀሪ ሂሳብ(?:ዎ)?\\s*$_cur?\\s*$_num'),
 ];
@@ -437,6 +451,10 @@ final _counterpartyRes = <RegExp>[
   _re(r'(?:ETB|Birr)\s*[\d,.]+ sent to ([^.]{2,60}?) on '), // M-PESA
   _re(r'credited with (?:ETB|Birr)\s*[\d,.]+ (?:via \S+ )?(?:from|by) ([^.,(]{2,60}?)(?:\s*\(|,|\.| on | for |$)'),
   _re(r'goods purchased from [\d\s-]*([^.]{2,60}?)(?: on |\.|$)'), // telebirr merchant
+  // telebirr: "paid ETB 500.00 for Service Fee from 840533 - SHOP NAME on …", "fuel purchased from 7794 - NAME for"
+  _re(r'for [^.]{2,40}? from \d{4,} - ([^.;]{2,60}?)(?: on | for |;|\.|$)'),
+  // Awash to another bank: "To 1000123456789 (MR ABEBE KEBEDE) In Commercial Bank of Ethiopia"
+  _re(r'\bTo \d{6,} \(([^)]{2,60})\)'),
   _re(r'loan of (?:ETB|Birr)\s*[\d,.]+ from ([^.(]{2,40}?)\s*(?:\(|\.| on |$)'),
   _re(r'received (?:ETB |Birr )?[\d,.]+ (?:ETB |Birr )?by transaction number \S+ from ([^.]{2,60}?) to your'),
   _re(
@@ -479,6 +497,8 @@ const _counterpartyKeys = <String?>[
   'sent to',
   'credited with',
   'goods purchased',
+  'from ',
+  'to ',
   'loan of',
   'by transaction number',
   'received',
@@ -517,13 +537,24 @@ String? _counterparty(String body, String low, Direction dir) {
     final r = i < _counterpartyRes.length ? _counterpartyRes[i] : (dir == Direction.credit ? _amFrom : _amTo);
     final m = r.firstMatch(body);
     if (m == null) continue;
-    final name = tidyName(m.group(1)!);
+    final name = _plainName(tidyName(m.group(1)!));
     if (name.isEmpty || _maskedOnly.hasMatch(name)) continue;
     final n = name.toLowerCase();
     if (n.startsWith('your ') || !_letter.hasMatch(name) || _channel.hasMatch(name)) continue;
     return name;
   }
   return null;
+}
+
+// What banks glue onto a name: the route ("via IPS Commercial Bank of Ethiopia"), a payment number
+// ("with payment Document Number"), a reference, the sending system ("BB Dashen Bank to Awash",
+// "Commercial Bank Of Ethiopia-B2C - Abebe"), the wallet ("telebirr from ***1050 to Abebe") or a title.
+final _nameTail = _re(r'\s+(?:via ips\b|with (?:payment|reference|ref)|to awash\b|c2b\b).*$');
+final _nameHead = _re(r'^(?:bb\s+|.*?-\s*b2c\s*-\s*|\S+ from [\d*xX]+ to\s+|(?:mr|mrs|ms|w/ro|ato)\.?\s+(?=\S+\s+\S))');
+
+String _plainName(String n) {
+  final t = n.replaceAll('%26', '&').replaceFirst(_nameTail, '').replaceFirst(_nameHead, '').trim();
+  return t.isEmpty ? n : t;
 }
 
 final _offerRe = _lo(
@@ -535,7 +566,9 @@ final _offerRe = _lo(
   r'\bbeing processed\b|\bwill be notified\b|\bvalid (?:until|till)\b|\bnext time\b|'
   r'\bdownload\b|\b(?:play ?store|app ?store)\b|\bfor more (?:info|information|details)\b|onelink\.to|'
   // Amharic adverts tell you what to do: download, borrow, open, become, transfer, deposit.
-  r'እስከ [\d,.]+ ?ብር|ያግኙ|ይደውሉ|ያውርዱ|መተግበሪያ|ለበለጠ መረጃ|መበደር|ይበደሩ|ተጠቃሚ ይሁኑ|ደረጃዎች|ያድርጉ|ያስተላልፉ|ያስገቡ|ይክፈቱ|ዕድልዎን|ዕድሉ',
+  r'እስከ [\d,.]+ ?ብር|ያግኙ|ይደውሉ|ያውርዱ|መተግበሪያ|ለበለጠ መረጃ|መበደር|ይበደሩ|ተጠቃሚ ይሁኑ|ደረጃዎች|ያድርጉ|ያስተላልፉ|ያስገቡ|ይክፈቱ|ዕድልዎን|ዕድሉ|'
+  // "When you pay / buy a ticket / shop, from 1,000 birr up": a condition, not a payment made.
+  r'ብር ጀምሮ|ሲፈፅሙ|ሲፈጽሙ|ሲከፍሉ|ሲቆርጡ|ሲገበዩ|ይጓዙ',
 );
 final _bill = RegExp(r'\bbills?\b');
 final _moneyBack = RegExp(r'\b(?:refund(?:ed)?|revers(?:al|ed)|cashback|cash back)\b');
@@ -551,7 +584,7 @@ final _capsRun = RegExp(r'\b[A-Z]{3,}\s+[A-Z]{3,}\b');
 final _nonCap = RegExp(r'[^A-Z]');
 final _letter = RegExp(r'[A-Za-z\u1200-\u137F]');
 final _leadId = RegExp(r'^(?:(?:merchant|agent|till)\s+)?[\d*xX+]{3,}\s*-?\s*', caseSensitive: false);
-final _trailId = RegExp(r'(?:\s*\([^)]*\)?|\s+\+?[\d*xX]{5,}|[\s,;:-]+)$');
+final _trailId = RegExp(r'(?:\s*\([^)]*\)?|[\s-]+\+?[\d*xX]{5,}|[\s,;:-]+)$');
 final _acronyms = {
   'CBE',
   'EEU',

@@ -499,6 +499,25 @@ class LTi extends L {
   String get dismiss => 'ሕደጎ';
 
   @override
+  String get teachKise => 'ንKise ኣምህሩ';
+
+  @override
+  String get teachKiseHelp =>
+      'እቲ መልእኽቲ ዝብሎ ምረጹ። Kise ካብ ሕጂ ንደሓር ከምዚ ዝኣመሰሉ መልእኽትታት ብተመሳሳሊ መንገዲ ከንብቦም እዩ።';
+
+  @override
+  String get teachAmount => 'መጠን ገንዘብ ኣየናይ ቁጽሪ እዩ?';
+
+  @override
+  String get teachBalance => 'ተረፍ ሕሳብ ኣየናይ ቁጽሪ እዩ? (እንተሃልዩ)';
+
+  @override
+  String get noneShown => 'የለን';
+
+  @override
+  String get teachSaved => 'ተዓቂቡ። Kise ከምዚ ዝኣመሰሉ መልእኽትታት ከንብብ እዩ።';
+
+  @override
   String get rescan => 'ሓድሽ መልእኽቲ ድለ';
 
   @override

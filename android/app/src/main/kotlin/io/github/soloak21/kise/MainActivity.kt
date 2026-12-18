@@ -238,7 +238,14 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     result.success(null)
                 }
-                "app.version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName ?: "")
+                "app.version" -> {
+                    // "1.0.0 (45)": the build number tells two releases of the same version apart.
+                    val info = packageManager.getPackageInfo(packageName, 0)
+                    val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
+                        else @Suppress("DEPRECATION") info.versionCode.toLong()
+                    // Split and universal APKs add 1000 × CPU type (or 5000) to the build number.
+                    result.success("${info.versionName ?: ""} (${build % 1000})")
+                }
                 "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
                 "popup.allowed" -> result.success(PopupCard.allowed(this))
                 "popup.set" -> {

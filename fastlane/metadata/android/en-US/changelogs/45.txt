@@ -1,0 +1,5 @@
+- Teach Kise: on a message it can't read, pick in/out and the amount; similar messages are then read on your phone.
+- telebirr loans no longer count as income or twice in the balance.
+- Points, lottery tickets, airtime bonus and "when you pay from 1,000 birr" adverts are not money.
+- Missed fees counted: CBE S.charge and Disaster Fund, Awash charge and EDDRF, Tsedey fee.
+- Cleaner names; About shows the build number.

@@ -312,6 +312,34 @@ void main() {
       r.close();
     });
 
+    test('a telebirr loan and its wallet credit are one loan, not income, and counted once', () {
+      const loan =
+          'Dear Abebe, Your credit request with DF91Q6100X contract number is successful. The credit amount is '
+          'ETB 1,500.00 and facilitation fee ETB 45.00 with due date 09/07/2026. Thank you for using telebirr '
+          'Ethio telecom in partnership with Dashen Bank';
+      const credited =
+          'Dear Abebe Your telebirr account has been credited with ETB 1,500.00. Your current telebirr E-Money '
+          'Account balance is ETB 1,861.09. Thank you for using telebirr Ethio telecom';
+      for (final order in [
+        [
+          RawSms(id: 1, address: '127', body: credited, date: t0),
+          RawSms(id: 2, address: '127', body: loan, date: t0.add(const Duration(seconds: 20))),
+        ],
+        [
+          RawSms(id: 1, address: '127', body: loan, date: t0),
+          RawSms(id: 2, address: '127', body: credited, date: t0.add(const Duration(seconds: 9))),
+        ],
+      ]) {
+        final r = open();
+        r.importSms(order);
+        final txs = r.transactions();
+        expect(txs, hasLength(1));
+        expect((txs.single.kind, txs.single.excluded, txs.single.counterparty), (TxKind.loan, true, 'Dashen Bank'));
+        expect(r.accounts().single.balance, 1861.09);
+        r.close();
+      }
+    });
+
     test('an update removes adverts older versions counted as money', () {
       final r = open();
       const advert =

@@ -9,6 +9,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../core/categorize/categorizer.dart';
 import '../core/csv/statement_import.dart' show StatementRow;
 import '../core/model/models.dart';
+import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
 import 'database.dart';
@@ -51,7 +52,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 37;
+  static const parserVersion = 38;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -249,7 +250,7 @@ class Repository {
         if (m.id > maxId) maxId = m.id;
         final provider = providerForSender(m.address);
         if (provider == null || muted.contains(provider.id)) continue;
-        final p = parseBody(provider.id, m.body);
+        final p = parseBody(provider.id, m.body) ?? _readTaught(provider.id, m.body);
         if (p == null) {
           if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
             db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)', [
@@ -265,6 +266,7 @@ class Repository {
         _store(m.id, m.body, m.date, p, cz) ? added++ : dup++;
       }
       added += _retryUnparsed(cz);
+      _foldLoanTwins(cz);
       for (final id in _touched) {
         recomputeBalance(id);
       }
@@ -521,6 +523,54 @@ class Repository {
     return true;
   }
 
+  /// telebirr sends two messages for one credit-line loan: "Your credit request … is successful. The
+  /// credit amount is ETB 1,500.00" (no balance) and, seconds apart, "Your telebirr account has been
+  /// credited with ETB 1,500.00 … balance is …". Kept apart, the borrowed money was counted as income
+  /// and, when the loan message came second, added to the balance twice. The plain credit becomes the
+  /// loan (left out of totals, with the lender's name) and the loan message is set aside.
+  void _foldLoanTwins(Categorizer cz) {
+    const window = 10 * 60 * 1000;
+    for (final loan in db.select(
+      "SELECT id, account_id, provider, amount, occurred_at, counterparty FROM transactions WHERE kind = 'loan' "
+      "AND direction = 'credit' AND balance_after IS NULL AND is_manual = 0 AND deleted_at IS NULL",
+    )) {
+      final twin = db.select(
+        'SELECT id, account_id, raw, counterparty, category_id FROM transactions WHERE id != ? AND provider = ? '
+        "AND direction = 'credit' AND kind = 'other' AND is_manual = 0 AND deleted_at IS NULL "
+        'AND abs(amount - ?) < 0.005 AND occurred_at BETWEEN ? AND ? ORDER BY abs(occurred_at - ?) LIMIT 1',
+        [
+          loan['id'],
+          loan['provider'],
+          loan['amount'],
+          (loan['occurred_at'] as int) - window,
+          (loan['occurred_at'] as int) + window,
+          loan['occurred_at'],
+        ],
+      );
+      if (twin.isEmpty) continue;
+      final t = twin.first;
+      final cp = (t['counterparty'] as String?) ?? loan['counterparty'] as String?;
+      final raw = (t['raw'] as String?) ?? '';
+      final oldCat = cz.categorize(
+        counterparty: t['counterparty'] as String?,
+        text: raw,
+        direction: Direction.credit,
+        kind: TxKind.other,
+      );
+      final cat = t['category_id'] == null || t['category_id'] == oldCat
+          ? cz.categorize(counterparty: cp, text: raw, direction: Direction.credit, kind: TxKind.loan)
+          : t['category_id'];
+      db.execute(
+        "UPDATE transactions SET kind = 'loan', is_excluded = 1, counterparty = ?, category_id = ? WHERE id = ?",
+        [cp, cat, t['id']],
+      );
+      db.execute('UPDATE transactions SET deleted_at = -1 WHERE id = ?', [loan['id']]);
+      for (final a in [loan['account_id'], t['account_id']]) {
+        if (a != null) _touched.add(a as int);
+      }
+    }
+  }
+
   /// Money moved between two of the person's own accounts (CBE to Telebirr, say) arrives as one
   /// "out" message and one "in" message. Counted as spending and income it would inflate both, so
   /// a debit and a credit of the same amount on two different accounts within 15 minutes are both
@@ -615,6 +665,11 @@ class Repository {
       if ((int.tryParse(getSetting('parser_version') ?? '') ?? 0) < parserVersion) {
         lastSmsId = 0;
         _reparseStored();
+        _foldLoanTwins(categorizer());
+        for (final id in _touched) {
+          recomputeBalance(id);
+        }
+        _touched.clear();
         setSetting('parser_version', '$parserVersion');
       }
       if (getSetting('balance_v2') == null) {
@@ -783,7 +838,7 @@ class Repository {
   int _retryUnparsed(Categorizer cz) {
     var n = 0;
     for (final (id, provider, body, at) in unparsed()) {
-      final p = parseBody(provider, body);
+      final p = parseBody(provider, body) ?? _readTaught(provider, body);
       if (p == null) {
         // Failed payments, codes and adverts move no money: no need to show them.
         if (whyNotParsed(body) != SmsClass.other) dismissUnparsed(id);
@@ -796,6 +851,72 @@ class Repository {
   }
 
   static bool _looksFinancial(String body) => looksFinancial(body);
+
+  // ---------------------------------------------------------------- formats taught on this phone
+  List<LearnedFormat>? _taught;
+  List<LearnedFormat> get taughtFormats => _taught ??= LearnedFormat.decodeAll(getSetting('taught_formats'));
+
+  ParsedSms? _readTaught(String provider, String body) {
+    final p = readLearned(taughtFormats, provider, body);
+    // What the built-in parser knows is not money (a code, an advert, a failure) stays that way.
+    if (p == null || whyNotParsed(body) != SmsClass.other) return null;
+    return p;
+  }
+
+  /// The person read an unrecognised message for Kise: it is stored as a transaction, and later
+  /// messages of the same shape from the same bank are read the same way. False when the figures
+  /// picked are not in the message.
+  bool teachFormat(
+    int smsId, {
+    required String provider,
+    required String body,
+    required DateTime at,
+    required Direction direction,
+    required int amountAt,
+    int? balanceAt,
+  }) {
+    final f = LearnedFormat.teach(
+      provider: provider,
+      body: body,
+      direction: direction,
+      amountAt: amountAt,
+      balanceAt: balanceAt,
+    );
+    if (f == null) return false;
+    inTransaction(db, () {
+      // The newest lesson wins for a shape taught twice.
+      final kept = [
+        f,
+        for (final o in taughtFormats)
+          if (!(o.provider == f.provider && o.figures == f.figures && o.similarity(f.shape) >= 1)) o,
+      ].take(200).toList();
+      setSetting('taught_formats', LearnedFormat.encodeAll(kept));
+      _taught = kept;
+      final p = f.read(provider, body)!;
+      // The person just read it: no need to check it again.
+      final sure = ParsedSms(
+        providerId: p.providerId,
+        direction: p.direction,
+        kind: p.kind,
+        amount: p.amount,
+        balance: p.balance,
+      );
+      _store(smsId, body, at, sure, categorizer());
+      dismissUnparsed(smsId);
+      _retryUnparsed(categorizer());
+      for (final id in _touched) {
+        recomputeBalance(id);
+      }
+      _touched.clear();
+    });
+    return true;
+  }
+
+  /// Forgets every taught format (Settings); transactions already read stay.
+  void forgetTaughtFormats() {
+    deleteSetting('taught_formats');
+    _taught = const [];
+  }
 
   List<(int, String, String, DateTime)> unparsed() => db
       .select('SELECT * FROM unparsed ORDER BY received_at DESC')

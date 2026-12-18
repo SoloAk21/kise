@@ -1012,6 +1012,42 @@ abstract class L {
   /// **'Dismiss'**
   String get dismiss;
 
+  /// No description provided for @teachKise.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach Kise'**
+  String get teachKise;
+
+  /// No description provided for @teachKiseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what this message says. Kise will read messages like it the same way from now on.'**
+  String get teachKiseHelp;
+
+  /// No description provided for @teachAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Which figure is the amount?'**
+  String get teachAmount;
+
+  /// No description provided for @teachBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Which figure is the balance? (if shown)'**
+  String get teachBalance;
+
+  /// No description provided for @noneShown.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noneShown;
+
+  /// No description provided for @teachSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Kise will read messages like this one.'**
+  String get teachSaved;
+
   /// No description provided for @rescan.
   ///
   /// In en, this message translates to:

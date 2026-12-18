@@ -221,6 +221,12 @@
   "unrecognisedHelp": "These messages look like bank alerts but Kise could not read them. You can add them by hand.",
   "addByHand": "Add by hand",
   "dismiss": "Dismiss",
+  "teachKise": "Teach Kise",
+  "teachKiseHelp": "Pick what this message says. Kise will read messages like it the same way from now on.",
+  "teachAmount": "Which figure is the amount?",
+  "teachBalance": "Which figure is the balance? (if shown)",
+  "noneShown": "None",
+  "teachSaved": "Saved. Kise will read messages like this one.",
   "rescan": "Check for new messages",
   "rescanDone": "{count} new transactions",
   "@rescanDone": {

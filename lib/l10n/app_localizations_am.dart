@@ -501,6 +501,25 @@ class LAm extends L {
   String get dismiss => 'ይተዉ';
 
   @override
+  String get teachKise => 'ለKise ያስተምሩ';
+
+  @override
+  String get teachKiseHelp =>
+      'መልዕክቱ የሚለውን ይምረጡ። Kise ከአሁን በኋላ እንዲህ ያሉ መልዕክቶችን በተመሳሳይ መንገድ ያነባል።';
+
+  @override
+  String get teachAmount => 'የገንዘቡ መጠን የትኛው ቁጥር ነው?';
+
+  @override
+  String get teachBalance => 'ቀሪ ሂሳቡ የትኛው ቁጥር ነው? (ካለ)';
+
+  @override
+  String get noneShown => 'የለም';
+
+  @override
+  String get teachSaved => 'ተቀምጧል። Kise እንዲህ ያሉ መልዕክቶችን ያነባል።';
+
+  @override
   String get rescan => 'አዲስ የባንክ መልዕክቶችን ይፈልጉ';
 
   @override

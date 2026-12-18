@@ -242,6 +242,37 @@ class NoiseCorpus {
     ('am remit', (c, b) => 'ከውጭ የሚላክልዎትን ገንዘብ በ${b.$2} ይቀበሉ እና ለእያንዳንዱ 100 ዶላር ${c._amt()} ብር ስጦታ ያግኙ።'),
     ('om loan', (c, b) => 'Maamila kabajamoo, ${b.$3} irraa hanga ${c._money()} liqii argadhu. ${b.$4} bilbili.'),
     ('om prize', (c, b) => '${b.$3}n kaffaluun hanga ${c._money()} badhaasa mo\'adhu! ${b.$2}'),
+    // Shapes from a real inbox (December 2026), with made-up figures.
+    (
+      'am expo cashback',
+      (c, b) =>
+          'የ${c._p(_holidays)} ኤክስፖ ተከፈተ!! የመግቢያ ትኬትዎን በ${b.$3} ሲቆርጡ ${c._pct()}፣ ያሻዎን ሲገበዩ እስከ ብር ${c._amt()} ላለው ${c._pct()} ተመላሽ ያገኛሉ!',
+    ),
+    (
+      'am card trip',
+      (c, b) => 'ካርድዎን ይጠቀሙበት! ቀጣዩ የ${c._amt()}+ ብር የካርድ ግብይትዎ፣ ለዓለም ዋንጫ የሚወስድዎ ትኬትዎ ሊሆን ይችላል! በ${b.$2} ቪዛ ካርድዎ ይክፈሉ።',
+    ),
+    ('am from N birr', (c, b) => 'ወደ ዓለም ዋንጫ ይጓዙ! ከ${c._amt()} ብር ጀምሮ በ${b.$2} ቪዛ ካርድ ክፍያ ሲፈፅሙ ሙሉ ወጪዎ ተሸፍኖ ይጓዛሉ።'),
+    (
+      'am interest reminder',
+      (c, b) =>
+          'እናስታውስዎ ! በ${b.$3} የ${c._pct()} ወለድ ተጠቃሚ ለመሆን፣ የወሩ መጀመሪያ ከመድረሱ በፊት ዛሬውኑ ተቀማጭ ማድረግዎን ያስታውሱ። ${c._p(_urls)}',
+    ),
+    (
+      'am lottery',
+      (c, b) =>
+          'ዲጂታል ሎተሪ መደብ ${c._r.nextInt(60)} ሊጠናቀቅ ጥቂት ቀናት ቀሩት! በ${b.$3} በ${c._amt()} ብር የ${c._amt()} ብር ዕድለኛ ይሁኑ።',
+    ),
+    (
+      'reward when you buy',
+      (c, b) =>
+          '${c._dear()}Get a ${c._money('5')} reward in your ${b.$3} account when you buy airtime or bundles via ${b.$3}. Dial ${b.$4}.',
+    ),
+    (
+      'one birr hour',
+      (c, b) => '1 Birr, 1 hour, Unlimited minutes! Enjoy non-stop calls for one hour with only 1 birr.',
+    ),
+    ('am equb', (c, b) => 'ውድ ዕቁብተኛችን ዛሬ የሚጀመሩትን አዳዲስ የ${c._amt()} ብር ዕቁቦችን በመቀላቀል አሁኑኑ በ${b.$3} ዕድልዎን ይሞክሩ!'),
   ];
 
   static final List<(String, String Function(NoiseCorpus, (String, String, String, String)))> _announcements = [
@@ -310,6 +341,35 @@ class NoiseCorpus {
     ('agm', (c, b) => '${b.$2} shareholders: the dividend of ${c._money()} per share will be paid from ${c._date()}.'),
     ('am announcement', (c, b) => 'ውድ ደንበኛችን ከ${c._date()} ጀምሮ የዕለት የማስተላለፊያ ገደብ ${c._amt()} ብር ሆኗል። ${b.$2}'),
     ('am fraud', (c, b) => '${b.$2} የሚስጥር ቁጥርዎን በፍጹም አይጠይቅም። ${c._amt()} ብር ላኩ የሚሉ አጭበርባሪዎችን ይጠንቀቁ።'),
+    (
+      'am holiday',
+      (c, b) => 'ውድ ደንበኛችን እንኳን ለብርሃነ ${c._p(const ['መስቀሉ', 'ልደቱ', 'ትንሳኤው', 'ጥምቀቱ'])} በሰላም አደረሰዎ! ${b.$2}',
+    ),
+    (
+      'credit reminder',
+      (c, b) =>
+          'Dear Abebe, Your outstanding credit balance is ${c._money()} on ${c._date()}. Please deposit to your wallet account and pay your credit within the remaining ${1 + c._r.nextInt(5)} days to avoid the penalty fee.',
+    ),
+    (
+      'telecom bill',
+      (c, b) =>
+          'Dear Customer, Your Jun- 2026 outstanding bill for Account Number ${c._d(9)} is Birr ${c._amt()} with Invoice No ${c._d(12)} ,and your previous advance amount is Birr ${c._amt()}. Thus you have advance payment.',
+    ),
+    (
+      'dormant',
+      (c, b) => 'Dear ABEBE KEBEDE, your ${b.$3} account has been changed to dormant. Please call 951 for help.',
+    ),
+    (
+      'linked profile',
+      (c, b) =>
+          'Dear customer, account ${c._d(13)} has been successfully linked to your ${b.$3} profile. For help, call 8980',
+    ),
+    (
+      'account opened',
+      (c, b) =>
+          'Dear ABEBE KEBEDE, you have maintained Saving Account at our Bank on 14 MAR 26. Your account number is ${c._d(10)}. Thank you.',
+    ),
+    ('am fee to pay', (c, b) => 'የአዲስ የንግድ ፍቃድ ክፍያ ብር ${c._amt()} የክፍያ ቁጥር ${c._d(8)} በመጠቀም በ${b.$2} ወይም በቴሌብር ይክፈሉ'),
   ];
 
   static final List<(String, String Function(NoiseCorpus, (String, String, String, String)))> _lookalikes = [
@@ -362,5 +422,29 @@ class NoiseCorpus {
     ),
     ('quote', (c, b) => 'To send ${c._money()} abroad the fee is ${c._money('250')}. Reply YES to continue.'),
     ('reminder save', (c, b) => 'Reminder: save ${c._money()} today to stay on track with your ${b.$3} goal.'),
+    (
+      'points and lottery',
+      (c, b) =>
+          'Dear customer, You have received ${1 + c._r.nextInt(9)} point and 1 lottery ticket.Lottery ID: PL${c._d(16)}. Thank you for being with us.',
+    ),
+    (
+      'airtime bonus account',
+      (c, b) =>
+          'Dear Abebe Congratulations! You have got ${c._money()} bonus that is used for airtime and package purchase. Your current bonus account balance is ${c._money()}.',
+    ),
+    (
+      'airtime from agent',
+      (c, b) => 'Dear Customer You have received ${c._money()} airtime from telebirr agent ${c._d(6)} on ${c._date()}.',
+    ),
+    ('scratch chance', (c, b) => "Dear customer, you have received  New Year Game ''one'' scratch chance. Thank you!"),
+    (
+      'bank side failure',
+      (c, b) =>
+          'Dear Customer Your balance transfer request of ${c._money()} has not been successful due to temporary system problem from the bank side.',
+    ),
+    (
+      'service activated',
+      (c, b) => 'Dear Abebe, You have successfully activated ${b.$3} credit service of ${c._money()}.',
+    ),
   ];
 }
