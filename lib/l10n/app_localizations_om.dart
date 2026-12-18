@@ -2243,4 +2243,40 @@ class LOm extends L {
 
   @override
   String get cardSeeTx => 'Daldala hunda';
+
+  @override
+  String get a11yClear => 'Haqi';
+
+  @override
+  String get a11yPrevMonth => 'Ji\'a darbe';
+
+  @override
+  String get a11yNextMonth => 'Ji\'a itti aanu';
+
+  @override
+  String a11yIcon(String n) {
+    return 'Mallattoo $n';
+  }
+
+  @override
+  String a11yColour(String n) {
+    return 'Halluu $n';
+  }
+
+  @override
+  String a11yCard(String bank, String kind, String number, String balance) {
+    return '$bank, $kind, lakkoofsa $number, haftee $balance. Daldala isaa bana.';
+  }
+
+  @override
+  String get catMoneyIn => 'Maallaqa galu';
+
+  @override
+  String afterLoans(String amount) {
+    return 'Liqii kennitee fi liqii sirra jiru erga herreggeen booda $amount';
+  }
+
+  @override
+  String get popupHowTo =>
+      'Itti aansee Android tarree appilee bana. Achitti Kise tuqi, \"Appilee biroo irratti akka mul\'atu hayyami\" banii, booda deebi\'i.';
 }

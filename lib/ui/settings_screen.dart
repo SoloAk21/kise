@@ -395,8 +395,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: Text(l.popupCardBody),
               value: _popup,
               onChanged: (on) async {
-                await Native.setPopup(on);
-                setState(() => _popup = on);
+                var now = false;
+                if (on) {
+                  now = await turnOnPopup(context);
+                } else {
+                  await Native.setPopup(false);
+                }
+                if (mounted) setState(() => _popup = now);
               },
             ),
           ListTile(

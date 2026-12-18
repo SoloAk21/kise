@@ -2238,4 +2238,40 @@ class LSo extends L {
 
   @override
   String get cardSeeTx => 'Dhammaan dhaqdhaqaaqa';
+
+  @override
+  String get a11yClear => 'Tirtir';
+
+  @override
+  String get a11yPrevMonth => 'Bishii hore';
+
+  @override
+  String get a11yNextMonth => 'Bisha xigta';
+
+  @override
+  String a11yIcon(String n) {
+    return 'Calaamad $n';
+  }
+
+  @override
+  String a11yColour(String n) {
+    return 'Midab $n';
+  }
+
+  @override
+  String a11yCard(String bank, String kind, String number, String balance) {
+    return '$bank, $kind, lambar $number, haraa $balance. Wuxuu furaa dhaqdhaqaaqiisa.';
+  }
+
+  @override
+  String get catMoneyIn => 'Lacag soo gala';
+
+  @override
+  String afterLoans(String amount) {
+    return '$amount marka la xisaabiyo amaahda aad bixisay iyo tan lagugu leeyahay';
+  }
+
+  @override
+  String get popupHowTo =>
+      'Android wuxuu marka xigta furayaa liiska apps-ka. Halkaas ku taabo Kise, daar \"U oggolow inuu ka muuqdo apps-ka kale\", kadibna soo noqo.';
 }

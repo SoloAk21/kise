@@ -12,8 +12,7 @@ class Native {
   // ---------------------------------------------------------------- SMS
   static Future<bool> hasSmsPermission() async => await _ch.invokeMethod<bool>('sms.hasPermission') ?? false;
 
-  static Future<bool> requestSmsPermission() async =>
-      await _ch.invokeMethod<bool>('sms.requestPermission') ?? false;
+  static Future<bool> requestSmsPermission() async => await _ch.invokeMethod<bool>('sms.requestPermission') ?? false;
 
   /// Inbox messages with id > [sinceId] whose sender matches one of [senders]
   /// (normalised aliases). Filtering happens in Kotlin so personal messages are
@@ -34,27 +33,37 @@ class Native {
   }
 
   /// A statement drawn as a PDF by Android itself; returns the file's bytes.
-  static Future<Uint8List> statementPdf({required String title, required String subtitle,
-          required List<String> summary, required List<String> header, required List<List<String>> rows,
-          required List<double> widths, required List<bool> right, required String footer,
-          List<String> tones = const [], String owner = ''}) async =>
-      (await _ch.invokeMethod<Uint8List>('pdf.statement', {
-        'title': title,
-        'subtitle': subtitle,
-        'summary': summary,
-        'header': header,
-        'rows': rows,
-        'widths': widths,
-        'right': right,
-        'footer': footer,
-        'tones': tones,
-        'owner': owner,
-      }))!;
+  static Future<Uint8List> statementPdf({
+    required String title,
+    required String subtitle,
+    required List<String> summary,
+    required List<String> header,
+    required List<List<String>> rows,
+    required List<double> widths,
+    required List<bool> right,
+    required String footer,
+    List<String> tones = const [],
+    String owner = '',
+  }) async => (await _ch.invokeMethod<Uint8List>('pdf.statement', {
+    'title': title,
+    'subtitle': subtitle,
+    'summary': summary,
+    'header': header,
+    'rows': rows,
+    'widths': widths,
+    'right': right,
+    'footer': footer,
+    'tones': tones,
+    'owner': owner,
+  }))!;
 
   /// Messages from exactly these senders received after [since] (phone package news).
   static Future<List<RawSms>> readRecentSms({required DateTime since, required List<String> senders}) async {
-    final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
-            'sms.recent', {'sinceMs': since.millisecondsSinceEpoch, 'senders': senders}) ??
+    final list =
+        await _ch.invokeListMethod<Map<Object?, Object?>>('sms.recent', {
+          'sinceMs': since.millisecondsSinceEpoch,
+          'senders': senders,
+        }) ??
         const [];
     return [
       for (final m in list)
@@ -68,8 +77,8 @@ class Native {
   }
 
   static Future<List<RawSms>> readSms({required int sinceId, required List<String> senders}) async {
-    final list = await _ch.invokeListMethod<Map<Object?, Object?>>(
-            'sms.read', {'sinceId': sinceId, 'senders': senders}) ??
+    final list =
+        await _ch.invokeListMethod<Map<Object?, Object?>>('sms.read', {'sinceId': sinceId, 'senders': senders}) ??
         const [];
     return [
       for (final m in list)
@@ -131,8 +140,7 @@ class Native {
 
   /// Test builds made with --dart-define=KISE_SCREENSHOTS=true never set FLAG_SECURE, so screens can be captured.
   static const _screenshotBuild = bool.fromEnvironment('KISE_SCREENSHOTS');
-  static Future<void> setSecureWindow(bool on) =>
-      _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
+  static Future<void> setSecureWindow(bool on) => _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
 
   static Future<void> deleteDatabaseFiles() => _ch.invokeMethod('sys.deleteDb');
 
@@ -140,15 +148,16 @@ class Native {
   static Future<String> cloudBackupPath() async => (await _ch.invokeMethod<String>('sys.cloudPath'))!;
   static Future<void> cloudBackupChanged() => _ch.invokeMethod('sys.cloudChanged');
   static Future<String> cloudKeyPath() async => (await _ch.invokeMethod<String>('sys.cloudKeyPath'))!;
+
   /// Android 9+ with a screen lock: Google's phone backup is end-to-end encrypted.
   static Future<bool> autoBackupOk() async => await _ch.invokeMethod<bool>('sys.autoBackupOk') ?? false;
 
   // ---------------------------------------------------------------- live updates
   /// Calls [onChange] while the app is open whenever the SMS inbox changes.
   static void onSmsChanged(void Function() onChange) => _ch.setMethodCallHandler((call) async {
-        if (call.method == 'sms.changed') onChange();
-        if (call.method == 'app.action') onAction?.call();
-      });
+    if (call.method == 'sms.changed') onChange();
+    if (call.method == 'app.action') onAction?.call();
+  });
 
   /// Called when the widget, an app shortcut or a notification asks for a screen while Kise is open.
   static void Function()? onAction;
@@ -175,6 +184,7 @@ class Native {
   static Future<void> openBatterySettings() => _ch.invokeMethod('battery.open');
   static Future<void> shareText(String subject, String text) =>
       _ch.invokeMethod('share.text', {'subject': subject, 'text': text});
+
   /// Only Kise's own GitHub pages; opens in the browser, Kise itself stays offline.
   /// The text lines of a PDF statement, read by Android itself. Throws [PdfTextError] when the file
   /// is locked ("password"), this phone cannot read PDF text ("unsupported") or it is damaged.
@@ -193,22 +203,37 @@ class Native {
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
   static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;
 
-  static Future<void> configureAlerts({required bool on, required bool hide, required Map<String, String> senders,
-          required String publicText, required String channel, required String balanceLabel, List<String> labels = const []}) =>
-      _ch.invokeMethod('alerts.configure', {
-        'on': on,
-        'hide': hide,
-        'senders': senders,
-        'public': publicText,
-        'channel': channel,
-        'balance': balanceLabel,
-        'labels': labels,
-      });
+  /// Whether Android lets Kise draw over other apps (the pop-up card needs it).
+  static Future<bool> popupAllowed() async => await _ch.invokeMethod<bool>('popup.allowed') ?? false;
+
+  static Future<void> configureAlerts({
+    required bool on,
+    required bool hide,
+    required Map<String, String> senders,
+    required String publicText,
+    required String channel,
+    required String balanceLabel,
+    List<String> labels = const [],
+  }) => _ch.invokeMethod('alerts.configure', {
+    'on': on,
+    'hide': hide,
+    'senders': senders,
+    'public': publicText,
+    'channel': channel,
+    'balance': balanceLabel,
+    'labels': labels,
+  });
 }
 
 /// A sender on the phone that may be a bank Kise doesn't know yet.
 class SenderHint {
-  const SenderHint({required this.address, required this.count, required this.money, required this.sample, required this.last});
+  const SenderHint({
+    required this.address,
+    required this.count,
+    required this.money,
+    required this.sample,
+    required this.last,
+  });
   final String address;
   final int count;
   final int money;

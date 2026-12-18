@@ -613,5 +613,14 @@
   "cardBank": "Herrega baankii",
   "cardWallet": "Waletii mobaayilaa",
   "cardCash": "Maallaqa harkaa",
-  "cardSeeTx": "Daldala hunda"
+  "cardSeeTx": "Daldala hunda",
+  "a11yClear": "Haqi",
+  "a11yPrevMonth": "Ji'a darbe",
+  "a11yNextMonth": "Ji'a itti aanu",
+  "a11yIcon": "Mallattoo {n}",
+  "a11yColour": "Halluu {n}",
+  "a11yCard": "{bank}, {kind}, lakkoofsa {number}, haftee {balance}. Daldala isaa bana.",
+  "catMoneyIn": "Maallaqa galu",
+  "afterLoans": "Liqii kennitee fi liqii sirra jiru erga herreggeen booda {amount}",
+  "popupHowTo": "Itti aansee Android tarree appilee bana. Achitti Kise tuqi, \"Appilee biroo irratti akka mul'atu hayyami\" banii, booda deebi'i."
 }

@@ -5,6 +5,7 @@ import '../core/model/models.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import '../platform/native.dart';
 import 'bank_card.dart';
 import 'manage_screens.dart';
 import 'theme.dart';
@@ -65,6 +66,9 @@ class _WalletsScreenState extends State<WalletsScreen> {
                 const SizedBox(height: 4),
                 FitLine(Text(money(s.netWorth, lang), maxLines: 1, style: theme.textTheme.headlineSmall)),
                 Text(l.accountsCount(s.accounts.length), style: theme.textTheme.bodySmall),
+                // Borrowed money sits in the accounts above but isn't the person's; money lent out is.
+                if (s.loansBalance.abs() >= 0.005)
+                  Text(l.afterLoans(money(s.netWorth + s.loansBalance, lang)), style: theme.textTheme.bodySmall),
               ],
             ),
           ),
@@ -73,7 +77,8 @@ class _WalletsScreenState extends State<WalletsScreen> {
               count: cards.length,
               initial: i,
               onChanged: (v) => setState(() => _index = v),
-              builder: (context, k) => GestureDetector(
+              builder: (context, k) => _Tappable(
+                label: _cardLabel(context, cards[k], s.hideAmounts ? null : s.accountNumber(cards[k].id)),
                 onTap: () => openPage(context, AccountTxScreen(account: cards[k])),
                 child: BankCard(
                   account: cards[k],
@@ -100,6 +105,39 @@ class _WalletsScreenState extends State<WalletsScreen> {
       ),
     );
   }
+}
+
+/// A card as one button for TalkBack: what it is, its number and balance, and that it opens.
+String _cardLabel(BuildContext context, Account a, String? full) {
+  final l = L.of(context);
+  final lang = langOf(context);
+  final p = providerById(a.providerId) ?? cashProvider;
+  final kind = p.id == cashProvider.id ? l.cardCash : (p.isWallet ? l.cardWallet : l.cardBank);
+  final number = cardNumber(a.numberHint, full);
+  return l.a11yCard(
+    providerFullName(p.id, lang),
+    kind,
+    number.isEmpty ? '—' : number.replaceAll('•', '').trim(),
+    a.balance == null ? '—' : money(a.balance!, lang),
+  );
+}
+
+/// A tappable card: ripple clipped to its corners, read as one button.
+class _Tappable extends StatelessWidget {
+  const _Tappable({required this.label, required this.onTap, required this.child});
+  final String label;
+  final VoidCallback onTap;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    excludeSemantics: true,
+    child: Material(
+      type: MaterialType.transparency,
+      child: InkWell(borderRadius: BorderRadius.circular(20), onTap: onTap, child: child),
+    ),
+  );
 }
 
 /// Number (copy, or type the whole one), holder, last update and whether it counts in net worth.
@@ -191,7 +229,8 @@ class _CardDetails extends StatelessWidget {
               onPressed: full == null && a.numberHint.isEmpty
                   ? null
                   : () {
-                      Clipboard.setData(ClipboardData(text: full ?? a.numberHint));
+                      // Marked sensitive (no clipboard preview) and cleared after a minute.
+                      Native.copySensitive(full ?? a.numberHint);
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.copied)));
                     },
             ),

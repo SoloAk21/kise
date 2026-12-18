@@ -613,5 +613,14 @@
   "cardBank": "ሕሳብ ባንኪ",
   "cardWallet": "ሞባይል ዋሌት",
   "cardCash": "ኣብ ኢድ ዘሎ ገንዘብ",
-  "cardSeeTx": "ኩሎም ምንቅስቓሳት"
+  "cardSeeTx": "ኩሎም ምንቅስቓሳት",
+  "a11yClear": "ኣጽሪ",
+  "a11yPrevMonth": "ዝሓለፈ ወርሒ",
+  "a11yNextMonth": "ዝመጽእ ወርሒ",
+  "a11yIcon": "ምልክት {n}",
+  "a11yColour": "ሕብሪ {n}",
+  "a11yCard": "{bank}፣ {kind}፣ ቁጽሪ {number}፣ ዝተረፈ {balance}። ምንቅስቓሳቱ ይኸፍት።",
+  "catMoneyIn": "ዝኣቱ ገንዘብ",
+  "afterLoans": "ዝሃብካዮን ዘለካ ልቓሕን ምስ ተቖጸረ {amount}",
+  "popupHowTo": "ቀጺሉ ኣንድሮይድ ዝርዝር ኣፕሊኬሽናት ይኸፍት። ኣብኡ ኪሴ ጠውቕ፣ \"ኣብ ልዕሊ ካልኦት ኣፕሊኬሽናት ክረአ ፍቐድ\" ወልዕ፣ ድሕሪኡ ተመለስ።"
 }

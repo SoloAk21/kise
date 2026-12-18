@@ -613,5 +613,14 @@
   "cardBank": "Akoon bangi",
   "cardWallet": "Boorso mobaayil",
   "cardCash": "Lacag gacanta ku jirta",
-  "cardSeeTx": "Dhammaan dhaqdhaqaaqa"
+  "cardSeeTx": "Dhammaan dhaqdhaqaaqa",
+  "a11yClear": "Tirtir",
+  "a11yPrevMonth": "Bishii hore",
+  "a11yNextMonth": "Bisha xigta",
+  "a11yIcon": "Calaamad {n}",
+  "a11yColour": "Midab {n}",
+  "a11yCard": "{bank}, {kind}, lambar {number}, haraa {balance}. Wuxuu furaa dhaqdhaqaaqiisa.",
+  "catMoneyIn": "Lacag soo gala",
+  "afterLoans": "{amount} marka la xisaabiyo amaahda aad bixisay iyo tan lagugu leeyahay",
+  "popupHowTo": "Android wuxuu marka xigta furayaa liiska apps-ka. Halkaas ku taabo Kise, daar \"U oggolow inuu ka muuqdo apps-ka kale\", kadibna soo noqo."
 }

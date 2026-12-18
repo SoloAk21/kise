@@ -48,11 +48,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  /// Notifications first (Android's own dialog), then the pop-up card's "display over other apps" page.
+  /// Android's notification dialog. The pop-up card is offered after, as its own row: opening Android's
+  /// "display over other apps" list unasked surprised people.
   Future<void> _askAlerts() async {
     setState(() => _asking = true);
     final ok = await Native.requestAlertPermissions();
-    if (ok) _popup = await Native.setPopup(true);
     if (!mounted) return;
     setState(() {
       _asking = false;
@@ -284,7 +284,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             done(l.popupCard)
           else
             todo(l.popupCard, () async {
-              final on = await Native.setPopup(true);
+              final on = await turnOnPopup(context);
               if (mounted) setState(() => _popup = on);
             }),
           if (_battery) done(l.batteryTitle) else todo(l.batteryTitle, Native.openBatterySettings),
@@ -350,6 +350,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const SizedBox(height: 24),
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Avatar(icon: Icons.lock_outline, size: 56),
+        ),
         const SizedBox(height: 24),
         Text(l.protectStepTitle, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 12),

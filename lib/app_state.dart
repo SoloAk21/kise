@@ -33,8 +33,7 @@ Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
 Future<Map<String, dynamic>> _decodeInBackground(Uint8List bytes, String pass) =>
     Isolate.run(() => BackupCodec.decode(bytes, pass));
 
-Future<Uint8List> _encodeWithKeyInBackground(
-        Map<String, dynamic> snap, Uint8List key, Uint8List salt, KdfParams kdf) =>
+Future<Uint8List> _encodeWithKeyInBackground(Map<String, dynamic> snap, Uint8List key, Uint8List salt, KdfParams kdf) =>
     Isolate.run(() => BackupCodec.encodeWithKey(snap, key, salt, kdf));
 
 enum Phase { starting, onboarding, locked, ready }
@@ -93,7 +92,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Light, dark or the phone's setting (the default).
   ThemeMode get themeMode {
     if (!keys.exists) return ThemeMode.system;
-    return switch (keys.load().theme) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
+    return switch (keys.load().theme) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
   }
 
   void setThemeMode(ThemeMode m) {
@@ -180,8 +183,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // ---------------------------------------------------------------- setup / unlock
   /// [autoBackup]: Google backup with a generated key that travels in the end-to-end encrypted
   /// phone backup, so there is nothing to remember. Otherwise [backupPassphrase] locks it.
-  Future<void> finishOnboarding(
-      {String? passphrase, required bool appLock, bool? alerts, String? backupPassphrase, bool autoBackup = false}) async {
+  Future<void> finishOnboarding({
+    String? passphrase,
+    required bool appLock,
+    bool? alerts,
+    String? backupPassphrase,
+    bool autoBackup = false,
+  }) async {
     _setupAlerts = alerts;
     _pendingCloudPass = backupPassphrase;
     _pendingCloudAuto = autoBackup;
@@ -212,7 +220,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final own = Uint8List.fromList(key); // Our own writable copy, so lock() can zero it.
     wipe(key);
     _dbKey = own;
-    _repo = Repository(openDatabaseRecovering(_dbPath, own))..seedIfEmpty()
+    _repo = Repository(openDatabaseRecovering(_dbPath, own))
+      ..seedIfEmpty()
       ..reconcile();
     phase = Phase.ready;
     reload();
@@ -266,8 +275,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Sum of every known balance.
   double get netWorth => accounts.fold(0, (t, a) => t + (a.inTotal ? a.balance ?? 0 : 0));
 
+  /// What open loans change: money people still owe the person, less what they still owe others.
+  /// Zero when there are none.
+  double get loansBalance => loans.fold(0, (t, x) => t + (x.side == LoanSide.lent ? x.left : -x.left));
+
   /// Latest known balance per visible account.
-  Map<int, double> get balances => {for (final a in accounts) if (a.balance != null) a.id: a.balance!};
+  Map<int, double> get balances => {
+    for (final a in accounts)
+      if (a.balance != null) a.id: a.balance!,
+  };
 
   bool get hideAmounts => amountsHidden;
 
@@ -322,6 +338,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final n = _owner ??= ownerName(txs) ?? '';
     return n.isEmpty ? null : n;
   }
+
   String? _owner;
 
   /// The whole account number the person typed for account [id]; bank messages only show the last
@@ -385,12 +402,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       publicText: l.alertPublic,
       channel: l.alertChannel,
       balanceLabel: l.alertBalance,
-      labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody,
+      labels: [
+        l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody,
         l.popupOpen, l.activity, l.add, l.plan, l.popupStop,
         // 13+: kind of movement and the reason line (SmsAlerts.kt K_* constants).
         l.nkReceived, l.nkSent, l.nkPaid, l.nkAirtime, l.nkCash, l.nkRefund, l.nkReason,
         // 20+: loans and deposits.
-        l.nkLoanIn, l.nkLoanPaid, l.nkDeposit],
+        l.nkLoanIn, l.nkLoanPaid, l.nkDeposit,
+      ],
     );
   }
 
@@ -432,7 +451,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final sent = (r.getSetting('budget_alerts') ?? '').split(',').where((e) => e.startsWith('$month:')).toSet();
     var changed = false;
     for (final st in budgetStatus(txs, budgets, now)) {
-      final level = st.over ? 100 : st.ratio >= 0.8 ? 80 : 0;
+      final level = st.over
+          ? 100
+          : st.ratio >= 0.8
+          ? 80
+          : 0;
       if (level == 0) continue;
       final tag = '$month:${st.budget.categoryId}:$level';
       if (sent.contains(tag)) continue;
@@ -468,8 +491,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       if (!sent.add(tag)) continue;
       changed = true;
       final amount = money(loan.left, lang);
-      final title = loan.side == LoanSide.lent ? l.loanDueLent(loan.person, amount) : l.loanDueBorrowed(loan.person, amount);
-      final when = step < 0 ? l.loanOverdue : step == 0 ? l.loanDueToday : l.loanDueIn(step);
+      final title = loan.side == LoanSide.lent
+          ? l.loanDueLent(loan.person, amount)
+          : l.loanDueBorrowed(loan.person, amount);
+      final when = step < 0
+          ? l.loanOverdue
+          : step == 0
+          ? l.loanDueToday
+          : l.loanDueIn(step);
       Native.budgetAlert(800000 + loan.id, l.loanChannel, title, when).catchError((_) {});
     }
     if (changed) r.setSetting('loan_alerts', sent.skip(sent.length > 80 ? sent.length - 80 : 0).join(','));
@@ -504,9 +533,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   static List<(String, String)> _customPairs(Repository r) => [
-        for (final line in (r.getSetting('custom_senders') ?? '').split('\n'))
-          if (line.contains('\t')) (line.split('\t')[0], line.split('\t')[1]),
-      ];
+    for (final line in (r.getSetting('custom_senders') ?? '').split('\n'))
+      if (line.contains('\t')) (line.split('\t')[0], line.split('\t')[1]),
+  ];
 
   /// "This is my bank": messages from [sender] are read as [providerId] (a known bank's id, or
   /// "custom:" and a name the person typed). Reads the inbox again from the start, which can't
@@ -514,7 +543,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> addCustomSender(String sender, String providerId) async {
     final r = _repo;
     if (r == null) return;
-    final pairs = [..._customPairs(r).where((p) => normalizeSender(p.$1) != normalizeSender(sender)), (sender, providerId)];
+    final pairs = [
+      ..._customPairs(r).where((p) => normalizeSender(p.$1) != normalizeSender(sender)),
+      (sender, providerId),
+    ];
     r.setSetting('custom_senders', pairs.map((p) => '${p.$1}\t${p.$2}').join('\n'));
     setCustomSenders(pairs);
     r.lastSmsId = 0;
@@ -533,8 +565,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Banks and wallets whose messages Kise has been told not to read.
-  Set<String> get mutedProviders =>
-      {...?_repo?.getSetting('muted_providers')?.split(',').where((e) => e.isNotEmpty)};
+  Set<String> get mutedProviders => {...?_repo?.getSetting('muted_providers')?.split(',').where((e) => e.isNotEmpty)};
 
   /// Stops or restarts reading one bank's messages. Restarting reads its old messages too.
   Future<void> setProviderMuted(String id, bool muted) async {
@@ -621,13 +652,18 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     var changed = false;
     for (final p in packages) {
       final exp = p.expires;
-      if (exp == null || exp.difference(now) > const Duration(hours: 3) || exp.difference(p.seen).inHours < 20) continue;
+      if (exp == null || exp.difference(now) > const Duration(hours: 3) || exp.difference(p.seen).inHours < 20) {
+        continue;
+      }
       final tag = '${p.name.hashCode}:${exp.millisecondsSinceEpoch ~/ 60000}';
       if (!sent.add(tag)) continue;
       changed = true;
-      Native.budgetAlert(900000 + p.name.hashCode % 9999, l.packagesTitle, l.packageEndsTitle(p.name),
-              l.packageEndsAt(timeOnly(exp, _lang)))
-          .catchError((_) {});
+      Native.budgetAlert(
+        900000 + p.name.hashCode % 9999,
+        l.packagesTitle,
+        l.packageEndsTitle(p.name),
+        l.packageEndsAt(timeOnly(exp, _lang)),
+      ).catchError((_) {});
     }
     if (changed) r.setSetting('package_alerts', sent.skip(sent.length > 40 ? sent.length - 40 : 0).join(','));
   }
@@ -785,10 +821,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Builds up to 37 kept the key file only in automatic mode; later ones keep it always, so the
   /// mode is stored.
   Future<bool> get cloudBackupAutomatic async => switch (_repo?.getSetting('cloud_backup_mode')) {
-        'auto' => true,
-        'pass' => false,
-        _ => File(await Native.cloudKeyPath()).existsSync(),
-      };
+    'auto' => true,
+    'pass' => false,
+    _ => File(await Native.cloudKeyPath()).existsSync(),
+  };
 
   /// Restores a Google backup with the key Android put back next to it. False when there is
   /// no such key or it does not open this backup (then the person types the passphrase).
@@ -837,8 +873,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// there is something worth keeping).
   bool get backupStale {
     if (_repo == null || txs.length < 5) return false;
-    final dates = [if (cloudBackupOn) lastCloudBackup, if (autoBackupFolder != null) lastAutoBackup]
-        .whereType<DateTime>();
+    final dates = [
+      if (cloudBackupOn) lastCloudBackup,
+      if (autoBackupFolder != null) lastAutoBackup,
+    ].whereType<DateTime>();
     if (dates.isEmpty) {
       // A new install gets a week before the reminder, not a warning on its first screen.
       final since = int.tryParse(_repo!.getSetting('installed_at') ?? '');
@@ -947,12 +985,18 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Plain, unencrypted JSON of everything except security settings. The UI warns first.
   Future<bool> exportJson() {
     final json = const JsonEncoder.withIndent('  ').convert(repo.snapshot());
-    return Native.saveFile('kise-export-${_stamp(DateTime.now())}.json', 'application/json',
-        Uint8List.fromList(utf8.encode(json)));
+    return Native.saveFile(
+      'kise-export-${_stamp(DateTime.now())}.json',
+      'application/json',
+      Uint8List.fromList(utf8.encode(json)),
+    );
   }
 
-  Future<bool> exportCsv(String csv) =>
-      Native.saveFile('kise-transactions-${_stamp(DateTime.now())}.csv', 'text/csv', Uint8List.fromList(utf8.encode(csv)));
+  Future<bool> exportCsv(String csv) => Native.saveFile(
+    'kise-transactions-${_stamp(DateTime.now())}.csv',
+    'text/csv',
+    Uint8List.fromList(utf8.encode(csv)),
+  );
 
   Future<void> eraseEverything() async {
     for (final p in [await Native.cloudBackupPath(), await Native.cloudKeyPath()]) {
@@ -961,7 +1005,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     await Native.cloudBackupChanged();
     await Native.configureAlerts(
-        on: false, hide: true, senders: const {}, publicText: '', channel: '', balanceLabel: '');
+      on: false,
+      hide: true,
+      senders: const {},
+      publicText: '',
+      channel: '',
+      balanceLabel: '',
+    );
     await Native.updateWidget('Kise', '—', '');
     _lastWidget = '';
     _repo?.close();
@@ -981,7 +1031,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  static String _stamp(DateTime d) =>
-      '${d.year}${_pad(d.month)}${_pad(d.day)}-${_pad(d.hour)}${_pad(d.minute)}';
+  static String _stamp(DateTime d) => '${d.year}${_pad(d.month)}${_pad(d.day)}-${_pad(d.hour)}${_pad(d.minute)}';
   static String _pad(int v) => v.toString().padLeft(2, '0');
 }

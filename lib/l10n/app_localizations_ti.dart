@@ -2190,4 +2190,40 @@ class LTi extends L {
 
   @override
   String get cardSeeTx => 'ኩሎም ምንቅስቓሳት';
+
+  @override
+  String get a11yClear => 'ኣጽሪ';
+
+  @override
+  String get a11yPrevMonth => 'ዝሓለፈ ወርሒ';
+
+  @override
+  String get a11yNextMonth => 'ዝመጽእ ወርሒ';
+
+  @override
+  String a11yIcon(String n) {
+    return 'ምልክት $n';
+  }
+
+  @override
+  String a11yColour(String n) {
+    return 'ሕብሪ $n';
+  }
+
+  @override
+  String a11yCard(String bank, String kind, String number, String balance) {
+    return '$bank፣ $kind፣ ቁጽሪ $number፣ ዝተረፈ $balance። ምንቅስቓሳቱ ይኸፍት።';
+  }
+
+  @override
+  String get catMoneyIn => 'ዝኣቱ ገንዘብ';
+
+  @override
+  String afterLoans(String amount) {
+    return 'ዝሃብካዮን ዘለካ ልቓሕን ምስ ተቖጸረ $amount';
+  }
+
+  @override
+  String get popupHowTo =>
+      'ቀጺሉ ኣንድሮይድ ዝርዝር ኣፕሊኬሽናት ይኸፍት። ኣብኡ ኪሴ ጠውቕ፣ \"ኣብ ልዕሊ ካልኦት ኣፕሊኬሽናት ክረአ ፍቐድ\" ወልዕ፣ ድሕሪኡ ተመለስ።';
 }

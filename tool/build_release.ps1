@@ -9,7 +9,11 @@ if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 & $flutter analyze
 if ($LASTEXITCODE -ne 0) { throw "analyze failed" }
 # Obfuscated, with debug symbols kept out of the APK (smaller download; symbols stay in build/symbols).
-& $flutter build apk --release --obfuscate --split-debug-info=build/symbols
+# The universal APK's version code is 5000 + build: split APKs are 1000/2000/4000 + build (one per
+# CPU type), so a plain build number would rank the universal file below a split one already on the
+# phone and Android would refuse it as an older version.
+$build = [int]((Select-String -Path pubspec.yaml -Pattern '^version:\s*\S+\+(\d+)').Matches[0].Groups[1].Value)
+& $flutter build apk --release --obfuscate --split-debug-info=build/symbols --build-number=$(5000 + $build)
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 
 & "$PSScriptRoot\check_manifest.ps1" "build/app/outputs/flutter-apk/app-release.apk"

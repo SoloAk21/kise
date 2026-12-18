@@ -40,7 +40,12 @@ class HomeScreen extends StatelessWidget {
         titleSpacing: 20,
         title: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [const KiseLogo(size: 34), const SizedBox(width: 10), Text(l.appName)],
+          children: [
+            // The name is written next to it, so the mark itself is not read out twice.
+            const ExcludeSemantics(child: KiseLogo(size: 34)),
+            const SizedBox(width: 10),
+            Text(l.appName),
+          ],
         ),
         actions: [
           IconButton(
@@ -294,7 +299,11 @@ class _NetWorth extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        accounts.isEmpty ? '—' : (huge ? '${compact(total, lang)} ${currencyWord(lang)}' : money(total, lang)),
+                        accounts.isEmpty
+                            ? '—'
+                            : (huge ? '${compact(total, lang)} ${currencyWord(lang)}' : money(total, lang)),
+                        // TalkBack reads the exact amount below instead of both.
+                        semanticsLabel: huge && !amountsHidden ? '' : null,
                         maxLines: 1,
                         style: theme.textTheme.displaySmall?.copyWith(color: white),
                       ),
@@ -642,7 +651,7 @@ class _PopupAskState extends State<_PopupAsk> {
                     TextButton(onPressed: AppScope.read(context).markPopupAsked, child: Text(l.notNow)),
                     FilledButton(
                       style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
-                      onPressed: () => Native.setPopup(true),
+                      onPressed: () => turnOnPopup(context),
                       child: Text(l.turnOn),
                     ),
                   ],

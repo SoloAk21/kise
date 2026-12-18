@@ -2178,4 +2178,40 @@ class LAm extends L {
 
   @override
   String get cardSeeTx => 'ሁሉም ግብይቶች';
+
+  @override
+  String get a11yClear => 'ያጽዱ';
+
+  @override
+  String get a11yPrevMonth => 'ያለፈው ወር';
+
+  @override
+  String get a11yNextMonth => 'የሚቀጥለው ወር';
+
+  @override
+  String a11yIcon(String n) {
+    return 'ምልክት $n';
+  }
+
+  @override
+  String a11yColour(String n) {
+    return 'ቀለም $n';
+  }
+
+  @override
+  String a11yCard(String bank, String kind, String number, String balance) {
+    return '$bank፣ $kind፣ ቁጥር $number፣ ቀሪ ሂሳብ $balance። ግብይቶቹን ይከፍታል።';
+  }
+
+  @override
+  String get catMoneyIn => 'የሚገባ ገንዘብ';
+
+  @override
+  String afterLoans(String amount) {
+    return 'የሰጡትንና ያለብዎትን ብድር ሲያሰሉ $amount';
+  }
+
+  @override
+  String get popupHowTo =>
+      'ቀጥሎ አንድሮይድ የመተግበሪያዎች ዝርዝር ይከፍታል። እዚያ ኪሴን ይንኩ፣ \"በሌሎች መተግበሪያዎች ላይ እንዲታይ ፍቀድ\" የሚለውን ያብሩ፣ ከዚያ ይመለሱ።';
 }

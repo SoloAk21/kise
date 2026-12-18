@@ -2225,4 +2225,40 @@ class LEn extends L {
 
   @override
   String get cardSeeTx => 'All transactions';
+
+  @override
+  String get a11yClear => 'Clear';
+
+  @override
+  String get a11yPrevMonth => 'Previous month';
+
+  @override
+  String get a11yNextMonth => 'Next month';
+
+  @override
+  String a11yIcon(String n) {
+    return 'Icon $n';
+  }
+
+  @override
+  String a11yColour(String n) {
+    return 'Colour $n';
+  }
+
+  @override
+  String a11yCard(String bank, String kind, String number, String balance) {
+    return '$bank, $kind, number $number, balance $balance. Opens its transactions.';
+  }
+
+  @override
+  String get catMoneyIn => 'Money in';
+
+  @override
+  String afterLoans(String amount) {
+    return '$amount after loans you gave and owe';
+  }
+
+  @override
+  String get popupHowTo =>
+      'Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back.';
 }

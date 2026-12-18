@@ -1,0 +1,7 @@
+Checked by security, accessibility, finance and first-time-user reviews:
+- Copying an account number hides it from the clipboard preview and clears it after a minute.
+- TalkBack reads every button, card and colour; bigger tap areas.
+- Wallets shows net worth after loans you gave or owe.
+- Categories say "Money in", not "Income", so a loan is not called income.
+- Setup no longer jumps into Android settings unasked; the pop-up explains what to tap.
+- The universal APK now installs over any earlier Kise.

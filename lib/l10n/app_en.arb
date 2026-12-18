@@ -1270,5 +1270,51 @@
   "cardBank": "Bank account",
   "cardWallet": "Mobile wallet",
   "cardCash": "Cash in hand",
-  "cardSeeTx": "All transactions"
+  "cardSeeTx": "All transactions",
+  "a11yClear": "Clear",
+  "a11yPrevMonth": "Previous month",
+  "a11yNextMonth": "Next month",
+  "a11yIcon": "Icon {n}",
+  "@a11yIcon": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yColour": "Colour {n}",
+  "@a11yColour": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCard": "{bank}, {kind}, number {number}, balance {balance}. Opens its transactions.",
+  "@a11yCard": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "catMoneyIn": "Money in",
+  "afterLoans": "{amount} after loans you gave and owe",
+  "@afterLoans": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "popupHowTo": "Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back."
 }

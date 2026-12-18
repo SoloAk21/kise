@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/model/models.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
+import '../platform/native.dart';
 import 'provider_logos.dart';
 import 'resume.dart';
 import 'theme.dart';
@@ -715,4 +716,28 @@ class FitLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: child);
+}
+
+/// Turns the pop-up card on. When Android still has to allow it, says first what to do there:
+/// since Android 11 its page is a list of every app, not Kise's own switch. False when the person
+/// chose "Not now"; true once it is switched on (Android's own permission may follow).
+Future<bool> turnOnPopup(BuildContext context) async {
+  if (!await Native.popupAllowed()) {
+    if (!context.mounted) return false;
+    final l = L.of(context);
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.popupCard),
+        content: Text(l.popupHowTo),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.notNow)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.turnOn)),
+        ],
+      ),
+    );
+    if (go != true) return false;
+  }
+  await Native.setPopup(true);
+  return true;
 }

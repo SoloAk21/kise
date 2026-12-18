@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -16,7 +17,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (const bool.fromEnvironment('KISE_SCREENSHOTS')) {
     // Test builds only: full errors in logcat. Release builds never log app data.
-    FlutterError.onError = (d) => debugPrint('kise.error ${d.exception}\n${d.stack}');
+    // Only debug builds write errors to the system log: a release log can be read over USB.
+    FlutterError.onError = (d) {
+      if (kDebugMode) debugPrint('kise.error ${d.exception}\n${d.stack}');
+    };
   }
   ensureKiseDates();
   await loadProviderLogos();
@@ -82,11 +86,11 @@ class _Root extends StatelessWidget {
   const _Root();
   @override
   Widget build(BuildContext context) => switch (AppScope.of(context).phase) {
-        Phase.starting => const Scaffold(body: Center(child: CircularProgressIndicator())),
-        Phase.onboarding => const OnboardingScreen(),
-        Phase.locked => const LockScreen(),
-        Phase.ready => const Shell(),
-      };
+    Phase.starting => const Scaffold(body: Center(child: CircularProgressIndicator())),
+    Phase.onboarding => const OnboardingScreen(),
+    Phase.locked => const LockScreen(),
+    Phase.ready => const Shell(),
+  };
 }
 
 String langOf(BuildContext context) => Localizations.localeOf(context).languageCode;

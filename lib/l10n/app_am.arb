@@ -613,5 +613,14 @@
   "cardBank": "የባንክ ሂሳብ",
   "cardWallet": "የሞባይል ዋሌት",
   "cardCash": "በእጅ ያለ ጥሬ ገንዘብ",
-  "cardSeeTx": "ሁሉም ግብይቶች"
+  "cardSeeTx": "ሁሉም ግብይቶች",
+  "a11yClear": "ያጽዱ",
+  "a11yPrevMonth": "ያለፈው ወር",
+  "a11yNextMonth": "የሚቀጥለው ወር",
+  "a11yIcon": "ምልክት {n}",
+  "a11yColour": "ቀለም {n}",
+  "a11yCard": "{bank}፣ {kind}፣ ቁጥር {number}፣ ቀሪ ሂሳብ {balance}። ግብይቶቹን ይከፍታል።",
+  "catMoneyIn": "የሚገባ ገንዘብ",
+  "afterLoans": "የሰጡትንና ያለብዎትን ብድር ሲያሰሉ {amount}",
+  "popupHowTo": "ቀጥሎ አንድሮይድ የመተግበሪያዎች ዝርዝር ይከፍታል። እዚያ ኪሴን ይንኩ፣ \"በሌሎች መተግበሪያዎች ላይ እንዲታይ ፍቀድ\" የሚለውን ያብሩ፣ ከዚያ ይመለሱ።"
 }

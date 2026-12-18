@@ -39,156 +39,202 @@ class PlanScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.plan)),
-      body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-          child: Wrap(spacing: 18, runSpacing: 6, children: [
-            _Stat(icon: Icons.warning_amber_rounded, text: l.nearLimitCount(nearLimit),
-                color: nearLimit > 0 ? warningOf(context) : null),
-            _Stat(icon: Icons.track_changes, text: l.onTrackCount(onTrack)),
-            _Stat(icon: Icons.flag_outlined, text: l.achievedCount(achieved),
-                color: achieved > 0 ? positiveOf(context) : null),
-          ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 12),
-          child: Group(children: [
-            ListTile(
-              leading: const Icon(Icons.event_repeat_outlined),
-              title: Text(l.recurring),
-              subtitle: Text(l.recurringCount(s.recurring.where((r) => r.status == RecurringStatus.active).length)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => openPage(context, const RecurringScreen()),
-            ),
-          ]),
-        ),
-        SectionTitle(l.spendingCap),
-        if (cap == null)
-          _Suggestion(
-            icon: Icons.speed,
-            title: l.capSuggestionTitle,
-            body: avgSpend > 0 ? l.capSuggestionBody(money(avgSpend, lang)) : l.capSuggestionNoData,
-            onTap: () => _editCap(context, avgSpend),
-          )
-        else
-          _CapCard(cap: cap, spent: monthSpent, onTap: () => _editCap(context, avgSpend)),
-        SectionTitle(l.budgets, action: TextButton.icon(
-          icon: const Icon(Icons.add),
-          label: Text(l.addBudget),
-          onPressed: () => _editBudget(context),
-        )),
-        if (status.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.budgetsEmpty))
-        else
-          for (final b in status)
-            Builder(builder: (context) {
-              final cat = s.category(b.budget.categoryId);
-              return ListTile(
-                onTap: () => _editBudget(context, existing: b.budget),
-                leading: cat == null ? null : Avatar(icon: categoryIcon(cat.icon), size: 36),
-                title: Row(children: [
-                  Expanded(child: Text(cat?.label(lang) ?? '?')),
-                  Text(money(b.spent, lang), style: const TextStyle(fontWeight: FontWeight.w700)),
-                ]),
-                subtitle: Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Meter(b.ratio),
-                    const SizedBox(height: 4),
-                    Text(
-                      b.over
-                          ? l.overBy(money(-b.left, lang))
-                          : l.leftOf(money(b.left, lang), money(b.limit, lang)),
-                      style: TextStyle(color: b.over ? Kc.negative : null),
-                    ),
-                    if (b.carried > 0)
-                      Text(l.carriedOver(money(b.carried, lang)),
-                          style: theme.textTheme.bodySmall?.copyWith(color: positiveOf(context))),
-                  ]),
-                ),
-              );
-            }),
-        const SizedBox(height: 8),
-        SectionTitle(l.goals, action: TextButton.icon(
-          icon: const Icon(Icons.add),
-          label: Text(l.addGoal),
-          onPressed: () => openGoalEditor(context),
-        )),
-        if (!hasEmergency && avgSpend > 0 && s.accounts.isNotEmpty)
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 32),
+        children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _Suggestion(
-              icon: Icons.volunteer_activism_outlined,
-              title: l.emergencyFund,
-              body: l.emergencySuggestion(money(avgSpend * 3, lang)),
-              onTap: () => openGoalEditor(context, preset: Goal(
-                id: 0,
-                name: l.emergencyFund,
-                target: (avgSpend * 3 / 1000).ceil() * 1000,
-                kind: GoalKind.balance,
-                accountIds: [for (final a in s.accounts) a.id],
-              )),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+            child: Wrap(
+              spacing: 18,
+              runSpacing: 6,
+              children: [
+                _Stat(
+                  icon: Icons.warning_amber_rounded,
+                  text: l.nearLimitCount(nearLimit),
+                  color: nearLimit > 0 ? warningOf(context) : null,
+                ),
+                _Stat(icon: Icons.track_changes, text: l.onTrackCount(onTrack)),
+                _Stat(
+                  icon: Icons.flag_outlined,
+                  text: l.achievedCount(achieved),
+                  color: achieved > 0 ? positiveOf(context) : null,
+                ),
+              ],
             ),
           ),
-        if (s.goals.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.goalsEmpty))
-        else
-          for (final g in s.goals)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: Card(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => openGoalEditor(context, existing: g),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Builder(builder: (context) {
-                      final cur = g.current(balances);
-                      final p = g.progressWith(balances);
-                      final names = [
-                        for (final id in g.accountIds)
-                          if (s.account(id) != null) accountLabel(s.account(id)!, lang),
-                      ];
-                      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Row(children: [
-                          Expanded(child: Text(g.name, style: theme.textTheme.titleMedium)),
-                          Text('${(p * 100).floor()}%', style: theme.textTheme.titleMedium),
-                        ]),
-                        const SizedBox(height: 4),
-                        Text(
-                          p >= 1 ? l.goalReached : l.toGo(money(g.target - cur, lang)),
-                          style: theme.textTheme.bodySmall?.copyWith(color: p >= 1 ? positiveOf(context) : null),
-                        ),
-                        const SizedBox(height: 10),
-                        Meter(p),
-                        const SizedBox(height: 8),
-                        Row(children: [
-                          Expanded(child: Text('${money(cur, lang)} / ${money(g.target, lang)}')),
-                          if (g.deadline != null) Text(shortDate(g.deadline!, lang)),
-                        ]),
-                        if (g.kind == GoalKind.balance)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Text('${l.balanceOf} ${names.isEmpty ? '—' : names.join(', ')}',
-                                maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
-                          )
-                        else
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton.icon(
-                              icon: const Icon(Icons.add),
-                              label: Text(l.addMoney),
-                              onPressed: () => _addToGoal(context, g),
-                            ),
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.event_repeat_outlined),
+                  title: Text(l.recurring),
+                  subtitle: Text(l.recurringCount(s.recurring.where((r) => r.status == RecurringStatus.active).length)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => openPage(context, const RecurringScreen()),
+                ),
+              ],
+            ),
+          ),
+          SectionTitle(l.spendingCap),
+          if (cap == null)
+            _Suggestion(
+              icon: Icons.speed,
+              title: l.capSuggestionTitle,
+              body: avgSpend > 0 ? l.capSuggestionBody(money(avgSpend, lang)) : l.capSuggestionNoData,
+              onTap: () => _editCap(context, avgSpend),
+            )
+          else
+            _CapCard(cap: cap, spent: monthSpent, onTap: () => _editCap(context, avgSpend)),
+          SectionTitle(
+            l.budgets,
+            action: TextButton.icon(
+              icon: const Icon(Icons.add),
+              label: Text(l.addBudget),
+              onPressed: () => _editBudget(context),
+            ),
+          ),
+          if (status.isEmpty)
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.budgetsEmpty))
+          else
+            for (final b in status)
+              Builder(
+                builder: (context) {
+                  final cat = s.category(b.budget.categoryId);
+                  return ListTile(
+                    onTap: () => _editBudget(context, existing: b.budget),
+                    leading: cat == null ? null : Avatar(icon: categoryIcon(cat.icon), size: 36),
+                    title: Row(
+                      children: [
+                        Expanded(child: Text(cat?.label(lang) ?? '?')),
+                        Text(money(b.spent, lang), style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Meter(b.ratio),
+                          const SizedBox(height: 4),
+                          Text(
+                            b.over
+                                ? l.overBy(money(-b.left, lang))
+                                : l.leftOf(money(b.left, lang), money(b.limit, lang)),
+                            style: TextStyle(color: b.over ? Kc.negative : null),
                           ),
-                      ]);
-                    }),
+                          if (b.carried > 0)
+                            Text(
+                              l.carriedOver(money(b.carried, lang)),
+                              style: theme.textTheme.bodySmall?.copyWith(color: positiveOf(context)),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+          const SizedBox(height: 8),
+          SectionTitle(
+            l.goals,
+            action: TextButton.icon(
+              icon: const Icon(Icons.add),
+              label: Text(l.addGoal),
+              onPressed: () => openGoalEditor(context),
+            ),
+          ),
+          if (!hasEmergency && avgSpend > 0 && s.accounts.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _Suggestion(
+                icon: Icons.volunteer_activism_outlined,
+                title: l.emergencyFund,
+                body: l.emergencySuggestion(money(avgSpend * 3, lang)),
+                onTap: () => openGoalEditor(
+                  context,
+                  preset: Goal(
+                    id: 0,
+                    name: l.emergencyFund,
+                    target: (avgSpend * 3 / 1000).ceil() * 1000,
+                    kind: GoalKind.balance,
+                    accountIds: [for (final a in s.accounts) a.id],
                   ),
                 ),
               ),
             ),
-        ...loansAndGroupsSections(context),
-      ]),
+          if (s.goals.isEmpty)
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.goalsEmpty))
+          else
+            for (final g in s.goals)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                child: Card(
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => openGoalEditor(context, existing: g),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Builder(
+                        builder: (context) {
+                          final cur = g.current(balances);
+                          final p = g.progressWith(balances);
+                          final names = [
+                            for (final id in g.accountIds)
+                              if (s.account(id) != null) accountLabel(s.account(id)!, lang),
+                          ];
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(child: Text(g.name, style: theme.textTheme.titleMedium)),
+                                  Text('${(p * 100).floor()}%', style: theme.textTheme.titleMedium),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                p >= 1 ? l.goalReached : l.toGo(money(g.target - cur, lang)),
+                                style: theme.textTheme.bodySmall?.copyWith(color: p >= 1 ? positiveOf(context) : null),
+                              ),
+                              const SizedBox(height: 10),
+                              Meter(p),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(child: Text('${money(cur, lang)} / ${money(g.target, lang)}')),
+                                  if (g.deadline != null) Text(shortDate(g.deadline!, lang)),
+                                ],
+                              ),
+                              if (g.kind == GoalKind.balance)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Text(
+                                    '${l.balanceOf} ${names.isEmpty ? '—' : names.join(', ')}',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                )
+                              else
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton.icon(
+                                    icon: const Icon(Icons.add),
+                                    label: Text(l.addMoney),
+                                    onPressed: () => _addToGoal(context, g),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ...loansAndGroupsSections(context),
+        ],
+      ),
     );
   }
 
@@ -198,29 +244,33 @@ class PlanScreen extends StatelessWidget {
     final lang = langOf(context);
     final suggested = avg > 0 ? (avg * 0.9 / 1000).round() * 1000.0 : 0.0;
     final c = TextEditingController(
-        text: (s.spendingCap ?? (suggested > 0 ? suggested : null))?.toStringAsFixed(0) ?? '');
+      text: (s.spendingCap ?? (suggested > 0 ? suggested : null))?.toStringAsFixed(0) ?? '',
+    );
     final result = await showDialog<double>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l.spendingCap),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.capExplain),
-          const SizedBox(height: 12),
-          TextField(
-            controller: c,
-            autofocus: true,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [_amountFormatter],
-            decoration: InputDecoration(labelText: l.monthlyCap),
-          ),
-          if (avg > 0) ...[
-            const SizedBox(height: 8),
-            Text(l.yourAverage(money(avg, lang)), style: Theme.of(ctx).textTheme.bodySmall),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.capExplain),
+            const SizedBox(height: 12),
+            TextField(
+              controller: c,
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [_amountFormatter],
+              decoration: InputDecoration(labelText: l.monthlyCap),
+            ),
+            if (avg > 0) ...[
+              const SizedBox(height: 8),
+              Text(l.yourAverage(money(avg, lang)), style: Theme.of(ctx).textTheme.bodySmall),
+            ],
           ],
-        ]),
+        ),
         actions: [
-          if (s.spendingCap != null)
-            TextButton(onPressed: () => Navigator.pop(ctx, -1), child: Text(l.delete)),
+          if (s.spendingCap != null) TextButton(onPressed: () => Navigator.pop(ctx, -1), child: Text(l.delete)),
           TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
           FilledButton(onPressed: () => Navigator.pop(ctx, _parse(c.text)), child: Text(l.save)),
         ],
@@ -242,31 +292,34 @@ class PlanScreen extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
           title: Text(l.addBudget),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(s.category(cat)?.label(lang) ?? l.category),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: existing != null
-                  ? null
-                  : () async {
-                      final c = await pickCategory(ctx, income: false, allowNone: false);
-                      if (c != null && c != -1) set(() => cat = c);
-                    },
-            ),
-            TextField(
-              controller: limit,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              inputFormatters: [_amountFormatter],
-              decoration: InputDecoration(labelText: l.limit),
-            ),
-            SwitchTile(
-              contentPadding: EdgeInsets.zero,
-              value: rollover,
-              onChanged: (v) => set(() => rollover = v),
-              title: Text(l.rollover),
-            ),
-          ]),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(s.category(cat)?.label(lang) ?? l.category),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: existing != null
+                    ? null
+                    : () async {
+                        final c = await pickCategory(ctx, income: false, allowNone: false);
+                        if (c != null && c != -1) set(() => cat = c);
+                      },
+              ),
+              TextField(
+                controller: limit,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [_amountFormatter],
+                decoration: InputDecoration(labelText: l.limit),
+              ),
+              SwitchTile(
+                contentPadding: EdgeInsets.zero,
+                value: rollover,
+                onChanged: (v) => set(() => rollover = v),
+                title: Text(l.rollover),
+              ),
+            ],
+          ),
           actions: [
             if (existing != null)
               TextButton(
@@ -326,11 +379,14 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = color ?? mutedOf(context);
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icon, size: 16, color: c),
-      const SizedBox(width: 6),
-      Text(text, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: c)),
-    ]);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: c),
+        const SizedBox(width: 6),
+        Text(text, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: c)),
+      ],
+    );
   }
 }
 
@@ -341,16 +397,18 @@ class _Suggestion extends StatelessWidget {
   final String body;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Group(children: [
-        ListTile(
-          minVerticalPadding: 14,
-          leading: Avatar(icon: icon, size: 40),
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text(body),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
-        ),
-      ]);
+  Widget build(BuildContext context) => Group(
+    children: [
+      ListTile(
+        minVerticalPadding: 14,
+        leading: Avatar(icon: icon, size: 40),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: Text(body),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      ),
+    ],
+  );
 }
 
 class _CapCard extends StatelessWidget {
@@ -368,25 +426,36 @@ class _CapCard extends StatelessWidget {
     final over = left < 0;
     final resets = nextMonth(now);
     final days = daysLeftInMonth(now);
-    return Group(children: [
-      InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(over ? l.overBy(money(-left, lang)) : l.leftThisMonth(money(left, lang)),
-                style: theme.textTheme.titleLarge?.copyWith(color: over ? Kc.negative : positiveOf(context))),
-            const SizedBox(height: 10),
-            Meter(cap <= 0 ? 0 : spent / cap),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(child: Text('${money(spent, lang)} / ${money(cap, lang)}', style: theme.textTheme.bodySmall)),
-              Text(l.resetsIn(shortDate(resets, lang), days), style: theme.textTheme.bodySmall),
-            ]),
-          ]),
+    return Group(
+      children: [
+        InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  over ? l.overBy(money(-left, lang)) : l.leftThisMonth(money(left, lang)),
+                  style: theme.textTheme.titleLarge?.copyWith(color: over ? Kc.negative : positiveOf(context)),
+                ),
+                const SizedBox(height: 10),
+                Meter(cap <= 0 ? 0 : spent / cap),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text('${money(spent, lang)} / ${money(cap, lang)}', style: theme.textTheme.bodySmall),
+                    ),
+                    Text(l.resetsIn(shortDate(resets, lang), days), style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
@@ -458,75 +527,85 @@ class _GoalEditorState extends State<GoalEditor> {
             ),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 120), children: [
-        TextField(controller: _name, decoration: InputDecoration(labelText: l.goalName)),
-        const SizedBox(height: 16),
-        SegmentedButton<GoalKind>(
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(value: GoalKind.manual, label: Text(l.goalManual)),
-            ButtonSegment(value: GoalKind.balance, label: Text(l.goalBalance)),
-          ],
-          selected: {_kind},
-          onSelectionChanged: (v) => setState(() => _kind = v.first),
-        ),
-        const SizedBox(height: 6),
-        Text(_kind == GoalKind.manual ? l.goalManualBody : l.goalBalanceBody, style: theme.textTheme.bodySmall),
-        const SizedBox(height: 16),
-        TextField(
-          controller: _target,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [_amountFormatter],
-          decoration: InputDecoration(labelText: l.target),
-          onChanged: (_) => setState(() {}),
-        ),
-        if (avg > 0 && target > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(l.monthsOfExpenses((target / avg).toStringAsFixed(1)), style: theme.textTheme.bodySmall),
-          ),
-        const SizedBox(height: 12),
-        if (_kind == GoalKind.manual)
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+        children: [
           TextField(
-            controller: _saved,
+            controller: _name,
+            decoration: InputDecoration(labelText: l.goalName),
+          ),
+          const SizedBox(height: 16),
+          SegmentedButton<GoalKind>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: GoalKind.manual, label: Text(l.goalManual)),
+              ButtonSegment(value: GoalKind.balance, label: Text(l.goalBalance)),
+            ],
+            selected: {_kind},
+            onSelectionChanged: (v) => setState(() => _kind = v.first),
+          ),
+          const SizedBox(height: 6),
+          Text(_kind == GoalKind.manual ? l.goalManualBody : l.goalBalanceBody, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _target,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [_amountFormatter],
-            decoration: InputDecoration(labelText: l.savedSoFar),
+            decoration: InputDecoration(labelText: l.target),
             onChanged: (_) => setState(() {}),
-          )
-        else ...[
-          Text(l.savingsWallets, style: theme.textTheme.titleSmall),
-          for (final a in s.accounts)
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _accounts.contains(a.id),
-              onChanged: (v) => setState(() => v == true ? _accounts.add(a.id) : _accounts.remove(a.id)),
-              title: Text(accountLabel(a, lang)),
-              subtitle: Text(a.balance == null ? '—' : money(a.balance!, lang)),
+          ),
+          if (avg > 0 && target > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(l.monthsOfExpenses((target / avg).toStringAsFixed(1)), style: theme.textTheme.bodySmall),
             ),
+          const SizedBox(height: 12),
+          if (_kind == GoalKind.manual)
+            TextField(
+              controller: _saved,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [_amountFormatter],
+              decoration: InputDecoration(labelText: l.savedSoFar),
+              onChanged: (_) => setState(() {}),
+            )
+          else ...[
+            Text(l.savingsWallets, style: theme.textTheme.titleSmall),
+            for (final a in s.accounts)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _accounts.contains(a.id),
+                onChanged: (v) => setState(() => v == true ? _accounts.add(a.id) : _accounts.remove(a.id)),
+                title: Text(accountLabel(a, lang)),
+                subtitle: Text(a.balance == null ? '—' : money(a.balance!, lang)),
+              ),
+          ],
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event),
+            title: Text(_deadline == null ? l.deadlineOptional : dateOnly(_deadline!, lang)),
+            trailing: _deadline == null
+                ? null
+                : IconButton(
+                    tooltip: l.a11yClear,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(() => _deadline = null),
+                  ),
+            onTap: () async {
+              final d = await showDatePicker(
+                context: context,
+                initialDate: _deadline ?? DateTime.now().add(const Duration(days: 90)),
+                firstDate: DateTime.now().subtract(const Duration(days: 1)),
+                lastDate: DateTime(2100),
+              );
+              if (d != null) setState(() => _deadline = d);
+            },
+          ),
+          const SizedBox(height: 16),
+          Meter(target <= 0 ? 0 : (current / target).clamp(0, 1).toDouble()),
+          const SizedBox(height: 6),
+          Text('${money(current, lang)} / ${money(target, lang)}', style: theme.textTheme.bodySmall),
         ],
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.event),
-          title: Text(_deadline == null ? l.deadlineOptional : dateOnly(_deadline!, lang)),
-          trailing: _deadline == null
-              ? null
-              : IconButton(icon: const Icon(Icons.close), onPressed: () => setState(() => _deadline = null)),
-          onTap: () async {
-            final d = await showDatePicker(
-              context: context,
-              initialDate: _deadline ?? DateTime.now().add(const Duration(days: 90)),
-              firstDate: DateTime.now().subtract(const Duration(days: 1)),
-              lastDate: DateTime(2100),
-            );
-            if (d != null) setState(() => _deadline = d);
-          },
-        ),
-        const SizedBox(height: 16),
-        Meter(target <= 0 ? 0 : (current / target).clamp(0, 1).toDouble()),
-        const SizedBox(height: 6),
-        Text('${money(current, lang)} / ${money(target, lang)}', style: theme.textTheme.bodySmall),
-      ]),
+      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
@@ -535,15 +614,17 @@ class _GoalEditorState extends State<GoalEditor> {
               final t = _parse(_target.text);
               if (_name.text.trim().isEmpty || t == null || t <= 0) return;
               if (_kind == GoalKind.balance && _accounts.isEmpty) return;
-              s.mutate((r) => r.saveGoal(
-                    id: existing?.id,
-                    name: _name.text.trim(),
-                    target: t,
-                    saved: _kind == GoalKind.manual ? (_parse(_saved.text) ?? 0) : 0,
-                    deadline: _deadline,
-                    kind: _kind,
-                    accountIds: _accounts.toList()..sort(),
-                  ));
+              s.mutate(
+                (r) => r.saveGoal(
+                  id: existing?.id,
+                  name: _name.text.trim(),
+                  target: t,
+                  saved: _kind == GoalKind.manual ? (_parse(_saved.text) ?? 0) : 0,
+                  deadline: _deadline,
+                  kind: _kind,
+                  accountIds: _accounts.toList()..sort(),
+                ),
+              );
               Navigator.pop(context);
             },
             child: Text(existing == null ? l.createGoal : l.save),

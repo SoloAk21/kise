@@ -3783,6 +3783,60 @@ abstract class L {
   /// In en, this message translates to:
   /// **'All transactions'**
   String get cardSeeTx;
+
+  /// No description provided for @a11yClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get a11yClear;
+
+  /// No description provided for @a11yPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get a11yPrevMonth;
+
+  /// No description provided for @a11yNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get a11yNextMonth;
+
+  /// No description provided for @a11yIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon {n}'**
+  String a11yIcon(String n);
+
+  /// No description provided for @a11yColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {n}'**
+  String a11yColour(String n);
+
+  /// No description provided for @a11yCard.
+  ///
+  /// In en, this message translates to:
+  /// **'{bank}, {kind}, number {number}, balance {balance}. Opens its transactions.'**
+  String a11yCard(String bank, String kind, String number, String balance);
+
+  /// No description provided for @catMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get catMoneyIn;
+
+  /// No description provided for @afterLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} after loans you gave and owe'**
+  String afterLoans(String amount);
+
+  /// No description provided for @popupHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back.'**
+  String get popupHowTo;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
