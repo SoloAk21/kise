@@ -2190,4 +2190,52 @@ class LSo extends L {
 
   @override
   String get loanPayment => 'Amaah';
+
+  @override
+  String get protectStepTitle => 'Xogtaadu waxay ku xiran tahay taleefankan';
+
+  @override
+  String get nkLoanIn => 'Amaah la helay';
+
+  @override
+  String get nkLoanPaid => 'Amaah la bixiyay';
+
+  @override
+  String get nkDeposit => 'Dhigasho';
+
+  @override
+  String get cardNumber => 'Lambarka akoonka';
+
+  @override
+  String get cardHolder => 'Milkiilaha akoonka';
+
+  @override
+  String get cardBalance => 'Haraaga';
+
+  @override
+  String cardUpdated(String date) {
+    return 'La cusbooneysiiyay $date';
+  }
+
+  @override
+  String get cardAddNumber => 'Ku dar lambarka oo dhan';
+
+  @override
+  String get cardNumberBody =>
+      'Fariimaha bangiga waxay muujiyaan kaliya lambarrada ugu dambeeya. Ku qor lambarka oo dhan si aad halkan ugu hayso; kama baxo taleefankan.';
+
+  @override
+  String get cardAddName => 'Ku dar magacaaga';
+
+  @override
+  String get cardBank => 'Akoon bangi';
+
+  @override
+  String get cardWallet => 'Boorso mobaayil';
+
+  @override
+  String get cardCash => 'Lacag gacanta ku jirta';
+
+  @override
+  String get cardSeeTx => 'Dhammaan dhaqdhaqaaqa';
 }

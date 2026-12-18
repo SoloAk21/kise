@@ -598,5 +598,20 @@
   "nYears": "{count, plural, =1{1 ዓመት} other{{count} ዓመታት}}",
   "noMatches": "የሚዛመድ ነገር የለም",
   "noMatchesBody": "ያነሱ ቃላት ይሞክሩ፣ ወይም ማጣሪያዎቹን ያጽዱ።",
-  "loanPayment": "ብድር"
+  "loanPayment": "ብድር",
+  "protectStepTitle": "መረጃዎ በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል",
+  "nkLoanIn": "የተቀበሉት ብድር",
+  "nkLoanPaid": "የተከፈለ ብድር",
+  "nkDeposit": "ተቀማጭ",
+  "cardNumber": "የሂሳብ ቁጥር",
+  "cardHolder": "የሂሳብ ባለቤት",
+  "cardBalance": "ቀሪ ሂሳብ",
+  "cardUpdated": "የተዘመነው {date}",
+  "cardAddNumber": "ሙሉ ቁጥሩን ያስገቡ",
+  "cardNumberBody": "የባንክ መልእክቶች የሚያሳዩት የመጨረሻ አሃዞችን ብቻ ነው። ሙሉ ቁጥሩን እዚህ ያስቀምጡ፤ ከዚህ ስልክ አይወጣም።",
+  "cardAddName": "ስምዎን ያስገቡ",
+  "cardBank": "የባንክ ሂሳብ",
+  "cardWallet": "የሞባይል ዋሌት",
+  "cardCash": "በእጅ ያለ ጥሬ ገንዘብ",
+  "cardSeeTx": "ሁሉም ግብይቶች"
 }

@@ -1,0 +1,4 @@
+Wallets now shows each account as a real bank card in its bank's colour: logo, account number, your name and balance; swipe to flip through them. Type the full number once to keep and copy it.
+Loan adverts ("a loan offer of ETB 5,000", "limit increased") are no longer counted as money; ones already counted are removed.
+Alerts say Loan received, Loan repaid or Deposit.
+Setup no longer asks for a passphrase.

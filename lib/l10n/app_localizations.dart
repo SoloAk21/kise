@@ -3693,6 +3693,96 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Loan'**
   String get loanPayment;
+
+  /// No description provided for @protectStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays locked on this phone'**
+  String get protectStepTitle;
+
+  /// No description provided for @nkLoanIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan received'**
+  String get nkLoanIn;
+
+  /// No description provided for @nkLoanPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan repaid'**
+  String get nkLoanPaid;
+
+  /// No description provided for @nkDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get nkDeposit;
+
+  /// No description provided for @cardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get cardNumber;
+
+  /// No description provided for @cardHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder'**
+  String get cardHolder;
+
+  /// No description provided for @cardBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get cardBalance;
+
+  /// No description provided for @cardUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String cardUpdated(String date);
+
+  /// No description provided for @cardAddNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the full number'**
+  String get cardAddNumber;
+
+  /// No description provided for @cardNumberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank messages show only the last digits. Type the whole number to keep it here; it never leaves this phone.'**
+  String get cardNumberBody;
+
+  /// No description provided for @cardAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get cardAddName;
+
+  /// No description provided for @cardBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get cardBank;
+
+  /// No description provided for @cardWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get cardWallet;
+
+  /// No description provided for @cardCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in hand'**
+  String get cardCash;
+
+  /// No description provided for @cardSeeTx.
+  ///
+  /// In en, this message translates to:
+  /// **'All transactions'**
+  String get cardSeeTx;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

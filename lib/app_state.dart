@@ -324,6 +324,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
   String? _owner;
 
+  /// The whole account number the person typed for account [id]; bank messages only show the last
+  /// digits. Kept in the encrypted database like everything else.
+  String? accountNumber(int id) => _repo?.getSetting('acct_number_$id');
+
+  void setAccountNumber(int id, String number) {
+    final n = number.replaceAll(RegExp(r'\s'), '');
+    n.isEmpty ? repo.deleteSetting('acct_number_$id') : repo.setSetting('acct_number_$id', n);
+    notifyListeners();
+  }
+
   void setProfileName(String name) {
     final n = name.trim();
     n.isEmpty ? repo.deleteSetting('profile_name') : repo.setSetting('profile_name', n);
@@ -378,7 +388,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       labels: [l.alertFrom, l.alertTo, l.alertAccount, l.alertFee, l.moneyIn, l.moneyOut, l.scamTitle, l.scamBody,
         l.popupOpen, l.activity, l.add, l.plan, l.popupStop,
         // 13+: kind of movement and the reason line (SmsAlerts.kt K_* constants).
-        l.nkReceived, l.nkSent, l.nkPaid, l.nkAirtime, l.nkCash, l.nkRefund, l.nkReason],
+        l.nkReceived, l.nkSent, l.nkPaid, l.nkAirtime, l.nkCash, l.nkRefund, l.nkReason,
+        // 20+: loans and deposits.
+        l.nkLoanIn, l.nkLoanPaid, l.nkDeposit],
     );
   }
 

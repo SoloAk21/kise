@@ -598,5 +598,20 @@
   "nYears": "{count, plural, =1{1 ዓመት} other{{count} ዓመታት}}",
   "noMatches": "ዝሰማማዕ ነገር የለን",
   "noMatchesBody": "ውሑዳት ቃላት ፈትን፡ ወይ መጻረዪታት ኣጽሪ።",
-  "loanPayment": "ልቓሕ"
+  "loanPayment": "ልቓሕ",
+  "protectStepTitle": "ሓበሬታኻ ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ",
+  "nkLoanIn": "ዝተቐበልካዮ ልቓሕ",
+  "nkLoanPaid": "ዝተኸፍለ ልቓሕ",
+  "nkDeposit": "ዝተቐመጠ",
+  "cardNumber": "ቁጽሪ ሕሳብ",
+  "cardHolder": "ዋና ሕሳብ",
+  "cardBalance": "ዝተረፈ",
+  "cardUpdated": "ዝተሓደሰ {date}",
+  "cardAddNumber": "ምሉእ ቁጽሪ ኣእቱ",
+  "cardNumberBody": "መልእኽትታት ባንኪ ናይ መወዳእታ ቁጽርታት ጥራይ እየን ዘርእያ። ምሉእ ቁጽሪ ኣብዚ ኣቐምጥ፤ ካብዚ ስልኪ ኣይወጽእን።",
+  "cardAddName": "ስምካ ኣእቱ",
+  "cardBank": "ሕሳብ ባንኪ",
+  "cardWallet": "ሞባይል ዋሌት",
+  "cardCash": "ኣብ ኢድ ዘሎ ገንዘብ",
+  "cardSeeTx": "ኩሎም ምንቅስቓሳት"
 }

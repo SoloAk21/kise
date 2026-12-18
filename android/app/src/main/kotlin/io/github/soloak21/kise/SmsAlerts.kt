@@ -144,8 +144,17 @@ object Alerts {
         "(?:ETB|Birr|Br\\.?)\\s*(\\d[\\d,]*(?:\\.\\d+)?)|(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ETB|Birr|ብር)",
         RegexOption.IGNORE_CASE
     )
+    private val offer = Regex(
+        "\\boffers?\\b|\\bup to (?:etb|birr|br)\\b|\\bup to [\\d,.]+ ?(?:etb|birr|br)\\b|limit (?:has been |is )?(?:increased|raised)|" +
+            "is now available|you can (?:now )?(?:get|borrow|receive|apply)|dial \\*[\\d*]+#? (?:to|and)\\b|being processed|" +
+            "will be notified|valid (?:until|till)|next time|eligible|borrow up to|እስከ [\\d,.]+ ?ብር|ያግኙ|ይደውሉ",
+        RegexOption.IGNORE_CASE
+    )
+    private val txNumber = Regex(
+        "transaction (?:number|no\\.?|id)|txn id|\\bref(?:erence)?\\b|\\bFT[A-Z0-9]{8,}|የግብይት ቁጥር", RegexOption.IGNORE_CASE
+    )
     private val creditWords = Regex(
-        "credited|received|deposited (?:in)?to your|has been deposited|refund|reversed|ተቀብለዋል|ገቢ",
+        "credited|received|deposited (?:in)?to your|deposited (?:etb |birr )?[\\d,.]+ (?:etb |birr )?to your|has been deposited|refund|reversed|cashback|ተቀብለዋል|ገቢ",
         RegexOption.IGNORE_CASE
     )
     private val debitWords = Regex(
@@ -183,10 +192,12 @@ object Alerts {
     // Label indexes sent by AppState.syncAlerts (13 onwards).
     const val K_RECEIVED = 13; const val K_SENT = 14; const val K_PAID = 15
     const val K_AIRTIME = 16; const val K_CASH = 17; const val K_REFUND = 18
+    const val K_LOAN_IN = 20; const val K_LOAN_PAID = 21; const val K_DEPOSIT = 22
     private const val L_REASON = 19; private const val L_BUDGETS = 11; private const val L_OPEN = 8
     private val KIND_FALLBACK = mapOf(
         K_RECEIVED to "Received", K_SENT to "Sent", K_PAID to "Payment",
         K_AIRTIME to "Airtime", K_CASH to "Cash withdrawal", K_REFUND to "Refund",
+        K_LOAN_IN to "Loan received", K_LOAN_PAID to "Loan repaid", K_DEPOSIT to "Deposit",
     )
     private val reasonRef = Regex(
         "(?:reason|remark|narration|narrative|purpose|description)\\s*[:\\-]?\\s*([^.\\n;,]{2,40})",
@@ -196,7 +207,9 @@ object Alerts {
     private fun kindOf(body: String, credit: Boolean): Int {
         val b = body.lowercase()
         return when {
-            Regex("refund|reversed|reversal").containsMatchIn(b) -> K_REFUND
+            Regex("refund|reversed|reversal|cashback").containsMatchIn(b) -> K_REFUND
+            Regex("\\bloan\\b|credit amount|outstanding|repaid|ብድር").containsMatchIn(b) -> if (credit) K_LOAN_IN else K_LOAN_PAID
+            credit && b.contains("deposit") -> K_DEPOSIT
             credit -> K_RECEIVED
             Regex("airtime|recharge|ጥቅል|package").containsMatchIn(b) -> K_AIRTIME
             Regex("withdraw|atm|cash out").containsMatchIn(b) -> K_CASH
@@ -222,6 +235,9 @@ object Alerts {
         if (c == Int.MAX_VALUE && d == Int.MAX_VALUE) return null
         val value = etb(amount) ?: return null
         val balance = balanceFigure.find(body)?.groupValues?.get(1)?.let(::etb)
+        // Adverts and offers ("a loan offer of ETB 5,000", "borrow up to ETB 15,000") name a sum but
+        // move nothing; a real alert carries a balance or a transaction number.
+        if (balance == null && !txNumber.containsMatchIn(body) && offer.containsMatchIn(body)) return null
         val credit = c < d
         val who = party.findAll(body).firstOrNull { m ->
             // Money in names the sender ("from"), money out the receiver ("to").

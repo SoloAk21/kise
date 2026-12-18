@@ -1161,6 +1161,23 @@ class Corpus {
       ),
     ),
     (
+      'loan advert',
+      (c) => (
+        '127',
+        c._pick(const [
+          'Congratulations! You have received a loan offer of ETB 5,000.00. Dial *127# to accept. Ethio telecom in '
+              'partnership with Siinqee Bank',
+          'Dear customer, Your credit limit has been increased to ETB 4,000.00. Borrow now via *127#.',
+          'Pay your loan on time and get up to ETB 15,000 next time. Thank you for using telebirr credit.',
+          'Dear customer, Endekise loan of ETB 2,000 is now available for you. Dial *127# to get it now.',
+          'Your telebirr credit request of ETB 1,000.00 is being processed. You will be notified shortly.',
+          'ውድ ደንበኛ እስከ 10,000 ብር ብድር በቴሌብር ያግኙ። *127# ይደውሉ።',
+          'Dear Customer, get a personal loan of up to ETB 500,000 from CBE. Visit your nearest branch.',
+        ]),
+        const Truth.none(),
+      ),
+    ),
+    (
       'promo',
       (c) => (
         '127',

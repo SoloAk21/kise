@@ -136,8 +136,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  String _themeName(L l, ThemeMode m) =>
-      switch (m) { ThemeMode.light => l.themeLight, ThemeMode.dark => l.themeDark, _ => l.themeSystem };
+  String _themeName(L l, ThemeMode m) => switch (m) {
+    ThemeMode.light => l.themeLight,
+    ThemeMode.dark => l.themeDark,
+    _ => l.themeSystem,
+  };
 
   /// The first page: one row per area, like a phone's own settings. Each row says how it is set now.
   List<Widget> _home(BuildContext context) {
@@ -149,94 +152,106 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return [
       // Grouped like a phone's own settings: money first, then how Kise reads and tells, then the
       // app itself, then keeping data safe. Each row opens a short page with one topic.
-      Group(children: [
-        _AreaTile(
-          icon: Icons.account_balance_outlined,
-          title: l.secBanks,
-          subtitle: l.secBanksSub(providers.length),
-          onTap: () => openPage(context, const BanksScreen()),
-        ),
-        _AreaTile(
-          icon: Icons.account_balance_wallet_outlined,
-          title: l.manageAccounts,
-          subtitle: l.accountsCount(s.accounts.length),
-          onTap: () => openPage(context, const AccountsScreen()),
-        ),
-        _AreaTile(
-          icon: Icons.category_outlined,
-          title: l.categories,
-          subtitle: '${s.categories.length}',
-          onTap: () => openPage(context, const CategoriesScreen()),
-        ),
-      ]),
+      Group(
+        children: [
+          _AreaTile(
+            icon: Icons.account_balance_outlined,
+            title: l.secBanks,
+            subtitle: l.secBanksSub(providers.length),
+            onTap: () => openPage(context, const BanksScreen()),
+          ),
+          _AreaTile(
+            icon: Icons.account_balance_wallet_outlined,
+            title: l.manageAccounts,
+            subtitle: l.accountsCount(s.accounts.length),
+            onTap: () => openPage(context, const AccountsScreen()),
+          ),
+          _AreaTile(
+            icon: Icons.category_outlined,
+            title: l.categories,
+            subtitle: '${s.categories.length}',
+            onTap: () => openPage(context, const CategoriesScreen()),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        _AreaTile(
-          icon: Icons.sms_outlined,
-          title: l.secMessages,
-          subtitle: _sms == true ? l.allowed : l.notAllowed,
-          badge: s.unparsedCount + s.reviewCount,
-          onTap: () => go(SettingsPage.messages),
-        ),
-        _AreaTile(
-          icon: Icons.notifications_none,
-          title: l.secAlerts,
-          subtitle: s.alertsOn ? on : off,
-          onTap: () => go(SettingsPage.alerts),
-        ),
-      ]),
+      Group(
+        children: [
+          _AreaTile(
+            icon: Icons.sms_outlined,
+            title: l.secMessages,
+            subtitle: _sms == true ? l.allowed : l.notAllowed,
+            badge: s.unparsedCount + s.reviewCount,
+            onTap: () => go(SettingsPage.messages),
+          ),
+          _AreaTile(
+            icon: Icons.notifications_none,
+            title: l.secAlerts,
+            subtitle: s.alertsOn ? on : off,
+            onTap: () => go(SettingsPage.alerts),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        _AreaTile(
-          icon: Icons.tune,
-          title: l.general,
-          subtitle: [
-            languageName(lang),
-            s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
-            _themeName(l, s.themeMode),
-          ].join(' · '),
-          onTap: () => go(SettingsPage.general),
-        ),
-        _AreaTile(
-          icon: Icons.shield_outlined,
-          title: l.privacySecurity,
-          subtitle: [s.mode == ProtectionMode.passphrase ? l.modePassphrase : l.modeDevice, if (s.appLock) l.appLock]
-              .join(' · '),
-          onTap: () => go(SettingsPage.privacy),
-        ),
-      ]),
+      Group(
+        children: [
+          _AreaTile(
+            icon: Icons.tune,
+            title: l.general,
+            subtitle: [
+              languageName(lang),
+              s.calendar == CalendarKind.ethiopian ? l.ethiopian : l.gregorian,
+              _themeName(l, s.themeMode),
+            ].join(' · '),
+            onTap: () => go(SettingsPage.general),
+          ),
+          _AreaTile(
+            icon: Icons.shield_outlined,
+            title: l.privacySecurity,
+            subtitle: [
+              s.mode == ProtectionMode.passphrase ? l.modePassphrase : l.modeDevice,
+              if (s.appLock) l.appLock,
+            ].join(' · '),
+            onTap: () => go(SettingsPage.privacy),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        _AreaTile(
-          icon: Icons.cloud_outlined,
-          title: l.backup,
-          subtitle: s.cloudBackupOn && s.lastCloudBackup != null
-              ? l.lastBackup(shortDate(s.lastCloudBackup!, lang))
-              : '${l.googleBackup}: ${s.cloudBackupOn ? on : off}',
-          onTap: () => go(SettingsPage.backup),
-        ),
-        _AreaTile(
-          icon: Icons.folder_outlined,
-          title: l.secFiles,
-          subtitle: '${l.exportPdf} · ${l.exportXlsx} · ${l.statementImportShort}',
-          onTap: () => go(SettingsPage.files),
-        ),
-      ]),
+      Group(
+        children: [
+          _AreaTile(
+            icon: Icons.cloud_outlined,
+            title: l.backup,
+            subtitle: s.cloudBackupOn && s.lastCloudBackup != null
+                ? l.lastBackup(shortDate(s.lastCloudBackup!, lang))
+                : '${l.googleBackup}: ${s.cloudBackupOn ? on : off}',
+            onTap: () => go(SettingsPage.backup),
+          ),
+          _AreaTile(
+            icon: Icons.folder_outlined,
+            title: l.secFiles,
+            subtitle: '${l.exportPdf} · ${l.exportXlsx} · ${l.statementImportShort}',
+            onTap: () => go(SettingsPage.files),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        _AreaTile(
-          icon: Icons.help_outline,
-          title: l.help,
-          subtitle: l.helpBody,
-          onTap: () => openPage(context, const HelpScreen()),
-        ),
-        _AreaTile(
-          icon: Icons.info_outline,
-          title: l.aboutKise,
-          subtitle: _version == null ? l.aboutShort : l.versionLabel(_version!),
-          onTap: () => go(SettingsPage.about),
-        ),
-      ]),
+      Group(
+        children: [
+          _AreaTile(
+            icon: Icons.help_outline,
+            title: l.help,
+            subtitle: l.helpBody,
+            onTap: () => openPage(context, const HelpScreen()),
+          ),
+          _AreaTile(
+            icon: Icons.info_outline,
+            title: l.aboutKise,
+            subtitle: _version == null ? l.aboutShort : l.versionLabel(_version!),
+            onTap: () => go(SettingsPage.about),
+          ),
+        ],
+      ),
     ];
   }
 
@@ -245,52 +260,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     final lang = langOf(context);
     return [
-      Group(children: [
-        _ChoiceTile<String>(
-          icon: Icons.translate,
-          title: l.language,
-          value: lang,
-          options: kLanguages,
-          onChanged: s.setLanguage,
-        ),
-        _ChoiceTile<CalendarKind>(
-          icon: Icons.calendar_month_outlined,
-          title: l.calendar,
-          value: s.calendar,
-          options: [(CalendarKind.gregorian, l.gregorian), (CalendarKind.ethiopian, l.ethiopian)],
-          onChanged: s.setCalendar,
-        ),
-        _ChoiceTile<ThemeMode>(
-          icon: Icons.contrast,
-          title: l.appearance,
-          value: s.themeMode,
-          options: [(ThemeMode.system, l.themeSystem), (ThemeMode.light, l.themeLight), (ThemeMode.dark, l.themeDark)],
-          onChanged: s.setThemeMode,
-        ),
-        _ChoiceTile<int>(
-          icon: Icons.today_outlined,
-          title: l.homePeriod,
-          value: s.homePeriod,
-          options: [(0, l.day), (1, l.week), (2, l.monthLabel)],
-          onChanged: s.setHomePeriod,
-        ),
-      ]),
+      Group(
+        children: [
+          _ChoiceTile<String>(
+            icon: Icons.translate,
+            title: l.language,
+            value: lang,
+            options: kLanguages,
+            onChanged: s.setLanguage,
+          ),
+          _ChoiceTile<CalendarKind>(
+            icon: Icons.calendar_month_outlined,
+            title: l.calendar,
+            value: s.calendar,
+            options: [(CalendarKind.gregorian, l.gregorian), (CalendarKind.ethiopian, l.ethiopian)],
+            onChanged: s.setCalendar,
+          ),
+          _ChoiceTile<ThemeMode>(
+            icon: Icons.contrast,
+            title: l.appearance,
+            value: s.themeMode,
+            options: [
+              (ThemeMode.system, l.themeSystem),
+              (ThemeMode.light, l.themeLight),
+              (ThemeMode.dark, l.themeDark),
+            ],
+            onChanged: s.setThemeMode,
+          ),
+          _ChoiceTile<int>(
+            icon: Icons.today_outlined,
+            title: l.homePeriod,
+            value: s.homePeriod,
+            options: [(0, l.day), (1, l.week), (2, l.monthLabel)],
+            onChanged: s.setHomePeriod,
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        SwitchTile(
-          secondary: const Icon(Icons.visibility_off_outlined),
-          title: Text(l.hideAmounts),
-          value: s.hideAmounts,
-          onChanged: (_) => s.toggleHideAmounts(),
-        ),
-        SwitchTile(
-          secondary: const Icon(Icons.swap_horiz),
-          title: Text(l.pairTransfers),
-          subtitle: Text(l.pairTransfersBody),
-          value: s.pairTransfers,
-          onChanged: s.setPairTransfers,
-        ),
-      ]),
+      Group(
+        children: [
+          SwitchTile(
+            secondary: const Icon(Icons.visibility_off_outlined),
+            title: Text(l.hideAmounts),
+            value: s.hideAmounts,
+            onChanged: (_) => s.toggleHideAmounts(),
+          ),
+          SwitchTile(
+            secondary: const Icon(Icons.swap_horiz),
+            title: Text(l.pairTransfers),
+            subtitle: Text(l.pairTransfersBody),
+            value: s.pairTransfers,
+            onChanged: s.setPairTransfers,
+          ),
+        ],
+      ),
     ];
   }
 
@@ -304,42 +327,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
 
     return [
-      Group(children: [
-        if (!passMode)
+      Group(
+        children: [
+          if (!passMode)
+            SwitchTile(
+              secondary: const Icon(Icons.fingerprint),
+              title: Text(l.appLock),
+              subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
+              value: s.appLock && _canLock,
+              onChanged: _canLock ? s.setAppLock : null,
+            ),
           SwitchTile(
-            secondary: const Icon(Icons.fingerprint),
-            title: Text(l.appLock),
-            subtitle: _canLock ? null : Text(l.appLockNeedsScreenLock),
-            value: s.appLock && _canLock,
-            onChanged: _canLock ? s.setAppLock : null,
+            secondary: const Icon(Icons.screenshot_monitor_outlined),
+            title: Text(l.hideContent),
+            value: s.secureWindow,
+            onChanged: s.setSecureWindow,
           ),
-        SwitchTile(
-          secondary: const Icon(Icons.screenshot_monitor_outlined),
-          title: Text(l.hideContent),
-          value: s.secureWindow,
-          onChanged: s.setSecureWindow,
+        ],
+      ),
+      // A passphrase is no longer offered (nothing to forget); people who set one before can change it
+      // or switch back to phone security here.
+      if (passMode) ...[
+        SectionTitle(l.protection),
+        Group(
+          children: [
+            _ChoiceTile<bool>(
+              icon: Icons.key_outlined,
+              title: l.protection,
+              value: passMode,
+              options: [(false, l.modeDevice), (true, l.modePassphrase)],
+              onChanged: (v) {
+                if (v == passMode) return;
+                v ? newPass(l.modePassphrase) : _run(() => s.changeProtection());
+              },
+            ),
+            if (passMode)
+              ListTile(
+                leading: const Icon(Icons.password),
+                title: Text(l.changePassphrase),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => newPass(l.changePassphrase),
+              ),
+          ],
         ),
-      ]),
-      SectionTitle(l.protection),
-      Group(children: [
-        _ChoiceTile<bool>(
-          icon: Icons.key_outlined,
-          title: l.protection,
-          value: passMode,
-          options: [(false, l.modeDevice), (true, l.modePassphrase)],
-          onChanged: (v) {
-            if (v == passMode) return;
-            v ? newPass(l.modePassphrase) : _run(() => s.changeProtection());
-          },
-        ),
-        if (passMode)
-          ListTile(
-            leading: const Icon(Icons.password),
-            title: Text(l.changePassphrase),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => newPass(l.changePassphrase),
-          ),
-      ]),
+      ],
     ];
   }
 
@@ -347,35 +378,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final s = AppScope.of(context);
     final l = L.of(context);
     return [
-      Group(children: [
-        SwitchTile(
-          secondary: const Icon(Icons.notifications_active_outlined),
-          title: Text(l.alerts),
-          value: s.alertsOn,
-          onChanged: (on) async {
-            if (!await s.setAlerts(on)) _snack(l.alertsDenied);
-          },
-        ),
-        if (s.alertsOn)
+      Group(
+        children: [
           SwitchTile(
-            secondary: const Icon(Icons.picture_in_picture_alt_outlined),
-            title: Text(l.popupCard),
-            subtitle: Text(l.popupCardBody),
-            value: _popup,
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(l.alerts),
+            value: s.alertsOn,
             onChanged: (on) async {
-              await Native.setPopup(on);
-              setState(() => _popup = on);
+              if (!await s.setAlerts(on)) _snack(l.alertsDenied);
             },
           ),
-        ListTile(
-          leading: Icon(_battery ? Icons.battery_full_outlined : Icons.battery_alert_outlined,
-              color: _battery ? null : negativeOf(context)),
-          title: Text(l.batteryTitle),
-          subtitle: Text(_battery ? l.batteryOn : l.batteryOff),
-          trailing: _battery ? null : const Icon(Icons.open_in_new),
-          onTap: Native.openBatterySettings,
-        ),
-      ]),
+          if (s.alertsOn)
+            SwitchTile(
+              secondary: const Icon(Icons.picture_in_picture_alt_outlined),
+              title: Text(l.popupCard),
+              subtitle: Text(l.popupCardBody),
+              value: _popup,
+              onChanged: (on) async {
+                await Native.setPopup(on);
+                setState(() => _popup = on);
+              },
+            ),
+          ListTile(
+            leading: Icon(
+              _battery ? Icons.battery_full_outlined : Icons.battery_alert_outlined,
+              color: _battery ? null : negativeOf(context),
+            ),
+            title: Text(l.batteryTitle),
+            subtitle: Text(_battery ? l.batteryOn : l.batteryOff),
+            trailing: _battery ? null : const Icon(Icons.open_in_new),
+            onTap: Native.openBatterySettings,
+          ),
+        ],
+      ),
     ];
   }
 
@@ -383,57 +418,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final s = AppScope.of(context);
     final l = L.of(context);
     return [
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.sms_outlined),
-          title: Text(l.messageAccess),
-          subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
-          trailing: _sms == true
-              ? null
-              : TextButton(
-                  onPressed: () async {
-                    final ok = await Native.requestSmsPermission();
-                    setState(() => _sms = ok);
-                    if (ok) await s.importNew();
-                  },
-                  child: Text(l.allowSms),
-                ),
-        ),
-        ListTile(
-          leading: const Icon(Icons.refresh),
-          title: Text(l.rescan),
-          onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
-        ),
-        SwitchTile(
-          secondary: const Icon(Icons.signal_cellular_alt),
-          title: Text(l.readPackages),
-          subtitle: Text(l.readPackagesBody),
-          value: s.isOpen && s.repo.getSetting('read_packages') != '0',
-          onChanged: (v) async {
-            s.repo.setSetting('read_packages', v ? '1' : '0');
-            await s.loadPackages();
-            setState(() {});
-          },
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.sms_outlined),
+            title: Text(l.messageAccess),
+            subtitle: Text(_sms == true ? l.allowed : l.notAllowed),
+            trailing: _sms == true
+                ? null
+                : TextButton(
+                    onPressed: () async {
+                      final ok = await Native.requestSmsPermission();
+                      setState(() => _sms = ok);
+                      if (ok) await s.importNew();
+                    },
+                    child: Text(l.allowSms),
+                  ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.refresh),
+            title: Text(l.rescan),
+            onTap: () => _run(() async => _snack(l.rescanDone(await s.importNew()))),
+          ),
+          SwitchTile(
+            secondary: const Icon(Icons.signal_cellular_alt),
+            title: Text(l.readPackages),
+            subtitle: Text(l.readPackagesBody),
+            value: s.isOpen && s.repo.getSetting('read_packages') != '0',
+            onChanged: (v) async {
+              s.repo.setSetting('read_packages', v ? '1' : '0');
+              await s.loadPackages();
+              setState(() {});
+            },
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.add_business_outlined),
-          title: Text(l.findBank),
-          subtitle: Text(l.findBankBody),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => openPage(context, const BanksScreen()),
-        ),
-        ListTile(
-          leading: const Icon(Icons.fact_check_outlined),
-          title: Text(l.toCheck),
-          trailing: s.unparsedCount + s.reviewCount > 0
-              ? Badge(label: Text('${s.unparsedCount + s.reviewCount}'))
-              : const Icon(Icons.chevron_right),
-          onTap: () => openPage(context, const UnrecognisedScreen()),
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.add_business_outlined),
+            title: Text(l.findBank),
+            subtitle: Text(l.findBankBody),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const BanksScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.fact_check_outlined),
+            title: Text(l.toCheck),
+            trailing: s.unparsedCount + s.reviewCount > 0
+                ? Badge(label: Text('${s.unparsedCount + s.reviewCount}'))
+                : const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const UnrecognisedScreen()),
+          ),
+        ],
+      ),
     ];
   }
 
@@ -445,74 +484,84 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final (icon, title, body) = !on
         ? (Icons.cloud_off_outlined, l.bkOffTitle, l.bkOffBody)
         : _autoBackup
-            ? (Icons.verified_user_outlined, l.bkAutoTitle, l.bkAutoBody)
-            : (Icons.key_outlined, l.bkPassTitle, l.bkPassBody);
+        ? (Icons.verified_user_outlined, l.bkAutoTitle, l.bkAutoBody)
+        : (Icons.key_outlined, l.bkPassTitle, l.bkPassBody);
     final tint = on ? Theme.of(context).colorScheme.primary : negativeOf(context);
     return [
       // One glance: is my data safe, and what do I do on a new phone?
       StatusCard(icon: icon, title: title, body: body, color: tint),
       const SizedBox(height: 12),
-      Group(children: [
-        SwitchTile(
-          secondary: const Icon(Icons.cloud_done_outlined),
-          title: Text(l.googleBackup),
-          subtitle: s.cloudBackupOn && s.lastCloudBackup != null ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang))) : null,
-          value: s.cloudBackupOn,
-          onChanged: (on) async {
-            if (!on) return _run(s.disableCloudBackup);
-            if (!await backupLockReady(context)) return;
-            await _run(() => s.enableCloudBackup());
-            if (mounted) setState(() => _autoBackup = true);
-          },
-        ),
-        if (s.cloudBackupOn)
-          ListTile(
-            leading: const Icon(Icons.sync),
-            title: Text(l.syncNow),
-            onTap: () => _run(() async {
-              await s.runAutoBackupIfDue(force: true);
-              _snack(l.syncQueued);
-            }),
-          ),
-        ListTile(
-          leading: const Icon(Icons.manage_accounts_outlined),
-          title: Text(l.manageGoogleBackup),
-          subtitle: Text(l.manageGoogleBackupBody),
-          trailing: const Icon(Icons.open_in_new, size: 20),
-          onTap: Native.openBackupSettings,
-        ),
-      ]),
-      if (on) ...[
-        SectionTitle(l.bkWhereTitle),
-        Group(children: [
-          FutureBuilder<String>(
-            future: Native.cloudBackupPath(),
-            builder: (context, snap) {
-              final f = snap.data == null ? null : File(snap.data!);
-              final size = f != null && f.existsSync() ? f.lengthSync() : null;
-              return ListTile(
-                leading: const Icon(Icons.phone_android_outlined),
-                title: Text(l.bkWhereLocal),
-                subtitle: Text([
-                  'files/cloud/kise-latest.kise',
-                  if (size != null) '${(size / 1024).toStringAsFixed(0)} KB',
-                  if (s.lastCloudBackup != null) l.lastBackup(shortDate(s.lastCloudBackup!, lang)),
-                ].join(' · ')),
-              );
+      Group(
+        children: [
+          SwitchTile(
+            secondary: const Icon(Icons.cloud_done_outlined),
+            title: Text(l.googleBackup),
+            subtitle: s.cloudBackupOn && s.lastCloudBackup != null
+                ? Text(l.lastBackup(shortDate(s.lastCloudBackup!, lang)))
+                : null,
+            value: s.cloudBackupOn,
+            onChanged: (on) async {
+              if (!on) return _run(s.disableCloudBackup);
+              if (!await backupLockReady(context)) return;
+              await _run(() => s.enableCloudBackup());
+              if (mounted) setState(() => _autoBackup = true);
             },
           ),
+          if (s.cloudBackupOn)
+            ListTile(
+              leading: const Icon(Icons.sync),
+              title: Text(l.syncNow),
+              onTap: () => _run(() async {
+                await s.runAutoBackupIfDue(force: true);
+                _snack(l.syncQueued);
+              }),
+            ),
           ListTile(
-            leading: const Icon(Icons.cloud_outlined),
-            title: Text(l.bkWhereGoogle),
-            subtitle: Text(l.bkWhereGoogleBody),
+            leading: const Icon(Icons.manage_accounts_outlined),
+            title: Text(l.manageGoogleBackup),
+            subtitle: Text(l.manageGoogleBackupBody),
+            trailing: const Icon(Icons.open_in_new, size: 20),
+            onTap: Native.openBackupSettings,
           ),
-        ]),
+        ],
+      ),
+      if (on) ...[
+        SectionTitle(l.bkWhereTitle),
+        Group(
+          children: [
+            FutureBuilder<String>(
+              future: Native.cloudBackupPath(),
+              builder: (context, snap) {
+                final f = snap.data == null ? null : File(snap.data!);
+                final size = f != null && f.existsSync() ? f.lengthSync() : null;
+                return ListTile(
+                  leading: const Icon(Icons.phone_android_outlined),
+                  title: Text(l.bkWhereLocal),
+                  subtitle: Text(
+                    [
+                      'files/cloud/kise-latest.kise',
+                      if (size != null) '${(size / 1024).toStringAsFixed(0)} KB',
+                      if (s.lastCloudBackup != null) l.lastBackup(shortDate(s.lastCloudBackup!, lang)),
+                    ].join(' · '),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.cloud_outlined),
+              title: Text(l.bkWhereGoogle),
+              subtitle: Text(l.bkWhereGoogleBody),
+            ),
+          ],
+        ),
         SectionTitle(l.bkHelpTitle),
         // Steps fold away: the page stays short, and they're one tap away when needed.
-        Group(children: [
-          StepsTile(icon: Icons.backup_outlined, title: l.bkHowTitle, steps: [l.bkHow1, l.bkHow2, l.bkHow3]),
-          StepsTile(icon: Icons.phonelink_setup, title: l.bkNewPhoneTitle, steps: [l.bkNew1, l.bkNew2, l.bkNew3]),
-        ]),
+        Group(
+          children: [
+            StepsTile(icon: Icons.backup_outlined, title: l.bkHowTitle, steps: [l.bkHow1, l.bkHow2, l.bkHow3]),
+            StepsTile(icon: Icons.phonelink_setup, title: l.bkNewPhoneTitle, steps: [l.bkNew1, l.bkNew2, l.bkNew3]),
+          ],
+        ),
       ],
     ];
   }
@@ -523,133 +572,143 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = L.of(context);
     final lang = langOf(context);
     return [
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.delete_outline),
-          title: Text(l.trash),
-          subtitle: Text(l.trashRow(s.isOpen ? s.repo.trash().length : 0)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => openPage(context, const TrashScreen()),
-        ),
-        ListTile(
-          leading: const Icon(Icons.upload_file_outlined),
-          title: Text(l.statementImport),
-          subtitle: Text(l.statementImportBody),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => importStatementFile(context),
-        ),
-      ]),
-      const SizedBox(height: 12),
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.schedule),
-          title: Text(l.autoBackup),
-          subtitle: Text(
-            [
-              s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
-              if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
-            ].join('\n'),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: Text(l.trash),
+            subtitle: Text(l.trashRow(s.isOpen ? s.repo.trash().length : 0)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const TrashScreen()),
           ),
-          isThreeLine: s.lastAutoBackup != null,
-          trailing: s.autoBackupFolder == null
-              ? const Icon(Icons.chevron_right)
-              : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
-          onTap: () => _setupAuto(context),
-        ),
-      ]),
+          ListTile(
+            leading: const Icon(Icons.upload_file_outlined),
+            title: Text(l.statementImport),
+            subtitle: Text(l.statementImportBody),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => importStatementFile(context),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.backup_outlined),
-          title: Text(l.backupNow),
-          subtitle: Text(l.backupNowBody),
-          onTap: () async {
-            if (!await backupLockReady(context)) return;
-            await _run(() async {
-              if (await s.backupNow()) _snack(l.backupSaved);
-            });
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.settings_backup_restore),
-          title: Text(l.restore),
-          subtitle: Text(l.restoreBody),
-          onTap: () => _restore(context),
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.schedule),
+            title: Text(l.autoBackup),
+            subtitle: Text(
+              [
+                s.autoBackupFolder == null ? l.autoBackupOff : l.autoBackupOn(s.autoBackupDays, _folder ?? '…'),
+                if (s.lastAutoBackup != null) l.lastBackup(shortDate(s.lastAutoBackup!, lang)),
+              ].join('\n'),
+            ),
+            isThreeLine: s.lastAutoBackup != null,
+            trailing: s.autoBackupFolder == null
+                ? const Icon(Icons.chevron_right)
+                : TextButton(onPressed: () => setState(s.disableAutoBackup), child: Text(l.turnOff)),
+            onTap: () => _setupAuto(context),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.backup_outlined),
+            title: Text(l.backupNow),
+            subtitle: Text(l.backupNowBody),
+            onTap: () async {
+              if (!await backupLockReady(context)) return;
+              await _run(() async {
+                if (await s.backupNow()) _snack(l.backupSaved);
+              });
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings_backup_restore),
+            title: Text(l.restore),
+            subtitle: Text(l.restoreBody),
+            onTap: () => _restore(context),
+          ),
+        ],
+      ),
       SectionTitle(l.exportSection),
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.picture_as_pdf_outlined),
-          title: Text(l.exportPdf),
-          subtitle: Text(l.exportPdfBody),
-          onTap: () => _run(() async {
-            if (await exportStatement(context, StatementFormat.pdf)) _snack(l.backupSaved);
-          }),
-        ),
-        ListTile(
-          leading: const Icon(Icons.grid_on_outlined),
-          title: Text(l.exportXlsx),
-          subtitle: Text(l.exportXlsxBody),
-          onTap: () => _run(() async {
-            if (await exportStatement(context, StatementFormat.xlsx)) _snack(l.backupSaved);
-          }),
-        ),
-        ListTile(
-          leading: const Icon(Icons.table_view_outlined),
-          title: Text(l.exportCsv),
-          subtitle: Text(l.exportCsvBody),
-          onTap: () => _run(() async {
-            final csv = transactionsToCsv(
-              s.txs,
-              categoryName: (id) => s.category(id)?.label(lang) ?? '',
-              providerName: providerName,
-            );
-            if (await s.exportCsv(csv)) _snack(l.backupSaved);
-          }),
-        ),
-        ListTile(
-          leading: const Icon(Icons.data_object),
-          title: Text(l.exportJson),
-          onTap: () async {
-            final ok = await showDialog<bool>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(l.exportJson),
-                content: Text(l.exportJsonWarning),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
-                ],
-              ),
-            );
-            if (ok != true) return;
-            await _run(() async {
-              if (await s.exportJson()) _snack(l.backupSaved);
-            });
-          },
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.picture_as_pdf_outlined),
+            title: Text(l.exportPdf),
+            subtitle: Text(l.exportPdfBody),
+            onTap: () => _run(() async {
+              if (await exportStatement(context, StatementFormat.pdf)) _snack(l.backupSaved);
+            }),
+          ),
+          ListTile(
+            leading: const Icon(Icons.grid_on_outlined),
+            title: Text(l.exportXlsx),
+            subtitle: Text(l.exportXlsxBody),
+            onTap: () => _run(() async {
+              if (await exportStatement(context, StatementFormat.xlsx)) _snack(l.backupSaved);
+            }),
+          ),
+          ListTile(
+            leading: const Icon(Icons.table_view_outlined),
+            title: Text(l.exportCsv),
+            subtitle: Text(l.exportCsvBody),
+            onTap: () => _run(() async {
+              final csv = transactionsToCsv(
+                s.txs,
+                categoryName: (id) => s.category(id)?.label(lang) ?? '',
+                providerName: providerName,
+              );
+              if (await s.exportCsv(csv)) _snack(l.backupSaved);
+            }),
+          ),
+          ListTile(
+            leading: const Icon(Icons.data_object),
+            title: Text(l.exportJson),
+            onTap: () async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(l.exportJson),
+                  content: Text(l.exportJsonWarning),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
+                  ],
+                ),
+              );
+              if (ok != true) return;
+              await _run(() async {
+                if (await s.exportJson()) _snack(l.backupSaved);
+              });
+            },
+          ),
+        ],
+      ),
     ];
   }
 
   List<Widget> _data(BuildContext context) {
     final l = L.of(context);
     return [
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.account_balance_outlined),
-          title: Text(l.manageAccounts),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => openPage(context, const AccountsScreen()),
-        ),
-        ListTile(
-          leading: const Icon(Icons.category_outlined),
-          title: Text(l.categories),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => openPage(context, const CategoriesScreen()),
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.account_balance_outlined),
+            title: Text(l.manageAccounts),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const AccountsScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.category_outlined),
+            title: Text(l.categories),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openPage(context, const CategoriesScreen()),
+          ),
+        ],
+      ),
     ];
   }
 
@@ -660,52 +719,58 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return [
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
-        child: Column(children: [
-          const KiseLogo(size: 72),
-          const SizedBox(height: 12),
-          Text(l.appName, style: theme.textTheme.headlineSmall),
-          if (_version != null) Text(l.versionLabel(_version!), style: theme.textTheme.bodySmall),
-          const SizedBox(height: 16),
-          Text(l.aboutBody, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
-        ]),
+        child: Column(
+          children: [
+            const KiseLogo(size: 72),
+            const SizedBox(height: 12),
+            Text(l.appName, style: theme.textTheme.headlineSmall),
+            if (_version != null) Text(l.versionLabel(_version!), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 16),
+            Text(l.aboutBody, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+          ],
+        ),
       ),
-      Group(children: [
-        ListTile(
-          leading: const Icon(Icons.system_update_outlined),
-          title: Text(l.checkUpdates),
-          subtitle: Text(l.checkUpdatesBody),
-          trailing: const Icon(Icons.open_in_new),
-          onTap: () => Native.openUrl('https://github.com/SoloAk21/kise/releases/latest'),
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.system_update_outlined),
+            title: Text(l.checkUpdates),
+            subtitle: Text(l.checkUpdatesBody),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => Native.openUrl('https://github.com/SoloAk21/kise/releases/latest'),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
-      Group(children: [
-        ListTile(
-          leading: Icon(Icons.delete_forever_outlined, color: negativeOf(context)),
-          title: Text(l.eraseAll, style: TextStyle(color: negativeOf(context))),
-          onTap: () async {
-            final ok = await showDialog<bool>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(l.eraseAll),
-                content: Text(l.eraseConfirm),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                  FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: negativeOf(ctx), foregroundColor: Colors.white),
-                    onPressed: () => Navigator.pop(ctx, true),
-                    child: Text(l.erase),
-                  ),
-                ],
-              ),
-            );
-            if (ok == true && context.mounted) {
-              Navigator.popUntil(context, (r) => r.isFirst);
-              await s.eraseEverything();
-            }
-          },
-        ),
-      ]),
+      Group(
+        children: [
+          ListTile(
+            leading: Icon(Icons.delete_forever_outlined, color: negativeOf(context)),
+            title: Text(l.eraseAll, style: TextStyle(color: negativeOf(context))),
+            onTap: () async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(l.eraseAll),
+                  content: Text(l.eraseConfirm),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                    FilledButton(
+                      style: FilledButton.styleFrom(backgroundColor: negativeOf(ctx), foregroundColor: Colors.white),
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: Text(l.erase),
+                    ),
+                  ],
+                ),
+              );
+              if (ok == true && context.mounted) {
+                Navigator.popUntil(context, (r) => r.isFirst);
+                await s.eraseEverything();
+              }
+            },
+          ),
+        ],
+      ),
     ];
   }
 
@@ -917,10 +982,15 @@ Future<void> _offerCloudRestore(BuildContext context, AppState s) async {
   }
 }
 
-
 /// A row on the first Settings page: a round tinted icon, the area's name and how it is set now.
 class _AreaTile extends StatelessWidget {
-  const _AreaTile({required this.icon, required this.title, required this.subtitle, required this.onTap, this.badge = 0});
+  const _AreaTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.badge = 0,
+  });
   final int badge;
   final IconData icon;
   final String title;
@@ -940,7 +1010,13 @@ class _AreaTile extends StatelessWidget {
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
       trailing: badge > 0
-          ? Row(mainAxisSize: MainAxisSize.min, children: [Badge(label: Text('$badge')), const Icon(Icons.chevron_right)])
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Badge(label: Text('$badge')),
+                const Icon(Icons.chevron_right),
+              ],
+            )
           : const Icon(Icons.chevron_right),
       onTap: onTap,
     );
@@ -949,7 +1025,13 @@ class _AreaTile extends StatelessWidget {
 
 /// A setting with a few fixed values: shows the current one and opens a sheet to pick another.
 class _ChoiceTile<T> extends StatelessWidget {
-  const _ChoiceTile({required this.icon, required this.title, required this.value, required this.options, required this.onChanged});
+  const _ChoiceTile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
   final IconData icon;
   final String title;
   final T value;
@@ -971,21 +1053,24 @@ class _ChoiceTile<T> extends StatelessWidget {
           builder: (ctx) {
             final theme = Theme.of(ctx);
             return SafeArea(
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-                  child: Text(title, style: theme.textTheme.titleLarge),
-                ),
-                for (final (v, label) in options)
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-                    title: Text(label,
-                        style: TextStyle(fontWeight: v == value ? FontWeight.w600 : FontWeight.w400)),
-                    trailing: v == value ? Icon(Icons.check_circle, color: theme.colorScheme.primary) : null,
-                    onTap: () => Navigator.pop(ctx, v),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                    child: Text(title, style: theme.textTheme.titleLarge),
                   ),
-                const SizedBox(height: 12),
-              ]),
+                  for (final (v, label) in options)
+                    ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+                      title: Text(label, style: TextStyle(fontWeight: v == value ? FontWeight.w600 : FontWeight.w400)),
+                      trailing: v == value ? Icon(Icons.check_circle, color: theme.colorScheme.primary) : null,
+                      onTap: () => Navigator.pop(ctx, v),
+                    ),
+                  const SizedBox(height: 12),
+                ],
+              ),
             );
           },
         );

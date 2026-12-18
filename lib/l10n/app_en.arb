@@ -1248,5 +1248,27 @@
   "@nYears": {"placeholders": {"count": {"type": "int"}}},
   "noMatches": "Nothing matches",
   "noMatchesBody": "Try fewer words, or clear the filters.",
-  "loanPayment": "Loan"
+  "loanPayment": "Loan",
+  "protectStepTitle": "Your data stays locked on this phone",
+  "nkLoanIn": "Loan received",
+  "nkLoanPaid": "Loan repaid",
+  "nkDeposit": "Deposit",
+  "cardNumber": "Account number",
+  "cardHolder": "Account holder",
+  "cardBalance": "Balance",
+  "cardUpdated": "Updated {date}",
+  "@cardUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardAddNumber": "Add the full number",
+  "cardNumberBody": "Bank messages show only the last digits. Type the whole number to keep it here; it never leaves this phone.",
+  "cardAddName": "Add your name",
+  "cardBank": "Bank account",
+  "cardWallet": "Mobile wallet",
+  "cardCash": "Cash in hand",
+  "cardSeeTx": "All transactions"
 }

@@ -2130,4 +2130,52 @@ class LAm extends L {
 
   @override
   String get loanPayment => 'ብድር';
+
+  @override
+  String get protectStepTitle => 'መረጃዎ በዚህ ስልክ ላይ ተቆልፎ ይቀመጣል';
+
+  @override
+  String get nkLoanIn => 'የተቀበሉት ብድር';
+
+  @override
+  String get nkLoanPaid => 'የተከፈለ ብድር';
+
+  @override
+  String get nkDeposit => 'ተቀማጭ';
+
+  @override
+  String get cardNumber => 'የሂሳብ ቁጥር';
+
+  @override
+  String get cardHolder => 'የሂሳብ ባለቤት';
+
+  @override
+  String get cardBalance => 'ቀሪ ሂሳብ';
+
+  @override
+  String cardUpdated(String date) {
+    return 'የተዘመነው $date';
+  }
+
+  @override
+  String get cardAddNumber => 'ሙሉ ቁጥሩን ያስገቡ';
+
+  @override
+  String get cardNumberBody =>
+      'የባንክ መልእክቶች የሚያሳዩት የመጨረሻ አሃዞችን ብቻ ነው። ሙሉ ቁጥሩን እዚህ ያስቀምጡ፤ ከዚህ ስልክ አይወጣም።';
+
+  @override
+  String get cardAddName => 'ስምዎን ያስገቡ';
+
+  @override
+  String get cardBank => 'የባንክ ሂሳብ';
+
+  @override
+  String get cardWallet => 'የሞባይል ዋሌት';
+
+  @override
+  String get cardCash => 'በእጅ ያለ ጥሬ ገንዘብ';
+
+  @override
+  String get cardSeeTx => 'ሁሉም ግብይቶች';
 }

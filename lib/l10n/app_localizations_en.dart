@@ -2177,4 +2177,52 @@ class LEn extends L {
 
   @override
   String get loanPayment => 'Loan';
+
+  @override
+  String get protectStepTitle => 'Your data stays locked on this phone';
+
+  @override
+  String get nkLoanIn => 'Loan received';
+
+  @override
+  String get nkLoanPaid => 'Loan repaid';
+
+  @override
+  String get nkDeposit => 'Deposit';
+
+  @override
+  String get cardNumber => 'Account number';
+
+  @override
+  String get cardHolder => 'Account holder';
+
+  @override
+  String get cardBalance => 'Balance';
+
+  @override
+  String cardUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get cardAddNumber => 'Add the full number';
+
+  @override
+  String get cardNumberBody =>
+      'Bank messages show only the last digits. Type the whole number to keep it here; it never leaves this phone.';
+
+  @override
+  String get cardAddName => 'Add your name';
+
+  @override
+  String get cardBank => 'Bank account';
+
+  @override
+  String get cardWallet => 'Mobile wallet';
+
+  @override
+  String get cardCash => 'Cash in hand';
+
+  @override
+  String get cardSeeTx => 'All transactions';
 }

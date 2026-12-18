@@ -35,6 +35,9 @@ ParsedSms? parseBody(String providerId, String rawBody) {
   if (direction == null) return null;
   final balance = _balance(body);
   final reference = _reference(body);
+  // An advert or offer ("a loan offer of ETB 5,000", "borrow up to ETB 15,000", "your limit has been
+  // increased") names a sum but moves nothing; real alerts carry a balance or a transaction number.
+  if (balance == null && reference == null && _offerRe.hasMatch(low)) return null;
   // Unsure when the amount was found only as "some figure in the message" with nothing to check it
   // against (no balance, no reference), or the direction came from a weak word such as "Dr" and no
   // balance confirms it. Those are booked but shown for checking.
@@ -175,6 +178,7 @@ SmsClass whyNotParsed(String rawBody) {
   final body = _clean(rawBody);
   final low = body.toLowerCase();
   if (_notWalletMoney.hasMatch(low) || _heldOrDue.hasMatch(low)) return SmsClass.notice;
+  if (_offerRe.hasMatch(low)) return SmsClass.promo;
   if (_securityRe.hasMatch(body)) return SmsClass.security;
   if (_failedRe.hasMatch(body)) return SmsClass.failed;
   if (_promoRe.hasMatch(body)) return SmsClass.promo;
@@ -522,6 +526,12 @@ String? _counterparty(String body, String low, Direction dir) {
   return null;
 }
 
+final _offerRe = _lo(
+  r'\boffers?\b|\bup to (?:etb|birr|br)\b|\bup to [\d,.]+ ?(?:etb|birr|br)\b|\blimit (?:has been |is )?(?:increased|raised|upgraded)|'
+  r'\bis now available\b|\byou can (?:now )?(?:get|borrow|receive|apply)\b|\bdial \*[\d*]+#? (?:to|and)\b|'
+  r'\bbeing processed\b|\bwill be notified\b|\bvalid (?:until|till)\b|\bnext time\b|'
+  r'እስከ [\d,.]+ ?ብር|ያግኙ|ይደውሉ',
+);
 final _bill = RegExp(r'\bbills?\b');
 final _moneyBack = RegExp(r'\b(?:refund(?:ed)?|revers(?:al|ed)|cashback|cash back)\b');
 // How the money moved, not who sent it: never a name.

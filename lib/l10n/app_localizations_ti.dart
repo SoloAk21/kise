@@ -2142,4 +2142,52 @@ class LTi extends L {
 
   @override
   String get loanPayment => 'ልቓሕ';
+
+  @override
+  String get protectStepTitle => 'ሓበሬታኻ ኣብዚ ስልኪ ተዓጽዩ ይቕመጥ';
+
+  @override
+  String get nkLoanIn => 'ዝተቐበልካዮ ልቓሕ';
+
+  @override
+  String get nkLoanPaid => 'ዝተኸፍለ ልቓሕ';
+
+  @override
+  String get nkDeposit => 'ዝተቐመጠ';
+
+  @override
+  String get cardNumber => 'ቁጽሪ ሕሳብ';
+
+  @override
+  String get cardHolder => 'ዋና ሕሳብ';
+
+  @override
+  String get cardBalance => 'ዝተረፈ';
+
+  @override
+  String cardUpdated(String date) {
+    return 'ዝተሓደሰ $date';
+  }
+
+  @override
+  String get cardAddNumber => 'ምሉእ ቁጽሪ ኣእቱ';
+
+  @override
+  String get cardNumberBody =>
+      'መልእኽትታት ባንኪ ናይ መወዳእታ ቁጽርታት ጥራይ እየን ዘርእያ። ምሉእ ቁጽሪ ኣብዚ ኣቐምጥ፤ ካብዚ ስልኪ ኣይወጽእን።';
+
+  @override
+  String get cardAddName => 'ስምካ ኣእቱ';
+
+  @override
+  String get cardBank => 'ሕሳብ ባንኪ';
+
+  @override
+  String get cardWallet => 'ሞባይል ዋሌት';
+
+  @override
+  String get cardCash => 'ኣብ ኢድ ዘሎ ገንዘብ';
+
+  @override
+  String get cardSeeTx => 'ኩሎም ምንቅስቓሳት';
 }

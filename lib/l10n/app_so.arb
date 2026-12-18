@@ -598,5 +598,20 @@
   "nYears": "{count, plural, =1{1 sano} other{{count} sano}}",
   "noMatches": "Wax la mid ah lama helin",
   "noMatchesBody": "Isku day erayo yar, ama tirtir shaandheeyayaasha.",
-  "loanPayment": "Amaah"
+  "loanPayment": "Amaah",
+  "protectStepTitle": "Xogtaadu waxay ku xiran tahay taleefankan",
+  "nkLoanIn": "Amaah la helay",
+  "nkLoanPaid": "Amaah la bixiyay",
+  "nkDeposit": "Dhigasho",
+  "cardNumber": "Lambarka akoonka",
+  "cardHolder": "Milkiilaha akoonka",
+  "cardBalance": "Haraaga",
+  "cardUpdated": "La cusbooneysiiyay {date}",
+  "cardAddNumber": "Ku dar lambarka oo dhan",
+  "cardNumberBody": "Fariimaha bangiga waxay muujiyaan kaliya lambarrada ugu dambeeya. Ku qor lambarka oo dhan si aad halkan ugu hayso; kama baxo taleefankan.",
+  "cardAddName": "Ku dar magacaaga",
+  "cardBank": "Akoon bangi",
+  "cardWallet": "Boorso mobaayil",
+  "cardCash": "Lacag gacanta ku jirta",
+  "cardSeeTx": "Dhammaan dhaqdhaqaaqa"
 }

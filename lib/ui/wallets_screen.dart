@@ -5,14 +5,22 @@ import '../core/model/models.dart';
 import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
+import 'bank_card.dart';
 import 'manage_screens.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
 
-/// Every account grouped by bank or wallet, with totals.
-class WalletsScreen extends StatelessWidget {
+/// Every account as the card it stands for, in a carousel; the chosen card's details and latest
+/// transactions underneath.
+class WalletsScreen extends StatefulWidget {
   const WalletsScreen({super.key});
+  @override
+  State<WalletsScreen> createState() => _WalletsScreenState();
+}
+
+class _WalletsScreenState extends State<WalletsScreen> {
+  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -28,60 +36,232 @@ class WalletsScreen extends StatelessWidget {
     }
     double sum(List<Account> as) => as.fold(0, (t, a) => t + (a.balance ?? 0));
     final ordered = groups.entries.toList()..sort((a, b) => sum(b.value).compareTo(sum(a.value)));
+    final cards = [for (final e in ordered) ...(e.value..sort((a, b) => (b.balance ?? 0).compareTo(a.balance ?? 0)))];
     final hasCash = groups.containsKey(cashProvider.id);
-    final total = s.netWorth;
+    final i = cards.isEmpty ? 0 : _index.clamp(0, cards.length - 1);
+    final a = cards.isEmpty ? null : cards[i];
+    final holder = s.profileName;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.wallets), actions: [
-        IconButton(
-          tooltip: l.manageAccounts,
-          icon: const Icon(Icons.tune),
-          onPressed: () => openPage(context, const AccountsScreen()),
-        ),
-      ]),
-      body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.netWorth, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 4),
-            FitLine(Text(money(total, lang), maxLines: 1, style: theme.textTheme.headlineSmall)),
-            Text(l.accountsCount(s.accounts.length), style: theme.textTheme.bodySmall),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        Group(children: [
-          // One row per account, largest provider first: badge, name, last digits and update date.
-          for (final e in ordered)
-            for (final a in e.value)
-              ListTile(
-                leading: ProviderBadge(a.providerId, size: 40),
-                title: Text(providerName(a.providerId, lang), maxLines: 1, overflow: TextOverflow.ellipsis),
-                subtitle: Text(
-                    [
-                      if (a.numberHint.isNotEmpty) '•••${a.numberHint}',
-                      if (a.balanceAt != null) shortDate(a.balanceAt!, lang),
-                      if (!a.inTotal) l.notCounted,
-                    ].join(' · '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
-                trailing: FitAmount(Text(a.balance == null ? '—' : money(a.balance!, lang),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600, color: a.inTotal ? null : mutedOf(context)))),
-                onTap: () => openPage(context, AccountTxScreen(account: a)),
-              ),
-          ListTile(
-            leading: const SizedBox(width: 40, child: Icon(Icons.calculate_outlined)),
-            title: Text(l.countCash),
-            subtitle: hasCash ? null : Text(l.countCashBody, maxLines: 2),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => countCash(context),
+      appBar: AppBar(
+        title: Text(l.wallets),
+        actions: [
+          IconButton(
+            tooltip: l.manageAccounts,
+            icon: const Icon(Icons.tune),
+            onPressed: () => openPage(context, const AccountsScreen()),
           ),
-        ]),
-      ]),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 40),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.netWorth, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                FitLine(Text(money(s.netWorth, lang), maxLines: 1, style: theme.textTheme.headlineSmall)),
+                Text(l.accountsCount(s.accounts.length), style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          if (cards.isNotEmpty)
+            CardCarousel(
+              count: cards.length,
+              initial: i,
+              onChanged: (v) => setState(() => _index = v),
+              builder: (context, k) => GestureDetector(
+                onTap: () => openPage(context, AccountTxScreen(account: cards[k])),
+                child: BankCard(
+                  account: cards[k],
+                  lang: lang,
+                  holder: holder,
+                  fullNumber: s.accountNumber(cards[k].id),
+                  hideNumber: s.hideAmounts,
+                ),
+              ),
+            ),
+          if (a != null) ...[const SizedBox(height: 8), _CardDetails(account: a, holder: holder), _Latest(account: a)],
+          Group(
+            children: [
+              ListTile(
+                leading: const SizedBox(width: 40, child: Icon(Icons.calculate_outlined)),
+                title: Text(l.countCash),
+                subtitle: hasCash ? null : Text(l.countCashBody, maxLines: 2),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => countCash(context),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
+}
 
+/// Number (copy, or type the whole one), holder, last update and whether it counts in net worth.
+class _CardDetails extends StatelessWidget {
+  const _CardDetails({required this.account, required this.holder});
+  final Account account;
+  final String? holder;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final a = account;
+    final isCash = a.providerId == cashProvider.id;
+    final full = s.accountNumber(a.id);
+    final shown = s.hideAmounts ? cardNumber(a.numberHint, null) : cardNumber(a.numberHint, full);
+
+    Future<void> editNumber() async {
+      final c = TextEditingController(text: full ?? '');
+      final v = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.cardNumber),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.cardNumberBody),
+              const SizedBox(height: 12),
+              TextField(
+                controller: c,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]')),
+                  LengthLimitingTextInputFormatter(24),
+                ],
+                decoration: InputDecoration(labelText: accountLabel(a, lang)),
+                onSubmitted: (v) => Navigator.pop(ctx, v),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(l.save)),
+          ],
+        ),
+      );
+      if (v != null) s.setAccountNumber(a.id, v);
+    }
+
+    Future<void> editName() async {
+      final c = TextEditingController(text: holder ?? '');
+      final v = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.cardHolder),
+          content: TextField(
+            controller: c,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: l.name),
+            onSubmitted: (v) => Navigator.pop(ctx, v),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(l.save)),
+          ],
+        ),
+      );
+      if (v != null) s.setProfileName(v);
+    }
+
+    return Group(
+      children: [
+        if (!isCash)
+          ListTile(
+            leading: const Icon(Icons.numbers),
+            title: Text(l.cardNumber),
+            subtitle: Text(
+              full == null ? [if (shown.isNotEmpty) shown, l.cardAddNumber].join(' · ') : shown,
+              maxLines: 2,
+              style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+            ),
+            trailing: IconButton(
+              tooltip: l.copy,
+              icon: const Icon(Icons.copy_rounded, size: 20),
+              onPressed: full == null && a.numberHint.isEmpty
+                  ? null
+                  : () {
+                      Clipboard.setData(ClipboardData(text: full ?? a.numberHint));
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.copied)));
+                    },
+            ),
+            onTap: editNumber,
+          ),
+        ListTile(
+          leading: const Icon(Icons.person_outline),
+          title: Text(l.cardHolder),
+          subtitle: Text(holder ?? l.cardAddName, maxLines: 2, overflow: TextOverflow.ellipsis),
+          trailing: const Icon(Icons.edit_outlined, size: 20),
+          onTap: editName,
+        ),
+        ListTile(
+          leading: const Icon(Icons.account_balance_wallet_outlined),
+          title: Text(l.cardBalance),
+          subtitle: Text(
+            [
+              if (a.balanceAt != null) l.cardUpdated(shortDate(a.balanceAt!, lang)),
+              if (!a.inTotal) l.notCounted,
+            ].join(' · '),
+            maxLines: 2,
+          ),
+          trailing: FitAmount(
+            Text(
+              a.balance == null ? '—' : money(a.balance!, lang),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+          ),
+          onTap: isCash ? () => countCash(context) : () => correctBalance(context, a),
+        ),
+      ],
+    );
+  }
+}
+
+/// The chosen card's newest transactions, with a way to all of them.
+class _Latest extends StatelessWidget {
+  const _Latest({required this.account});
+  final Account account;
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final l = L.of(context);
+    final lang = langOf(context);
+    final list = s.txs.where((t) => t.accountId == account.id).take(4).toList();
+    if (list.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(l.recent),
+        Group(
+          children: [
+            for (final t in list)
+              TxTile(
+                tx: t,
+                category: s.category(t.categoryId),
+                lang: lang,
+                showDate: true,
+                onTap: () => openTx(context, t.id),
+              ),
+            ListTile(
+              title: Text(l.cardSeeTx),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openPage(context, AccountTxScreen(account: account)),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 /// Transactions of one account.
@@ -95,29 +275,53 @@ class AccountTxScreen extends StatelessWidget {
     final l = L.of(context);
     final list = s.txs.where((t) => t.accountId == account.id).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(accountLabel(account, lang)), actions: [
-        if (account.providerId != cashProvider.id)
-          IconButton(
-            tooltip: l.correctBalance,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => correctBalance(context, account),
-          ),
-      ]),
-      body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
-        if (account.providerId != cashProvider.id)
-          Group(children: [
-            SwitchTile(
-              secondary: const Icon(Icons.functions),
-              title: Text(l.countInTotal),
-              subtitle: Text(l.countInTotalBody),
-              value: (s.account(account.id) ?? account).inTotal,
-              onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+      appBar: AppBar(
+        title: Text(accountLabel(account, lang)),
+        actions: [
+          if (account.providerId != cashProvider.id)
+            IconButton(
+              tooltip: l.correctBalance,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => correctBalance(context, account),
             ),
-          ]),
-        if (list.isEmpty) EmptyState(title: l.noTransactions, body: ''),
-        for (final t in list)
-          TxTile(tx: t, category: s.category(t.categoryId), lang: lang, showDate: true, onTap: () => openTx(context, t.id)),
-      ]),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 40),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            child: BankCard(
+              account: s.account(account.id) ?? account,
+              lang: lang,
+              holder: s.profileName,
+              fullNumber: s.accountNumber(account.id),
+              hideNumber: s.hideAmounts,
+            ),
+          ),
+          if (account.providerId != cashProvider.id)
+            Group(
+              children: [
+                SwitchTile(
+                  secondary: const Icon(Icons.functions),
+                  title: Text(l.countInTotal),
+                  subtitle: Text(l.countInTotalBody),
+                  value: (s.account(account.id) ?? account).inTotal,
+                  onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+                ),
+              ],
+            ),
+          if (list.isEmpty) EmptyState(title: l.noTransactions, body: ''),
+          for (final t in list)
+            TxTile(
+              tx: t,
+              category: s.category(t.categoryId),
+              lang: lang,
+              showDate: true,
+              onTap: () => openTx(context, t.id),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -136,22 +340,27 @@ Future<void> correctBalance(BuildContext context, Account a) async {
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(l.correctBalance),
-      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(l.correctBalanceBody),
-        const SizedBox(height: 12),
-        TextField(
-          controller: c,
-          autofocus: true,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,-]'))],
-          decoration: InputDecoration(labelText: accountLabel(a, lang), suffixText: 'ETB'),
-        ),
-      ]),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.correctBalanceBody),
+          const SizedBox(height: 12),
+          TextField(
+            controller: c,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,-]'))],
+            decoration: InputDecoration(labelText: accountLabel(a, lang), suffixText: 'ETB'),
+          ),
+        ],
+      ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
         FilledButton(
-            onPressed: () => Navigator.pop(ctx, double.tryParse(c.text.replaceAll(',', '').trim())),
-            child: Text(l.save)),
+          onPressed: () => Navigator.pop(ctx, double.tryParse(c.text.replaceAll(',', '').trim())),
+          child: Text(l.save),
+        ),
       ],
     ),
   );
@@ -172,63 +381,70 @@ Future<void> countCash(BuildContext context) async {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (ctx) => StatefulBuilder(builder: (ctx, set) {
-      final sum = counts.entries.fold<double>(0, (t, e) => t + e.key * e.value) +
-          (double.tryParse(coins.text.replaceAll(',', '')) ?? 0);
-      final theme = Theme.of(ctx);
-      return Padding(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(ctx).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.countCash, style: theme.textTheme.titleLarge),
-          const SizedBox(height: 4),
-          Text(l.countCashBody, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 12),
-          for (final d in _denominations)
-            Row(children: [
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) {
+        final sum =
+            counts.entries.fold<double>(0, (t, e) => t + e.key * e.value) +
+            (double.tryParse(coins.text.replaceAll(',', '')) ?? 0);
+        final theme = Theme.of(ctx);
+        return Padding(
+          padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.countCash, style: theme.textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(l.countCashBody, style: theme.textTheme.bodySmall),
+              const SizedBox(height: 12),
+              for (final d in _denominations)
+                Row(
+                  children: [
+                    SizedBox(width: 72, child: Text('${d.toStringAsFixed(0)} ×', style: theme.textTheme.titleMedium)),
+                    IconButton(
+                      tooltip: '−',
+                      onPressed: counts[d]! == 0 ? null : () => set(() => counts[d] = counts[d]! - 1),
+                      icon: const Icon(Icons.remove_circle_outline),
+                    ),
+                    SizedBox(
+                      width: 40,
+                      child: Text('${counts[d]}', textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+                    ),
+                    IconButton(
+                      tooltip: '+',
+                      onPressed: () => set(() => counts[d] = counts[d]! + 1),
+                      icon: const Icon(Icons.add_circle_outline),
+                    ),
+                    const Spacer(),
+                    Text(money(d * counts[d]!, lang), style: theme.textTheme.bodyMedium),
+                  ],
+                ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: coins,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+                decoration: InputDecoration(labelText: l.coinsAndOther),
+                onChanged: (_) => set(() {}),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Text(l.total, style: theme.textTheme.titleMedium),
+                  const Spacer(),
+                  Text(money(sum, lang), style: theme.textTheme.titleLarge),
+                ],
+              ),
+              const SizedBox(height: 16),
               SizedBox(
-                  width: 72,
-                  child: Text('${d.toStringAsFixed(0)} ×', style: theme.textTheme.titleMedium)),
-              IconButton(
-                tooltip: '−',
-                onPressed: counts[d]! == 0 ? null : () => set(() => counts[d] = counts[d]! - 1),
-                icon: const Icon(Icons.remove_circle_outline),
+                width: double.infinity,
+                child: FilledButton(onPressed: () => Navigator.pop(ctx, sum), child: Text(l.saveCashBalance)),
               ),
-              SizedBox(
-                width: 40,
-                child: Text('${counts[d]}',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium),
-              ),
-              IconButton(
-                tooltip: '+',
-                onPressed: () => set(() => counts[d] = counts[d]! + 1),
-                icon: const Icon(Icons.add_circle_outline),
-              ),
-              const Spacer(),
-              Text(money(d * counts[d]!, lang), style: theme.textTheme.bodyMedium),
-            ]),
-          const SizedBox(height: 8),
-          TextField(
-            controller: coins,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-            decoration: InputDecoration(labelText: l.coinsAndOther),
-            onChanged: (_) => set(() {}),
+            ],
           ),
-          const SizedBox(height: 16),
-          Row(children: [
-            Text(l.total, style: theme.textTheme.titleMedium),
-            const Spacer(),
-            Text(money(sum, lang), style: theme.textTheme.titleLarge),
-          ]),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(onPressed: () => Navigator.pop(ctx, sum), child: Text(l.saveCashBalance)),
-          ),
-        ]),
-      );
-    }),
+        );
+      },
+    ),
   );
   if (total == null) return;
   s.setCashBalance(total);

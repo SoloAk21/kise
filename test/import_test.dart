@@ -312,6 +312,24 @@ void main() {
       r.close();
     });
 
+    test('an update removes adverts older versions counted as money', () {
+      final r = open();
+      const advert =
+          'Congratulations! You have received a loan offer of ETB 5,000.00. Dial *127# to accept. Ethio '
+          'telecom in partnership with Siinqee Bank';
+      r.importSms([sms(1, '127', teleSent)]);
+      // As an older version stored it: an advert read as a loan received.
+      r.db.execute(
+        'INSERT INTO transactions(sms_id, provider, direction, kind, amount, occurred_at, raw) '
+        "VALUES (99, 'telebirr', 'credit', 'loan', 5000, 1, ?)",
+        [advert],
+      );
+      r.setSetting('parser_version', '35');
+      r.reconcile();
+      expect(r.transactions().map((t) => t.amount), [260.0]);
+      r.close();
+    });
+
     test('an update fixes names older versions cut short, and keeps names the person typed', () {
       final r = open();
       r.importSms([

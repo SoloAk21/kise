@@ -2194,4 +2194,53 @@ class LOm extends L {
 
   @override
   String get loanPayment => 'Liqii';
+
+  @override
+  String get protectStepTitle =>
+      'Odeeffannoon kee bilbila kana irratti cufamee eegama';
+
+  @override
+  String get nkLoanIn => 'Liqii argatte';
+
+  @override
+  String get nkLoanPaid => 'Liqii deebifame';
+
+  @override
+  String get nkDeposit => 'Kuusaa';
+
+  @override
+  String get cardNumber => 'Lakkoofsa herregaa';
+
+  @override
+  String get cardHolder => 'Abbaa herregaa';
+
+  @override
+  String get cardBalance => 'Haftee';
+
+  @override
+  String cardUpdated(String date) {
+    return 'Kan haaromfame $date';
+  }
+
+  @override
+  String get cardAddNumber => 'Lakkoofsa guutuu galchi';
+
+  @override
+  String get cardNumberBody =>
+      'Ergaan baankii lakkoofsota dhumaa qofa agarsiisa. Lakkoofsa guutuu asitti kaa\'i; bilbila kana irraa hin bahu.';
+
+  @override
+  String get cardAddName => 'Maqaa kee galchi';
+
+  @override
+  String get cardBank => 'Herrega baankii';
+
+  @override
+  String get cardWallet => 'Waletii mobaayilaa';
+
+  @override
+  String get cardCash => 'Maallaqa harkaa';
+
+  @override
+  String get cardSeeTx => 'Daldala hunda';
 }

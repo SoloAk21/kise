@@ -21,7 +21,8 @@ Flutter, Android only. GPL-3.0-or-later.
   money in, selected chips/segments, buttons and the selected tab; red (`negativeOf`) for every money-out
   amount, fee and warning; the logo's green gradient (`Kc.brand`, white text `Kc.onBrand`) only on the Home balance
   card and the pop-up card. No gold or metallic gradients. Bottom bar: icon in a
-  green-tinted pill + label. Sentence-case section titles. No shadows.
+  green-tinted pill + label. Sentence-case section titles. No shadows, except the Wallets bank cards
+  (`BankCard` in `lib/ui/bank_card.dart`: each bank's colour, soft drop, 3D carousel).
   Every user-facing string goes in all five ARB files: `lib/l10n/app_en.arb`, `app_am.arb`, `app_om.arb`,
   `app_ti.arb`, `app_so.arb` (a test checks). Write each language as people speak it, never word for word;
   Amharic uses the polite እርስዎ. Language list: `lib/core/languages.dart`. Brand guide: `brand/BRAND.md`.

@@ -192,6 +192,9 @@ Single column, 16px side margin on Home, 20px inside lists and cards. Long lists
 ## Elevation & Depth
 
 Flat. No shadows and no elevation anywhere; depth comes from black page vs charcoal card.
+One exception: the account cards on Wallets (`BankCard`, `lib/ui/bank_card.dart`) are drawn as real
+bank cards in each bank's own colour, with a soft drop under them and a 3D turn as they slide; their
+colours are darkened until white text passes 4.5:1 (a test checks).
 
 ## Shapes
 
@@ -224,5 +227,5 @@ Money first, then what and where. Never alarmist except for scam warnings.
 - Do keep green for money in and red for money out, consistently.
 - Do keep text on primary green black, and text on brand green white.
 - Don't bring back gold or any metallic gradient.
-- Don't add shadows, outlines on cards, or light mode as a default.
+- Don't add shadows (the Wallets bank cards are the one exception), outlines on cards, or light mode as a default.
 - Don't add anything that needs the network: Kise stays on the device.

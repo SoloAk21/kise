@@ -51,7 +51,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 35;
+  static const parserVersion = 36;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -343,8 +343,9 @@ class Repository {
       final p = parseBody(r['provider'] as String, r['raw'] as String);
       final acct = r['account_id'] as int?;
       if (p == null) {
-        // Only what is now known not to move money goes; anything else stays as it was.
-        if (whyNotParsed(r['raw'] as String) == SmsClass.notice) {
+        // Only what is now known not to move money (a notice, an advert) goes; the rest stays as it was.
+        final why = whyNotParsed(r['raw'] as String);
+        if (why == SmsClass.notice || why == SmsClass.promo) {
           db.execute('UPDATE transactions SET deleted_at = -1 WHERE id = ?', [r['id']]);
           if (acct != null) touched.add(acct);
         }

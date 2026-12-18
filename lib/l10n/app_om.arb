@@ -598,5 +598,20 @@
   "nYears": "{count, plural, =1{waggaa 1} other{waggaa {count}}}",
   "noMatches": "Wanti walsimu hin jiru",
   "noMatchesBody": "Jechoota muraasa yaali, ykn calaltuu haqi.",
-  "loanPayment": "Liqii"
+  "loanPayment": "Liqii",
+  "protectStepTitle": "Odeeffannoon kee bilbila kana irratti cufamee eegama",
+  "nkLoanIn": "Liqii argatte",
+  "nkLoanPaid": "Liqii deebifame",
+  "nkDeposit": "Kuusaa",
+  "cardNumber": "Lakkoofsa herregaa",
+  "cardHolder": "Abbaa herregaa",
+  "cardBalance": "Haftee",
+  "cardUpdated": "Kan haaromfame {date}",
+  "cardAddNumber": "Lakkoofsa guutuu galchi",
+  "cardNumberBody": "Ergaan baankii lakkoofsota dhumaa qofa agarsiisa. Lakkoofsa guutuu asitti kaa'i; bilbila kana irraa hin bahu.",
+  "cardAddName": "Maqaa kee galchi",
+  "cardBank": "Herrega baankii",
+  "cardWallet": "Waletii mobaayilaa",
+  "cardCash": "Maallaqa harkaa",
+  "cardSeeTx": "Daldala hunda"
 }
