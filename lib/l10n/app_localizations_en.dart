@@ -2301,4 +2301,42 @@ class LEn extends L {
   @override
   String get popupHowTo =>
       'Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back.';
+
+  @override
+  String get whoseAccount => 'Whose account';
+
+  @override
+  String get whoseMine => 'Mine';
+
+  @override
+  String get whoseMineBody => 'Your own money. Counts in everything.';
+
+  @override
+  String get whoseJoint => 'Joint';
+
+  @override
+  String get whoseJointBody =>
+      'Shared with your spouse or family. Counts as yours.';
+
+  @override
+  String get whoseBusiness => 'Business';
+
+  @override
+  String get whoseBusinessBody =>
+      'A company or shop account. Kept out of your own totals.';
+
+  @override
+  String get whoseOther => 'Someone else\'s';
+
+  @override
+  String get whoseOtherBody =>
+      'Money you look after for a parent, a group or an iddir. Kept out of your own totals.';
+
+  @override
+  String get apartBusiness =>
+      'On a business account, so it\'s kept out of your own totals';
+
+  @override
+  String get apartOther =>
+      'On someone else\'s account, so it\'s kept out of your own totals';
 }

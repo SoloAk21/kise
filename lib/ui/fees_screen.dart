@@ -33,7 +33,7 @@ enum FeePeriod { week, month, year }
 class FeeTotals {
   FeeTotals(Iterable<Tx> txs, DateTime from, DateTime to) {
     for (final t in txs) {
-      if (t.excluded || t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
+      if (t.excluded || t.apart || t.occurredAt.isBefore(from) || !t.occurredAt.isBefore(to)) continue;
       if (t.fee + t.vat <= 0) continue;
       fees += t.fee;
       vat += t.vat;

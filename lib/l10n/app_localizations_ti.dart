@@ -2266,4 +2266,38 @@ class LTi extends L {
   @override
   String get popupHowTo =>
       'ቀጺሉ ኣንድሮይድ ዝርዝር ኣፕሊኬሽናት ይኸፍት። ኣብኡ ኪሴ ጠውቕ፣ \"ኣብ ልዕሊ ካልኦት ኣፕሊኬሽናት ክረአ ፍቐድ\" ወልዕ፣ ድሕሪኡ ተመለስ።';
+
+  @override
+  String get whoseAccount => 'ናይ መን ሕሳብ እዩ';
+
+  @override
+  String get whoseMine => 'ናተይ';
+
+  @override
+  String get whoseMineBody => 'ናትካ ገንዘብ። ኣብ ኩሉ ይቑጸር።';
+
+  @override
+  String get whoseJoint => 'ናይ ሓባር';
+
+  @override
+  String get whoseJointBody => 'ምስ መጻምድትኻ ወይ ስድራ እትካፈሎ። ከም ናትካ ይቑጸር።';
+
+  @override
+  String get whoseBusiness => 'ናይ ትካል';
+
+  @override
+  String get whoseBusinessBody => 'ናይ ኩባንያ ወይ ድኳን ሕሳብ። ኣብ ናይ ግልኻ ድምር ኣይቑጸርን።';
+
+  @override
+  String get whoseOther => 'ናይ ካልእ ሰብ';
+
+  @override
+  String get whoseOtherBody =>
+      'ንወለዲ፡ ንጉጅለ ወይ ንዕድር እትሕዞ ገንዘብ። ኣብ ናይ ግልኻ ድምር ኣይቑጸርን።';
+
+  @override
+  String get apartBusiness => 'ናይ ትካል ሕሳብ ስለ ዝኾነ ኣብ ናይ ግልኻ ድምር ኣይቑጸርን';
+
+  @override
+  String get apartOther => 'ናይ ካልእ ሰብ ሕሳብ ስለ ዝኾነ ኣብ ናይ ግልኻ ድምር ኣይቑጸርን';
 }

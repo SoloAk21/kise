@@ -2315,4 +2315,42 @@ class LSo extends L {
   @override
   String get popupHowTo =>
       'Android wuxuu marka xigta furayaa liiska apps-ka. Halkaas ku taabo Kise, daar \"U oggolow inuu ka muuqdo apps-ka kale\", kadibna soo noqo.';
+
+  @override
+  String get whoseAccount => 'Akoonkan waa kuma leeyahay';
+
+  @override
+  String get whoseMine => 'Kayga';
+
+  @override
+  String get whoseMineBody => 'Lacagtaada. Meel walba waa lagu tiriyaa.';
+
+  @override
+  String get whoseJoint => 'Wadaag';
+
+  @override
+  String get whoseJointBody =>
+      'Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Waxaa loo tiriyaa sida kaaga.';
+
+  @override
+  String get whoseBusiness => 'Ganacsi';
+
+  @override
+  String get whoseBusinessBody =>
+      'Akoon shirkad ama dukaan. Laguma daro wadartaada gaarka ah.';
+
+  @override
+  String get whoseOther => 'Qof kale';
+
+  @override
+  String get whoseOtherBody =>
+      'Lacag aad u haysid waalid, koox ama iddir. Laguma daro wadartaada gaarka ah.';
+
+  @override
+  String get apartBusiness =>
+      'Akoon ganacsi weeye, markaa laguma daro wadartaada gaarka ah';
+
+  @override
+  String get apartOther =>
+      'Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah';
 }

@@ -270,10 +270,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Accounts with a known balance, largest first.
   List<Account> get fundedAccounts =>
-      accounts.where((a) => a.balance != null && a.inTotal).toList()..sort((a, b) => b.balance!.compareTo(a.balance!));
+      accounts.where((a) => a.balance != null && a.inTotal && !a.apart).toList()
+        ..sort((a, b) => b.balance!.compareTo(a.balance!));
 
-  /// Sum of every known balance.
-  double get netWorth => accounts.fold(0, (t, a) => t + (a.inTotal ? a.balance ?? 0 : 0));
+  /// Sum of every known balance on the person's own and joint accounts that count in net worth.
+  double get netWorth => accounts.fold(0, (t, a) => t + (a.inTotal && !a.apart ? a.balance ?? 0 : 0));
 
   /// What open loans change: money people still owe the person, less what they still owe others.
   /// Zero when there are none.
@@ -335,7 +336,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The person's name as their bank and wallet messages give it, or null.
   String? get detectedName {
-    final n = _owner ??= ownerName(txs) ?? '';
+    // A business's or someone else's account greets them, not the person.
+    final n = _owner ??= ownerName(txs.where((t) => !t.apart)) ?? '';
     return n.isEmpty ? null : n;
   }
 
@@ -353,6 +355,30 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     n.isEmpty ? repo.deleteSetting('acct_number_$id') : repo.setSetting('acct_number_$id', n);
     notifyListeners();
   }
+
+  /// The name to print on account [a]'s card: one typed for it; else, for the person's own or a
+  /// joint account, the profile name; for a business's or someone else's, the name its messages greet.
+  String? holderName(Account a) {
+    final typed = _repo?.getSetting('acct_holder_${a.id}')?.trim();
+    if (typed != null && typed.isNotEmpty) return typed;
+    if (!a.apart) return profileName;
+    for (final t in txs) {
+      if (t.accountId != a.id || t.raw == null) continue;
+      final g = greetingName(t.raw!);
+      if (g != null) return g.join(' ');
+    }
+    return null;
+  }
+
+  /// Saves the name on account [a]'s card. For the person's own account it is their profile name.
+  void setHolderName(Account a, String name) {
+    if (a.whose == Whose.mine) return setProfileName(name);
+    final n = name.trim();
+    n.isEmpty ? repo.deleteSetting('acct_holder_${a.id}') : repo.setSetting('acct_holder_${a.id}', n);
+    notifyListeners();
+  }
+
+  void setWhose(int id, Whose whose) => mutate((r) => r.updateAccount(id, whose: whose));
 
   void setProfileName(String name) {
     final n = name.trim();

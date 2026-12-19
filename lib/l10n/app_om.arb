@@ -634,5 +634,16 @@
   "a11yCard": "{bank}, {kind}, lakkoofsa {number}, haftee {balance}. Daldala isaa bana.",
   "catMoneyIn": "Maallaqa galu",
   "afterLoans": "Liqii kennitee fi liqii sirra jiru erga herreggeen booda {amount}",
-  "popupHowTo": "Itti aansee Android tarree appilee bana. Achitti Kise tuqi, \"Appilee biroo irratti akka mul'atu hayyami\" banii, booda deebi'i."
+  "popupHowTo": "Itti aansee Android tarree appilee bana. Achitti Kise tuqi, \"Appilee biroo irratti akka mul'atu hayyami\" banii, booda deebi'i.",
+  "whoseAccount": "Herrega eenyuu",
+  "whoseMine": "Kan koo",
+  "whoseMineBody": "Maallaqa kee. Hunda keessatti lakkaa'ama.",
+  "whoseJoint": "Kan waloo",
+  "whoseJointBody": "Hiriyaa gaa'elaa ykn maatii waliin kan qooddattu. Akka kan keetiitti lakkaa'ama.",
+  "whoseBusiness": "Kan daldalaa",
+  "whoseBusinessBody": "Herrega dhaabbataa ykn suuqii. Ida'ama kee keessatti hin lakkaa'amu.",
+  "whoseOther": "Kan nama biraa",
+  "whoseOtherBody": "Maallaqa warraaf, gareef ykn iddiriif eegdu. Ida'ama kee keessatti hin lakkaa'amu.",
+  "apartBusiness": "Herrega daldalaa waan ta'eef ida'ama kee keessatti hin lakkaa'amu",
+  "apartOther": "Herrega nama biraa waan ta'eef ida'ama kee keessatti hin lakkaa'amu"
 }

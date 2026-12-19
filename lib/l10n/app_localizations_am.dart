@@ -2254,4 +2254,38 @@ class LAm extends L {
   @override
   String get popupHowTo =>
       'ቀጥሎ አንድሮይድ የመተግበሪያዎች ዝርዝር ይከፍታል። እዚያ ኪሴን ይንኩ፣ \"በሌሎች መተግበሪያዎች ላይ እንዲታይ ፍቀድ\" የሚለውን ያብሩ፣ ከዚያ ይመለሱ።';
+
+  @override
+  String get whoseAccount => 'የማን ሂሳብ ነው';
+
+  @override
+  String get whoseMine => 'የእኔ';
+
+  @override
+  String get whoseMineBody => 'የራስዎ ገንዘብ። በሁሉም ይቆጠራል።';
+
+  @override
+  String get whoseJoint => 'የጋራ';
+
+  @override
+  String get whoseJointBody => 'ከትዳር አጋርዎ ወይም ከቤተሰብ ጋር የሚጋሩት። እንደ ራስዎ ይቆጠራል።';
+
+  @override
+  String get whoseBusiness => 'የድርጅት';
+
+  @override
+  String get whoseBusinessBody => 'የኩባንያ ወይም የሱቅ ሂሳብ። ከግል ድምርዎ ውጭ ይሆናል።';
+
+  @override
+  String get whoseOther => 'የሌላ ሰው';
+
+  @override
+  String get whoseOtherBody =>
+      'ለወላጅ፣ ለቡድን ወይም ለዕድር የሚይዙት ገንዘብ። ከግል ድምርዎ ውጭ ይሆናል።';
+
+  @override
+  String get apartBusiness => 'የድርጅት ሂሳብ ስለሆነ ከግል ድምርዎ ውጭ ነው';
+
+  @override
+  String get apartOther => 'የሌላ ሰው ሂሳብ ስለሆነ ከግል ድምርዎ ውጭ ነው';
 }

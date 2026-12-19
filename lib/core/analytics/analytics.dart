@@ -9,7 +9,9 @@ import '../model/models.dart';
 DateTime monthStart(DateTime d) => monthStartIn(d);
 DateTime nextMonth(DateTime d) => monthEndIn(d);
 
-bool _counts(Tx t) => !t.excluded;
+/// Counted in the person's own figures: not left out by hand, and not on a business account or
+/// someone else's account.
+bool _counts(Tx t) => !t.excluded && !t.apart;
 
 class MonthSummary {
   const MonthSummary(this.month, this.income, this.expense, this.fees);

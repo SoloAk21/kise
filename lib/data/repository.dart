@@ -218,11 +218,19 @@ class Repository {
           balanceAt: _date(r['balance_at']),
           hidden: r['is_hidden'] == 1,
           inTotal: r['in_total'] != 0,
+          whose: whoseFromName(r['whose'] as String?),
         ),
       )
       .toList();
 
-  void updateAccount(int id, {String? label, bool? hidden, double? balance, bool? inTotal}) {
+  void updateAccount(int id, {String? label, bool? hidden, double? balance, bool? inTotal, Whose? whose}) {
+    if (whose != null) {
+      final wasApart = _apart(id);
+      db.execute('UPDATE accounts SET whose = ? WHERE id = ?', [whose.name, id]);
+      if (_apart(id) != wasApart) _reconsiderPairs(id);
+      // A business's or someone else's balance isn't the person's money; their own or a joint one is.
+      inTotal ??= whose == Whose.mine || whose == Whose.joint;
+    }
     if (inTotal != null) db.execute('UPDATE accounts SET in_total = ? WHERE id = ?', [inTotal ? 1 : 0, id]);
     if (label != null) db.execute('UPDATE accounts SET label = ? WHERE id = ?', [label, id]);
     if (hidden != null) db.execute('UPDATE accounts SET is_hidden = ? WHERE id = ?', [hidden ? 1 : 0, id]);
@@ -622,14 +630,52 @@ class Repository {
     final other = p.direction == Direction.credit ? Direction.debit : Direction.credit;
     const window = 15 * 60 * 1000;
     final match = db.select(
-      'SELECT id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
+      'SELECT id, account_id FROM transactions WHERE id != ? AND account_id IS NOT NULL AND account_id != ? '
       'AND direction = ? AND is_excluded = 0 AND is_manual = 0 AND deleted_at IS NULL AND abs(amount - ?) < 0.005 '
       'AND occurred_at BETWEEN ? AND ? '
       'AND kind IN (\'transfer\', \'deposit\', \'withdrawal\') ORDER BY abs(occurred_at - ?) LIMIT 1',
       [id, acct, other.name, p.amount, ms - window, ms + window, ms],
     );
     if (match.isEmpty) return;
+    // Money between the person's own account and a business's or someone else's really leaves or
+    // reaches their pocket (paying into the shop, a salary from the company): both sides stay counted.
+    if (_apart(acct) != _apart(match.first['account_id'] as int)) return;
     db.execute('UPDATE transactions SET is_excluded = 1 WHERE id IN (?, ?)', [id, match.first['id']]);
+  }
+
+  /// After account [acct] becomes (or stops being) a business's or someone else's, its transfers
+  /// with the person's own accounts are paired again by the rule in [_pairOwnTransfer]: unpaired
+  /// when they now cross between the person's money and someone else's, paired when they no longer do.
+  void _reconsiderPairs(int acct) {
+    const window = 15 * 60 * 1000;
+    final apart = _apart(acct);
+    if (!apart && getSetting('pair_transfers') == '0') return;
+    final mine = db.select(
+      'SELECT id, direction, amount, occurred_at, is_excluded FROM transactions WHERE account_id = ? '
+      "AND is_manual = 0 AND deleted_at IS NULL AND kind IN ('transfer', 'deposit', 'withdrawal')",
+      [acct],
+    );
+    for (final t in mine) {
+      final excluded = t['is_excluded'] as int;
+      // Now apart: undo pairs made earlier (both sides left out). No longer apart: pair what's counted.
+      if ((apart && excluded == 0) || (!apart && excluded == 1)) continue;
+      final other = t['direction'] == Direction.credit.name ? Direction.debit.name : Direction.credit.name;
+      final ms = t['occurred_at'] as int;
+      final match = db.select(
+        "SELECT t.id FROM transactions t JOIN accounts a ON a.id = t.account_id AND a.whose IN ('mine', 'joint') "
+        'WHERE t.account_id != ? AND t.direction = ? AND t.is_excluded = ? AND t.is_manual = 0 '
+        'AND t.deleted_at IS NULL AND abs(t.amount - ?) < 0.005 AND t.occurred_at BETWEEN ? AND ? '
+        "AND t.kind IN ('transfer', 'deposit', 'withdrawal') ORDER BY abs(t.occurred_at - ?) LIMIT 1",
+        [acct, other, excluded, t['amount'], ms - window, ms + window, ms],
+      );
+      if (match.isEmpty) continue;
+      db.execute('UPDATE transactions SET is_excluded = ? WHERE id IN (?, ?)', [apart ? 0 : 1, t['id'], match.first['id']]);
+    }
+  }
+
+  bool _apart(int acct) {
+    final w = db.select('SELECT whose FROM accounts WHERE id = ?', [acct]).firstOrNull?['whose'] as String?;
+    return w == Whose.business.name || w == Whose.other.name;
   }
 
   /// Keeps each account at its newest balance. A message that states the balance sets it, unless a
@@ -856,8 +902,15 @@ class Repository {
 
   void _mergeAccount(int from, int into) {
     db.execute('UPDATE transactions SET account_id = ? WHERE account_id = ?', [into, from]);
-    final hidden = db.select('SELECT is_hidden FROM accounts WHERE id = ?', [from]).first['is_hidden'];
-    if (hidden == 0) db.execute('UPDATE accounts SET is_hidden = 0 WHERE id = ?', [into]);
+    final old = db.select('SELECT is_hidden, whose, in_total FROM accounts WHERE id = ?', [from]).first;
+    if (old['is_hidden'] == 0) db.execute('UPDATE accounts SET is_hidden = 0 WHERE id = ?', [into]);
+    // A choice made on the copy that goes away (joint, business, someone else's) carries over.
+    if (old['whose'] != Whose.mine.name) {
+      db.execute(
+        "UPDATE accounts SET whose = ?, in_total = ? WHERE id = ? AND whose = 'mine'",
+        [old['whose'], old['in_total'], into],
+      );
+    }
     for (final g in db.select('SELECT id, account_ids FROM goals WHERE account_ids != \'\'')) {
       final ids = (g['account_ids'] as String).split(',').map((e) => e == '$from' ? '$into' : e).toSet().join(',');
       db.execute('UPDATE goals SET account_ids = ? WHERE id = ?', [ids, g['id']]);
@@ -869,8 +922,11 @@ class Repository {
     if (seen.isNotEmpty) setSetting('acct_seen_$into', seen);
     final typed = getSetting('acct_number_$from');
     if (typed != null && (getSetting('acct_number_$into') ?? '').isEmpty) setSetting('acct_number_$into', typed);
+    final name = getSetting('acct_holder_$from');
+    if (name != null && (getSetting('acct_holder_$into') ?? '').isEmpty) setSetting('acct_holder_$into', name);
     deleteSetting('acct_seen_$from');
     deleteSetting('acct_number_$from');
+    deleteSetting('acct_holder_$from');
     db.execute('DELETE FROM accounts WHERE id = ?', [from]);
   }
 
@@ -972,7 +1028,10 @@ class Repository {
 
   // ---------------------------------------------------------------- transactions
   List<Tx> transactions() => db
-      .select('SELECT * FROM transactions WHERE deleted_at IS NULL ORDER BY occurred_at DESC, id DESC')
+      .select(
+        'SELECT t.*, a.whose AS acct_whose FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id '
+        'WHERE t.deleted_at IS NULL ORDER BY t.occurred_at DESC, t.id DESC',
+      )
       .map(_tx)
       .toList();
 
@@ -1084,6 +1143,7 @@ class Repository {
     smsId: r['sms_id'] as int?,
     splits: Tx.parseSplits(r['splits'] as String?),
     needsReview: r['review'] == 1,
+    whose: r.containsKey('acct_whose') ? whoseFromName(r['acct_whose'] as String?) : Whose.mine,
   );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);

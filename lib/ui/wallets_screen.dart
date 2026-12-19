@@ -41,7 +41,6 @@ class _WalletsScreenState extends State<WalletsScreen> {
     final hasCash = groups.containsKey(cashProvider.id);
     final i = cards.isEmpty ? 0 : _index.clamp(0, cards.length - 1);
     final a = cards.isEmpty ? null : cards[i];
-    final holder = s.profileName;
 
     return Scaffold(
       appBar: AppBar(
@@ -88,14 +87,14 @@ class _WalletsScreenState extends State<WalletsScreen> {
                 child: BankCard(
                   account: cards[k],
                   lang: lang,
-                  holder: holder,
+                  holder: s.holderName(cards[k]),
                   fullNumber: s.accountNumber(cards[k].id),
                   seenNumber: s.accountSeen(cards[k].id),
                   hideNumber: s.hideAmounts,
                 ),
               ),
             ),
-          if (a != null) ...[const SizedBox(height: 8), _CardDetails(account: a, holder: holder), _Latest(account: a)],
+          if (a != null) ...[const SizedBox(height: 8), _CardDetails(account: a, holder: s.holderName(a)), _Latest(account: a)],
           Group(
             children: [
               ListTile(
@@ -215,7 +214,7 @@ class _CardDetails extends StatelessWidget {
           ],
         ),
       );
-      if (v != null) s.setProfileName(v);
+      if (v != null) s.setHolderName(a, v);
     }
 
     return Group(
@@ -255,7 +254,8 @@ class _CardDetails extends StatelessWidget {
           subtitle: Text(
             [
               if (a.balanceAt != null) l.cardUpdated(shortDate(a.balanceAt!, lang)),
-              if (!a.inTotal) l.notCounted,
+              if (a.whose != Whose.mine) whoseLabel(a.whose, l),
+              if (!a.inTotal || a.apart) l.notCounted,
             ].join(' · '),
             maxLines: 2,
           ),
@@ -319,6 +319,7 @@ class AccountTxScreen extends StatelessWidget {
     final lang = langOf(context);
     final l = L.of(context);
     final list = s.txs.where((t) => t.accountId == account.id).toList();
+    final current = s.account(account.id) ?? account;
     return Scaffold(
       appBar: AppBar(
         title: Text(accountLabel(account, lang)),
@@ -339,7 +340,7 @@ class AccountTxScreen extends StatelessWidget {
             child: BankCard(
               account: s.account(account.id) ?? account,
               lang: lang,
-              holder: s.profileName,
+              holder: s.holderName(s.account(account.id) ?? account),
               fullNumber: s.accountNumber(account.id),
               seenNumber: s.accountSeen(account.id),
               hideNumber: s.hideAmounts,
@@ -348,13 +349,22 @@ class AccountTxScreen extends StatelessWidget {
           if (account.providerId != cashProvider.id)
             Group(
               children: [
-                SwitchTile(
-                  secondary: const Icon(Icons.functions),
-                  title: Text(l.countInTotal),
-                  subtitle: Text(l.countInTotalBody),
-                  value: (s.account(account.id) ?? account).inTotal,
-                  onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+                ListTile(
+                  leading: const Icon(Icons.people_outline),
+                  title: Text(l.whoseAccount),
+                  subtitle: Text(whoseLabel(current.whose, l)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => chooseWhose(context, current),
                 ),
+                // A business's or someone else's account is always out of the person's totals.
+                if (!current.apart)
+                  SwitchTile(
+                    secondary: const Icon(Icons.functions),
+                    title: Text(l.countInTotal),
+                    subtitle: Text(l.countInTotalBody),
+                    value: current.inTotal,
+                    onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+                  ),
               ],
             ),
           if (list.isEmpty) EmptyState(title: l.noTransactions, body: ''),
@@ -497,4 +507,57 @@ Future<void> countCash(BuildContext context) async {
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.cashSaved(money(total, lang)))));
   }
+}
+
+/// "Joint", "Business", "Someone else's" or "Mine".
+String whoseLabel(Whose w, L l) => switch (w) {
+  Whose.mine => l.whoseMine,
+  Whose.joint => l.whoseJoint,
+  Whose.business => l.whoseBusiness,
+  Whose.other => l.whoseOther,
+};
+
+/// Asks whose money account [a] holds and saves the answer.
+Future<void> chooseWhose(BuildContext context, Account a) async {
+  final s = AppScope.of(context);
+  final l = L.of(context);
+  final theme = Theme.of(context);
+  String body(Whose w) => switch (w) {
+    Whose.mine => l.whoseMineBody,
+    Whose.joint => l.whoseJointBody,
+    Whose.business => l.whoseBusinessBody,
+    Whose.other => l.whoseOtherBody,
+  };
+  final picked = await showDialog<Whose>(
+    context: context,
+    builder: (ctx) => SimpleDialog(
+      title: Text(l.whoseAccount),
+      children: [
+        for (final w in Whose.values)
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, w),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  w == a.whose ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                  color: w == a.whose ? theme.colorScheme.primary : null,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(whoseLabel(w, l), style: theme.textTheme.titleSmall),
+                      Text(body(w), style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
+  if (picked != null && picked != a.whose) s.setWhose(a.id, picked);
 }

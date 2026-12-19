@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kise/core/analytics/analytics.dart';
 import 'package:kise/core/crypto/crypto.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/data/database.dart';
@@ -256,7 +257,7 @@ void main() {
       r.db.execute('ALTER TABLE goals DROP COLUMN kind;');
       r.db.execute('ALTER TABLE goals DROP COLUMN account_ids;');
       r.db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover;');
-      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review;');
+      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review;');
       r.db.execute('PRAGMA user_version = 1;');
       r.close();
       final again = openRepo();
@@ -339,7 +340,7 @@ void main() {
   test('a schema 2 database is upgraded in place', () {
     final key = Uint8List(32)..fillRange(0, 32, 7);
     var db = openDatabase('${dir.path}/t.db', key);
-    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review; PRAGMA user_version = 2;');
+    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review; PRAGMA user_version = 2;');
     db.close();
     final r = Repository(openDatabase('${dir.path}/t.db', key));
     r.seedIfEmpty();
@@ -388,6 +389,81 @@ void main() {
       r.importSms([sms(1, 'CBE', cbeOut, t0), sms(2, '127', teleIn400, t0.add(const Duration(hours: 3)))]);
       expect(r.transactions().any((t) => t.excluded), isFalse);
       r.close();
+    });
+  });
+
+  group('whose account', () {
+    final t0 = DateTime(2026, 12, 1, 10);
+    final teleIn400 = teleIn.replaceAll('150.00', '400.00');
+    int tele(Repository r) => r.accounts().singleWhere((a) => a.providerId == 'telebirr').id;
+
+    test('every account starts as the person\'s own', () {
+      final r = openRepo();
+      r.importSms([sms(1, 'CBE', cbeOut, t0)]);
+      expect(r.accounts().single.whose, Whose.mine);
+      expect(r.transactions().single.apart, isFalse);
+      r.close();
+    });
+
+    test('a business account leaves net worth and the month\'s figures but keeps its history', () {
+      final r = openRepo();
+      r.importSms([sms(2, '127', teleIn, t0)]);
+      final id = tele(r);
+      expect(summarize(r.transactions(), t0).income, 150);
+      r.updateAccount(id, whose: Whose.business);
+      final a = r.accounts().single;
+      expect(a.whose, Whose.business);
+      expect(a.apart, isTrue);
+      expect(a.inTotal, isFalse);
+      final txs = r.transactions();
+      expect(txs.single.apart, isTrue);
+      expect(summarize(txs, t0).income, 0);
+      // Back to joint: the person's money again.
+      r.updateAccount(id, whose: Whose.joint);
+      expect(r.accounts().single.inTotal, isTrue);
+      expect(summarize(r.transactions(), t0).income, 150);
+      r.close();
+    });
+
+    test('money between the person\'s account and a business\'s stays counted on their side', () {
+      final r = openRepo();
+      r.importSms([sms(1, 'CBE', cbeOut, t0), sms(2, '127', teleIn400, t0.add(const Duration(minutes: 2)))]);
+      expect(r.transactions().every((t) => t.excluded), isTrue); // paired as an own transfer
+      r.updateAccount(tele(r), whose: Whose.business);
+      var txs = r.transactions();
+      expect(txs.any((t) => t.excluded), isFalse);
+      // The CBE side is money out of the person's pocket; the business side is out of their figures.
+      expect(summarize(txs, t0).expense, greaterThanOrEqualTo(400));
+      expect(summarize(txs, t0).income, 0);
+      // Marked back as theirs: paired again.
+      r.updateAccount(tele(r), whose: Whose.mine);
+      txs = r.transactions();
+      expect(txs.every((t) => t.excluded), isTrue);
+      r.close();
+    });
+
+    test('a transfer that arrives after the account is marked someone else\'s is not paired', () {
+      final r = openRepo();
+      r.importSms([sms(2, '127', teleIn, t0)]);
+      r.updateAccount(tele(r), whose: Whose.other);
+      r.importSms([
+        sms(3, 'CBE', cbeOut, t0.add(const Duration(days: 1))),
+        sms(4, '127', teleIn400, t0.add(const Duration(days: 1, minutes: 1))),
+      ]);
+      expect(r.transactions().any((t) => t.excluded), isFalse);
+      r.close();
+    });
+
+    test('the choice survives a backup and restore', () {
+      final a = openRepo();
+      a.importSms([sms(2, '127', teleIn, t0)]);
+      a.updateAccount(tele(a), whose: Whose.other);
+      final snap = a.snapshot();
+      a.close();
+      final b = Repository(openDatabase('${dir.path}/b.db', Uint8List(32)..fillRange(0, 32, 9)))..seedIfEmpty();
+      b.restore(snap);
+      expect(b.accounts().single.whose, Whose.other);
+      b.close();
     });
   });
 }

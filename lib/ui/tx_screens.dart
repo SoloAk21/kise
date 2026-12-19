@@ -409,6 +409,12 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
           onChanged: (v) => s.repo.updateTx(t.copyWith(note: v)),
           onEditingComplete: s.reload,
         ),
+        if (t.apart)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: Text(t.whose == Whose.business ? l.apartBusiness : l.apartOther),
+          ),
         SwitchTile(
           contentPadding: EdgeInsets.zero,
           value: t.excluded,

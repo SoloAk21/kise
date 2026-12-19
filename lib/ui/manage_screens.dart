@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
@@ -28,11 +29,16 @@ class AccountsScreen extends StatelessWidget {
                 style: a.hidden ? const TextStyle(decoration: TextDecoration.lineThrough) : null,
               ),
               subtitle: Text(
-                [a.balance == null ? '—' : money(a.balance!, lang), if (!a.inTotal) l.notCounted].join(' · '),
+                [
+                  a.balance == null ? '—' : money(a.balance!, lang),
+                  if (a.whose != Whose.mine) whoseLabel(a.whose, l),
+                  if (!a.inTotal || a.apart) l.notCounted,
+                ].join(' · '),
               ),
               trailing: PopupMenuButton<String>(
                 onSelected: (v) async {
                   if (v == 'balance') return correctBalance(context, a);
+                  if (v == 'whose') return chooseWhose(context, a);
                   if (v == 'total') s.mutate((r) => r.updateAccount(a.id, inTotal: !a.inTotal));
                   if (v == 'hide') s.mutate((r) => r.updateAccount(a.id, hidden: !a.hidden));
                   if (v == 'rename') {
@@ -58,7 +64,8 @@ class AccountsScreen extends StatelessWidget {
                 itemBuilder: (_) => [
                   PopupMenuItem(value: 'rename', child: Text(l.rename)),
                   if (a.providerId != 'cash') PopupMenuItem(value: 'balance', child: Text(l.correctBalance)),
-                  CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
+                  if (a.providerId != 'cash') PopupMenuItem(value: 'whose', child: Text(l.whoseAccount)),
+                  if (!a.apart) CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
                   PopupMenuItem(value: 'hide', child: Text(a.hidden ? l.show : l.hide)),
                 ],
               ),

@@ -8,6 +8,19 @@ enum TxKind { transfer, payment, deposit, withdrawal, airtime, bill, loan, other
 
 Direction directionFromName(String s) => Direction.values.firstWhere((d) => d.name == s, orElse: () => Direction.debit);
 
+/// Whose money an account holds. Kise first reads every account as the person's own.
+/// - [mine]: the person's own account.
+/// - [joint]: shared with someone (a የጋራ account with a spouse or family): the person's money too,
+///   so it counts like their own.
+/// - [business]: a company or shop account the person runs or signs for.
+/// - [other]: someone else's money the person looks after (a parent's account, a group's or a
+///   church's account, a SIM they top up for a relative).
+/// Business and other accounts stay visible, with their own balance and history, but are kept out
+/// of the person's net worth, spending, income, budgets, reports and profile name.
+enum Whose { mine, joint, business, other }
+
+Whose whoseFromName(String? s) => Whose.values.firstWhere((w) => w.name == s, orElse: () => Whose.mine);
+
 TxKind kindFromName(String s) => TxKind.values.firstWhere((k) => k.name == s, orElse: () => TxKind.other);
 
 /// Result of parsing one SMS. Amounts are in birr.
@@ -64,6 +77,7 @@ class Account {
     this.balanceAt,
     this.hidden = false,
     this.inTotal = true,
+    this.whose = Whose.mine,
   });
   final int id;
   final String providerId;
@@ -75,6 +89,12 @@ class Account {
 
   /// Counted in net worth. Off for an account that isn't the person's own money.
   final bool inTotal;
+
+  /// Whose money this is: the person's own, joint, a business's or someone else's.
+  final Whose whose;
+
+  /// A business account or someone else's: shown, but kept out of the person's own figures.
+  bool get apart => whose == Whose.business || whose == Whose.other;
 }
 
 class Category {
@@ -125,6 +145,7 @@ class Tx {
     this.smsId,
     this.splits = const [],
     this.needsReview = false,
+    this.whose = Whose.mine,
   });
 
   final int id;
@@ -151,6 +172,12 @@ class Tx {
 
   /// The parser was not sure about this one; shown under "Check these".
   final bool needsReview;
+
+  /// Whose account this happened on (from the account, not stored on the transaction).
+  final Whose whose;
+
+  /// On a business account or someone else's: kept out of the person's own totals.
+  bool get apart => whose == Whose.business || whose == Whose.other;
 
   /// Where the money went, by category: each split part, then the rest (with the charges)
   /// under [categoryId].
@@ -203,6 +230,7 @@ class Tx {
       smsId: smsId,
       splits: splits ?? this.splits,
       needsReview: needsReview,
+      whose: whose,
     );
   }
 }

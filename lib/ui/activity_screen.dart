@@ -281,8 +281,10 @@ class _Totals extends StatelessWidget {
     final lang = langOf(context);
     final theme = Theme.of(context);
     var inSum = 0.0, outSum = 0.0;
+    // A business's or someone else's account counts only when the list is that account's alone.
+    final allApart = list.isNotEmpty && list.every((t) => t.apart);
     for (final t in list) {
-      if (t.excluded) continue;
+      if (t.excluded || (t.apart && !allApart)) continue;
       if (t.direction == Direction.credit) {
         inSum += t.amount;
       } else {

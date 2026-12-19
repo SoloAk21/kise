@@ -1329,5 +1329,16 @@
       }
     }
   },
-  "popupHowTo": "Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back."
+  "popupHowTo": "Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back.",
+  "whoseAccount": "Whose account",
+  "whoseMine": "Mine",
+  "whoseMineBody": "Your own money. Counts in everything.",
+  "whoseJoint": "Joint",
+  "whoseJointBody": "Shared with your spouse or family. Counts as yours.",
+  "whoseBusiness": "Business",
+  "whoseBusinessBody": "A company or shop account. Kept out of your own totals.",
+  "whoseOther": "Someone else's",
+  "whoseOtherBody": "Money you look after for a parent, a group or an iddir. Kept out of your own totals.",
+  "apartBusiness": "On a business account, so it's kept out of your own totals",
+  "apartOther": "On someone else's account, so it's kept out of your own totals"
 }

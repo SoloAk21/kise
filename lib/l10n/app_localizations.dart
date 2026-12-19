@@ -3909,6 +3909,72 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Android opens a list of apps next. Tap Kise there, turn on \"Allow display over other apps\", then come back.'**
   String get popupHowTo;
+
+  /// No description provided for @whoseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose account'**
+  String get whoseAccount;
+
+  /// No description provided for @whoseMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get whoseMine;
+
+  /// No description provided for @whoseMineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own money. Counts in everything.'**
+  String get whoseMineBody;
+
+  /// No description provided for @whoseJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint'**
+  String get whoseJoint;
+
+  /// No description provided for @whoseJointBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with your spouse or family. Counts as yours.'**
+  String get whoseJointBody;
+
+  /// No description provided for @whoseBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get whoseBusiness;
+
+  /// No description provided for @whoseBusinessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A company or shop account. Kept out of your own totals.'**
+  String get whoseBusinessBody;
+
+  /// No description provided for @whoseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else\'s'**
+  String get whoseOther;
+
+  /// No description provided for @whoseOtherBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you look after for a parent, a group or an iddir. Kept out of your own totals.'**
+  String get whoseOtherBody;
+
+  /// No description provided for @apartBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'On a business account, so it\'s kept out of your own totals'**
+  String get apartBusiness;
+
+  /// No description provided for @apartOther.
+  ///
+  /// In en, this message translates to:
+  /// **'On someone else\'s account, so it\'s kept out of your own totals'**
+  String get apartOther;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

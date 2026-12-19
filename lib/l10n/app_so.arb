@@ -634,5 +634,16 @@
   "a11yCard": "{bank}, {kind}, lambar {number}, haraa {balance}. Wuxuu furaa dhaqdhaqaaqiisa.",
   "catMoneyIn": "Lacag soo gala",
   "afterLoans": "{amount} marka la xisaabiyo amaahda aad bixisay iyo tan lagugu leeyahay",
-  "popupHowTo": "Android wuxuu marka xigta furayaa liiska apps-ka. Halkaas ku taabo Kise, daar \"U oggolow inuu ka muuqdo apps-ka kale\", kadibna soo noqo."
+  "popupHowTo": "Android wuxuu marka xigta furayaa liiska apps-ka. Halkaas ku taabo Kise, daar \"U oggolow inuu ka muuqdo apps-ka kale\", kadibna soo noqo.",
+  "whoseAccount": "Akoonkan waa kuma leeyahay",
+  "whoseMine": "Kayga",
+  "whoseMineBody": "Lacagtaada. Meel walba waa lagu tiriyaa.",
+  "whoseJoint": "Wadaag",
+  "whoseJointBody": "Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Waxaa loo tiriyaa sida kaaga.",
+  "whoseBusiness": "Ganacsi",
+  "whoseBusinessBody": "Akoon shirkad ama dukaan. Laguma daro wadartaada gaarka ah.",
+  "whoseOther": "Qof kale",
+  "whoseOtherBody": "Lacag aad u haysid waalid, koox ama iddir. Laguma daro wadartaada gaarka ah.",
+  "apartBusiness": "Akoon ganacsi weeye, markaa laguma daro wadartaada gaarka ah",
+  "apartOther": "Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah"
 }

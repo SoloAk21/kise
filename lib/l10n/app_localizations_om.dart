@@ -2319,4 +2319,42 @@ class LOm extends L {
   @override
   String get popupHowTo =>
       'Itti aansee Android tarree appilee bana. Achitti Kise tuqi, \"Appilee biroo irratti akka mul\'atu hayyami\" banii, booda deebi\'i.';
+
+  @override
+  String get whoseAccount => 'Herrega eenyuu';
+
+  @override
+  String get whoseMine => 'Kan koo';
+
+  @override
+  String get whoseMineBody => 'Maallaqa kee. Hunda keessatti lakkaa\'ama.';
+
+  @override
+  String get whoseJoint => 'Kan waloo';
+
+  @override
+  String get whoseJointBody =>
+      'Hiriyaa gaa\'elaa ykn maatii waliin kan qooddattu. Akka kan keetiitti lakkaa\'ama.';
+
+  @override
+  String get whoseBusiness => 'Kan daldalaa';
+
+  @override
+  String get whoseBusinessBody =>
+      'Herrega dhaabbataa ykn suuqii. Ida\'ama kee keessatti hin lakkaa\'amu.';
+
+  @override
+  String get whoseOther => 'Kan nama biraa';
+
+  @override
+  String get whoseOtherBody =>
+      'Maallaqa warraaf, gareef ykn iddiriif eegdu. Ida\'ama kee keessatti hin lakkaa\'amu.';
+
+  @override
+  String get apartBusiness =>
+      'Herrega daldalaa waan ta\'eef ida\'ama kee keessatti hin lakkaa\'amu';
+
+  @override
+  String get apartOther =>
+      'Herrega nama biraa waan ta\'eef ida\'ama kee keessatti hin lakkaa\'amu';
 }
