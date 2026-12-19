@@ -56,6 +56,7 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 ## If something looks wrong
 | Problem | Fix |
 |---|---|
+| A joint (የጋራ), company or someone else's account is mixed into my money | Wallets > tap the account > **Whose account**: *Joint* (still yours), *Business* or *Someone else's*. Business and someone else's accounts leave your net worth, spending, income and budgets; money between them and your accounts counts as money in or out. |
 | Balance or net worth differs from the bank | Wallets > tap the account > pencil > type what your bank app shows. New messages carry on from it. An account that isn't yours (a shared SIM)? Turn off **Count in net worth** on the same page. |
 | Wrong category | Open the transaction, pick the right one. Kise remembers. |
 | Alerts are late or missing | Settings > Alerts > **Keep alerts working**. |

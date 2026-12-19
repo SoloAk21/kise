@@ -1,0 +1,3 @@
+- Whose account: mark any account as Mine, Joint, Business or Someone else's (Wallets > card).
+- Business and someone else's accounts keep their own card and history but stay out of your net worth, spending, income, budgets and reports.
+- Money between your accounts and a business's now counts as money in or out; joint accounts count as yours.
