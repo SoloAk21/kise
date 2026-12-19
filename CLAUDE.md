@@ -84,6 +84,7 @@ seed SMS with `bash tool/emu_seed_sms.sh`. See README "Testing on an emulator".
   `lib/ui/theme.dart` and check it with `npx @google/design.md lint DESIGN.md`.
 - `docs/design-references/` (git-ignored, local clones): `awesome-design-md` (DESIGN.md templates),
   `awesome-design-systems`, `open-design`, `penpot` (Penpot MCP server + plugin). Read for ideas, never import code.
+- Mobile skills (security review, release and permissions audits, Flutter checks) live in `.claude/skills/`; see `.claude/skills/THIRD_PARTY.md`. Run their audits before a release.
 - Design skills live in `.claude/skills/` (Impeccable, UI UX Pro Max, Emil Kowalski, dimensional-drawing)
   and as `designer-skills` plugins in `.claude/settings.json`. Most target web; translate their advice
   to Flutter and to the rules above. MCP: `mobbin` (OAuth via `/mcp`) and `penpot` (local, start it first) in `.mcp.json`.

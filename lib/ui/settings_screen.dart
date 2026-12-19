@@ -35,6 +35,9 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  /// Asked once, not on every rebuild.
+  late final Future<String> _cloudPath = Native.cloudBackupPath();
+
   bool? _sms;
   bool _canLock = true;
   String? _folder;
@@ -555,7 +558,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Group(
           children: [
             FutureBuilder<String>(
-              future: Native.cloudBackupPath(),
+              future: _cloudPath,
               builder: (context, snap) {
                 final f = snap.data == null ? null : File(snap.data!);
                 final size = f != null && f.existsSync() ? f.lengthSync() : null;

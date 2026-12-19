@@ -136,7 +136,8 @@ class MainActivity : FlutterFragmentActivity() {
             val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.take(4000) ?: return null
             return "share:$text"
         }
-        return intent?.getStringExtra(EXTRA_ACTION)
+        // Any app can start Kise with this extra, so only the three known actions are taken.
+        return intent?.getStringExtra(EXTRA_ACTION)?.takeIf { it in ACTIONS }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -633,6 +634,7 @@ class MainActivity : FlutterFragmentActivity() {
         @Volatile
         var inForeground = false
         const val EXTRA_ACTION = "kise_action"
+        private val ACTIONS = setOf("add", "plan", "activity")
         private const val KEY_ALIAS = "kise_db_key_wrap"
         private const val MAX_IMPORT_BYTES = 64 * 1024 * 1024
         private const val AUTHENTICATORS =

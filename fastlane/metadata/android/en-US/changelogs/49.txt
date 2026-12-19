@@ -1,0 +1,2 @@
+- Security: Kise now only takes its own three shortcut actions when another app opens it.
+- Settings opens the backup screen without re-checking the backup file on every redraw.
