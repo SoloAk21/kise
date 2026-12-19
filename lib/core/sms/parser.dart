@@ -59,6 +59,12 @@ ParsedSms? parseBody(String providerId, String rawBody) {
   // VAT is 15 % of the service charge, so a message that prints only the VAT ("To 1000… In Commercial
   // Bank of Ethiopia VAT: 2.25") still tells the charge: 15.00.
   if (fee == 0 && vat > 0) fee = _round(vat / 0.15);
+  // "Service Charge of ETB0.50 and VAT(15%) of ETB0.08 with a total of ETB120.61" on ETB 120.00: the
+  // total carries a levy the message does not name (the 5 % disaster levy, 0.03). The total is what left.
+  if (total != null && total > amount && fee + vat > 0) {
+    final unnamed = _round(total - amount - fee - vat);
+    if (unnamed > 0 && unnamed <= fee) fee = _round(fee + unnamed);
+  }
   // "debited with ETB 40,011.50 including Service charge 10.00 and VAT 1.50": the charges are
   // inside the figure, so what was sent is 40,000.00. Counting them again overstated spending.
   var net = amount;
@@ -154,15 +160,16 @@ final _notWalletMoney = _lo(
 
 final _failedRe = _re(
   r'\b(failed|unsuccessful|declined|insufficient|was not successful|could not be completed|'
-  r'not processed|rejected|cancelled|canceled)\b|አልተሳካም|አልተሳካ|ውድቅ',
+  r'not processed|rejected|cancelled|canceled|has not been successful|failure response)\b|አልተሳካም|አልተሳካ|ውድቅ',
 );
 final _securityRe = _re(
-  r'\b(otp|one[- ]time password|verification code|password|pin code|pin|security code|'
+  r'\b(otp|one[- ]time password|verification code|password|passcode|activation code|pin code|pin|security code|'
   r'log ?in|logged in|new device)\b|የማረጋገጫ ኮድ|ሚስጥር ቁጥር|ፒን',
 );
 final _promoRe = _re(
   r'\b(win|wins|winner|won|congratulations|offer|discount|promo|promotion|bonus|lottery|'
-  r'campaign|subscribe|download|click|visit|dial \*|free|cashback|chance|prize|survey)\b|ይሸለሙ|ቅናሽ|ሽልማት|ዕድል',
+  r'campaign|subscribe|download|click|visit|dial \*|free|cashback|chance|prize|survey|'
+  r'discounts|bonuses|rewards?|get rewarded)\b|ይሸለሙ|ቅናሽ|ሽልማት|ዕድል|ተሸላሚ|ጉርሻ',
 );
 
 // Money set aside or a payment coming up: nothing moved yet. Only used once reading gave up, so a
@@ -220,8 +227,21 @@ RegExp _re(String p) => RegExp(p, caseSensitive: false);
 /// these run on every message.
 RegExp _lo(String p) => RegExp(p);
 
-String _clean(String s) {
+// Phones and gateways leave invisible characters in some messages: a private-use glyph between two
+// figures ("ETB1.75\uF8FDETB0.09"), zero-width marks inside words. The first is a gap, the rest nothing.
+final _privateUse = RegExp('[\uE000-\uF8FF]');
+final _zeroWidth = RegExp('[\u200B-\u200F\u2060\uFEFF]');
+
+/// [s] without the invisible characters above.
+String withoutInvisibles(String s) {
   var t = s;
+  if (_privateUse.hasMatch(t)) t = t.replaceAll(_privateUse, ' ');
+  if (_zeroWidth.hasMatch(t)) t = t.replaceAll(_zeroWidth, '');
+  return t;
+}
+
+String _clean(String s) {
+  var t = withoutInvisibles(s);
   if (t.contains('Fayda') || t.contains('fayda')) t = t.replaceAll(_fayda, '');
   // Safety footers ("Alert: Awash Bank will never ask for your PIN, password, or OTP…") are not
   // notices about this transaction; left in, they made whole alerts look like OTP messages.
@@ -266,7 +286,7 @@ double _sumAll(String body, List<RegExp> res) {
 
 final _noticeRe = _lo(
   r'\b(otp|one[- ]time password|verification code|password|pin code|failed|unsuccessful|'
-  r'insufficient|declined|was not successful|could not be completed)\b',
+  r'insufficient|declined|was not successful|has not been successful|could not be completed)\b',
 );
 
 final _reversal = _lo(r'\b(reversal|reversed|refund(?:ed)?)\b');
@@ -282,6 +302,8 @@ final _amountRes = <RegExp>[
     'transfer of|payment of|purchase of)\\s*$_cur\\s*$_num',
   ),
   _re('credited by [^.]{1,80}? with\\s*$_cur\\s*$_num'),
+  // telebirr: "You have paid one-time fee of ETB 100.00 for Mastercard … issuance": the fee is the payment.
+  _re('paid (?:an? )?(?:one[- ]time |monthly |annual |yearly )?(?:fee|charge|subscription)(?: fee)? of\\s*$_cur\\s*$_num'),
   _re('received (?:a |an )?(?:salary|payment|refund|cashback|bonus) of\\s*$_cur?\\s*$_num'),
   _re('(?:debited|credited) (?:by )?$_cur\\s*$_num'), // "debited by ETB 450.00", "debited ETB 1,000.00"
   _re('$_cur\\s*$_num\\s*(?:sent to|has been (?:debited|credited|deposited)|ገቢ)'), // M-PESA, Awash, CBE Amharic
@@ -352,13 +374,20 @@ final _weakCreditWords = _lo(
   return (c.start < d.start ? Direction.credit : Direction.debit, strong);
 }
 
+// Cash paid in at an agent: "credited with ETB 7,000.00 … via telebirr agent 123456".
+final _viaAgent = _lo(r'\bvia (?:\S+ )?agent\b');
+// M-PESA: "you have bought a Safaricom bundle of 5.00 Birr".
+final _bundle = _lo(r'\b(?:bought|purchased) an? [^.]{0,25}?\bbundle\b');
+// "repaid", never "prepaid" (a prepaid card is not a loan).
+final _repaid = _lo(r'(?<![a-z])repaid');
+
 TxKind _kind(String low, Direction dir) {
   final b = low;
   // Money coming back (a refund, a reversed payment, cashback) is not a transfer from someone.
   if (dir == Direction.credit && _moneyBack.hasMatch(b)) return TxKind.other;
   // Cash paid in, at a branch or to an agent: a deposit, even though an agent is named.
-  if (dir == Direction.credit && b.contains('deposit')) return TxKind.deposit;
-  if (b.contains('airtime') || b.contains('recharg') || b.contains('የአየር ሰዓት') || _package.hasMatch(b)) {
+  if (dir == Direction.credit && (b.contains('deposit') || _viaAgent.hasMatch(b))) return TxKind.deposit;
+  if (b.contains('airtime') || b.contains('recharg') || _bundle.hasMatch(b) || b.contains('የአየር ሰዓት') || _package.hasMatch(b)) {
     return TxKind.airtime;
   }
   if (_atm.hasMatch(b) || b.contains('withdraw') || b.contains('cash out') || b.contains('agent')) {
@@ -367,7 +396,7 @@ TxKind _kind(String low, Direction dir) {
   if (b.contains('pay bill') || b.contains('bill payment') || b.contains('utility') || _bill.hasMatch(b)) {
     return TxKind.bill;
   }
-  if (b.contains('repaid') || b.contains('loan') || b.contains('credit amount') || b.contains('credit request')) {
+  if (_repaid.hasMatch(b) || b.contains('loan') || b.contains('credit amount') || b.contains('credit request')) {
     return TxKind.loan;
   }
   if (b.contains('merchant') ||
@@ -396,7 +425,7 @@ final _feeRes = <RegExp>[
   _re('\\bS\\.\\s?charge\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'), // CBE: "debited with a S.charge of ETB 0.50"
   // Awash: "with charge of 9.00 VAT: 1.35", "Charge 5.00 VAT: 0.75" (never "Service charge" again).
   _re('(?<!service )(?<!S\\.)(?<!S\\. )\\bcharge\\s+(?:of\\s+)?$_cur?\\s*(\\d[\\d,]*(?:\\.\\d+)?)'),
-  _re('disaster (?:recovery|fund)(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
+  _re('disaster (?:recovery|fund|response)(?: fee)?(?:\\s*\\(\\d+%\\))?\\s*(?:levy)?\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('ED[DR]RF\\s*[-:]?\\s*$_cur?\\s*$_num'),
   _re('facilitation fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
   _re('transaction fee\\s*(?:of|is|:)?\\s*$_cur?\\s*$_num'),
@@ -475,7 +504,9 @@ final _counterpartyRes = <RegExp>[
   _re(r'\bpaid to ([^.(]{2,60}?)\s*(?:\(|\.| on |$)'),
   _re(r'\btransfer to ([A-Z][^.(]{1,58}?)\s*(?:\.|\(| on |$)'),
   _re(r'\bto [\d*xX]{4,} - ([^.]{2,60}?)(?: on |\.|$)'),
-  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+[^.]{0,80}? by ([^.]{2,60}?)(?:\.|,| on |$)'),
+  // Awash: "Credited with ETB 15000.00 on … by Mrs Selam Kebede Alemu via IPS Commercial Bank of Ethiopia."
+  // The route is cut off later, so the name and route together may run long.
+  _re(r'credited with (?:ETB|Birr)\s*[\d,.]+[^.]{0,80}? by ([^.]{2,100}?)(?:\.|,| on |$)'),
   _re(
     r"\b(?:purchase )?at ([A-Z][A-Za-z0-9 .&'-]{1,58}?)\s*(?:\(POS\)|\.| on | was | using |$)",
   ), // card payment at a shop
@@ -550,7 +581,7 @@ String? _counterparty(String body, String low, Direction dir) {
 // ("with payment Document Number"), a reference, the sending system ("BB Dashen Bank to Awash",
 // "Commercial Bank Of Ethiopia-B2C - Abebe"), the wallet ("telebirr from ***1050 to Abebe") or a title.
 final _nameTail = _re(r'\s+(?:via ips\b|with (?:payment|reference|ref)|to awash\b|c2b\b).*$');
-final _nameHead = _re(r'^(?:bb\s+|.*?-\s*b2c\s*-\s*|\S+ from [\d*xX]+ to\s+|(?:mr|mrs|ms|w/ro|ato)\.?\s+(?=\S+\s+\S))');
+final _nameHead = _re(r'^(?:bb\s+|.*?-\s*b2c\s*-\s*|\S+ from [\d*xX]+ to\s+|(?:mr|mrs|ms|miss|dr|w/ro|w/t|ato)\.?\s+(?=\S+\s+\S))');
 
 String _plainName(String n) {
   final t = n.replaceAll('%26', '&').replaceFirst(_nameTail, '').replaceFirst(_nameHead, '').trim();
@@ -575,7 +606,9 @@ final _moneyBack = RegExp(r'\b(?:refund(?:ed)?|revers(?:al|ed)|cashback|cash bac
 // How the money moved, not who sent it: never a name.
 final _channel = _re(
   r'^(?:mobile banking|internet banking|online banking|ussd|branch|teller|cash|transfer|own account)$|\batm\b|'
-  r'^cash (?:deposit|withdrawal)\b',
+  r'^cash (?:deposit|withdrawal)\b|'
+  // Awash cheque and interbank routing codes ("IR:PI0000…:ADDIS ABABA:CHQPNT") are not names.
+  r'^ir:',
 );
 final _vowel = RegExp('[AEIOUY]');
 final _twoCaps = RegExp('[A-Z]{2}');
@@ -614,6 +647,8 @@ final _acronyms = {
 /// A name as a person would write it: no phone or account number after it ("ABEBE KEBEDE 2517…",
 /// "Biniam Daniel(2519****2966)"), single spaces, and words in capitals only when the bank shouted
 /// the whole name ("SHOA SUPERMARKET" becomes "Shoa Supermarket"; "CBE" stays).
+final _trailAccount = _re(r'\s+account$');
+
 String tidyName(String raw) {
   var n = raw.replaceAll(_spaces, ' ').trim().replaceFirst(_leadId, '').trim();
   for (var i = 0; i < 4; i++) {
@@ -621,6 +656,8 @@ String tidyName(String raw) {
     if (t == n) break;
     n = t;
   }
+  // "… Fee Collection account": the word "account" is the bank's, not part of the name.
+  if (n.split(' ').length >= 3) n = n.replaceFirst(_trailAccount, '');
   // All in capitals, or two capitalised words in a row ("SAMUEL GEBREMEDHIN Shop"): shouting, not
   // acronyms, so each word gets a capital first letter. One short word like CMC stays.
   if ((n.contains(_twoCaps) && !n.contains(_lower)) || n.contains(_capsRun)) {

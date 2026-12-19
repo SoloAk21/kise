@@ -52,7 +52,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 38;
+  static const parserVersion = 39;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -376,8 +376,24 @@ class Repository {
       'category_id FROM transactions '
       'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL',
     )) {
-      final p = parseBody(r['provider'] as String, r['raw'] as String);
+      var p = parseBody(r['provider'] as String, r['raw'] as String);
       final acct = r['account_id'] as int?;
+      if (p != null && r['kind'] == 'loan' && p.kind != TxKind.loan && _foldedLoan(r)) {
+        // A plain wallet credit Kise folded into its loan (_foldLoanTwins) stays the loan.
+        p = ParsedSms(
+          providerId: p.providerId,
+          direction: p.direction,
+          kind: TxKind.loan,
+          amount: p.amount,
+          fee: p.fee,
+          vat: p.vat,
+          balance: p.balance,
+          counterparty: p.counterparty,
+          reference: p.reference,
+          accountHint: p.accountHint,
+          confidence: p.confidence,
+        );
+      }
       if (p == null) {
         // Only what is now known not to move money (a notice, an advert) goes; the rest stays as it was.
         final why = whyNotParsed(r['raw'] as String);
@@ -407,6 +423,9 @@ class Repository {
       ]);
       if (p.kind == TxKind.loan && r['kind'] != 'loan') {
         db.execute('UPDATE transactions SET is_excluded = 1 WHERE id = ?', [r['id']]);
+      } else if (p.kind != TxKind.loan && r['kind'] == 'loan') {
+        // Read as a loan by mistake before ("Postpaid to Prepaid" has "repaid" in it): count it again.
+        db.execute('UPDATE transactions SET is_excluded = 0 WHERE id = ?', [r['id']]);
       }
       if (turned) {
         // An income category on money that went out (or the other way round) is wrong too.
@@ -423,6 +442,17 @@ class Repository {
     for (final a in touched) {
       recomputeBalance(a);
     }
+  }
+
+  /// Whether [r] is the account's message of a loan [_foldLoanTwins] joined: its loan message,
+  /// set aside, sits next to it.
+  bool _foldedLoan(Row r) {
+    final at = db.select('SELECT occurred_at FROM transactions WHERE id = ?', [r['id']]).first['occurred_at'] as int;
+    return db.select(
+      "SELECT 1 FROM transactions WHERE kind = 'loan' AND deleted_at = -1 AND provider = ? AND direction = ? "
+      'AND occurred_at BETWEEN ? AND ? LIMIT 1',
+      [r['provider'], r['direction'], at - 10 * 60 * 1000, at + 10 * 60 * 1000],
+    ).isNotEmpty;
   }
 
   /// A name or category the parser can now read is filled in where the row had none, and a
@@ -523,24 +553,34 @@ class Repository {
     return true;
   }
 
-  /// telebirr sends two messages for one credit-line loan: "Your credit request … is successful. The
-  /// credit amount is ETB 1,500.00" (no balance) and, seconds apart, "Your telebirr account has been
-  /// credited with ETB 1,500.00 … balance is …". Kept apart, the borrowed money was counted as income
-  /// and, when the loan message came second, added to the balance twice. The plain credit becomes the
-  /// loan (left out of totals, with the lender's name) and the loan message is set aside.
+  /// Lenders send two messages for one loan: one about the loan, with no balance, and one from the
+  /// account, with the balance. telebirr: "Your credit request … is successful. The credit amount is
+  /// ETB 1,500.00" and "Your telebirr account has been credited with ETB 1,500.00 … balance is …".
+  /// CBE Fast Loan: "Your loan of ETB 5,000 … has been disbursed" and "your loan of ETB 4,950.00 has
+  /// been disbursed to your account … Disaster Response Fee … of ETB 50.00 … balance"; and on
+  /// repayment "ETB 5,300.00 is paid on … for Loan Id" next to "A debit transaction of ETB 5,300.00
+  /// … balance". Kept apart, the borrowed money was counted as income (or the repayment as spending)
+  /// and the balance moved twice. The account's message becomes the loan (left out of totals, with
+  /// the lender's name) and the message without a balance is set aside.
   void _foldLoanTwins(Categorizer cz) {
     const window = 10 * 60 * 1000;
     for (final loan in db.select(
-      "SELECT id, account_id, provider, amount, occurred_at, counterparty FROM transactions WHERE kind = 'loan' "
-      "AND direction = 'credit' AND balance_after IS NULL AND is_manual = 0 AND deleted_at IS NULL",
+      'SELECT id, account_id, provider, direction, amount, occurred_at, counterparty FROM transactions '
+      "WHERE kind = 'loan' AND balance_after IS NULL AND is_manual = 0 AND deleted_at IS NULL",
     )) {
+      final dir = loan['direction'] as String;
       final twin = db.select(
-        'SELECT id, account_id, raw, counterparty, category_id FROM transactions WHERE id != ? AND provider = ? '
-        "AND direction = 'credit' AND kind = 'other' AND is_manual = 0 AND deleted_at IS NULL "
-        'AND abs(amount - ?) < 0.005 AND occurred_at BETWEEN ? AND ? ORDER BY abs(occurred_at - ?) LIMIT 1',
+        'SELECT id, account_id, raw, kind, counterparty, category_id FROM transactions WHERE id != ? AND provider = ? '
+        "AND direction = ? AND kind IN ('other', 'loan', 'transfer') AND balance_after IS NOT NULL "
+        'AND is_manual = 0 AND deleted_at IS NULL '
+        // The same sum, or (a loan paid out) the sum less the fee taken from it.
+        'AND (abs(amount - ?) < 0.005 OR (direction = \'credit\' AND abs(amount + fee + vat - ?) < 0.005)) '
+        'AND occurred_at BETWEEN ? AND ? ORDER BY abs(occurred_at - ?) LIMIT 1',
         [
           loan['id'],
           loan['provider'],
+          dir,
+          loan['amount'],
           loan['amount'],
           (loan['occurred_at'] as int) - window,
           (loan['occurred_at'] as int) + window,
@@ -549,16 +589,17 @@ class Repository {
       );
       if (twin.isEmpty) continue;
       final t = twin.first;
+      final direction = Direction.values.byName(dir);
       final cp = (t['counterparty'] as String?) ?? loan['counterparty'] as String?;
       final raw = (t['raw'] as String?) ?? '';
       final oldCat = cz.categorize(
         counterparty: t['counterparty'] as String?,
         text: raw,
-        direction: Direction.credit,
-        kind: TxKind.other,
+        direction: direction,
+        kind: TxKind.values.byName(t['kind'] as String),
       );
       final cat = t['category_id'] == null || t['category_id'] == oldCat
-          ? cz.categorize(counterparty: cp, text: raw, direction: Direction.credit, kind: TxKind.loan)
+          ? cz.categorize(counterparty: cp, text: raw, direction: direction, kind: TxKind.loan)
           : t['category_id'];
       db.execute(
         "UPDATE transactions SET kind = 'loan', is_excluded = 1, counterparty = ?, category_id = ? WHERE id = ?",
@@ -840,8 +881,9 @@ class Repository {
     for (final (id, provider, body, at) in unparsed()) {
       final p = parseBody(provider, body) ?? _readTaught(provider, body);
       if (p == null) {
-        // Failed payments, codes and adverts move no money: no need to show them.
-        if (whyNotParsed(body) != SmsClass.other) dismissUnparsed(id);
+        // Failed payments, codes and adverts move no money, and greetings or notices that only
+        // looked like money to older versions: no need to show them.
+        if (whyNotParsed(body) != SmsClass.other || !_looksFinancial(body)) dismissUnparsed(id);
         continue;
       }
       if (_store(id, body, at, p, cz)) n++;

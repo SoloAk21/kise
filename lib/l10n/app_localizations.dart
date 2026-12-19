@@ -1048,6 +1048,42 @@ abstract class L {
   /// **'Saved. Kise will read messages like this one.'**
   String get teachSaved;
 
+  /// No description provided for @inOutChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart of money in and out per month'**
+  String get inOutChart;
+
+  /// No description provided for @taughtFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats you taught Kise'**
+  String get taughtFormats;
+
+  /// No description provided for @taughtFormatsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} message shapes. Tap to forget them; transactions already saved stay.'**
+  String taughtFormatsBody(int count);
+
+  /// No description provided for @forgetTaughtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget formats you taught?'**
+  String get forgetTaughtTitle;
+
+  /// No description provided for @forgetTaughtBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise will stop reading these message shapes on its own. Transactions already saved stay as they are.'**
+  String get forgetTaughtBody;
+
+  /// No description provided for @forget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get forget;
+
   /// No description provided for @rescan.
   ///
   /// In en, this message translates to:

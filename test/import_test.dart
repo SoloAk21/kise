@@ -336,8 +336,77 @@ void main() {
         expect(txs, hasLength(1));
         expect((txs.single.kind, txs.single.excluded, txs.single.counterparty), (TxKind.loan, true, 'Dashen Bank'));
         expect(r.accounts().single.balance, 1861.09);
+        // The next update reads every stored message again: the folded loan must stay a loan.
+        r.setSetting('parser_version', '1');
+        r.reconcile();
+        final again = r.transactions();
+        expect(again, hasLength(1));
+        expect((again.single.kind, again.single.excluded, again.single.counterparty), (
+          TxKind.loan,
+          true,
+          'Dashen Bank',
+        ));
+        final names = {for (final c in r.categories()) c.id: c.name};
+        expect(names[again.single.categoryId], 'Loan received');
+        expect(r.accounts().single.balance, 1861.09);
         r.close();
       }
+    });
+
+    test('CBE Fast Loan: the loan notice and the account message are one loan, both ways', () {
+      const lent =
+          'Congratulations, Dear Abebe Kebede. Your loan of ETB 5000.00 for 30 days has been disbursed successfully. '
+          'Please repay ETB 5300.00 by 12 Jan, 2027.\nCBE Fast Loan.';
+      const credited =
+          'Dear Abebe Kebede your loan of ETB 4,950.00 has been disbursed to your account 1********1234. Disaster '
+          'Response Fee(1%) of ETB 50.00 from total Loan Amount ETB 5,000.00. Your current balance is ETB 5,300.00. '
+          'Thanks for Banking with CBE.';
+      const debited =
+          'Dear Abebe Kebede A debit transaction of ETB 5,300.00 has occurred on your account 1********1234. Service '
+          'charge of ETB 0.00 and VAT(15%) of ETB 0.00 and Disaster Recovery(5%) of 0.00 with total of ETB 5,300.00. '
+          'Your current balance is ETB 20,100.00. Thanks for Banking with CBE.';
+      const repaid = 'Dear Abebe Kebede, ETB 5300.00 is paid on 12 Jan, 2027 for Loan Id 123456.\nCBE Fast Loan.';
+      final r = open();
+      r.importSms([
+        RawSms(id: 1, address: 'CBE', body: credited, date: t0),
+        RawSms(id: 2, address: 'CBE', body: lent, date: t0.add(const Duration(seconds: 18))),
+        RawSms(id: 3, address: 'CBE', body: debited, date: t0.add(const Duration(days: 30))),
+        RawSms(id: 4, address: 'CBE', body: repaid, date: t0.add(const Duration(days: 30, seconds: 3))),
+      ]);
+      final txs = r.transactions();
+      expect(txs, hasLength(2));
+      expect(txs.every((t) => t.kind == TxKind.loan && t.excluded), isTrue);
+      expect(r.accounts().single.balance, 20100.0);
+      r.setSetting('parser_version', '1');
+      r.reconcile();
+      expect(r.transactions().every((t) => t.kind == TxKind.loan && t.excluded), isTrue);
+      expect(r.accounts().single.balance, 20100.0);
+      r.close();
+    });
+
+    test('a payment an older version read as a loan ("Prepaid") is counted again after the update', () {
+      const prepaid =
+          'Dear Abebe\nYou have paid ETB 85.00 for Postpaid to Prepaid on 10/11/2026 09:15:00. Your transaction number '
+          'is  DKA11BCD22. Your current balance is ETB 312.40.\nThank you for using telebirr\nEthio telecom';
+      final r = open();
+      r.importSms([sms(1, '127', prepaid)]);
+      r.db.execute("UPDATE transactions SET kind = 'loan', is_excluded = 1");
+      r.setSetting('parser_version', '1');
+      r.reconcile();
+      final t = r.transactions().single;
+      expect((t.kind == TxKind.loan, t.excluded), (false, false));
+      r.close();
+    });
+
+    test('greetings and notices older versions put up for checking are cleared', () {
+      final r = open();
+      r.db.execute(
+        'INSERT INTO unparsed(sms_id, provider, body, received_at) VALUES (5, ?, ?, 1)',
+        ['telebirr', 'ውድ ደንበኛችን የቴሌብር አካውንትዎን ከፋይዳ ቁጥርዎ ጋር ያስተሳስሩ! ባለ16 አሀዝ ቁጥርዎን ያስገቡ። ኢትዮ ቴሌኮም'],
+      );
+      r.importSms(const []);
+      expect(r.unparsed(), isEmpty);
+      r.close();
     });
 
     test('an update removes adverts older versions counted as money', () {

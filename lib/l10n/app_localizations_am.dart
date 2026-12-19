@@ -520,6 +520,27 @@ class LAm extends L {
   String get teachSaved => 'ተቀምጧል። Kise እንዲህ ያሉ መልዕክቶችን ያነባል።';
 
   @override
+  String get inOutChart => 'በየወሩ የገባና የወጣ ገንዘብ ገበታ';
+
+  @override
+  String get taughtFormats => 'ለKise ያስተማሩት';
+
+  @override
+  String taughtFormatsBody(int count) {
+    return '$count የመልዕክት ዓይነቶች። ለመርሳት ይንኩ፤ የተቀመጡ ግብይቶች አይነኩም።';
+  }
+
+  @override
+  String get forgetTaughtTitle => 'ያስተማሩትን ይርሳ?';
+
+  @override
+  String get forgetTaughtBody =>
+      'Kise እነዚህን የመልዕክት ዓይነቶች በራሱ ማንበብ ያቆማል። የተቀመጡ ግብይቶች እንዳሉ ይቆያሉ።';
+
+  @override
+  String get forget => 'ይርሳ';
+
+  @override
   String get rescan => 'አዲስ የባንክ መልዕክቶችን ይፈልጉ';
 
   @override

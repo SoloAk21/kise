@@ -202,7 +202,9 @@ class UnrecognisedScreen extends StatelessWidget {
                                   'Kise $v · ${providerName(provider, 'en')}\n\n${redactSms(body)}');
                             },
                           ),
-                          const Spacer(),
+                        ]),
+                        // Three labels do not fit one row on a small phone in every language: wrap.
+                        OverflowBar(alignment: MainAxisAlignment.end, spacing: 8, overflowAlignment: OverflowBarAlignment.end, children: [
                           TextButton(onPressed: () => s.mutate((r) => r.dismissUnparsed(id)), child: Text(l.dismiss)),
                           if (figuresIn(body).isNotEmpty)
                             TextButton(

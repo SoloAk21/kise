@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kise/core/sms/parser.dart';
+import 'package:kise/core/sms/providers.dart';
 
 import 'support/noise_corpus.dart';
 import 'support/sms_corpus.dart';
@@ -36,6 +37,9 @@ void main() {
       final p = parseSms(s.sender, s.body);
       if (p != null) {
         wrongs.putIfAbsent('${s.kind}: ${s.template}', () => []).add('${p.direction.name} ${p.amount} ⟵ ${s.body}');
+      } else if (whyNotParsed(s.body) == SmsClass.other && looksFinancial(s.body)) {
+        // Not money, but it would sit in the person's "To check" list as if Kise had missed one.
+        wrongs.putIfAbsent('to check: ${s.kind}: ${s.template}', () => []).add(s.body);
       }
     }
     if (dump != null) File(dumpPath!).writeAsStringSync(dump.toString());

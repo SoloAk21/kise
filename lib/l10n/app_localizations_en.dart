@@ -526,6 +526,27 @@ class LEn extends L {
   String get teachSaved => 'Saved. Kise will read messages like this one.';
 
   @override
+  String get inOutChart => 'Chart of money in and out per month';
+
+  @override
+  String get taughtFormats => 'Formats you taught Kise';
+
+  @override
+  String taughtFormatsBody(int count) {
+    return '$count message shapes. Tap to forget them; transactions already saved stay.';
+  }
+
+  @override
+  String get forgetTaughtTitle => 'Forget formats you taught?';
+
+  @override
+  String get forgetTaughtBody =>
+      'Kise will stop reading these message shapes on its own. Transactions already saved stay as they are.';
+
+  @override
+  String get forget => 'Forget';
+
+  @override
   String get rescan => 'Check for new messages';
 
   @override

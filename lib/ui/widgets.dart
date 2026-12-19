@@ -416,7 +416,7 @@ class InOutBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Semantics(
-      label: 'Chart of money in and out per month',
+      label: L.of(context).inOutChart,
       child: SizedBox(
         height: 168,
         child: CustomPaint(

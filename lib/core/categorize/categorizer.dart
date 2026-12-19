@@ -3,6 +3,7 @@ library;
 
 import '../model/models.dart';
 import '../sms/providers.dart' show payeeFor;
+import '../sms/parser.dart' show withoutInvisibles;
 
 /// Built-in category definitions, inserted on first run.
 /// (name, Amharic name, icon name, color, isIncome)
@@ -205,10 +206,11 @@ class Categorizer {
     caseSensitive: false,
   );
   static final _sentence = RegExp(r'[^.!]+[.!]?');
+  static final _feeWords = RegExp(r'\b(?:issuance fee|fee collection)\b');
 
   // Each sentence is looked at once; a pattern tried at every position was quadratic.
   static String clean(String text) {
-    final t = text.replaceAll(_link, ' ');
+    final t = withoutInvisibles(text).replaceAll(_link, ' ');
     if (!_boilerplate.hasMatch(t)) return t;
     return t.replaceAllMapped(_sentence, (m) => _boilerplate.hasMatch(m[0]!) ? ' ' : m[0]!);
   }
@@ -249,6 +251,14 @@ class Categorizer {
     if (!legacy && direction == Direction.debit) {
       final cat = payeeFor(counterparty)?.category;
       final id = cat == null ? null : _byName[cat];
+      final before = counterparty == null ? null : _learned[counterparty.trim().toLowerCase()];
+      if (id != null) return before ?? id;
+    }
+
+    // A card or service fee ("Master Card Prepaid Card Issuance Fee Collection") is a fee, though
+    // "prepaid" reads like airtime.
+    if (!legacy && direction == Direction.debit && _feeWords.hasMatch(cp)) {
+      final id = _byName['Bank fees'];
       final before = counterparty == null ? null : _learned[counterparty.trim().toLowerCase()];
       if (id != null) return before ?? id;
     }

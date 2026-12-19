@@ -46,6 +46,7 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 - **Statements** (Settings > Files and export): a PDF for one month, or Excel for any period.
 - **Your year with Kise** (Reports): the year in a few cards.
 - **To check** (Home, when there are any): payments Kise wasn't fully sure about. Tap **Looks right**, or open one and **Fix amount**.
+- **Teach Kise** (To check, on a message Kise couldn't read): pick money in or out and tap the amount (and the balance, if shown). Kise then reads messages like it by itself. Settings > Messages > **Formats you taught Kise** forgets them.
 - **Import a statement** (Settings > Files and export): a PDF, Excel or CSV from your bank adds what SMS missed. Rows already in Kise are skipped.
 - **Add from a screenshot**: in your gallery use *Extract text* (or Lens), select the bank message, **Share > Kise**.
 - **Open receipt** (open a payment): the bank's receipt page, in your browser.

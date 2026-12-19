@@ -10,6 +10,7 @@ library;
 import 'dart:convert';
 
 import '../model/models.dart';
+import 'parser.dart' show withoutInvisibles;
 
 /// A figure written in a message: "1,250.00", "500", "0.50". Never digits glued to letters
 /// (references such as "FT26081847CZ" are not figures).
@@ -19,12 +20,12 @@ final _figure = RegExp(
 final _word = RegExp(r'[^\W\d_]{2,}', unicode: true);
 
 /// The figures in [body], in order, as written.
-List<String> figuresIn(String body) => [for (final m in _figure.allMatches(body)) m[0]!];
+List<String> figuresIn(String body) => [for (final m in _figure.allMatches(withoutInvisibles(body))) m[0]!];
 
 double? figureValue(String raw) => double.tryParse(raw.replaceAll(',', ''));
 
 /// The words of [body] without its figures, lower-cased: the message's shape.
-Set<String> shapeOf(String body) => {for (final m in _word.allMatches(body.toLowerCase())) m[0]!};
+Set<String> shapeOf(String body) => {for (final m in _word.allMatches(withoutInvisibles(body).toLowerCase())) m[0]!};
 
 class LearnedFormat {
   const LearnedFormat({

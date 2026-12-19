@@ -146,6 +146,61 @@ const _partners = ['Siinqee Bank', 'Dashen Bank', 'Awash Bank', 'Oromia Bank'];
 /// {F} fixed fee. Each with what Kise should read: direction, kind, charges, name ({P} for the person),
 /// category.
 const _shapes = <(String, String, String, String, double, String?, String)>[
+  // Build 46: shapes found in a real inbox (wording kept, names and sums made up).
+  (
+    '127',
+    'Dear {N}\nYou have paid one-time fee of ETB {A} for Mastercard Digital Prepaid Card issuance to 600001 - Master Card Prepaid Card Issuance Fee Collection account on 15/12/2026 14:05:10.Your transaction number is  {R}. Your current balance is ETB {B}.\nThank you for using telebirr\nEthio telecom',
+    'debit',
+    'payment',
+    0,
+    'Master Card Prepaid Card Issuance Fee Collection',
+    'Bank fees',
+  ),
+  (
+    '127',
+    'Dear {N}\nYour telebirr account  251911223344 has been credited with ETB {A} on 01/12/2026 10:00:00 via telebirr agent 123456. Your transaction number is {R}. Your current balance is ETB {B}. \nThank you for using telebirr\nEthio telecom',
+    'credit',
+    'deposit',
+    0,
+    null,
+    'Other income',
+  ),
+  (
+    'MPESA',
+    'Dear {N}, you have bought a Safaricom bundle of {A} Birr for 251700112233 on 1/7/26 at 3:00 PM. Transaction number {R}. Your current M-PESA balance is {B} Birr.',
+    'debit',
+    'airtime',
+    0,
+    null,
+    'Airtime & internet',
+  ),
+  (
+    'Awash Bank',
+    'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB {A} on 2026-08-01 10:00:00 by Mrs {PU} via IPS Commercial Bank of Ethiopia. Your balance now is ETB {B}. For any complaint or enquiry, please call 8980. Awash Bank.',
+    'credit',
+    'transfer',
+    0,
+    '{PT}',
+    'Money received',
+  ),
+  (
+    'Awash Bank',
+    'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB {A} on 2026-08-01 10:00:00 by Miss {P} via IPS Commercial Bank of Ethiopia. Your balance now is ETB {B}. Awash Bank.',
+    'credit',
+    'transfer',
+    0,
+    '{P}',
+    'Money received',
+  ),
+  (
+    'CBE',
+    'Dear {N} your loan of ETB {A} has been disbursed to your account 1********1234. Disaster Response Fee(1%) of ETB {F} from total Loan Amount ETB 5,000.00. Your current balance is ETB {B}. Thanks for Banking with CBE.',
+    'credit',
+    'loan',
+    10.0,
+    null,
+    'Loan received',
+  ),
   (
     'CBE',
     'Dear {N} your Account 1*****1755 has been Credited with ETB {A} by Cash Deposit at Bole Branch. Your Current Balance is ETB {B}. Thank you for Banking with CBE!',
@@ -490,6 +545,13 @@ class Corpus {
     if (_r.nextDouble() < 0.2) out = out.replaceFirst(' ', '  ');
     if (_r.nextDouble() < 0.05) out = out.replaceFirst(' ', ' ');
     if (_r.nextDouble() < 0.2) out = '$out ';
+    // Invisible characters phones and gateways leave: a zero-width mark anywhere, a private-use glyph
+    // between sentences.
+    if (_r.nextDouble() < 0.03) {
+      final at = _r.nextInt(out.length);
+      out = '${out.substring(0, at)}\u200E${out.substring(at)}';
+    }
+    if (_r.nextDouble() < 0.02) out = out.replaceFirst('. ', '.\uF8FD');
     return out;
   }
 

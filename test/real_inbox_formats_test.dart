@@ -3,6 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/core/sms/parser.dart';
+import 'package:kise/core/sms/providers.dart';
 
 void main() {
   ParsedSms read(String provider, String body) {
@@ -74,14 +75,14 @@ void main() {
     expect(
       who(
         'awash',
-        'Dear Customer, your Account 01320xxxxxx9800 has been Credited with ETB 15000.00 on 2026-03-13 13:10:01 by SELAM BEKELE via IPS Commercial Bank of Ethiopia. Your balance now is ETB 354181.72.',
+        'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB 15000.00 on 2026-03-13 13:10:01 by SELAM BEKELE via IPS Commercial Bank of Ethiopia. Your balance now is ETB 354181.72.',
       ),
       'Selam Bekele',
     );
     expect(
       who(
         'awash',
-        'Dear Customer, your Account 01320xxxxxx9800 has been Credited with ETB 100000.00 on 2025-10-18 11:10:48 by BB DASHEN BANK to Awash with refNum 061445499517. Your balance now is ETB 101181.09.',
+        'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB 100000.00 on 2025-10-18 11:10:48 by BB DASHEN BANK to Awash with refNum 061445499517. Your balance now is ETB 101181.09.',
       ),
       'Dashen Bank',
     );
@@ -138,5 +139,86 @@ void main() {
       'Dear ABEBE KEBEDE, You have successfully Transfered 10000 ETB from 23821***01050 to SELAM BEKELE account no 2******0 of  via USSD on  with Reference No: IPSO1616672899. Service fee(including 15% VAT) is 57.5. Your Available balance is 23091.3000 ETB.',
     );
     expect((p.amount, p.fee, p.balance), (10000.0, 57.5, 23091.3));
+  });
+
+  test('build 46: fee payments, prepaid, agent cash-in, bundles, Awash names, loan fees', () {
+    var p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid one-time fee of ETB 100.00 for Mastercard Digital Prepaid Card issuance to 600001 - Master Card Prepaid Card Issuance Fee Collection account on 15/12/2026 14:05:10.Your transaction number is  DLA0BCDEFG. Your current balance is ETB 1,850.00.\nThank you for using telebirr\nEthio telecom',
+    );
+    expect((p.direction, p.kind, p.amount, p.balance, p.counterparty), (
+      Direction.debit,
+      TxKind.payment,
+      100.0,
+      1850.0,
+      'Master Card Prepaid Card Issuance Fee Collection',
+    ));
+    // "Prepaid" holds "repaid": it is not a loan.
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 85.00 for Postpaid to Prepaid on 10/11/2026 09:15:00. Your transaction number is  DKA11BCD22. Your current balance is ETB 312.40.\nThank you for using telebirr\nEthio telecom',
+    );
+    expect(p.kind, isNot(TxKind.loan));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYour telebirr account  251900000000 has been credited with ETB 7,000.00 on 01/12/2026 10:00:00 via telebirr agent 123456. Your transaction number is DKB22CDE33. Your current balance is ETB 7,506.74.',
+    );
+    expect((p.direction, p.kind), (Direction.credit, TxKind.deposit));
+    p = read(
+      'mpesa',
+      'Dear Abebe, you have bought a Safaricom bundle of 5.00 Birr for 251700000000 on 1/7/26 at 3:00 PM. Transaction number TFA1B2CDEF. Your current M-PESA balance is 95.00 Birr.',
+    );
+    expect((p.kind, p.amount, p.balance), (TxKind.airtime, 5.0, 95.0));
+    for (final (title, name) in const [('Mrs', 'Selam Kebede Alemayehu'), ('Miss', 'Hana Girma Tesfaye')]) {
+      p = read(
+        'awash',
+        'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB 15000.00 on 2026-08-01 10:00:00 by $title $name via IPS Commercial Bank of Ethiopia. Your balance now is ETB 52000.00. For any complaint or enquiry, please call 8980. Awash Bank.',
+      );
+      expect((p.kind, p.counterparty), (TxKind.transfer, name));
+    }
+    p = read(
+      'awash',
+      'Dear Customer, your Account 01230xxxxxx4321 has been Credited with ETB 230000.00 on 2026-08-01 10:00:00 by IR:PI00000000AB1CDE:ADDIS ABABA:CHQPNT. Your balance now is ETB 260000.00. Awash Bank.',
+    );
+    expect(p.counterparty, isNull);
+    p = read(
+      'cbe',
+      'Dear Abebe your loan of ETB 4,950.00 has been disbursed to your account 1********1234. Disaster Response Fee(1%) of ETB 50.00 from total Loan Amount ETB 5,000.00. Your current balance is ETB 5,300.00. Thanks for Banking with CBE.',
+    );
+    expect((p.kind, p.amount, p.fee), (TxKind.loan, 4950.0, 50.0));
+  });
+
+  test('build 46: greetings, Fayda notices and adverts are never put up for checking', () {
+    for (final body in const [
+      'ውድ ደንበኛችን\nእንኳን ለ2018 ዓ.ም አዲስ ዓመት በሠላም አደረስዎ!\nአዋሽ ባንክ',
+      'ውድ ደንበኛችን ⏎የቴሌብር አካውንትዎን ከዲጂታል መታወቂያ (ፋይዳ) ቁጥርዎ ጋር ያስተሳስሩ! ባለ16 አሀዝ ቁጥርዎን ያስገቡ። ኢትዮ ቴሌኮም',
+      'ሕብረት ባንክ እንኳን ለብርሃነ መስቀሉ በዓል በሰላም አደረስዎ፡፡ የ10% ተጨማሪ ጉርሻ ያገኛሉ፡፡',
+      'Dear Customer, Your AwashBirr Pro activation code is 123456 and expires at 15/Jul/2026 15:01.',
+    ]) {
+      expect(looksFinancial(body), isFalse, reason: body);
+    }
+    expect(looksFinancial('You have paid ETB 100.00 for something'), isTrue);
+    expect(looksFinancial('100.00 ብር ለአበበ ተልኳል'), isTrue);
+    expect(
+      whyNotParsed('Dear Customer, Get a 5 Birr reward in your M-PESA account when you buy airtime. Enjoy exclusive discounts and bonuses'),
+      SmsClass.promo,
+    );
+    expect(whyNotParsed('Dear Customer\nThe bank returns a processing failure response.'), SmsClass.failed);
+    expect(whyNotParsed('Your One Time Verification Passcode is 654321'), SmsClass.security);
+  });
+
+  test('build 46: an invisible character between two charges, and a levy only the total shows', () {
+    var p = read(
+      'cbe',
+      'Dear Abebe your Account 1********1234 has been debited with ETB 502.1 including Service charge ETB1.75\uF8FDETB0.09 and VAT(15%) ETB0.26. Your Current Balance is ETB 1313.84. Thank you for Banking with CBE!',
+    );
+    expect((p.amount, p.fee, p.vat), (500.0, 1.84, 0.26));
+    p = read(
+      'cbe',
+      'Dear Abebe your Account 1*********1234 has been debited with ETB120.00. Service Charge of ETB0.50 and VAT(15%) of ETB0.08 with a total of ETB120.61. Your Current Balance is ETB 18,901.49. Thank you for Banking with CBE!',
+    );
+    expect((p.amount, p.fee, p.vat), (120.0, 0.53, 0.08));
+    p = read('telebirr', 'Dear Abebe You have re\u200Bceived ETB 50.00 from Hana Girma(2519****1234) on 01/12/2026 10:00:00. Your transaction number is DK12AB34CD. Your current E-Money Account balance is ETB 150.00.');
+    expect((p.direction, p.amount, p.counterparty), (Direction.credit, 50.0, 'Hana Girma'));
   });
 }

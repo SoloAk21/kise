@@ -227,6 +227,13 @@
   "teachBalance": "Which figure is the balance? (if shown)",
   "noneShown": "None",
   "teachSaved": "Saved. Kise will read messages like this one.",
+  "inOutChart": "Chart of money in and out per month",
+  "taughtFormats": "Formats you taught Kise",
+  "taughtFormatsBody": "{count} message shapes. Tap to forget them; transactions already saved stay.",
+  "@taughtFormatsBody": {"placeholders": {"count": {"type": "int"}}},
+  "forgetTaughtTitle": "Forget formats you taught?",
+  "forgetTaughtBody": "Kise will stop reading these message shapes on its own. Transactions already saved stay as they are.",
+  "forget": "Forget",
   "rescan": "Check for new messages",
   "rescanDone": "{count} new transactions",
   "@rescanDone": {

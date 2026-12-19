@@ -531,6 +531,27 @@ class LOm extends L {
   String get teachSaved => 'Olkaa\'ameera. Kise ergaa akkasii ni dubbisa.';
 
   @override
+  String get inOutChart => 'Chaartii maallaqa ji\'aan seenee fi ba\'e';
+
+  @override
+  String get taughtFormats => 'Kan Kise barsiiftan';
+
+  @override
+  String taughtFormatsBody(int count) {
+    return 'Gosa ergaa $count. Irraanfachiisuuf tuqi; daldalli duraan olkaa\'ame ni hafa.';
+  }
+
+  @override
+  String get forgetTaughtTitle => 'Kan barsiiftan haa irraanfatu?';
+
+  @override
+  String get forgetTaughtBody =>
+      'Kise gosa ergaa kanneen ofiin dubbisuu ni dhaabata. Daldalli duraan olkaa\'ame akkuma jirutti hafa.';
+
+  @override
+  String get forget => 'Irraanfadhu';
+
+  @override
   String get rescan => 'Ergaa haaraa barbaadi';
 
   @override

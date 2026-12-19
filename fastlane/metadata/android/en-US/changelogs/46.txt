@@ -1,0 +1,5 @@
+- Reads more: telebirr card and service fees, agent cash-in, M-PESA bundles, Awash names after Mrs/Miss, CBE loan fees and unnamed levies.
+- CBE Fast Loan and its account message count once; "Prepaid" is no longer taken for a loan.
+- To check no longer fills with greetings, Fayda notices and adverts.
+- Invisible characters in some messages no longer hide a fee.
+- Settings: forget formats you taught Kise.

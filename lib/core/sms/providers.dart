@@ -1217,11 +1217,31 @@ String detectProvider(String text) {
 /// All aliases, passed to the native SMS reader so that it only returns bank messages.
 List<String> allSenderAliases() => [for (final p in providers) ...p.senders, ...customSenders.keys];
 
-/// Whether a message looks like a money alert: a currency and a figure, and not a code.
+/// Whether a message looks like a money alert: a sum written with its currency ("ETB 500",
+/// "1,200 Birr", "300 ብር"), and not a code. A currency word alone is not enough: "ብር" is also
+/// inside ቴሌብር, ብሔራዊ and ብርሃን, which put greetings and Fayda notices in the list to check.
+///
+/// It must also say that money moved, or give a balance: adverts, rates, limits and reminders name
+/// sums too ("Deposit ETB 25 and earn 3%", "1 USD = 170 ETB"), and the list is for real alerts the
+/// reader missed.
 bool looksFinancial(String body) =>
-    RegExp(r'(ETB|birr|ብር)', caseSensitive: false).hasMatch(body) &&
-    RegExp(r'\d').hasMatch(body) &&
-    !RegExp(r'\b(otp|password|verification code)\b', caseSensitive: false).hasMatch(body);
+    _sumWithCurrency.hasMatch(body) && _moneyMoved.hasMatch(body) && !_codeWords.hasMatch(body);
+
+final _moneyMoved = RegExp(
+  r'\b(?:debited|credited|transferred|transfered|received|paid|sent|deposited|withdrawn|withdrew|purchased|'
+  r'bought|charged|deducted|recharged|repaid|disbursed|(?<!minimum )balance|bal|cr|dr)\b|'
+  r'ተቀብለዋል|ልከዋል|ከፍለዋል|ተልኳል|ተከፍሏል|ተላልፏል|ገቢ ተደርጓል|ገቢ ሆኗል|ተቀንሷል|ወጪ ተደርጓል|ቀሪ ሂሳብ|ቀሪ ሒሳብ',
+  caseSensitive: false,
+);
+
+final _sumWithCurrency = RegExp(
+  r'(?<![A-Za-z\u1200-\u137F])(?:ETB|Birr|Br\.?|ብር)\s*\d|\d\s*(?:ETB|Birr|Br\b|ብር)(?![A-Za-z\u1200-\u137F])',
+  caseSensitive: false,
+);
+final _codeWords = RegExp(
+  r'\b(otp|password|passcode|verification code|activation code)\b',
+  caseSensitive: false,
+);
 
 /// The insurer, public body or payment service a payee name belongs to ("NYALA INSURANCE S.C",
 /// "Ethiopian Electric Utility"), or null. Whole words only, the longest name winning, so

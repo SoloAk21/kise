@@ -518,6 +518,27 @@ class LTi extends L {
   String get teachSaved => 'ተዓቂቡ። Kise ከምዚ ዝኣመሰሉ መልእኽትታት ከንብብ እዩ።';
 
   @override
+  String get inOutChart => 'ብወርሒ ዝኣተወን ዝወጽአን ገንዘብ ዘርኢ ሰንጠረዥ';
+
+  @override
+  String get taughtFormats => 'ንKise ዘምሃርኩምዎ';
+
+  @override
+  String taughtFormatsBody(int count) {
+    return '$count ዓይነታት መልእኽቲ። ንምርሳዕ ጠውቑ፤ ዝተዓቀቡ ልውውጣት ኣይትንከፉን።';
+  }
+
+  @override
+  String get forgetTaughtTitle => 'ዘምሃርኩምዎ ይረስዕ?';
+
+  @override
+  String get forgetTaughtBody =>
+      'Kise ነዞም ዓይነታት መልእኽቲ ባዕሉ ምንባብ የቋርጽ። ዝተዓቀቡ ልውውጣት ከም ዘለዉ ይጸንሑ።';
+
+  @override
+  String get forget => 'ይረስዕ';
+
+  @override
   String get rescan => 'ሓድሽ መልእኽቲ ድለ';
 
   @override

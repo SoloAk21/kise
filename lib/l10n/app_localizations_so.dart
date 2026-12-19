@@ -531,6 +531,27 @@ class LSo extends L {
       'Waa la keydiyay. Kise wuu akhrin doonaa fariimaha sidan oo kale ah.';
 
   @override
+  String get inOutChart => 'Shaxda lacagta soo gashay iyo tan baxday bil kasta';
+
+  @override
+  String get taughtFormats => 'Waxaad Kise bartay';
+
+  @override
+  String taughtFormatsBody(int count) {
+    return '$count nooc oo fariimo ah. Taabo si loo illoobo; dhaqdhaqaaqyadii hore loo keydiyay way sii jirayaan.';
+  }
+
+  @override
+  String get forgetTaughtTitle => 'Ma la illoobaa waxaad bartay?';
+
+  @override
+  String get forgetTaughtBody =>
+      'Kise wuu joojin doonaa inuu iskiis u akhriyo noocyadan fariimaha. Dhaqdhaqaaqyadii hore loo keydiyay sidooda ayay ku jirayaan.';
+
+  @override
+  String get forget => 'Illoow';
+
+  @override
   String get rescan => 'Raadi fariimo cusub';
 
   @override

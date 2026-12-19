@@ -116,7 +116,7 @@ void main() {
 
     test('unreadable bank messages are kept for review', () {
       final r = openRepo();
-      final res = r.importSms([sms(1, 'Dashen', 'Dear customer, your standing order of ETB 5000 is scheduled at branch 12')]);
+      final res = r.importSms([sms(1, 'Dashen', 'Dear customer, ETB 5000 moved by standing order to branch 12. Your balance is ETB 1,200.00')]);
       expect(res.unrecognised, 1);
       expect(r.unparsed().single.$3, contains('standing order'));
       r.dismissUnparsed(1);

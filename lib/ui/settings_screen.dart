@@ -476,6 +476,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 : const Icon(Icons.chevron_right),
             onTap: () => openPage(context, const UnrecognisedScreen()),
           ),
+          if (s.isOpen && s.repo.taughtFormats.isNotEmpty)
+            ListTile(
+              leading: const Icon(Icons.school_outlined),
+              title: Text(l.taughtFormats),
+              subtitle: Text(l.taughtFormatsBody(s.repo.taughtFormats.length)),
+              onTap: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(l.forgetTaughtTitle),
+                    content: Text(l.forgetTaughtBody),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.forget)),
+                    ],
+                  ),
+                );
+                if (ok == true) s.mutate((r) => r.forgetTaughtFormats());
+              },
+            ),
         ],
       ),
     ];

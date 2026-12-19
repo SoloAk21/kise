@@ -18,6 +18,13 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 * **English, Amharic, Afaan Oromoo, Tigrinya and Somali.**
 * **Free software:** GPL-3.0-or-later.
 
+## Download
+
+Get the newest APK from [Releases](https://github.com/SoloAk21/kise/releases/latest). Most phones
+want `kise-<version>-arm64-v8a.apk`; older 32-bit phones `armeabi-v7a`; if unsure, `universal`.
+Each one installs over an earlier Kise as an update (same signing key), and `SHA256SUMS.txt`
+lets you check the file you downloaded.
+
 ## Documentation
 
 | Doc | What's in it |
