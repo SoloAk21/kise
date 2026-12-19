@@ -1,0 +1,2 @@
+- Kise now works out whose account it is from the bank's greetings: a company, shop or group (PLC, Trading, Iddir...) is set to Business, and two names (A and B) to Joint, marked "Set from the bank's messages".
+- An account that keeps greeting someone else gets a one-tap question on Wallets instead of a guess. Your own choice always wins.
