@@ -645,5 +645,8 @@
   "whoseOther": "Qof kale",
   "whoseOtherBody": "Lacag aad u haysid waalid, koox ama iddir. Laguma daro wadartaada gaarka ah.",
   "apartBusiness": "Akoon ganacsi weeye, markaa laguma daro wadartaada gaarka ah",
-  "apartOther": "Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah"
+  "apartOther": "Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah",
+  "whoseAuto": "Laga go'aamiyay fariimaha bangiga",
+  "whoseAskTitle": "{account} waa akoonka yaa?",
+  "whoseAskBody": "Fariimihiisu waxay salaamaan {name}, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga."
 }

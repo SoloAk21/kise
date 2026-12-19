@@ -2339,4 +2339,17 @@ class LEn extends L {
   @override
   String get apartOther =>
       'On someone else\'s account, so it\'s kept out of your own totals';
+
+  @override
+  String get whoseAuto => 'Set from the bank\'s messages';
+
+  @override
+  String whoseAskTitle(String account) {
+    return 'Whose account is $account?';
+  }
+
+  @override
+  String whoseAskBody(String name) {
+    return 'Its messages greet $name, not you. Tap to choose: joint, business, someone else\'s or yours.';
+  }
 }

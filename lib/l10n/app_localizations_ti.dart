@@ -2300,4 +2300,17 @@ class LTi extends L {
 
   @override
   String get apartOther => 'ናይ ካልእ ሰብ ሕሳብ ስለ ዝኾነ ኣብ ናይ ግልኻ ድምር ኣይቑጸርን';
+
+  @override
+  String get whoseAuto => 'ካብ መልእኽትታት ባንኪ ዝተወሰነ';
+
+  @override
+  String whoseAskTitle(String account) {
+    return '$account ናይ መን ሕሳብ እዩ?';
+  }
+
+  @override
+  String whoseAskBody(String name) {
+    return 'መልእኽትታቱ ንዓኻ ዘይኮነ ን$name እዮም ዝጽውዑ። ጠውቕ እሞ ምረጽ፦ ናይ ሓባር፡ ናይ ትካል፡ ናይ ካልእ ሰብ ወይ ናትካ።';
+  }
 }

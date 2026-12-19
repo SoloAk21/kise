@@ -45,4 +45,32 @@ void main() {
   test('no greeting means no name', () {
     expect(ownerName([tx('Dear Customer, ETB 5 debited', to: 'Abel Tesfaye')]), isNull);
   });
+
+  group('whose account from greetings', () {
+    const body = ' your Account 1*****4449 has been debited with ETB 500.00. Your Current Balance is ETB 9,000.00.';
+    test('a company greeted is a business account', () {
+      expect(guessWhose(['Dear ABC TRADING PLC,$body'], 'Abebe'), WhoseGuess.business);
+      expect(guessWhose(['Dear Selam Pharmacy$body'], 'Abebe'), WhoseGuess.business);
+      expect(guessWhose(['Dear Kebele 05 Iddir$body'], null), WhoseGuess.business);
+    });
+    test('two people greeted is a joint account', () {
+      expect(guessWhose(['Dear ABEBE KEBEDE AND SARA ALI,$body', 'Dear ABEBE KEBEDE AND SARA ALI,$body'], 'Abebe'),
+          WhoseGuess.joint);
+      expect(guessWhose(['Dear Abebe or Sara$body'], 'Abebe'), WhoseGuess.joint);
+      expect(guessWhose(['Dear ABEBE/SARA$body'], 'Abebe'), WhoseGuess.joint);
+    });
+    test('another person greeted again and again is asked about', () {
+      expect(guessWhose(['Dear Meron$body', 'Dear Meron$body', 'Dear Meron$body'], 'Abebe'), WhoseGuess.someoneElse);
+      expect(greetedName(['Dear Meron$body']), 'Meron');
+    });
+    test('the person themselves, a title or "Dear Customer" says nothing', () {
+      expect(guessWhose(['Dear Abebe$body', 'Dear Abebe$body'], 'Abebe'), isNull);
+      expect(guessWhose(['Dear Mr Abebe$body', 'Dear Miss Abebe$body'], 'Abebe'), isNull);
+      expect(guessWhose(['Dear Abeb$body', 'Dear Abebe$body'], 'Abebe'), isNull); // one letter off
+      expect(guessWhose(['Dear Customer$body', 'Dear Valued Customer$body'], 'Abebe'), isNull);
+      expect(guessWhose(['Dear Meron$body'], 'Abebe'), isNull); // once is not enough
+      expect(guessWhose(['Dear Meron$body', 'Dear Meron$body'], null), isNull); // the person unknown
+      expect(guessWhose(['Dear Abebe You have received ETB 150.00 from Sara Ali.'], 'Abebe'), isNull);
+    });
+  });
 }

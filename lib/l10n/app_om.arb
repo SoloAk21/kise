@@ -645,5 +645,8 @@
   "whoseOther": "Kan nama biraa",
   "whoseOtherBody": "Maallaqa warraaf, gareef ykn iddiriif eegdu. Ida'ama kee keessatti hin lakkaa'amu.",
   "apartBusiness": "Herrega daldalaa waan ta'eef ida'ama kee keessatti hin lakkaa'amu",
-  "apartOther": "Herrega nama biraa waan ta'eef ida'ama kee keessatti hin lakkaa'amu"
+  "apartOther": "Herrega nama biraa waan ta'eef ida'ama kee keessatti hin lakkaa'amu",
+  "whoseAuto": "Ergaa baankii irraa kan murtaa'e",
+  "whoseAskTitle": "{account} herrega eenyuuti?",
+  "whoseAskBody": "Ergaan isaa si utuu hin taane {name} waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee."
 }

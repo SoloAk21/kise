@@ -207,3 +207,77 @@ String? ownerName(Iterable<Tx> txs) {
   }
   return support > 0 ? name : first;
 }
+
+/// What an account's own messages say about whose it is, when they say anything.
+enum WhoseGuess {
+  /// The bank greets a company, shop or group ("Dear ABC TRADING PLC").
+  business,
+
+  /// The bank greets two people ("Dear ABEBE KEBEDE AND/OR SARA ALI").
+  joint,
+
+  /// The bank greets someone other than the person, by a different first name. Kise can't tell
+  /// whether that is a joint holder, a business or a relative, so it asks.
+  someoneElse,
+}
+
+// The greeting line up to its first comma, full stop or new line.
+final _greetLine = RegExp(r'\bDear\s+([A-Za-z][^,:;!\n]{0,80})');
+
+const _titles = {'mr', 'mrs', 'ms', 'miss', 'dr', 'w/ro', 'wro', 'ato', 'w/rt', 'sir', 'madam'};
+
+/// Words that name a company, shop or group, never a person.
+final _businessWord = RegExp(
+  r'\b(?:plc|p\.l\.c|s\.?c|share company|ltd|limited|trading|enterprises?|import|export|industr(?:y|ies)|'
+  r'manufacturing|construction|association|church|mosque|cooperative|co-?op|union|foundation|ngo|'
+  r'hotel|restaurant|cafe|pharmacy|clinic|hospital|school|academy|college|agency|services|solutions|'
+  r'consult(?:ing|ancy)?|technolog(?:y|ies)|logistics|transport|motors|group|company|corp(?:oration)?|inc|'
+  r'idd?ir|edir|equb|iqub)\b',
+  caseSensitive: false,
+);
+
+// Two names joined: "ABEBE KEBEDE AND SARA ALI", "Abebe & Sara", "ABEBE OR SARA", "ABEBE/SARA".
+final _twoNames = RegExp(r"^[A-Za-z'.-]+(?:\s+[A-Za-z'.-]+){0,3}\s*(?:\band\b|\bor\b|&|/)\s*[A-Za-z'.-]{2,}",
+    caseSensitive: false);
+
+/// Reads the greetings in one account's messages ([raws], newest first) and guesses whose account
+/// it is. [ownerFirst] is the person's own first name, when known. Null when nothing points away
+/// from the person: most accounts greet "Dear Customer" or the person themselves.
+WhoseGuess? guessWhose(Iterable<String> raws, String? ownerFirst) {
+  var named = 0, other = 0, joint = 0;
+  for (final raw in raws) {
+    final line = _greetLine.firstMatch(raw)?.group(1)?.split(RegExp(r'\.\s')).first.trim();
+    if (line == null || line.isEmpty) continue;
+    // Cut the line where the message itself starts ("Dear Abebe your account ...").
+    final words = <String>[];
+    for (final w in line.split(RegExp(r'\s+'))) {
+      final lw = w.toLowerCase().replaceAll(RegExp(r'[.,]+$'), '');
+      if (lw != 'and' && lw != 'or' && _stop.contains(lw)) break;
+      words.add(w);
+    }
+    // "Dear Mr Abebe", "Dear Miss Peniel": the title is not the name.
+    while (words.isNotEmpty && _titles.contains(words.first.toLowerCase().replaceAll('.', ''))) {
+      words.removeAt(0);
+    }
+    if (words.isEmpty || _notNames.contains(words.first.toLowerCase())) continue;
+    final name = words.join(' ');
+    if (_businessWord.hasMatch(name)) return WhoseGuess.business;
+    named++;
+    if (_twoNames.hasMatch(name)) joint++;
+    if (ownerFirst != null && !_alike(words.first.replaceAll(RegExp(r'[^A-Za-z]'), ''), ownerFirst)) other++;
+  }
+  if (named == 0) return null;
+  if (joint * 2 > named) return WhoseGuess.joint;
+  // Most of its greetings name someone else, and more than once: not the person's own account.
+  if (other >= 2 && other * 10 >= named * 6) return WhoseGuess.someoneElse;
+  return null;
+}
+
+/// The name an account's messages greet, as written ("Meron", "ABC Trading Plc"), or null.
+String? greetedName(Iterable<String> raws) {
+  for (final raw in raws) {
+    final g = greetingName(raw);
+    if (g != null) return g.join(' ');
+  }
+  return null;
+}

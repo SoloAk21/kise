@@ -2353,4 +2353,17 @@ class LSo extends L {
   @override
   String get apartOther =>
       'Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah';
+
+  @override
+  String get whoseAuto => 'Laga go\'aamiyay fariimaha bangiga';
+
+  @override
+  String whoseAskTitle(String account) {
+    return '$account waa akoonka yaa?';
+  }
+
+  @override
+  String whoseAskBody(String name) {
+    return 'Fariimihiisu waxay salaamaan $name, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga.';
+  }
 }

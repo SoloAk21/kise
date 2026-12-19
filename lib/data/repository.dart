@@ -927,6 +927,11 @@ class Repository {
     deleteSetting('acct_seen_$from');
     deleteSetting('acct_number_$from');
     deleteSetting('acct_holder_$from');
+    for (final k in ['whose_by_user_', 'whose_auto_']) {
+      final v = getSetting('$k$from');
+      if (v != null && getSetting('$k$into') == null) setSetting('$k$into', v);
+      deleteSetting('$k$from');
+    }
     db.execute('DELETE FROM accounts WHERE id = ?', [from]);
   }
 

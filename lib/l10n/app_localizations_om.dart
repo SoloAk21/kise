@@ -2357,4 +2357,17 @@ class LOm extends L {
   @override
   String get apartOther =>
       'Herrega nama biraa waan ta\'eef ida\'ama kee keessatti hin lakkaa\'amu';
+
+  @override
+  String get whoseAuto => 'Ergaa baankii irraa kan murtaa\'e';
+
+  @override
+  String whoseAskTitle(String account) {
+    return '$account herrega eenyuuti?';
+  }
+
+  @override
+  String whoseAskBody(String name) {
+    return 'Ergaan isaa si utuu hin taane $name waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee.';
+  }
 }

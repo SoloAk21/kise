@@ -1340,5 +1340,10 @@
   "whoseOther": "Someone else's",
   "whoseOtherBody": "Money you look after for a parent, a group or an iddir. Kept out of your own totals.",
   "apartBusiness": "On a business account, so it's kept out of your own totals",
-  "apartOther": "On someone else's account, so it's kept out of your own totals"
+  "apartOther": "On someone else's account, so it's kept out of your own totals",
+  "whoseAuto": "Set from the bank's messages",
+  "whoseAskTitle": "Whose account is {account}?",
+  "whoseAskBody": "Its messages greet {name}, not you. Tap to choose: joint, business, someone else's or yours.",
+  "@whoseAskTitle": {"placeholders": {"account": {"type": "String"}}},
+  "@whoseAskBody": {"placeholders": {"name": {"type": "String"}}}
 }

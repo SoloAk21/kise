@@ -3975,6 +3975,24 @@ abstract class L {
   /// In en, this message translates to:
   /// **'On someone else\'s account, so it\'s kept out of your own totals'**
   String get apartOther;
+
+  /// No description provided for @whoseAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Set from the bank\'s messages'**
+  String get whoseAuto;
+
+  /// No description provided for @whoseAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose account is {account}?'**
+  String whoseAskTitle(String account);
+
+  /// No description provided for @whoseAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its messages greet {name}, not you. Tap to choose: joint, business, someone else\'s or yours.'**
+  String whoseAskBody(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -2288,4 +2288,17 @@ class LAm extends L {
 
   @override
   String get apartOther => 'የሌላ ሰው ሂሳብ ስለሆነ ከግል ድምርዎ ውጭ ነው';
+
+  @override
+  String get whoseAuto => 'ከባንኩ መልእክቶች የተወሰነ';
+
+  @override
+  String whoseAskTitle(String account) {
+    return '$account የማን ሂሳብ ነው?';
+  }
+
+  @override
+  String whoseAskBody(String name) {
+    return 'መልእክቶቹ እርስዎን ሳይሆን $nameን ነው የሚጠሩት። ይንኩና ይምረጡ፦ የጋራ፣ የድርጅት፣ የሌላ ሰው ወይም የእርስዎ።';
+  }
 }

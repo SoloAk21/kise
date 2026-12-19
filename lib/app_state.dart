@@ -378,7 +378,63 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  void setWhose(int id, Whose whose) => mutate((r) => r.updateAccount(id, whose: whose));
+  /// The person's own choice: kept, and never guessed over again.
+  void setWhose(int id, Whose whose) {
+    repo.setSetting('whose_by_user_$id', '1');
+    repo.deleteSetting('whose_auto_$id');
+    whoseQuestions = [for (final q in whoseQuestions) if (q.$1.id != id) q];
+    mutate((r) => r.updateAccount(id, whose: whose));
+  }
+
+  /// Kise set this account's "whose" from its messages; the person hasn't chosen.
+  bool whoseAuto(int id) => _repo?.getSetting('whose_auto_$id') == '1';
+
+  /// Accounts whose messages greet someone other than the person, with the name they greet.
+  /// Wallets asks whose each one is, until the person answers.
+  List<(Account, String)> whoseQuestions = const [];
+
+  /// Reads each account's greetings and sets what they make plain: a company greeted
+  /// ("Dear ABC TRADING PLC") is a business account, two people greeted is a joint one. An account
+  /// that greets another person by name is only asked about. Accounts the person set are left alone.
+  void autoWhose() {
+    final r = _repo;
+    if (r == null) return;
+    final raws = <int, List<String>>{};
+    for (final t in txs) {
+      final id = t.accountId, raw = t.raw;
+      if (id == null || raw == null || t.manual || !raw.contains('Dear')) continue;
+      final list = raws.putIfAbsent(id, () => []);
+      if (list.length < 40) list.add(raw);
+    }
+    // Banks write names in Latin letters: a name typed in Ge'ez can't be compared with them.
+    final typed = typedName?.split(' ').first;
+    final owner = typed != null && RegExp(r'^[A-Za-z]').hasMatch(typed) ? typed : detectedName?.split(' ').first;
+    final asks = <(Account, String)>[];
+    var changed = false;
+    for (final a in accounts) {
+      if (a.providerId == 'cash' || r.getSetting('whose_by_user_${a.id}') == '1') continue;
+      final mine = raws[a.id];
+      if (mine == null) continue;
+      final guess = guessWhose(mine, owner);
+      final set = switch (guess) {
+        WhoseGuess.business => Whose.business,
+        WhoseGuess.joint => Whose.joint,
+        _ => null,
+      };
+      if (set != null && a.whose == Whose.mine) {
+        r.updateAccount(a.id, whose: set);
+        r.setSetting('whose_auto_${a.id}', '1');
+        changed = true;
+      } else if (guess == WhoseGuess.someoneElse && a.whose == Whose.mine) {
+        final name = greetedName(mine);
+        if (name != null) asks.add((a, name));
+      }
+    }
+    // If every account that greets anyone greets someone else, it is the name Kise has that is wrong.
+    final greeting = accounts.where((a) => raws.containsKey(a.id) && greetedName(raws[a.id]!) != null).length;
+    whoseQuestions = asks.length >= greeting ? const [] : asks;
+    changed ? reload() : notifyListeners();
+  }
 
   void setProfileName(String name) {
     final n = name.trim();
@@ -644,6 +700,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         reload();
       } while (_again);
       if (added > 0) _checkBudgets();
+      autoWhose();
       _checkLoans();
       await loadPackages();
       return added;

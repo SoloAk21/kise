@@ -71,6 +71,20 @@ class _WalletsScreenState extends State<WalletsScreen> {
               ],
             ),
           ),
+          // Accounts whose messages greet someone else: one tap to say whose they are.
+          for (final q in s.whoseQuestions)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: GestureDetector(
+                onTap: () => chooseWhose(context, s.account(q.$1.id) ?? q.$1),
+                child: StatusCard(
+                  icon: Icons.people_outline,
+                  title: l.whoseAskTitle(accountLabel(q.$1, lang)),
+                  body: l.whoseAskBody(q.$2),
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
           if (cards.isNotEmpty)
             CardCarousel(
               count: cards.length,
@@ -352,7 +366,9 @@ class AccountTxScreen extends StatelessWidget {
                 ListTile(
                   leading: const Icon(Icons.people_outline),
                   title: Text(l.whoseAccount),
-                  subtitle: Text(whoseLabel(current.whose, l)),
+                  subtitle: Text(
+                    [whoseLabel(current.whose, l), if (s.whoseAuto(current.id)) l.whoseAuto].join(' · '),
+                  ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => chooseWhose(context, current),
                 ),
