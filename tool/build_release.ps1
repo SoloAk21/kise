@@ -1,4 +1,5 @@
-# Builds a release APK, verifies it has no network permission, and writes SHA-256 checksums.
+# Builds the release: one APK per CPU type, the universal APK and the app bundle, checks that none has
+# a network permission, and writes them to dist/<version>/ with SHA256SUMS.txt.
 # Signing: put android/key.properties next to your keystore (see README). Without it the
 # build is signed with the debug key, which is fine for testing but not for publishing.
 $ErrorActionPreference = "Stop"
@@ -8,20 +9,42 @@ $flutter = if ($env:FLUTTER) { $env:FLUTTER } else { "flutter" }
 if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 & $flutter analyze
 if ($LASTEXITCODE -ne 0) { throw "analyze failed" }
-# Obfuscated, with debug symbols kept out of the APK (smaller download; symbols stay in build/symbols).
-# The universal APK's version code is 5000 + build: split APKs are 1000/2000/4000 + build (one per
-# CPU type), so a plain build number would rank the universal file below a split one already on the
-# phone and Android would refuse it as an older version.
+
+# Version codes: 10000 + build * 10 + CPU digit (universal 0, armeabi-v7a 1, arm64-v8a 2, x86_64 4).
+# Any file of a newer build updates any file of an older one, whichever was installed, and within a
+# build a CPU-specific APK updates the universal one. The old scheme (CPU * 1000 + build, universal
+# 5000 + build) put the universal file above every split one, so a phone with the universal APK
+# refused the arm64 APK as an older version. Every code here is above 5000 + build until build 4000.
 $build = [int]((Select-String -Path pubspec.yaml -Pattern '^version:\s*\S+\+(\d+)').Matches[0].Groups[1].Value)
-& $flutter build apk --release --obfuscate --split-debug-info=build/symbols --build-number=$(5000 + $build)
-if ($LASTEXITCODE -ne 0) { throw "build failed" }
+$version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([^+\s]+)').Matches[0].Groups[1].Value
+$base = 10000 + $build * 10
+$out = "dist/$version"
+New-Item -ItemType Directory -Force $out | Out-Null
+$common = @('--release', '--obfuscate', '--split-debug-info=build/symbols')
 
-& "$PSScriptRoot\check_manifest.ps1" "build/app/outputs/flutter-apk/app-release.apk"
-if ($LASTEXITCODE -ne 0) { throw "manifest check failed" }
+# Each CPU-specific APK is its own build so it can carry its own version code.
+$targets = [ordered]@{
+  'universal'   = @{ digit = 0; platform = $null }
+  'armeabi-v7a' = @{ digit = 1; platform = 'android-arm' }
+  'arm64-v8a'   = @{ digit = 2; platform = 'android-arm64' }
+  'x86_64'      = @{ digit = 4; platform = 'android-x64' }
+}
+foreach ($name in $targets.Keys) {
+  $t = $targets[$name]
+  $buildArgs = $common + @("--build-number=$($base + $t.digit)")
+  if ($t.platform) { $buildArgs += "--target-platform=$($t.platform)" }
+  & $flutter build apk @buildArgs
+  if ($LASTEXITCODE -ne 0) { throw "build $name failed" }
+  & "$PSScriptRoot\check_manifest.ps1" "build/app/outputs/flutter-apk/app-release.apk"
+  if ($LASTEXITCODE -ne 0) { throw "manifest check failed ($name)" }
+  Copy-Item build/app/outputs/flutter-apk/app-release.apk "$out/kise-$version-$name.apk" -Force
+}
 
-New-Item -ItemType Directory -Force dist | Out-Null
-$version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value -replace '\+', '-'
-Copy-Item build/app/outputs/flutter-apk/app-release.apk "dist/kise-$version.apk" -Force
-Get-FileHash "dist/kise-$version.apk" -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  kise-$version.apk" } |
-  Set-Content "dist/kise-$version.apk.sha256" -Encoding ascii
-Write-Host "Built dist/kise-$version.apk" -ForegroundColor Green
+& $flutter build appbundle @common "--build-number=$base"
+if ($LASTEXITCODE -ne 0) { throw "app bundle build failed" }
+Copy-Item build/app/outputs/bundle/release/app-release.aab "$out/kise-$version.aab" -Force
+
+Get-ChildItem $out -File | Where-Object { $_.Extension -in '.apk', '.aab' } | Sort-Object Name | ForEach-Object {
+  "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()) *$($_.Name)"
+} | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
+Write-Host "Built $out (version codes $base-$($base + 4))" -ForegroundColor Green
