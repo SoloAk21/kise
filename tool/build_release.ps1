@@ -44,7 +44,9 @@ foreach ($name in $targets.Keys) {
 if ($LASTEXITCODE -ne 0) { throw "app bundle build failed" }
 Copy-Item build/app/outputs/bundle/release/app-release.aab "$out/kise-$version.aab" -Force
 
-Get-ChildItem $out -File | Where-Object { $_.Extension -in '.apk', '.aab' } | Sort-Object Name | ForEach-Object {
+# Unix line endings, so `sha256sum -c SHA256SUMS.txt` works on Linux and macOS as well.
+$sums = Get-ChildItem $out -File | Where-Object { $_.Extension -in '.apk', '.aab' } | Sort-Object Name | ForEach-Object {
   "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()) *$($_.Name)"
-} | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
+}
+[IO.File]::WriteAllText((Join-Path (Resolve-Path $out) 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"))
 Write-Host "Built $out (version codes $base-$($base + 4))" -ForegroundColor Green
