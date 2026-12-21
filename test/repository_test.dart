@@ -418,9 +418,9 @@ void main() {
       final txs = r.transactions();
       expect(txs.single.apart, isTrue);
       expect(summarize(txs, t0).income, 0);
-      // Back to joint: the person's money again.
+      // Back to joint: no longer apart, but out of net worth until the person switches it on.
       r.updateAccount(id, whose: Whose.joint);
-      expect(r.accounts().single.inTotal, isTrue);
+      expect(r.accounts().single.inTotal, isFalse);
       expect(summarize(r.transactions(), t0).income, 150);
       r.close();
     });

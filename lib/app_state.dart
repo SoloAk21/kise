@@ -408,7 +408,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     // Banks write names in Latin letters: a name typed in Ge'ez can't be compared with them.
     final typed = typedName?.split(' ').first;
-    final owner = typed != null && RegExp(r'^[A-Za-z]').hasMatch(typed) ? typed : detectedName?.split(' ').first;
+    final latinTyped = typed != null && RegExp(r'^[A-Za-z]').hasMatch(typed);
+    final owner = latinTyped ? typed : detectedName?.split(' ').first;
+    // Messages that greet someone else (a friend's SIM in this phone) leave the person's accounts first.
+    if (owner != null && r.splitForeign(owner)) {
+      _owner = null;
+      reload();
+      return autoWhose();
+    }
     final asks = <(Account, String)>[];
     var changed = false;
     for (final a in accounts) {

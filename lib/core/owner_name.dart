@@ -281,3 +281,44 @@ String? greetedName(Iterable<String> raws) {
   }
   return null;
 }
+
+/// The one person a message greets ("Dear YOHANNES TADESSE," gives Yohannes / Yohannes Tadesse),
+/// or null for "Dear Customer", a company, two people, a title alone or no greeting.
+({String first, String full})? greetedPerson(String raw) {
+  final line = _greetLine
+      .firstMatch(raw)
+      ?.group(1)
+      ?.replaceFirst(RegExp(r'^(?:mr|mrs|ms|miss|dr|w/ro|w/t|ato)\.?\s+', caseSensitive: false), '')
+      .split(RegExp(r'\.\s'))
+      .first
+      .trim();
+  if (line == null || line.isEmpty) return null;
+  final words = <String>[];
+  for (final w in line.split(RegExp(r'\s+'))) {
+    final lw = w.toLowerCase().replaceAll(RegExp(r'[.,]+$'), '');
+    if (lw != 'and' && lw != 'or' && _stop.contains(lw)) break;
+    words.add(w);
+    if (words.length == 4) break;
+  }
+  while (words.isNotEmpty && _titles.contains(words.first.toLowerCase().replaceAll('.', ''))) {
+    words.removeAt(0);
+  }
+  if (words.isEmpty || _notNames.contains(words.first.toLowerCase())) return null;
+  final name = words.join(' ');
+  if (_businessWord.hasMatch(name) || _twoNames.hasMatch(name)) return null;
+  final clean = [
+    for (final w in words)
+      if (w.replaceAll(RegExp(r"[^A-Za-z'-]"), '').length > 1) _title(w.replaceAll(RegExp(r"[^A-Za-z'-]"), '')),
+  ];
+  if (clean.isEmpty || clean.first.length < 3) return null;
+  return (first: clean.first, full: clean.join(' '));
+}
+
+/// Whether [a] and [b] are the same first name: alike spellings (Solomon / Solomen) or one cut
+/// short (Sol / Solomon, Yoni stays different from Yohannes).
+bool sameFirstName(String a, String b) {
+  final x = a.toLowerCase(), y = b.toLowerCase();
+  if (_alike(x, y)) return true;
+  final short = x.length < y.length ? x : y, long = x.length < y.length ? y : x;
+  return short.length >= 3 && long.startsWith(short);
+}

@@ -9,6 +9,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../core/categorize/categorizer.dart';
 import '../core/csv/statement_import.dart' show StatementRow;
 import '../core/model/models.dart';
+import '../core/owner_name.dart' show greetedPerson, sameFirstName;
 import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
@@ -122,9 +123,12 @@ class Repository {
   /// message, gives the balance the message states.
   int accountFor(String providerId, String? rawHint, {ParsedSms? p, int? at}) {
     final hint = normalizeHint(rawHint);
-    final all = db.select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id', [
-      providerId,
-    ]);
+    // Accounts split off for someone else ("@yohannes") only take messages that greet that person;
+    // splitForeign moves those there after each import.
+    final all = db
+        .select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id', [providerId])
+        .where((r) => !isPersonKey(r['number_hint'] as String))
+        .toList();
     if (hint.isEmpty) {
       if (all.length == 1) return all.first['id'] as int;
       if (all.isNotEmpty) {
@@ -213,7 +217,8 @@ class Repository {
           id: r['id'] as int,
           providerId: r['provider'] as String,
           label: r['label'] as String,
-          numberHint: r['number_hint'] as String,
+          // "@yohannes" keys an account split off for someone else; it has no number to show.
+          numberHint: isPersonKey(r['number_hint'] as String) ? '' : r['number_hint'] as String,
           balance: (r['balance'] as num?)?.toDouble(),
           balanceAt: _date(r['balance_at']),
           hidden: r['is_hidden'] == 1,
@@ -229,7 +234,8 @@ class Repository {
       db.execute('UPDATE accounts SET whose = ? WHERE id = ?', [whose.name, id]);
       if (_apart(id) != wasApart) _reconsiderPairs(id);
       // A business's or someone else's balance isn't the person's money; their own or a joint one is.
-      inTotal ??= whose == Whose.mine || whose == Whose.joint;
+      // Only the person's own account counts by default; a joint one is theirs to switch on.
+      inTotal ??= whose == Whose.mine;
     }
     if (inTotal != null) db.execute('UPDATE accounts SET in_total = ? WHERE id = ?', [inTotal ? 1 : 0, id]);
     if (label != null) db.execute('UPDATE accounts SET label = ? WHERE id = ?', [label, id]);
@@ -673,6 +679,111 @@ class Repository {
     }
   }
 
+  /// The key of an account Kise split off for someone the messages greet: "@yohannes".
+  static bool isPersonKey(String hint) => hint.startsWith('@');
+
+  /// Moves messages that greet someone other than the person ([owner], their first name) out of
+  /// the person's accounts, so a friend's SIM in their phone doesn't count as their money. A
+  /// numbered account whose messages only ever greet that other person becomes "someone else's"
+  /// as it is; otherwise the messages move to an account of the same bank or wallet kept for
+  /// that person ("telebirr · Yohannes"). Both are left out of the person's totals and marked as
+  /// set by Kise. Accounts whose owner the person chose are never touched. A name greeted as often
+  /// as the person's own is left alone: Kise can't tell which of the two is the person. Returns
+  /// true if anything changed.
+  bool splitForeign(String owner) {
+    final rows = db.select(
+      'SELECT t.id, t.account_id, t.raw, a.provider, a.number_hint FROM transactions t '
+      'JOIN accounts a ON a.id = t.account_id '
+      "WHERE t.is_manual = 0 AND t.deleted_at IS NULL AND t.raw LIKE '%Dear%' AND a.provider != 'cash'",
+    );
+    var ownerCount = 0;
+    final perName = <String, int>{};
+    final ownHere = <int, int>{};
+    final foreign = <int, List<(int, String, String)>>{}; // account -> (tx, first, full)
+    final providerOf = <int, String>{}, hintOf = <int, String>{};
+    for (final r in rows) {
+      final g = greetedPerson(r['raw'] as String);
+      if (g == null) continue;
+      final acct = r['account_id'] as int;
+      providerOf[acct] = r['provider'] as String;
+      hintOf[acct] = r['number_hint'] as String;
+      if (sameFirstName(g.first, owner)) {
+        ownerCount++;
+        ownHere[acct] = (ownHere[acct] ?? 0) + 1;
+      } else {
+        final key = g.first.toLowerCase();
+        perName[key] = (perName[key] ?? 0) + 1;
+        foreign.putIfAbsent(acct, () => []).add((r['id'] as int, g.first, g.full));
+      }
+    }
+    if (foreign.isEmpty) return false;
+    final touched = <int>{}, apartNow = <int>{};
+    inTransaction(db, () {
+      for (final MapEntry(key: acct, value: list) in foreign.entries) {
+        final hint = hintOf[acct]!;
+        if (isPersonKey(hint) || getSetting('whose_by_user_$acct') == '1') continue;
+        // Only a name greeted less often than the person: the bank calling them by a nickname, or a
+        // name read wrongly, must not move their own money out.
+        final keep = list.where((e) => perName[e.$2.toLowerCase()]! < ownerCount).toList();
+        if (keep.isEmpty) continue;
+        final names = {for (final e in keep) e.$2.toLowerCase()};
+        // A numbered account that never greets the person: the whole account is someone else's.
+        if (hint.isNotEmpty && (ownHere[acct] ?? 0) == 0 && names.length == 1 && keep.length == list.length) {
+          if (_apart(acct)) continue;
+          final full = keep.map((e) => e.$3).reduce((a, b) => b.length > a.length ? b : a);
+          db.execute("UPDATE accounts SET whose = 'other', in_total = 0 WHERE id = ?", [acct]);
+          setSetting('whose_auto_$acct', '1');
+          if ((getSetting('acct_holder_$acct') ?? '').isEmpty) setSetting('acct_holder_$acct', full);
+          apartNow.add(acct);
+          continue;
+        }
+        // A numbered account that greets the person and someone else: two holders of one account.
+        // A friend's SIM can't share the person's account number, so this is a joint account.
+        if (hint.isNotEmpty) {
+          if (getSetting('whose_auto_$acct') == null &&
+              db.select("SELECT 1 FROM accounts WHERE id = ? AND whose = 'mine'", [acct]).isNotEmpty) {
+            db.execute("UPDATE accounts SET whose = 'joint', in_total = 0 WHERE id = ?", [acct]);
+            setSetting('whose_auto_$acct', '1');
+            touched.add(acct);
+          }
+          continue;
+        }
+        // No account number (a wallet tied to a SIM): each person's messages get their own account.
+        final provider = providerOf[acct]!;
+        for (final (tx, first, full) in keep) {
+          final key = '@${first.toLowerCase()}';
+          var to = db.select('SELECT id FROM accounts WHERE provider = ? AND number_hint = ?', [provider, key])
+              .firstOrNull?['id'] as int?;
+          if (to == null) {
+            db.execute(
+              "INSERT INTO accounts(provider, label, number_hint, whose, in_total) VALUES (?, ?, ?, 'other', 0)",
+              [provider, '${providerName(provider)} · $first', key],
+            );
+            to = db.lastInsertRowId;
+            setSetting('whose_auto_$to', '1');
+            setSetting('acct_holder_$to', full);
+          } else if (full.length > (getSetting('acct_holder_$to') ?? '').length && getSetting('whose_by_user_$to') == null) {
+            setSetting('acct_holder_$to', full);
+          }
+          db.execute('UPDATE transactions SET account_id = ? WHERE id = ?', [to, tx]);
+          touched
+            ..add(acct)
+            ..add(to);
+          apartNow.add(to);
+        }
+      }
+      // Pairs made while these sat in the person's accounts ("moved between your own accounts")
+      // are money in or out after all.
+      for (final a in apartNow) {
+        _reconsiderPairs(a);
+      }
+      for (final a in touched) {
+        recomputeBalance(a);
+      }
+    });
+    return touched.isNotEmpty || apartNow.isNotEmpty;
+  }
+
   bool _apart(int acct) {
     final w = db.select('SELECT whose FROM accounts WHERE id = ?', [acct]).firstOrNull?['whose'] as String?;
     return w == Whose.business.name || w == Whose.other.name;
@@ -774,6 +885,7 @@ class Repository {
       }
       final byProvider = <String, List<Row>>{};
       for (final a in db.select('SELECT id, provider, number_hint FROM accounts ORDER BY id')) {
+        if (isPersonKey(a['number_hint'] as String)) continue; // Someone else's: never merged into the person's.
         byProvider.putIfAbsent(a['provider'] as String, () => []).add(a);
       }
       for (final list in byProvider.values) {
