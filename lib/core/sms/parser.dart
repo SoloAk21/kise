@@ -487,6 +487,9 @@ final _bundle = _lo(r'\b(?:bought|purchased) an? [^.]{0,25}?\bbundle\b');
 // "repaid", never "prepaid" (a prepaid card is not a loan).
 final _repaid = _lo(r'(?<![a-z])repaid');
 
+// CBE Birr: "you paid 250.00Br. to 123456 - The … Office in the … Payment on": an office, not a person.
+final _officePaid = _lo(r'\byou paid\b.{0,160}\bpayment on\b');
+
 TxKind _kind(String low, Direction dir) {
   final b = low;
   // Money coming back (a refund, a reversed payment, cashback) is not a transfer from someone.
@@ -497,6 +500,7 @@ TxKind _kind(String low, Direction dir) {
       b.contains('recharg') ||
       _bundle.hasMatch(b) ||
       b.contains('የአየር ሰዓት') ||
+      b.contains('for package purchase') ||
       _package.hasMatch(b)) {
     return TxKind.airtime;
   }
@@ -513,6 +517,7 @@ TxKind _kind(String low, Direction dir) {
       _pos.hasMatch(b) ||
       b.contains('purchase') ||
       b.contains('have paid') ||
+      _officePaid.hasMatch(b) ||
       b.contains('paid to')) {
     return TxKind.payment;
   }
@@ -646,7 +651,7 @@ final _counterpartyRes = <RegExp>[
     r'received (?:ETB ?|Birr ?)?[\d,.]+ (?:ETB ?|Birr ?)?from ([^(.]{2,60}?)\s*(?:\(|\.| on | to your | (?:account|wallet) (?:number )?[\d*])',
   ),
   _re(
-    r'paid (?:ETB ?|Birr ?)?[\d,.]+ (?:ETB ?|Birr ?)?to (?:pay bill for )?(?:\d+ - )?([^.(;]{2,110}?)\s*(?:\(|;| on | for |\.|$)',
+    r'paid (?:ETB ?|Birr ?)?[\d,.]+ ?(?:ETB ?|Birr ?|Br\.? ?)?to (?:pay bill for )?(?:\d+ - )?([^.(;]{2,110}?)\s*(?:\(|;| on | for |\.|$)',
   ),
   // "paid ETB 15,000.00 for house rent to Kebede Alemu (2519…)"
   _re(r'paid (?:ETB ?|Birr ?)?[\d,.]+ (?:ETB ?|Birr ?)?for [^.]{2,30}? to ([^.(]{2,60}?)\s*(?:\(| on |\.|$)'),
@@ -672,6 +677,8 @@ final _counterpartyRes = <RegExp>[
   _re(r'ከ ([A-Z\u1200-\u137F][^\d።]{2,50}?) ወደ '), // telebirr Amharic: "ከ Commercial Bank of Ethiopia ወደ ቴሌብር አካውንትዎ"
   _re(r'ከ ([A-Z\u1200-\u137F][^\d።:]{2,40}?) (?:ብር|ETB)\s*\d'), // BoA Amharic: "ከ ALMAZ BEKELE ብር 750.00 ገቢ"
   _re(r'in partnership with ([A-Z][A-Za-z]+(?: (?!Bank\b)[A-Z][A-Za-z]+){0,3}(?: Bank)?)'), // telebirr credit products
+  // telebirr, nobody named: what it was for ("paid ETB 100.00 for New Subscriber on 01/02/2026").
+  _re(r'paid (?:ETB|Birr)\s*[\d,.]+ for (?!package\b|airtime\b)([A-Z][^.;:(\d]{2,60}?) on \d'),
 ];
 
 /// For each rule above, a word the lower-cased message must contain for the rule to be worth trying
@@ -721,6 +728,7 @@ const _counterpartyKeys = <String?>[
   ' ወደ ',
   'ከ ',
   'partnership',
+  'paid ',
 ];
 
 /// Every counterparty rule has a key (a test checks), or rules and keys would drift apart.
