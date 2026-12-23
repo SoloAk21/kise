@@ -77,7 +77,7 @@ class Shaper {
 
   static final _word = RegExp(r'[A-Za-z]+|[\u1200-\u137F]+');
   static final _token = RegExp(
-    r"https?://\S+|www\.\S+|\S+@\S+|\d[\d,]*(?:\.\d+)?|[A-Za-z]+|[\u1200-\u137F]+|\s+|.",
+    r'https?://\S+|www\.\S+|\S+@\S+|\d[\d,]*(?:\.\d+)?|[A-Za-z]+|[\u1200-\u137F]+|\s+|.',
     dotAll: true,
   );
   static const _people = {
