@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/model/models.dart';
+import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
@@ -65,11 +66,26 @@ class AccountsScreen extends StatelessWidget {
                   PopupMenuItem(value: 'rename', child: Text(l.rename)),
                   if (a.providerId != 'cash') PopupMenuItem(value: 'balance', child: Text(l.correctBalance)),
                   if (a.providerId != 'cash') PopupMenuItem(value: 'whose', child: Text(l.whoseAccount)),
-                  if (!a.apart) CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
+                  if (a.whose == Whose.mine || a.whose == Whose.joint) CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
                   PopupMenuItem(value: 'hide', child: Text(a.hidden ? l.show : l.hide)),
                 ],
               ),
             ),
+          if (s.repo.droppedAccounts.isNotEmpty) ...[
+            SectionTitle(l.droppedTitle),
+            for (final (provider, key) in s.repo.droppedAccounts)
+              ListTile(
+                leading: ProviderBadge(provider),
+                title: Text(
+                  '${providerName(provider, lang)} · '
+                  '${key.startsWith('@') ? '${key[1].toUpperCase()}${key.substring(2)}' : '••$key'}',
+                ),
+                trailing: TextButton(
+                  onPressed: () => s.readDroppedAgain(provider, key),
+                  child: Text(l.readAgain),
+                ),
+              ),
+          ],
         ],
       ),
     );

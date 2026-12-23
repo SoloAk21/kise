@@ -237,7 +237,6 @@ class Repository {
       final wasApart = _apart(id);
       db.execute('UPDATE accounts SET whose = ? WHERE id = ?', [whose.name, id]);
       if (_apart(id) != wasApart) _reconsiderPairs(id);
-      // A business's or someone else's balance isn't the person's money; their own or a joint one is.
       // Only the person's own account counts by default; a joint one is theirs to switch on.
       inTotal ??= whose == Whose.mine;
     }
@@ -257,6 +256,7 @@ class Repository {
     final cz = categorizer();
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
     final muted = {...?getSetting('muted_providers')?.split(',')};
+    final dropped = droppedAccounts;
     // Oldest first, so balances always end on the newest message whatever order the phone gave.
     final ordered = [...messages]
       ..sort((a, b) {
@@ -271,6 +271,7 @@ class Repository {
         // One-time codes and PINs are none of Kise's business: not stored, not even as "unrecognised".
         if (isCodeMessage(m.body)) continue;
         final p = parseBody(provider.id, m.body) ?? _readTaught(provider.id, m.body);
+        if (dropped.isNotEmpty && _isDropped(dropped, provider.id, m.body, p?.accountHint)) continue;
         if (p == null) {
           if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
             db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)', [
@@ -294,6 +295,78 @@ class Repository {
       lastSmsId = maxId;
     });
     return ImportResult(added, dup, unrec);
+  }
+
+  // ---------------------------------------------------------------- accounts Kise stopped reading
+  /// Someone else's accounts the person removed: (provider, key). The key is the account's last
+  /// digits, or "@yohannes" for a wallet known only by the name its messages greet.
+  List<(String, String)> get droppedAccounts => [
+    for (final line in (getSetting('dropped_accounts') ?? '').split('\n'))
+      if (line.contains('|')) (line.split('|')[0], line.split('|')[1]),
+  ];
+
+  bool _isDropped(List<(String, String)> dropped, String providerId, String body, String? rawHint) {
+    final hint = normalizeHint(rawHint);
+    for (final (provider, key) in dropped) {
+      if (provider != providerId) continue;
+      if (isPersonKey(key)) {
+        final g = greetedPerson(body);
+        if (g != null && sameFirstName(g.first, key.substring(1))) return true;
+      } else if (hint == key) {
+        return true;
+      } else if (sameHint(hint, key)) {
+        // A shorter mask could be one of the person's own accounts at the same bank: then it is read.
+        final own = db.select('SELECT number_hint FROM accounts WHERE provider = ?', [providerId]);
+        if (!own.any((r) => sameHint(r['number_hint'] as String, hint))) return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether [dropAccount] can tell this account's later messages apart from the person's own.
+  bool canDrop(int id) =>
+      (db.select('SELECT number_hint FROM accounts WHERE id = ?', [id]).firstOrNull?['number_hint'] as String? ?? '')
+          .isNotEmpty;
+
+  /// Removes someone else's account with everything Kise kept from it, and skips its messages from
+  /// now on. The messages themselves stay in the phone's inbox, so [readDroppedAgain] can undo it.
+  void dropAccount(int id) {
+    final a = db.select('SELECT provider, number_hint FROM accounts WHERE id = ?', [id]).firstOrNull;
+    if (a == null || (a['number_hint'] as String).isEmpty) return;
+    final provider = a['provider'] as String, key = a['number_hint'] as String;
+    inTransaction(db, () {
+      setSetting('dropped_accounts', {...droppedAccounts, (provider, key)}.map((e) => '${e.$1}|${e.$2}').join('\n'));
+      for (final t in db.select('SELECT id FROM transactions WHERE account_id = ?', [id])) {
+        deleteSetting('shared_tx_${t['id']}');
+      }
+      db.execute('DELETE FROM transactions WHERE account_id = ?', [id]);
+      for (final u in db.select('SELECT sms_id, body FROM unparsed WHERE provider = ?', [provider])) {
+        if (_isDropped([(provider, key)], provider, u['body'] as String, null)) dismissUnparsed(u['sms_id'] as int);
+      }
+      for (final g in db.select("SELECT id, account_ids FROM goals WHERE account_ids != ''")) {
+        final ids = (g['account_ids'] as String).split(',').where((e) => e != '$id').join(',');
+        db.execute('UPDATE goals SET account_ids = ? WHERE id = ?', [ids, g['id']]);
+      }
+      for (final k in accountSettings) {
+        deleteSetting('$k$id');
+      }
+      db.execute('DELETE FROM accounts WHERE id = ?', [id]);
+    });
+  }
+
+  /// Everything kept per account in settings, as key prefixes before the account's id.
+  static const accountSettings = [
+    'anchor_', 'acct_seen_', 'acct_number_', 'acct_holder_', 'acct_share_', //
+    'whose_by_user_', 'whose_auto_', 'whose_ask_', 'whose_ok_',
+  ];
+
+  /// Reads a removed account again, its old messages included.
+  void readDroppedAgain(String provider, String key) {
+    setSetting('dropped_accounts', [
+      for (final e in droppedAccounts)
+        if (e != (provider, key)) '${e.$1}|${e.$2}',
+    ].join('\n'));
+    lastSmsId = 0;
   }
 
   /// Saves one parsed message. False when it is already stored.
@@ -894,6 +967,16 @@ class Repository {
         _dropStoredCodes();
         setSetting('codes_v1', '1');
       }
+      if (getSetting('joint_v1') == null) {
+        // Accounts Kise itself found to be joint used to count in net worth; now that is the
+        // person's to switch on. One they marked joint themselves keeps their setting.
+        for (final a in db.select("SELECT id FROM accounts WHERE whose = 'joint' AND in_total = 1")) {
+          if (getSetting('whose_auto_${a['id']}') == '1') {
+            db.execute('UPDATE accounts SET in_total = 0 WHERE id = ?', [a['id']]);
+          }
+        }
+        setSetting('joint_v1', '1');
+      }
       // The parser learned new formats or senders: read the whole inbox again once. Messages
       // already imported are skipped by their id, so this only adds what was missed.
       if (getSetting('categories_v6') == null) {
@@ -1080,7 +1163,7 @@ class Repository {
     deleteSetting('acct_seen_$from');
     deleteSetting('acct_number_$from');
     deleteSetting('acct_holder_$from');
-    for (final k in ['whose_by_user_', 'whose_auto_']) {
+    for (final k in ['whose_by_user_', 'whose_auto_', 'whose_ask_', 'whose_ok_', 'acct_share_']) {
       final v = getSetting('$k$from');
       if (v != null && getSetting('$k$into') == null) setSetting('$k$into', v);
       deleteSetting('$k$from');
@@ -1187,7 +1270,7 @@ class Repository {
   // ---------------------------------------------------------------- transactions
   List<Tx> transactions() => db
       .select(
-        'SELECT t.*, a.whose AS acct_whose FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id '
+        'SELECT t.*, a.whose AS acct_whose, a.in_total AS acct_in_total FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id '
         'WHERE t.deleted_at IS NULL ORDER BY t.occurred_at DESC, t.id DESC',
       )
       .map(_tx)
@@ -1370,6 +1453,7 @@ class Repository {
     splits: Tx.parseSplits(r['splits'] as String?),
     needsReview: r['review'] == 1,
     whose: r.containsKey('acct_whose') ? whoseFromName(r['acct_whose'] as String?) : Whose.mine,
+    accountCounts: !r.containsKey('acct_in_total') || r['acct_in_total'] != 0,
   );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);

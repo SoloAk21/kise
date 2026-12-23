@@ -7,21 +7,33 @@ import '../core/export/locked_files.dart';
 import '../l10n/app_localizations.dart';
 import '../platform/native.dart';
 import 'passphrase_field.dart';
+import 'widgets.dart';
 
-/// What the person chose for an export: a password to lock it with, or null to leave it open.
-typedef ExportLock = ({String? password});
+/// What the person chose for an export: a password to lock it with, or null to leave it open; and
+/// whether accounts that aren't their own go in too.
+typedef ExportLock = ({String? password, bool others});
 
 /// Asks before every export whether to lock the file, and for the password. Null if cancelled.
 /// [zip]: the format can't lock itself, so a locked zip is saved and the dialog says how to open it.
-Future<ExportLock?> askExportLock(BuildContext context, {bool zip = false}) async {
+/// [others]: there are payments on accounts that aren't the person's, so offer to include them.
+Future<ExportLock?> askExportLock(BuildContext context, {bool zip = false, bool others = false}) async {
   final l = L.of(context);
+  var include = false;
   final lock = await showDialog<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => AlertDialog(
       title: Text(l.exLockTitle),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l.exLockBody),
+          if (others)
+            SwitchTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.exOthers),
+              value: include,
+              onChanged: (v) => set(() => include = v),
+            ),
           const SizedBox(height: 20),
           FilledButton.icon(
             icon: const Icon(Icons.lock_outline, size: 18),
@@ -33,10 +45,10 @@ Future<ExportLock?> askExportLock(BuildContext context, {bool zip = false}) asyn
           TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
         ]),
       ),
-    ),
+    )),
   );
   if (lock == null) return null;
-  if (!lock) return (password: null);
+  if (!lock) return (password: null, others: include);
   if (!context.mounted) return null;
   final p = await askNewPassphrase(
     context,
@@ -47,7 +59,7 @@ Future<ExportLock?> askExportLock(BuildContext context, {bool zip = false}) asyn
     minBits: minExportBits,
     englishOnly: true,
   );
-  return p == null ? null : (password: p);
+  return p == null ? null : (password: p, others: include);
 }
 
 /// Saves an export where the person picks, locked as they chose. A file that can't be locked throws

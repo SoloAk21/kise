@@ -65,8 +65,11 @@ Flutter, Android only. GPL-3.0-or-later.
   Scam and fake-payment warnings: `Scam.kt` (pure Kotlin, no Android imports).
 - Whose account: `AppState.autoWhose` runs after every scan. `Repository.splitForeign` moves messages greeting
   someone else out of the person's accounts (wallets into a `@name`-keyed account, never merged or matched by
-  `accountFor`); `guessWhose` sets business/joint. Only `mine` counts in net worth by default; a person's choice
-  (`whose_by_user_<id>`) is never overridden.
+  `accountFor`); `guessWhose` files business/joint/someone else's without asking. `apart` (business, other, or
+  joint not switched on) keeps an account out of net worth, budgets, reports and exports. `whoseQuestions` and
+  `unnamedAccounts` are only "Confirm" marks in Wallets; a person's choice (`whose_by_user_<id>`) is never overridden.
+  `dropAccount` deletes someone else's account and lists it in `dropped_accounts`, which `importSms` and
+  `SmsAlerts.kt` skip. New per-account settings go in `Repository.accountSettings`.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 

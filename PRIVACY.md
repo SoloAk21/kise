@@ -31,6 +31,9 @@ does with it:
   is blanked out before anything is saved.
 - If alerts are on, Kise looks at each new message for a moment to warn you about scams, such as a
   personal number sending what looks like a bank message. This happens on your phone and nothing is kept.
+- If someone else's bank account sends its messages to your phone, Kise keeps those apart from your money.
+  You can remove that account: Kise deletes what it saved from it and skips its messages from then on. It
+  remembers only the account's last digits, or the first name its messages greet, to know what to skip.
 - When you search for a bank Kise doesn't know, it lists senders whose messages contain amounts.
 
 ## 2. What Kise does not do

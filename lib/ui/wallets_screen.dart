@@ -71,18 +71,29 @@ class _WalletsScreenState extends State<WalletsScreen> {
               ],
             ),
           ),
-          // Accounts whose messages greet someone else: one tap to say whose they are.
-          for (final q in s.whoseQuestions)
+          // What Kise worked out by itself but isn't sure of: one tap confirms, a tap on the row changes it.
+          if (s.whoseQuestions.isNotEmpty || s.unnamedAccounts.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: GestureDetector(
-                onTap: () => chooseWhose(context, s.account(q.$1.id) ?? q.$1),
-                child: StatusCard(
-                  icon: Icons.people_outline,
-                  title: l.whoseAskTitle(accountLabel(q.$1, lang)),
-                  body: l.whoseAskBody(q.$2),
-                  color: theme.colorScheme.primary,
-                ),
+              child: Group(
+                children: [
+                  for (final (a, name) in s.whoseQuestions)
+                    _ConfirmRow(
+                      leading: ProviderBadge(a.providerId),
+                      title: '${accountLabel(a, lang)} · ${whoseLabel(a.whose, l)}',
+                      body: l.whoseGreets(name),
+                      onChange: () => chooseWhose(context, s.account(a.id) ?? a),
+                      onConfirm: () => s.confirmWhose(a.id),
+                    ),
+                  if (s.unnamedAccounts.isNotEmpty)
+                    _ConfirmRow(
+                      leading: const Icon(Icons.how_to_reg_outlined),
+                      title: '${s.unnamedAccounts.map((a) => accountLabel(a, lang)).join(', ')} · ${l.whoseMine}',
+                      body: l.unnamedBody,
+                      onChange: () => _pickNotMine(context, s.unnamedAccounts),
+                      onConfirm: () => s.confirmMine(s.unnamedAccounts),
+                    ),
+                ],
               ),
             ),
           if (cards.isNotEmpty)
@@ -369,17 +380,34 @@ class AccountTxScreen extends StatelessWidget {
                   subtitle: Text(
                     [whoseLabel(current.whose, l), if (s.whoseAuto(current.id)) l.whoseAuto].join(' · '),
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: s.whoseQuestions.any((q) => q.$1.id == current.id)
+                      ? TextButton(onPressed: () => s.confirmWhose(current.id), child: Text(l.confirm))
+                      : const Icon(Icons.chevron_right),
                   onTap: () => chooseWhose(context, current),
                 ),
                 // A business's or someone else's account is always out of the person's totals.
-                if (!current.apart)
+                if (current.whose == Whose.mine || current.whose == Whose.joint)
                   SwitchTile(
                     secondary: const Icon(Icons.functions),
                     title: Text(l.countInTotal),
-                    subtitle: Text(l.countInTotalBody),
+                    subtitle: Text(current.whose == Whose.joint ? l.countJointBody : l.countInTotalBody),
                     value: current.inTotal,
                     onChanged: (v) => s.mutate((r) => r.updateAccount(account.id, inTotal: v)),
+                  ),
+                if (current.whose == Whose.joint && current.inTotal)
+                  ListTile(
+                    leading: const Icon(Icons.pie_chart_outline),
+                    title: Text(l.myShare),
+                    subtitle: Text(l.myShareBody),
+                    trailing: Text('${s.shareOf(current)}%', style: Theme.of(context).textTheme.titleMedium),
+                    onTap: () => _chooseShare(context, current),
+                  ),
+                if (current.whose == Whose.other && s.repo.canDrop(current.id))
+                  ListTile(
+                    leading: Icon(Icons.delete_outline, color: negativeOf(context)),
+                    title: Text(l.dropAccount),
+                    subtitle: Text(l.dropAccountBody),
+                    onTap: () => _dropAccount(context, current),
                   ),
               ],
             ),
@@ -523,6 +551,86 @@ Future<void> countCash(BuildContext context) async {
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.cashSaved(money(total, lang)))));
   }
+}
+
+/// One quiet line for something Kise decided by itself: "Confirm" keeps it, a tap opens the choice.
+class _ConfirmRow extends StatelessWidget {
+  const _ConfirmRow({
+    required this.leading,
+    required this.title,
+    required this.body,
+    required this.onChange,
+    required this.onConfirm,
+  });
+  final Widget leading;
+  final String title, body;
+  final VoidCallback onChange, onConfirm;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: leading,
+    title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+    subtitle: Text(body),
+    trailing: TextButton(onPressed: onConfirm, child: Text(L.of(context).confirm)),
+    onTap: onChange,
+  );
+}
+
+Future<void> _pickNotMine(BuildContext context, List<Account> accounts) async {
+  final l = L.of(context);
+  final lang = langOf(context);
+  final a = await showDialog<Account>(
+    context: context,
+    builder: (ctx) => SimpleDialog(
+      title: Text(l.unnamedWhich),
+      children: [
+        for (final a in accounts)
+          ListTile(
+            leading: ProviderBadge(a.providerId),
+            title: Text(accountLabel(a, lang)),
+            onTap: () => Navigator.pop(ctx, a),
+          ),
+      ],
+    ),
+  );
+  if (a != null && context.mounted) await chooseWhose(context, a);
+}
+
+Future<void> _chooseShare(BuildContext context, Account a) async {
+  final s = AppScope.read(context);
+  final v = await showDialog<int>(
+    context: context,
+    builder: (ctx) => SimpleDialog(
+      title: Text(L.of(ctx).myShare),
+      children: [
+        for (final p in const [100, 75, 67, 50, 33, 25])
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, p),
+            child: Text('$p%', style: Theme.of(ctx).textTheme.titleMedium),
+          ),
+      ],
+    ),
+  );
+  if (v != null) s.setShare(a.id, v);
+}
+
+Future<void> _dropAccount(BuildContext context, Account a) async {
+  final s = AppScope.read(context);
+  final l = L.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.dropAccount),
+      content: Text(l.dropAccountAsk),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete)),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return;
+  Navigator.pop(context); // This account's page is about to have nothing to show.
+  await s.dropAccount(a.id);
 }
 
 /// "Joint", "Business", "Someone else's" or "Mine".

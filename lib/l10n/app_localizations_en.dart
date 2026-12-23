@@ -2316,7 +2316,7 @@ class LEn extends L {
 
   @override
   String get whoseJointBody =>
-      'Shared with your spouse or family. Counts as yours.';
+      'Shared with your spouse or family. Not counted unless you switch it on.';
 
   @override
   String get whoseBusiness => 'Business';
@@ -2342,16 +2342,6 @@ class LEn extends L {
 
   @override
   String get whoseAuto => 'Set from the bank\'s messages';
-
-  @override
-  String whoseAskTitle(String account) {
-    return 'Whose account is $account?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Its messages greet $name, not you. Tap to choose: joint, business, someone else\'s or yours.';
-  }
 
   @override
   String get receiptTitle => 'Add receipt details';
@@ -2705,4 +2695,50 @@ class LEn extends L {
 
   @override
   String get smsAgree => 'Agree and continue';
+
+  @override
+  String get countJointBody =>
+      'On: its money and payments count as yours in net worth, budgets and reports.';
+
+  @override
+  String get apartJoint =>
+      'On a joint account that isn\'t counted, so it\'s kept out of your own totals';
+
+  @override
+  String get unnamedBody =>
+      'These messages don\'t say whose account it is. Tap if one isn\'t yours.';
+
+  @override
+  String get unnamedWhich => 'Which one isn\'t only yours?';
+
+  @override
+  String get myShare => 'My share';
+
+  @override
+  String get myShareBody => 'How much of this balance counts in your net worth';
+
+  @override
+  String get dropAccount => 'Remove and stop reading';
+
+  @override
+  String get dropAccountBody =>
+      'For the other person\'s privacy: Kise forgets this account';
+
+  @override
+  String get dropAccountAsk =>
+      'Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone\'s inbox. To read it again: Settings > Accounts.';
+
+  @override
+  String get droppedTitle => 'Accounts Kise doesn\'t read';
+
+  @override
+  String get readAgain => 'Read again';
+
+  @override
+  String get exOthers => 'Include accounts that aren\'t mine';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Its messages greet $name. Not counted in your totals.';
+  }
 }

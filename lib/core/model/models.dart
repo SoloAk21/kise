@@ -67,6 +67,13 @@ class ParsedSms {
       'bal=$balance cp=$counterparty ref=$reference acct=$accountHint)';
 }
 
+/// Whether money on an account of [whose] stays out of the person's own figures.
+bool isApart(Whose whose, bool counts) => switch (whose) {
+  Whose.mine => false,
+  Whose.joint => !counts,
+  Whose.business || Whose.other => true,
+};
+
 class Account {
   const Account({
     required this.id,
@@ -93,8 +100,9 @@ class Account {
   /// Whose money this is: the person's own, joint, a business's or someone else's.
   final Whose whose;
 
-  /// A business account or someone else's: shown, but kept out of the person's own figures.
-  bool get apart => whose == Whose.business || whose == Whose.other;
+  /// Not (only) the person's money: a business's, someone else's, or a joint account they haven't
+  /// chosen to count. Shown, but kept out of net worth, budgets, reports and exports.
+  bool get apart => isApart(whose, inTotal);
 }
 
 class Category {
@@ -146,6 +154,7 @@ class Tx {
     this.splits = const [],
     this.needsReview = false,
     this.whose = Whose.mine,
+    this.accountCounts = true,
   });
 
   final int id;
@@ -176,8 +185,11 @@ class Tx {
   /// Whose account this happened on (from the account, not stored on the transaction).
   final Whose whose;
 
-  /// On a business account or someone else's: kept out of the person's own totals.
-  bool get apart => whose == Whose.business || whose == Whose.other;
+  /// Whether that account counts in net worth (matters here only for a joint one).
+  final bool accountCounts;
+
+  /// On an account that isn't (only) the person's: kept out of their own totals. See [Account.apart].
+  bool get apart => isApart(whose, accountCounts);
 
   /// Where the money went, by category: each split part, then the rest (with the charges)
   /// under [categoryId].
@@ -231,6 +243,7 @@ class Tx {
       splits: splits ?? this.splits,
       needsReview: needsReview,
       whose: whose,
+      accountCounts: accountCounts,
     );
   }
 }

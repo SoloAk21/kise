@@ -2280,7 +2280,8 @@ class LTi extends L {
   String get whoseJoint => 'ናይ ሓባር';
 
   @override
-  String get whoseJointBody => 'ምስ መጻምድትኻ ወይ ስድራ እትካፈሎ። ከም ናትካ ይቑጸር።';
+  String get whoseJointBody =>
+      'ምስ መጻምድትኹም ወይ ስድራ እትካፈልዎ። ንስኹም እንተ ዘየብሪህኩምዎ ኣብ ድምርኩም ኣይቑጸርን።';
 
   @override
   String get whoseBusiness => 'ናይ ትካል';
@@ -2303,16 +2304,6 @@ class LTi extends L {
 
   @override
   String get whoseAuto => 'ካብ መልእኽትታት ባንኪ ዝተወሰነ';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account ናይ መን ሕሳብ እዩ?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'መልእኽትታቱ ንዓኻ ዘይኮነ ን$name እዮም ዝጽውዑ። ጠውቕ እሞ ምረጽ፦ ናይ ሓባር፡ ናይ ትካል፡ ናይ ካልእ ሰብ ወይ ናትካ።';
-  }
 
   @override
   String get receiptTitle => 'ዝርዝር ቅብሊት ወስኹ';
@@ -2659,4 +2650,48 @@ class LTi extends L {
 
   @override
   String get smsAgree => 'ተሰማሚዐ፡ ቀጽል';
+
+  @override
+  String get countJointBody =>
+      'ምስ ዝበርህ፦ ገንዘቡን ክፍሊታቱን ኣብ ጠቕላላ ሃብቲ፡ ባጀትን ጸብጻብን ከም ናትኩም ይቑጸር።';
+
+  @override
+  String get apartJoint => 'ኣብ ዘይቑጸር ናይ ሓባር ሕሳብ ስለ ዝኾነ ኣብ ናይ ግልኹም ድምር ኣይቑጸርን';
+
+  @override
+  String get unnamedBody =>
+      'እዞም መልእኽትታት ናይ መን ሕሳብ ምዃኑ ኣይገልጹን። ናትኩም ዘይኮነ እንተሎ ጠውቑ።';
+
+  @override
+  String get unnamedWhich => 'ኣየናይ እዩ ናትኩም ጥራይ ዘይኮነ?';
+
+  @override
+  String get myShare => 'ብጽሒተይ';
+
+  @override
+  String get myShareBody => 'ካብዚ ተረፍ ሕሳብ ኣብ ጠቕላላ ሃብትኹም ዝቑጸር';
+
+  @override
+  String get dropAccount => 'ኣልግሱ እሞ ምንባብ ኣቋርጹ';
+
+  @override
+  String get dropAccountBody => 'ንብሕትውና እቲ ካልእ ሰብ፦ ኪሴ ነዚ ሕሳብ ይርስዖ';
+
+  @override
+  String get dropAccountAsk =>
+      'ኪሴ ነዚ ሕሳብን ኩሉ ክፍሊታቱን ይድምስስ፡ ካብ ሕጂ ንደሓር ድማ መልእኽትታቱ ይሓልፍ። መልእኽትታት ኣብ ስልክኹም ይጸንሑ። እንደገና ንምንባብ፦ ምድላዋት > ሕሳባት።';
+
+  @override
+  String get droppedTitle => 'ኪሴ ዘየንብቦም ሕሳባት';
+
+  @override
+  String get readAgain => 'እንደገና የንብብ';
+
+  @override
+  String get exOthers => 'ናተይ ዘይኮኑ ሕሳባት እውን ይካተቱ';
+
+  @override
+  String whoseGreets(String name) {
+    return 'መልእኽትታቱ $name ኢሎም እዮም ዝጽውዑ። ኣብ ድምርኩም ኣይቑጸርን።';
+  }
 }

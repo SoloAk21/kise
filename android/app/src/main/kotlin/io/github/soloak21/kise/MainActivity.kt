@@ -322,7 +322,8 @@ class MainActivity : FlutterFragmentActivity() {
                         senders.mapKeys { BankSenders.normalize(it.key) },
                         call.argument<String>("public") ?: "", call.argument<String>("channel") ?: "",
                         call.argument<String>("balance") ?: "",
-                        call.argument<List<String>>("labels") ?: emptyList()
+                        call.argument<List<String>>("labels") ?: emptyList(),
+                        call.argument<List<String>>("dropped") ?: emptyList()
                     )
                     result.success(null)
                 }

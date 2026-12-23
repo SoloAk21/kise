@@ -2334,7 +2334,7 @@ class LOm extends L {
 
   @override
   String get whoseJointBody =>
-      'Hiriyaa gaa\'elaa ykn maatii waliin kan qooddattu. Akka kan keetiitti lakkaa\'ama.';
+      'Hiriyaa gaa\'elaa ykn maatii waliin kan qooddattu. Yoo ati hin banne ida\'ama kee keessatti hin lakkaa\'amu.';
 
   @override
   String get whoseBusiness => 'Kan daldalaa';
@@ -2360,16 +2360,6 @@ class LOm extends L {
 
   @override
   String get whoseAuto => 'Ergaa baankii irraa kan murtaa\'e';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account herrega eenyuuti?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Ergaan isaa si utuu hin taane $name waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee.';
-  }
 
   @override
   String get receiptTitle => 'Odeeffannoo nagahee dabali';
@@ -2729,4 +2719,51 @@ class LOm extends L {
 
   @override
   String get smsAgree => 'Waliin gala, itti fufi';
+
+  @override
+  String get countJointBody =>
+      'Yoo banamu: maallaqni fi kaffaltiin isaa qabeenya waliigalaa, baajataa fi gabaasa keessatti akka kan keetiitti lakkaa\'ama.';
+
+  @override
+  String get apartJoint =>
+      'Herrega waloo hin lakkaa\'amne irra waan jiruuf ida\'ama kee keessatti hin lakkaa\'amu';
+
+  @override
+  String get unnamedBody =>
+      'Ergaan kun herregni kan eenyuu akka ta\'e hin ibsu. Kan kee hin taane yoo jiraate tuqi.';
+
+  @override
+  String get unnamedWhich => 'Kamtu kan kee qofa miti?';
+
+  @override
+  String get myShare => 'Qooda koo';
+
+  @override
+  String get myShareBody =>
+      'Hafteen kana keessaa qabeenya waliigalaa kee keessatti kan lakkaa\'amu';
+
+  @override
+  String get dropAccount => 'Balleessiitii dubbisuu dhaabi';
+
+  @override
+  String get dropAccountBody =>
+      'Iccitii nama biraatiif: Kiseen herrega kana ni irraanfata';
+
+  @override
+  String get dropAccountAsk =>
+      'Kiseen herrega kana fi kaffaltii isaa hunda haqa, kana booda ergaa isaa ni darba. Ergaawwan bilbila kee keessa turu. Irra deebi\'ee dubbisuuf: Qindaa\'ina > Herregoota.';
+
+  @override
+  String get droppedTitle => 'Herregoota Kiseen hin dubbifne';
+
+  @override
+  String get readAgain => 'Irra deebi\'ii dubbisi';
+
+  @override
+  String get exOthers => 'Herregoota kan koo hin taanes dabali';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Ergaan isaa $name jedhee waama. Ida\'ama kee keessatti hin lakkaa\'amu.';
+  }
 }

@@ -3937,7 +3937,7 @@ abstract class L {
   /// No description provided for @whoseJointBody.
   ///
   /// In en, this message translates to:
-  /// **'Shared with your spouse or family. Counts as yours.'**
+  /// **'Shared with your spouse or family. Not counted unless you switch it on.'**
   String get whoseJointBody;
 
   /// No description provided for @whoseBusiness.
@@ -3981,18 +3981,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Set from the bank\'s messages'**
   String get whoseAuto;
-
-  /// No description provided for @whoseAskTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Whose account is {account}?'**
-  String whoseAskTitle(String account);
-
-  /// No description provided for @whoseAskBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Its messages greet {name}, not you. Tap to choose: joint, business, someone else\'s or yours.'**
-  String whoseAskBody(String name);
 
   /// No description provided for @receiptTitle.
   ///
@@ -4599,6 +4587,84 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Agree and continue'**
   String get smsAgree;
+
+  /// No description provided for @countJointBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On: its money and payments count as yours in net worth, budgets and reports.'**
+  String get countJointBody;
+
+  /// No description provided for @apartJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'On a joint account that isn\'t counted, so it\'s kept out of your own totals'**
+  String get apartJoint;
+
+  /// No description provided for @unnamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These messages don\'t say whose account it is. Tap if one isn\'t yours.'**
+  String get unnamedBody;
+
+  /// No description provided for @unnamedWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one isn\'t only yours?'**
+  String get unnamedWhich;
+
+  /// No description provided for @myShare.
+  ///
+  /// In en, this message translates to:
+  /// **'My share'**
+  String get myShare;
+
+  /// No description provided for @myShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of this balance counts in your net worth'**
+  String get myShareBody;
+
+  /// No description provided for @dropAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and stop reading'**
+  String get dropAccount;
+
+  /// No description provided for @dropAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For the other person\'s privacy: Kise forgets this account'**
+  String get dropAccountBody;
+
+  /// No description provided for @dropAccountAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone\'s inbox. To read it again: Settings > Accounts.'**
+  String get dropAccountAsk;
+
+  /// No description provided for @droppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts Kise doesn\'t read'**
+  String get droppedTitle;
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get readAgain;
+
+  /// No description provided for @exOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Include accounts that aren\'t mine'**
+  String get exOthers;
+
+  /// No description provided for @whoseGreets.
+  ///
+  /// In en, this message translates to:
+  /// **'Its messages greet {name}. Not counted in your totals.'**
+  String whoseGreets(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -2330,7 +2330,7 @@ class LSo extends L {
 
   @override
   String get whoseJointBody =>
-      'Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Waxaa loo tiriyaa sida kaaga.';
+      'Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Lama tiriyo ilaa aad shiddo.';
 
   @override
   String get whoseBusiness => 'Ganacsi';
@@ -2356,16 +2356,6 @@ class LSo extends L {
 
   @override
   String get whoseAuto => 'Laga go\'aamiyay fariimaha bangiga';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account waa akoonka yaa?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Fariimihiisu waxay salaamaan $name, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga.';
-  }
 
   @override
   String get receiptTitle => 'Ku dar faahfaahinta rasiidka';
@@ -2724,4 +2714,50 @@ class LSo extends L {
 
   @override
   String get smsAgree => 'Waan oggolahay, sii wad';
+
+  @override
+  String get countJointBody =>
+      'Marka la shido: lacagteeda iyo bixinteeda waxaa loo tiriyaa kuwaaga hantida, miisaaniyadda iyo warbixinnada.';
+
+  @override
+  String get apartJoint =>
+      'Akoon wadaag ah oo aan la tirin weeye, markaa laguma daro wadartaada gaarka ah';
+
+  @override
+  String get unnamedBody =>
+      'Fariimahani ma sheegaan cidda akoonka leh. Taabo haddii mid aanu kaaga ahayn.';
+
+  @override
+  String get unnamedWhich => 'Kee baan kaaga oo keliya ahayn?';
+
+  @override
+  String get myShare => 'Qaybtayda';
+
+  @override
+  String get myShareBody => 'Inta haraagan lagu tiriyo hantidaada guud';
+
+  @override
+  String get dropAccount => 'Ka saar oo jooji akhrinta';
+
+  @override
+  String get dropAccountBody =>
+      'Asturnaanta qofka kale: Kise akoonkan way iloobaysaa';
+
+  @override
+  String get dropAccountAsk =>
+      'Kise wuxuu tirtirayaa akoonkan iyo dhammaan bixintiisa, hadda ka dibna wuu ka boodayaa fariimihiisa. Fariimuhu taleefankaaga ayay ku harayaan. Si mar kale loo akhriyo: Dejinta > Akoonno.';
+
+  @override
+  String get droppedTitle => 'Akoonnada Kise uusan akhriyin';
+
+  @override
+  String get readAgain => 'Mar kale akhri';
+
+  @override
+  String get exOthers => 'Ku dar akoonnada aan kayga ahayn';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Fariimihiisu waxay salaamaan $name. Laguma daro wadartaada.';
+  }
 }

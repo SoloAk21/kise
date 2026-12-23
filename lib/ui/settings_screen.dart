@@ -721,10 +721,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             leading: const Icon(Icons.table_view_outlined),
             title: Text(l.exportCsv),
             onTap: () => _run(() async {
-              final lock = await askExportLock(context, zip: true);
+              final lock = await askExportLock(context, zip: true, others: s.txs.any((t) => t.apart));
               if (lock == null) return;
               final csv = transactionsToCsv(
-                s.txs,
+                [for (final t in s.txs) if (lock.others || !t.apart) t],
                 categoryName: (id) => s.category(id)?.label(lang) ?? '',
                 providerName: providerName,
               );

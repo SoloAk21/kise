@@ -2268,7 +2268,8 @@ class LAm extends L {
   String get whoseJoint => 'የጋራ';
 
   @override
-  String get whoseJointBody => 'ከትዳር አጋርዎ ወይም ከቤተሰብ ጋር የሚጋሩት። እንደ ራስዎ ይቆጠራል።';
+  String get whoseJointBody =>
+      'ከትዳር አጋርዎ ወይም ከቤተሰብ ጋር የሚጋሩት። እርስዎ ካላበሩት በድምርዎ ውስጥ አይቆጠርም።';
 
   @override
   String get whoseBusiness => 'የድርጅት';
@@ -2291,16 +2292,6 @@ class LAm extends L {
 
   @override
   String get whoseAuto => 'ከባንኩ መልእክቶች የተወሰነ';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account የማን ሂሳብ ነው?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'መልእክቶቹ እርስዎን ሳይሆን $nameን ነው የሚጠሩት። ይንኩና ይምረጡ፦ የጋራ፣ የድርጅት፣ የሌላ ሰው ወይም የእርስዎ።';
-  }
 
   @override
   String get receiptTitle => 'የደረሰኙን ዝርዝር ይጨምሩ';
@@ -2647,4 +2638,47 @@ class LAm extends L {
 
   @override
   String get smsAgree => 'ተስማምቻለሁ፣ ቀጥል';
+
+  @override
+  String get countJointBody =>
+      'ሲበራ፦ ገንዘቡና ክፍያዎቹ በጠቅላላ ሀብት፣ በበጀትና በሪፖርት ውስጥ እንደ እርስዎ ይቆጠራሉ።';
+
+  @override
+  String get apartJoint => 'በማይቆጠር የጋራ ሂሳብ ላይ ስለሆነ ከግል ድምርዎ ውጭ ነው';
+
+  @override
+  String get unnamedBody => 'መልእክቶቹ የማን ሂሳብ እንደሆነ አይገልጹም። የእርስዎ ያልሆነ ካለ ይንኩ።';
+
+  @override
+  String get unnamedWhich => 'የትኛው ነው የእርስዎ ብቻ ያልሆነው?';
+
+  @override
+  String get myShare => 'የእኔ ድርሻ';
+
+  @override
+  String get myShareBody => 'ከዚህ ቀሪ ሂሳብ በጠቅላላ ሀብትዎ ውስጥ የሚቆጠረው';
+
+  @override
+  String get dropAccount => 'ያስወግዱና ማንበብ ያቁሙ';
+
+  @override
+  String get dropAccountBody => 'ለሌላው ሰው ግላዊነት ሲባል ኪሴ ይህን ሂሳብ ይረሳዋል';
+
+  @override
+  String get dropAccountAsk =>
+      'ኪሴ ይህን ሂሳብና ክፍያዎቹን በሙሉ ያጠፋል፤ ከአሁን በኋላም መልዕክቶቹን ይዘላል። መልዕክቶቹ በስልክዎ ውስጥ ይቆያሉ። እንደገና ለማንበብ፦ ቅንብሮች > ሂሳቦች።';
+
+  @override
+  String get droppedTitle => 'ኪሴ የማያነባቸው ሂሳቦች';
+
+  @override
+  String get readAgain => 'እንደገና ያንብብ';
+
+  @override
+  String get exOthers => 'የእኔ ያልሆኑ ሂሳቦችም ይካተቱ';
+
+  @override
+  String whoseGreets(String name) {
+    return 'መልእክቶቹ የሚጠሩት $name ብለው ነው። በድምርዎ ውስጥ አይቆጠርም።';
+  }
 }

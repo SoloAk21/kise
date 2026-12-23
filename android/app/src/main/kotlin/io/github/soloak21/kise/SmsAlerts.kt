@@ -71,11 +71,13 @@ object Alerts {
         val balanceLabel: String,
         /** Translated "From", "To", "Account", "Fee", "Money in", "Money out". */
         val labels: List<String>,
+        /** Someone else's accounts the person removed: "provider|last digits" or "provider|@name". */
+        val dropped: List<String> = emptyList(),
     )
 
     fun save(
         context: Context, on: Boolean, hide: Boolean, senders: Map<String, String>, publicText: String,
-        channel: String, balanceLabel: String, labels: List<String>,
+        channel: String, balanceLabel: String, labels: List<String>, dropped: List<String> = emptyList(),
     ) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean("on", on)
@@ -85,6 +87,7 @@ object Alerts {
             .putString("channel", channel)
             .putString("balance", balanceLabel)
             .putString("labels", labels.joinToString("\t"))
+            .putString("dropped", dropped.joinToString("\n"))
             .apply()
         if (on) ensureChannel(context, channel)
     }
@@ -102,8 +105,22 @@ object Alerts {
             names, ids, p.getBoolean("hide", false), p.getString("public", "") ?: "", p.getString("channel", "") ?: "",
             p.getString("balance", "") ?: "",
             (p.getString("labels", "") ?: "").split('\t'),
+            (p.getString("dropped", "") ?: "").lines().filter { it.contains('|') },
         )
     }
+
+    /** Whether a message belongs to an account the person told Kise to forget. */
+    private fun dropped(cfg: Config, providerId: String?, body: String, account: String?): Boolean =
+        cfg.dropped.any {
+            val key = it.substringAfter('|')
+            if (it.substringBefore('|') != providerId) return@any false
+            if (key.startsWith("@")) {
+                Regex("\\bDear\\s+(?:(?:Mr|Mrs|Ms|Miss|Dr|Ato|W/ro)\\.?\\s+)?" + Regex.escape(key.drop(1)) + "\\b", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(body)
+            } else {
+                account != null && account.filter(Char::isDigit).endsWith(key)
+            }
+        }
 
     private fun ensureChannel(context: Context, name: String) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -294,6 +311,7 @@ object Alerts {
 
     fun show(context: Context, cfg: Config, provider: String, body: String, providerId: String? = null) {
         val tx = parse(body) ?: return
+        if (dropped(cfg, providerId, body, tx.account)) return
         val text = "${if (tx.credit) "+" else "−"} ${tx.amount}"
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         ensureChannel(context, cfg.channel)

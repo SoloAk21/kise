@@ -448,7 +448,11 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.info_outline),
-            title: Text(t.whose == Whose.business ? l.apartBusiness : l.apartOther),
+            title: Text(switch (t.whose) {
+              Whose.business => l.apartBusiness,
+              Whose.joint => l.apartJoint,
+              _ => l.apartOther,
+            }),
           ),
         SwitchTile(
           contentPadding: EdgeInsets.zero,

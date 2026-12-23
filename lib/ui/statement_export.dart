@@ -38,12 +38,12 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
   );
   if (pick == null) return false;
   if (!context.mounted) return false;
-  final lock = await askExportLock(context);
+  final lock = await askExportLock(context, others: s.txs.any((t) => t.apart));
   if (lock == null) return false;
   final all = pick.year == 1900;
   final from = all ? DateTime(1900) : pick;
   final to = all ? DateTime(9999) : monthEndIn(pick);
-  final txs = s.txs.where((t) => !t.occurredAt.isBefore(from) && t.occurredAt.isBefore(to)).toList();
+  final txs = s.txs.where((t) => (lock.others || !t.apart) && !t.occurredAt.isBefore(from) && t.occurredAt.isBefore(to)).toList();
   final label = all ? l.statementAll : monthName(pick, lang);
   final file = 'kise-${all ? 'all' : DateFormat('yyyy-MM').format(pick)}';
   String cat(int? id) => s.category(id)?.label(lang) ?? '';

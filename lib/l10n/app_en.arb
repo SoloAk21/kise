@@ -1346,7 +1346,7 @@
   "whoseMine": "Mine",
   "whoseMineBody": "Your own money. Counts in everything.",
   "whoseJoint": "Joint",
-  "whoseJointBody": "Shared with your spouse or family. Counts as yours.",
+  "whoseJointBody": "Shared with your spouse or family. Not counted unless you switch it on.",
   "whoseBusiness": "Business",
   "whoseBusinessBody": "A company or shop account. Kept out of your own totals.",
   "whoseOther": "Someone else's",
@@ -1354,22 +1354,6 @@
   "apartBusiness": "On a business account, so it's kept out of your own totals",
   "apartOther": "On someone else's account, so it's kept out of your own totals",
   "whoseAuto": "Set from the bank's messages",
-  "whoseAskTitle": "Whose account is {account}?",
-  "whoseAskBody": "Its messages greet {name}, not you. Tap to choose: joint, business, someone else's or yours.",
-  "@whoseAskTitle": {
-    "placeholders": {
-      "account": {
-        "type": "String"
-      }
-    }
-  },
-  "@whoseAskBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "receiptTitle": "Add receipt details",
   "receiptBody": "Kise found the transaction this receipt is for. It will add what the message didn't say.",
   "receiptAdd": "Add details",
@@ -1484,5 +1468,25 @@
   "checkUpdatesPlay": "Opens Kise in Google Play",
   "privacyPolicy": "Privacy policy",
   "privacyPolicyBody": "What Kise reads and where it stays. Opens in your browser",
-  "smsAgree": "Agree and continue"
+  "smsAgree": "Agree and continue",
+  "countJointBody": "On: its money and payments count as yours in net worth, budgets and reports.",
+  "apartJoint": "On a joint account that isn't counted, so it's kept out of your own totals",
+  "unnamedBody": "These messages don't say whose account it is. Tap if one isn't yours.",
+  "unnamedWhich": "Which one isn't only yours?",
+  "myShare": "My share",
+  "myShareBody": "How much of this balance counts in your net worth",
+  "dropAccount": "Remove and stop reading",
+  "dropAccountBody": "For the other person's privacy: Kise forgets this account",
+  "dropAccountAsk": "Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone's inbox. To read it again: Settings > Accounts.",
+  "droppedTitle": "Accounts Kise doesn't read",
+  "readAgain": "Read again",
+  "exOthers": "Include accounts that aren't mine",
+  "whoseGreets": "Its messages greet {name}. Not counted in your totals.",
+  "@whoseGreets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
