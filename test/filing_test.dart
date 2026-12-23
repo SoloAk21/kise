@@ -94,11 +94,16 @@ void main() {
   });
 
   test('categories picked before Kise kept who chose them are recognised', () {
-    r.importSms([for (var i = 1; i < 5; i++) sent(i, 'Almaz Tola', 500.0 + i, 30 - i)]);
+    r.importSms([
+      for (var i = 1; i < 5; i++) sent(i, 'Almaz Tola', 500.0 + i, 30 - i),
+      sent(5, 'Hana Desta', 9, 3, extra: ' Reason: yebet kiray.'),
+    ]);
+    r.db.execute('UPDATE transactions SET category_id = ? WHERE sms_id = 5', [cat['Transfers out']]);
     r.db.execute('UPDATE transactions SET category_id = ? WHERE sms_id = 2', [cat['Health']]);
     r.deleteSetting('filed_v1');
     r.reconcile();
-    expect([for (var i = 1; i < 5; i++) tx(i).filedByPerson], [false, true, false, false]);
+    expect([for (var i = 1; i < 6; i++) tx(i).filedByPerson], [false, true, false, false, false]);
+    expect(name(5), 'Rent & home', reason: 'reasons are read since the same build');
   });
 
   test('the reason in the message decides, in any of the languages', () {

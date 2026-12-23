@@ -1165,7 +1165,11 @@ class Repository {
       );
       final cat = r['category_id'];
       if (cat == by(now) || cat == by(plain) || cat == by(plain, legacy: true)) {
-        if (reasonOf(r['raw'] as String) != null) refile(r['id'] as int); // Reasons are read since the same build.
+        // Typed reasons are read since the same build.
+        final better = reasonOf(r['raw'] as String) == null ? null : by(now);
+        if (better != null && better != cat) {
+          db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [better, r['id']]);
+        }
         continue;
       }
       db.execute('UPDATE transactions SET filed = ${Filed.once} WHERE id = ?', [r['id']]);

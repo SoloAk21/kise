@@ -70,6 +70,11 @@ Flutter, Android only. GPL-3.0-or-later.
   `unnamedAccounts` are only "Confirm" marks in Wallets; a person's choice (`whose_by_user_<id>`) is never overridden.
   `dropAccount` deletes someone else's account and lists it in `dropped_accounts`, which `importSms` and
   `SmsAlerts.kt` skip. New per-account settings go in `Repository.accountSettings`.
+- Balance check: `core/analytics/balance_check.dart` puts messages in the bank's order and finds gaps (derived, never
+  stored); `data/balance_repair.dart` books an answer as a manual transaction marked `gap_fill_<id>`, taken back when the
+  real message arrives. Transaction numbers carry their day: `core/sms/reference.dart`.
+- Categories: always file through `Repository.fileTx` (`data/filing.dart`), never `updateTx`. `transactions.filed`: 0 Kise,
+  1 the person for this payee (`payeeKey`), 2 only this one; Kise never changes 1 or 2. `reasonOf` reads the typed reason.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 
@@ -86,6 +91,7 @@ flutter pub get
 flutter analyze
 flutter test
 flutter build apk --release                      # R8 + resource shrinking are on
+dart compile exe tool/sms_stress.dart -o build/sms_stress; build/sms_stress 1000000 7   # millions of made-up messages, every core
 powershell -File tool/check_manifest.ps1         # fails on any network permission
 powershell -File tool/build_release.ps1          # all of the above, writes dist/<version>/ + SHA256SUMS
 ```
