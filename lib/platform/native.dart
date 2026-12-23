@@ -142,6 +142,16 @@ class Native {
   static const _screenshotBuild = bool.fromEnvironment('KISE_SCREENSHOTS');
   static Future<void> setSecureWindow(bool on) => _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
 
+  /// How far (pixels) the system bars push Kise's view below the window's middle. Only places the
+  /// launch animation, so any failure means 0 and never holds up the start.
+  static Future<double> launchShift() async {
+    try {
+      return await _ch.invokeMethod<double>('sys.launchShift') ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   static Future<void> deleteDatabaseFiles() => _ch.invokeMethod('sys.deleteDb');
 
   /// The one file Android's backup copies to the user's Google account (already encrypted by us).

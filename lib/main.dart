@@ -7,6 +7,8 @@ import 'app_state.dart';
 export 'core/languages.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/system_words.dart';
+import 'platform/native.dart';
+import 'ui/launch_animation.dart';
 import 'ui/lock_screen.dart';
 import 'ui/onboarding_screen.dart';
 import 'ui/provider_logos.dart';
@@ -24,9 +26,9 @@ Future<void> main() async {
     };
   }
   ensureKiseDates();
-  await loadProviderLogos();
+  final (_, shift) = await (loadProviderLogos(), Native.launchShift()).wait;
   final state = AppState();
-  runApp(KiseApp(state: state));
+  runApp(KiseApp(state: state, launchShift: shift));
   await state.start();
 }
 
@@ -43,8 +45,11 @@ final _dark = buildTheme(Brightness.dark);
 final _light = buildTheme(Brightness.light);
 
 class KiseApp extends StatelessWidget {
-  const KiseApp({super.key, required this.state});
+  const KiseApp({super.key, required this.state, this.launchShift = 0});
   final AppState state;
+
+  /// See [LaunchCover.shift].
+  final double launchShift;
 
   @override
   Widget build(BuildContext context) {
@@ -67,10 +72,14 @@ class KiseApp extends StatelessWidget {
           // the screen. Very large font settings are capped so figures and rows still fit.
           builder: (context, child) => MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.6,
-            child: ColoredBox(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              child: Center(
-                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: child),
+            child: LaunchCover(
+              ready: state.phase != Phase.starting,
+              shift: launchShift,
+              child: ColoredBox(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: Center(
+                  child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: child),
+                ),
               ),
             ),
           ),
@@ -87,7 +96,7 @@ class _Root extends StatelessWidget {
   const _Root();
   @override
   Widget build(BuildContext context) => switch (AppScope.of(context).phase) {
-    Phase.starting => const Scaffold(body: Center(child: CircularProgressIndicator())),
+    Phase.starting => const Scaffold(), // Under LaunchCover.
     Phase.onboarding => const OnboardingScreen(),
     Phase.locked => const LockScreen(),
     Phase.ready => const Shell(),

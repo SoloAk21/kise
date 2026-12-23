@@ -446,6 +446,13 @@ class MainActivity : FlutterFragmentActivity() {
                     for (s in listOf("", "-wal", "-shm", "-journal")) File(getDatabasePath("kise.db").path + s).delete()
                     result.success(null)
                 }
+                "sys.launchShift" -> {
+                    // Where the system bars push the app's view off the window's middle (the splash is centred there).
+                    val view = findViewById<android.view.View>(android.R.id.content)
+                    val at = IntArray(2).also { view.getLocationInWindow(it) }
+                    val laidOut = view.height > 0
+                    result.success(if (laidOut) at[1] + view.height / 2.0 - window.decorView.height / 2.0 else 0.0)
+                }
                 "sys.secure" -> {
                     if (call.argument<Boolean>("on") == true) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
