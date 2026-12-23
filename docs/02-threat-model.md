@@ -51,7 +51,7 @@ storage app (for example Google Drive), which only ever sees ciphertext.
 | T8 | Screenshots / recents thumbnail | Other apps, shoulder surfing | Optional `FLAG_SECURE` (on by default) | — |
 | T9 | Spoofed bank SMS | Scammer texting a fake "CBE" message | Only SMS from known **alphanumeric sender IDs / short codes** are parsed; numbers like `09…`, `+251…` are ignored, and a bank-looking payment from one raises a warning (`Scam.kt`). "Is this payment real?" checks that the balance follows from the message before; text shared from another app never counts as proof. Receipt links outside the banks' own sites warn first | Operators allowing sender-ID spoofing: offline, Kise can warn but not prove. The bank's own app decides |
 | T10 | Parser crash on hostile SMS | Scammer | Parser is pure, total (never throws to caller), bounded regexes, fuzz/property tests | — |
-| T11 | Other apps read our files | Malware without root | App-private storage only. Exported: the launcher activity (which also takes shared text), the SMS receiver (guarded by `BROADCAST_SMS`) and the widget | — |
+| T11 | Other apps read our files | Malware without root | App-private storage only. Exported: the launcher activity (which also takes shared text and receipt PDFs), the SMS receiver (guarded by `BROADCAST_SMS`) and the widget | — |
 | T12 | Wrong financial numbers | Format changes by banks | Raw SMS kept (encrypted) so it can be re-parsed after parser updates; unparsed messages shown in an "Unrecognised" list | — |
 
 Added later:
