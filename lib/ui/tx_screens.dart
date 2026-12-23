@@ -10,6 +10,7 @@ import '../platform/native.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
+import 'to_file_screen.dart';
 import 'widgets.dart';
 
 void openTx(BuildContext context, int id) =>
@@ -242,32 +243,10 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
   }
 
   Future<void> _changeCategory(Tx t) async {
-    final s = AppScope.read(context);
-    final l = L.of(context);
     final picked = await pickCategory(context, income: t.direction == Direction.credit);
     if (picked == null || !mounted) return;
     final catId = picked == -1 ? null : picked;
-    s.mutate((r) => r.updateTx(t.copyWith(categoryId: catId, clearCategory: catId == null)));
-    final name = t.counterparty;
-    if (catId == null || name == null || name.isEmpty || !mounted) return;
-    final always = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        content: Text(l.alwaysUseCategory(name)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.onlyThisOne)),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.always)),
-        ],
-      ),
-    );
-    if (always == true && mounted) {
-      var n = 0;
-      s.mutate((r) {
-        r.addRule(name, catId);
-        n = r.recategorize(name, catId);
-      });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.updatedSimilar(n))));
-    }
+    fileAndTell(context, t, catId);
   }
 
   /// A bank's own receipt page opens at once; any other link only after a warning, because a

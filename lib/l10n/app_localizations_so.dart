@@ -257,16 +257,6 @@ class LSo extends L {
   String get excludeHint => 'Marka lacag aad dhex dhigto akoonnadaada';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Qaybtan ma loo isticmaalaa dhammaan kuwa \"$name\" leh?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return '$count dhaqdhaqaaq oo la mid ah ayaa la beddelay';
-  }
-
-  @override
   String get budgets => 'Miisaaniyadda bisha';
 
   @override
@@ -471,7 +461,7 @@ class LSo extends L {
 
   @override
   String get rulesEmpty =>
-      'Marka aad qayb doorato oo aad riixdo \"had iyo jeer\", xeer ayaa halkan ka muuqda.';
+      'Markaad lacag-bixin qayb geliso, magaca qofka ayaa halkan ka muuqda, Kise-na inta kale sidaas oo kale ayay u kala saartaa.';
 
   @override
   String get newCategory => 'Qayb cusub';
@@ -592,9 +582,6 @@ class LSo extends L {
 
   @override
   String get onlyThisOne => 'Kan oo keliya';
-
-  @override
-  String get always => 'Had iyo jeer';
 
   @override
   String get restoreAction => 'Soo celi';
@@ -2931,4 +2918,63 @@ class LSo extends L {
   @override
   String get payRefBody =>
       'Lambarka macaamilku waa maalin kale oo aan ahayn tan fariinta. Waxay noqon kartaa fariin hore ama been abuur ah.';
+
+  @override
+  String get fileTitle => 'Maxaa loo bixiyay kuwan?';
+
+  @override
+  String get fileHelp =>
+      'Hal mar uga jawaab qof ama dukaan; Kise ayaa iskeed u kala saari doonta kuwii hore iyo kuwa soo socda.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lacag-bixin oo aan qayb lahayn',
+      one: '1 lacag-bixin oo aan qayb lahayn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return '$amount bil kasta. Ma kiro baa?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lacag-bixin',
+      one: '1 lacag-bixin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Wax kale';
+
+  @override
+  String get fileLeave => 'Sidaas ha ahaado';
+
+  @override
+  String get fileDone => 'Wax walba qayb bay leeyihiin';
+
+  @override
+  String get fileNoName => 'Lacag-bixin aan magac lahayn';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lacag-bixin oo kale oo $name ah sidoo kale waa la kala saaray',
+      one: '1 lacag-bixin kale oo $name ah sidoo kale waa la kala saaray',
+      zero: 'Hadda kadib sidaas ayaa loo kala saari doonaa $name',
+    );
+    return '$_temp0';
+  }
 }

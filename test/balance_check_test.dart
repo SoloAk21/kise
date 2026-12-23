@@ -10,6 +10,8 @@ import 'package:kise/data/balance_repair.dart';
 import 'package:kise/data/database.dart';
 import 'package:kise/data/repository.dart';
 
+import 'support/chains.dart';
+
 final t0 = DateTime(2026, 3, 2, 9);
 BalanceEvent ev(int id, int minute, double change, double? stated, {double charges = 0}) =>
     BalanceEvent(id, t0.add(Duration(minutes: minute)), change, stated, charges: charges);
@@ -121,94 +123,10 @@ void main() {
 
   final n = int.tryParse(Platform.environment['KISE_CHAINS'] ?? '') ?? 400;
   test('$n account histories with lost, late, doubled and overtaking messages', () {
-    final rnd = Random(77);
-    var messages = 0, lost = 0, found = 0, wrong = 0, falseAlarms = 0, orders = 0;
-    final samples = <String>[];
-    for (var c = 0; c < n; c++) {
-      var bal = r2(rnd.nextDouble() * 50000);
-      final truth = <BalanceEvent>[];
-      var minute = 0;
-      final len = 20 + rnd.nextInt(60);
-      final silent = rnd.nextInt(100) < 20; // An institution that leaves the balance out of some messages.
-      for (var i = 0; i < len; i++) {
-        minute += 5 + rnd.nextInt(60 * 24 * 3);
-        final fee = rnd.nextInt(3) == 0 ? r2(rnd.nextDouble() * 12) : 0.0;
-        final up = rnd.nextInt(3) == 0;
-        final amt = r2(35 + pow(rnd.nextDouble(), 3) * 20000);
-        final change = r2(up ? amt : -amt - fee);
-        bal = r2(bal + change);
-        truth.add(ev(i, minute, change, silent && rnd.nextInt(3) == 0 ? null : bal, charges: up ? 0 : fee));
-      }
-      final gone = <int>{};
-      for (var i = 1; i < len - 1; i++) {
-        if (rnd.nextInt(100) < 4) gone.add(i);
-      }
-      final seen = [
-        for (final e in truth)
-          if (!gone.contains(e.id)) e,
-      ];
-      // Every so often one message arrives after the next one or two.
-      var moved = false;
-      for (var i = 1; i + 2 < seen.length; i += 6) {
-        if (rnd.nextInt(100) >= 15) continue;
-        final e = seen[i], j = i + 1 + rnd.nextInt(2);
-        final last = seen[j].at;
-        if (last.difference(e.at).inHours > 60) continue;
-        // Held back past a lost message, its place cannot be known; that case is counted on its own below.
-        if (gone.any((g) => g > e.id - 2 && g <= seen[j].id + 1)) continue;
-        if ([for (var k = i; k <= j; k++) seen[k].stated].contains(null)) continue;
-        final late = BalanceEvent(e.id, last.add(const Duration(minutes: 1)), e.change, e.stated, charges: e.charges);
-        seen
-          ..removeAt(i)
-          ..insert(j, late);
-        moved = true;
-      }
-      if (moved) orders++;
-      messages += seen.length;
-      final h = run(seen);
-      // What should be reported: per stretch between stated balances, the sum of what was lost there.
-      final want = <int, double>{};
-      var sum = 0.0;
-      for (final e in truth) {
-        if (gone.contains(e.id)) {
-          sum += e.change;
-        } else if (e.stated != null) {
-          if (sum.abs() > 0.5) want[e.id] = r2(sum);
-          sum = 0;
-        }
-      }
-      final got = {for (final g in h.gaps) g.afterId: g.amount};
-      lost += want.length;
-      for (final MapEntry(:key, :value) in want.entries) {
-        if (got[key] != null && (got[key]! - value).abs() < 0.02) {
-          found++;
-        } else {
-          wrong++;
-          if (samples.length < 5) samples.add('history $c: want $want got $got');
-        }
-      }
-      for (final id in got.keys) {
-        if (!want.containsKey(id)) falseAlarms++;
-      }
-      // Whatever was lost, the last balance is the bank's.
-      final end = [
-        for (final e in h.order)
-          if (e.stated != null) e.stated!,
-      ].last;
-      expect(
-        end,
-        truth.lastWhere((e) => e.stated != null && !gone.contains(e.id)).stated,
-        reason:
-            'history $c\ntruth ${[for (final e in truth.skip(len - 8)) (e.id, e.change, e.stated)]}\nlost $gone\nseen ${[for (final e in seen.skip(seen.length - 6)) (e.id, e.change, e.stated)]}',
-      );
-    }
+    final res = runChains(n, 77);
     // ignore: avoid_print
-    print(
-      '$n histories, $messages messages, $orders out of order: $found of $lost gaps found exactly, '
-      '$wrong not, $falseAlarms false alarms\n${samples.join('\n')}',
-    );
-    expect(found / lost, greaterThan(0.99));
-    expect(falseAlarms / messages, lessThan(0.0005));
+    print(res);
+    expect(res.good, isTrue, reason: '$res');
   });
 
   group('on the database', () {

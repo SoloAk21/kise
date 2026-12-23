@@ -255,16 +255,6 @@ class LEn extends L {
   String get excludeHint => 'For moves between your own accounts';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Use this category for everything with \"$name\"?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return 'Updated $count similar transactions';
-  }
-
-  @override
   String get budgets => 'Monthly budgets';
 
   @override
@@ -467,7 +457,7 @@ class LEn extends L {
 
   @override
   String get rulesEmpty =>
-      'When you pick a category and tick \"always use\", a rule appears here.';
+      'When you file a payment under a category, its payee appears here and Kise files the rest the same way.';
 
   @override
   String get newCategory => 'New category';
@@ -587,9 +577,6 @@ class LEn extends L {
 
   @override
   String get onlyThisOne => 'Only this one';
-
-  @override
-  String get always => 'Always';
 
   @override
   String get restoreAction => 'Restore';
@@ -2911,4 +2898,62 @@ class LEn extends L {
   @override
   String get payRefBody =>
       'Its transaction number is from another day than the message. It may be an old or a made-up message.';
+
+  @override
+  String get fileTitle => 'What were these for?';
+
+  @override
+  String get fileHelp =>
+      'Answer once for a person or shop, and Kise files the rest by itself, before and after.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments without a category',
+      one: '1 payment without a category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return '$amount every month. Is it rent?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Something else';
+
+  @override
+  String get fileLeave => 'Leave it';
+
+  @override
+  String get fileDone => 'Everything has a category';
+
+  @override
+  String get fileNoName => 'Payment without a name';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other payments with $name filed too',
+      one: '1 other payment with $name filed too',
+      zero: 'Kise will do the same for $name from now on',
+    );
+    return '$_temp0';
+  }
 }

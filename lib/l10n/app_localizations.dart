@@ -568,18 +568,6 @@ abstract class L {
   /// **'For moves between your own accounts'**
   String get excludeHint;
 
-  /// No description provided for @alwaysUseCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Use this category for everything with \"{name}\"?'**
-  String alwaysUseCategory(String name);
-
-  /// No description provided for @updatedSimilar.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {count} similar transactions'**
-  String updatedSimilar(int count);
-
   /// No description provided for @budgets.
   ///
   /// In en, this message translates to:
@@ -937,7 +925,7 @@ abstract class L {
   /// No description provided for @rulesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'When you pick a category and tick \"always use\", a rule appears here.'**
+  /// **'When you file a payment under a category, its payee appears here and Kise files the rest the same way.'**
   String get rulesEmpty;
 
   /// No description provided for @newCategory.
@@ -1155,12 +1143,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Only this one'**
   String get onlyThisOne;
-
-  /// No description provided for @always.
-  ///
-  /// In en, this message translates to:
-  /// **'Always'**
-  String get always;
 
   /// No description provided for @restoreAction.
   ///
@@ -4905,6 +4887,66 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Its transaction number is from another day than the message. It may be an old or a made-up message.'**
   String get payRefBody;
+
+  /// No description provided for @fileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What were these for?'**
+  String get fileTitle;
+
+  /// No description provided for @fileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer once for a person or shop, and Kise files the rest by itself, before and after.'**
+  String get fileHelp;
+
+  /// No description provided for @fileBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment without a category} other{{count} payments without a category}}'**
+  String fileBanner(int count);
+
+  /// No description provided for @fileMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} every month. Is it rent?'**
+  String fileMonthly(String amount);
+
+  /// No description provided for @filePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String filePayments(int count);
+
+  /// No description provided for @fileOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get fileOther;
+
+  /// No description provided for @fileLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get fileLeave;
+
+  /// No description provided for @fileDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything has a category'**
+  String get fileDone;
+
+  /// No description provided for @fileNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment without a name'**
+  String get fileNoName;
+
+  /// No description provided for @fileAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Kise will do the same for {name} from now on} =1{1 other payment with {name} filed too} other{{count} other payments with {name} filed too}}'**
+  String fileAlso(int count, String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

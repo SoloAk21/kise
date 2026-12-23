@@ -253,16 +253,6 @@ class LAm extends L {
   String get excludeHint => 'በራስዎ የተለያዩ የባንክ ሂሳቦች መካከል ለተደረገ ዝውውር';
 
   @override
-  String alwaysUseCategory(String name) {
-    return '\"$name\" ላለባቸው ግብይቶች ሁልጊዜ ይህ ምድብ ይሁን?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return '$count ተመሳሳይ ግብይቶች ተቀይረዋል';
-  }
-
-  @override
   String get budgets => 'ወርሃዊ በጀቶች';
 
   @override
@@ -461,7 +451,8 @@ class LAm extends L {
   String get rules => 'ደንቦች';
 
   @override
-  String get rulesEmpty => 'ምድብ መርጠው \"ሁልጊዜ\"ን ሲጫኑ ደንቡ እዚህ ይታያል።';
+  String get rulesEmpty =>
+      'አንድ ክፍያ ምድብ ሲሰጡት ተከፋዩ እዚህ ይታያል፤ ቀሪዎቹንም ኪሴ በዚያው ይመድባል።';
 
   @override
   String get newCategory => 'አዲስ ምድብ';
@@ -581,9 +572,6 @@ class LAm extends L {
 
   @override
   String get onlyThisOne => 'ይህን ብቻ';
-
-  @override
-  String get always => 'ሁልጊዜ';
 
   @override
   String get restoreAction => 'ይመልሱ';
@@ -2848,4 +2836,62 @@ class LAm extends L {
   @override
   String get payRefBody =>
       'የግብይት ቁጥሩ ከመልዕክቱ ቀን ጋር አይገጥምም። የቆየ ወይም የሐሰት መልዕክት ሊሆን ይችላል።';
+
+  @override
+  String get fileTitle => 'ለምን የተከፈሉ ናቸው?';
+
+  @override
+  String get fileHelp =>
+      'ለአንድ ሰው ወይም ሱቅ አንድ ጊዜ ይመልሱ፤ ያለፉትንም የሚመጡትንም ኪሴ ራሱ ይመድባል።';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ምድብ ያልተሰጣቸው $count ክፍያዎች አሉ',
+      one: 'ምድብ ያልተሰጠው 1 ክፍያ አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return 'በየወሩ $amount ይከፈላል። ኪራይ ነው?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ክፍያዎች',
+      one: '1 ክፍያ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'ሌላ ምድብ';
+
+  @override
+  String get fileLeave => 'እንዳለ ይቆይ';
+
+  @override
+  String get fileDone => 'ሁሉም ምድብ ተሰጥቷቸዋል';
+
+  @override
+  String get fileNoName => 'ስም የሌለው ክፍያ';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ሌሎች $count የ$name ክፍያዎችም ተመድበዋል',
+      one: 'ሌላው 1 የ$name ክፍያም ተመድቧል',
+      zero: 'ከአሁን በኋላ የ$name ክፍያዎች በዚህ ምድብ ይገባሉ',
+    );
+    return '$_temp0';
+  }
 }

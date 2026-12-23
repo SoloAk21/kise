@@ -157,6 +157,7 @@ class Tx {
     this.smsId,
     this.splits = const [],
     this.needsReview = false,
+    this.filedByPerson = false,
     this.whose = Whose.mine,
     this.accountCounts = true,
   });
@@ -185,6 +186,9 @@ class Tx {
 
   /// The parser was not sure about this one; shown under "Check these".
   final bool needsReview;
+
+  /// The person chose the category; Kise never changes it.
+  final bool filedByPerson;
 
   /// Whose account this happened on (from the account, not stored on the transaction).
   final Whose whose;

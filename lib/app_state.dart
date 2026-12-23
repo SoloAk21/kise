@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'core/languages.dart';
 import 'core/analytics/analytics.dart';
 import 'core/analytics/balance_check.dart';
+import 'core/analytics/unfiled.dart';
 import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
@@ -21,6 +22,7 @@ import 'core/owner_name.dart';
 import 'core/sms/providers.dart';
 import 'core/sms/telecom.dart';
 import 'data/balance_repair.dart';
+import 'data/filing.dart';
 import 'data/database.dart';
 import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
@@ -263,6 +265,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _people = null;
     _health = null;
     _gaps = null;
+    _unfiled = null;
     _owner = null;
     spendingCap = null;
     phase = Phase.locked;
@@ -347,6 +350,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _people = null;
     _health = null;
     _gaps = null;
+    _unfiled = null;
     _owner = null;
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
@@ -365,6 +369,27 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<PersonSummary>? _people;
   List<Recurring> get detectedRecurring => _detected ??= detectRecurring(txs);
   List<PersonSummary> get peopleSummary => _people ??= people(txs);
+
+  List<Unfiled>? _unfiled;
+
+  /// Payments with no real category yet, one entry per payee.
+  List<Unfiled> get toFile => _unfiled ??= unfiled(
+    txs,
+    categories: categories,
+    recurring: detectedRecurring,
+    now: DateTime.now(),
+    answered: repo.chosenCategories().keys.toSet(),
+  );
+
+  /// Whether to offer [toFile] on Home: once a week, never after each payment.
+  bool get fileThisWeek {
+    if (toFile.isEmpty) return false;
+    final seen = int.tryParse(repo.getSetting(_filedSeen) ?? '');
+    return seen == null || DateTime.now().millisecondsSinceEpoch - seen >= 7 * Duration.millisecondsPerDay;
+  }
+
+  static const _filedSeen = 'to_file_seen_at';
+  void toFileSeen() => mutate((r) => r.setSetting(_filedSeen, '${DateTime.now().millisecondsSinceEpoch}'));
 
   Map<int, BalanceHealth>? _health;
   List<BalanceGap>? _gaps;
@@ -1477,6 +1502,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _people = null;
     _health = null;
     _gaps = null;
+    _unfiled = null;
     _owner = null;
     phase = Phase.onboarding;
     notifyListeners();

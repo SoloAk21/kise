@@ -258,16 +258,6 @@ class LOm extends L {
       'Herregoota kee gidduutti maallaqa yeroo socharsitu';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Kanneen \"$name\" qaban hundaaf ramaddii kanatti haa fayyadamu?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return 'Sochiiwwan wal fakkaatan $count jijjiiraman';
-  }
-
-  @override
   String get budgets => 'Baajata ji\'aa';
 
   @override
@@ -472,7 +462,7 @@ class LOm extends L {
 
   @override
   String get rulesEmpty =>
-      'Yeroo ramaddii filattee \"yeroo hunda\" tuqxu, seerri asitti mul\'ata.';
+      'Yeroo kaffaltii tokkoof ramaddii kennitu, maqaan namichaa asitti mul\'ata; kan hafan Kiseen akkasuma ramada.';
 
   @override
   String get newCategory => 'Ramaddii haaraa';
@@ -592,9 +582,6 @@ class LOm extends L {
 
   @override
   String get onlyThisOne => 'Kana qofa';
-
-  @override
-  String get always => 'Yeroo hunda';
 
   @override
   String get restoreAction => 'Deebisi';
@@ -2937,4 +2924,62 @@ class LOm extends L {
   @override
   String get payRefBody =>
       'Lakkoofsi galmee kaffaltichaa guyyaa ergaa kanaa waliin wal hin simu. Ergaa duraanii ykn soba ta\'uu danda\'a.';
+
+  @override
+  String get fileTitle => 'Kun maaliif kaffalaman?';
+
+  @override
+  String get fileHelp =>
+      'Nama ykn suuqii tokkoof al tokko deebisi; kan darbes kan dhufus Kiseen ofumaan ramada.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan ramaddii hin qabne $count jiru',
+      one: 'Kaffaltiin ramaddii hin qabne 1 jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return 'Ji\'a ji\'aan $amount. Kiraa dhaa?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan $count',
+      one: 'Kaffaltii 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Kan biraa';
+
+  @override
+  String get fileLeave => 'Akkuma jirutti dhiisi';
+
+  @override
+  String get fileDone => 'Hundi ramaddii qaba';
+
+  @override
+  String get fileNoName => 'Kaffaltii maqaa hin qabne';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan $name $count kan biroos ramadamaniiru',
+      one: 'Kaffaltiin $name 1 kan biraas ramadameera',
+      zero: 'Kana booda kaffaltiin $name akkasitti ramadama',
+    );
+    return '$_temp0';
+  }
 }

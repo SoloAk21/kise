@@ -253,16 +253,6 @@ class LTi extends L {
   String get excludeHint => 'ኣብ መንጎ ናይ ገዛእ ርእስኻ ዝተፈላለዩ ሒሳባት ንዝግበር ዝውውር';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'ንኹሎም \"$name\" ዘለዎም እዚ ምድብ ይኹን?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return '$count ተመሳሰልቲ ምንቅስቓሳት ተቐይሮም';
-  }
-
-  @override
   String get budgets => 'ወርሓዊ በጀት';
 
   @override
@@ -459,7 +449,8 @@ class LTi extends L {
   String get rules => 'ሕግታት';
 
   @override
-  String get rulesEmpty => 'ምድብ መሪጽካ \"ኩሉ ግዜ\" ምስ ጠወቕካ ሕጊ ኣብዚ ይርአ።';
+  String get rulesEmpty =>
+      'ንሓደ ክፍሊት ምድብ ምስ ሃብካዮ፡ ስም እቲ ዝተኸፍሎ ኣብዚ ይርአ፤ ነቶም ዝተረፉ\'ውን ኪሴ ከምኡ ይምድቦም።';
 
   @override
   String get newCategory => 'ሓድሽ ምድብ';
@@ -579,9 +570,6 @@ class LTi extends L {
 
   @override
   String get onlyThisOne => 'እዚ ጥራይ';
-
-  @override
-  String get always => 'ኩሉ ግዜ';
 
   @override
   String get restoreAction => 'መልስ';
@@ -2862,4 +2850,62 @@ class LTi extends L {
   @override
   String get payRefBody =>
       'ቁጽሪ ናይቲ ምንቅስቓስ ምስ መዓልቲ እቲ መልእኽቲ ኣይሰማማዕን። ናይ ቀደም ወይ ናይ ሓሶት መልእኽቲ ክኸውን ይኽእል።';
+
+  @override
+  String get fileTitle => 'እዚኦም ንምንታይ ተኸፊሎም?';
+
+  @override
+  String get fileHelp =>
+      'ንሓደ ሰብ ወይ ድኳን ሓንሳብ መልስ፤ ነቶም ዝሓለፉን ዝመጹን ኪሴ ባዕሉ ክምድቦም እዩ።';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ምድብ ዘይብሎም $count ክፍሊታት ኣለዉ',
+      one: 'ምድብ ዘይብሉ 1 ክፍሊት ኣሎ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return 'ወርሒ ወርሒ $amount። ክራይ ድዩ?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ክፍሊታት',
+      one: '1 ክፍሊት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'ካልእ';
+
+  @override
+  String get fileLeave => 'ከም ዘለዎ ይጽናሕ';
+
+  @override
+  String get fileDone => 'ኩሎም ምድብ ኣለዎም';
+
+  @override
+  String get fileNoName => 'ስም ዘይብሉ ክፍሊት';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ካልኦት $count ናይ $name ክፍሊታት\'ውን ተመዲቦም',
+      one: 'ካልእ 1 ናይ $name ክፍሊት\'ውን ተመዲቡ',
+      zero: 'ካብ ሕጂ ናይ $name ክፍሊታት ከምኡ ክምደቡ እዮም',
+    );
+    return '$_temp0';
+  }
 }

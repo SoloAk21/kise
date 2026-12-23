@@ -19,6 +19,7 @@ import '../core/sms/reference.dart';
 import '../core/sms/secret_codes.dart';
 import 'balance_repair.dart';
 import 'database.dart';
+import 'filing.dart';
 
 class ImportResult {
   const ImportResult(this.added, this.duplicates, this.unrecognised);
@@ -489,7 +490,7 @@ class Repository {
     final cz = categorizer();
     for (final r in db.select(
       'SELECT id, account_id, provider, direction, kind, amount, fee, vat, balance_after, raw, counterparty, '
-      'category_id FROM transactions '
+      'category_id, filed FROM transactions '
       'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL',
     )) {
       var p = parseBody(r['provider'] as String, r['raw'] as String);
@@ -553,7 +554,7 @@ class Repository {
           direction: p.direction,
           kind: p.kind,
         );
-        db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [cat, r['id']]);
+        db.execute('UPDATE transactions SET category_id = ?, filed = 0 WHERE id = ?', [cat, r['id']]);
       }
       if (acct != null) touched.add(acct);
     }
@@ -581,6 +582,7 @@ class Repository {
     final oldCp = r['counterparty'] as String?;
     final cp = _betterName(oldCp, p.counterparty) ?? oldCp;
     if (cp != oldCp) db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [cp, r['id']]);
+    if (r['filed'] != 0) return;
     final cat = r['category_id'] as int?;
     final oldDir = Direction.values.byName(r['direction'] as String);
     final oldKind = TxKind.values.byName(r['kind'] as String);
@@ -694,7 +696,7 @@ class Repository {
     )) {
       final dir = loan['direction'] as String;
       final twin = db.select(
-        'SELECT id, account_id, raw, kind, counterparty, category_id FROM transactions WHERE id != ? AND provider = ? '
+        'SELECT id, account_id, raw, kind, counterparty, category_id, filed FROM transactions WHERE id != ? AND provider = ? '
         "AND direction = ? AND kind IN ('other', 'loan', 'transfer') AND balance_after IS NOT NULL "
         'AND is_manual = 0 AND deleted_at IS NULL '
         // The same sum, or (a loan paid out) the sum less the fee taken from it.
@@ -722,7 +724,7 @@ class Repository {
         direction: direction,
         kind: TxKind.values.byName(t['kind'] as String),
       );
-      final cat = t['category_id'] == null || t['category_id'] == oldCat
+      final cat = t['filed'] == 0 && (t['category_id'] == null || t['category_id'] == oldCat)
           ? cz.categorize(counterparty: cp, text: raw, direction: direction, kind: TxKind.loan)
           : t['category_id'];
       db.execute(
@@ -1050,6 +1052,10 @@ class Repository {
         _refileCategories();
         setSetting('categories_v2', '1');
       }
+      if (getSetting('filed_v1') == null) {
+        _markFiledByHand();
+        setSetting('filed_v1', '1');
+      }
       if (getSetting('categories_v3') == null) {
         _addNewCategories();
         setSetting('categories_v3', '1');
@@ -1082,7 +1088,7 @@ class Repository {
     final cz = categorizer();
     for (final r in db.select(
       'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-      "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'",
+      "WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL AND direction = 'debit'",
     )) {
       if (!fromIds.contains(r['category_id'])) continue;
       final now = cz.categorize(
@@ -1102,7 +1108,7 @@ class Repository {
   void _refileCategories() {
     final rows = db.select(
       'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-      'WHERE is_manual = 0 AND raw IS NOT NULL',
+      'WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL',
     );
     if (rows.isEmpty) return;
     final old = categorizer();
@@ -1138,6 +1144,31 @@ class Repository {
         kind: TxKind.values.byName(r['kind'] as String),
       );
       if (now != r['category_id']) db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [now, r['id']]);
+    }
+  }
+
+  /// Before Kise kept who chose a category: one that neither its rules nor the payee's usual category
+  /// explain was picked by the person, and stays.
+  void _markFiledByHand() {
+    final now = categorizer();
+    final plain = Categorizer(rules: rules(), categories: categories());
+    for (final r in db.select(
+      'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+      'WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL AND category_id IS NOT NULL',
+    )) {
+      int? by(Categorizer cz, {bool legacy = false}) => cz.categorize(
+        counterparty: r['counterparty'] as String?,
+        text: r['raw'] as String,
+        direction: Direction.values.byName(r['direction'] as String),
+        kind: TxKind.values.byName(r['kind'] as String),
+        legacy: legacy,
+      );
+      final cat = r['category_id'];
+      if (cat == by(now) || cat == by(plain) || cat == by(plain, legacy: true)) {
+        if (reasonOf(r['raw'] as String) != null) refile(r['id'] as int); // Reasons are read since the same build.
+        continue;
+      }
+      db.execute('UPDATE transactions SET filed = ${Filed.once} WHERE id = ?', [r['id']]);
     }
   }
 
@@ -1319,7 +1350,7 @@ class Repository {
     final acct = accountFor('cash', null);
     db.execute(
       'INSERT INTO transactions(account_id, provider, direction, kind, amount, occurred_at, category_id, '
-      'counterparty, note, is_manual) VALUES (?,?,?,?,?,?,?,?,?,1)',
+      'counterparty, note, filed, is_manual) VALUES (?,?,?,?,?,?,?,?,?,?,1)',
       [
         acct,
         'cash',
@@ -1330,6 +1361,7 @@ class Repository {
         categoryId,
         counterparty,
         note,
+        categoryId == null ? Filed.byKise : Filed.once,
       ],
     );
     return db.lastInsertRowId;
@@ -1358,9 +1390,10 @@ class Repository {
     if (acct != null) recomputeBalance(acct);
   }
 
-  /// Applies [categoryId] to every transaction whose counterparty contains [pattern].
+  /// Applies [categoryId] to every transaction whose counterparty contains [pattern], except the ones
+  /// filed by hand.
   int recategorize(String pattern, int categoryId) {
-    db.execute("UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\'", [
+    db.execute("UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\' AND filed = 0", [
       categoryId,
       '%${_escapeLike(pattern.toLowerCase())}%',
     ]);
@@ -1405,6 +1438,7 @@ class Repository {
       db.execute('UPDATE transactions SET note = ? WHERE id = ?', [r.reason, t.id]);
       changed.add('note');
     }
+    if (refile(t.id, reason: r.reason)) changed.add('category');
     if (r.reference != null && (t.reference == null || t.reference!.isEmpty)) {
       final taken = db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [
         t.providerId,
@@ -1458,6 +1492,7 @@ class Repository {
     smsId: r['sms_id'] as int?,
     splits: Tx.parseSplits(r['splits'] as String?),
     needsReview: r['review'] == 1,
+    filedByPerson: r['filed'] != 0,
     whose: r.containsKey('acct_whose') ? whoseFromName(r['acct_whose'] as String?) : Whose.mine,
     accountCounts: !r.containsKey('acct_in_total') || r['acct_in_total'] != 0,
   );
@@ -1513,7 +1548,7 @@ class Repository {
 
   void deleteRule(int id) => db.execute('DELETE FROM rules WHERE id = ?', [id]);
 
-  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories(), learned: _learnedCategories());
+  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories(), learned: _learnedCategories(), chosen: chosenCategories());
 
   /// The category each counterparty was filed under most often.
   Map<String, int> _learnedCategories() {

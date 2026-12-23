@@ -92,22 +92,6 @@
   "originalMessage": "Original message",
   "excludeFromTotals": "Leave out of totals and budgets",
   "excludeHint": "For moves between your own accounts",
-  "alwaysUseCategory": "Use this category for everything with \"{name}\"?",
-  "@alwaysUseCategory": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "updatedSimilar": "Updated {count} similar transactions",
-  "@updatedSimilar": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "budgets": "Monthly budgets",
   "budgetsEmpty": "Set a monthly limit for a category to see how much is left.",
   "addBudget": "Add budget",
@@ -208,7 +192,7 @@
   "exportCsvBody": "Not encrypted. Anyone with the file can read it.",
   "categories": "Categories and rules",
   "rules": "Rules",
-  "rulesEmpty": "When you pick a category and tick \"always use\", a rule appears here.",
+  "rulesEmpty": "When you file a payment under a category, its payee appears here and Kise files the rest the same way.",
   "newCategory": "New category",
   "name": "Name",
   "income": "Income",
@@ -266,7 +250,6 @@
     }
   },
   "onlyThisOne": "Only this one",
-  "always": "Always",
   "restoreAction": "Restore",
   "copy": "Copy",
   "writeItDown": "Write this down and keep it somewhere safe. Kise cannot show it again.",
@@ -1622,5 +1605,46 @@
   "balWorkedOut": "Worked out by Kise",
   "balWorkedOutBody": "These messages don't state a balance. Check your bank or wallet app now and then, and type what it shows.",
   "balConfirm": "Time to check this balance",
-  "payRefBody": "Its transaction number is from another day than the message. It may be an old or a made-up message."
+  "payRefBody": "Its transaction number is from another day than the message. It may be an old or a made-up message.",
+  "fileTitle": "What were these for?",
+  "fileHelp": "Answer once for a person or shop, and Kise files the rest by itself, before and after.",
+  "fileBanner": "{count, plural, =1{1 payment without a category} other{{count} payments without a category}}",
+  "@fileBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileMonthly": "{amount} every month. Is it rent?",
+  "@fileMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "filePayments": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "@filePayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileOther": "Something else",
+  "fileLeave": "Leave it",
+  "fileDone": "Everything has a category",
+  "fileNoName": "Payment without a name",
+  "fileAlso": "{count, plural, =0{Kise will do the same for {name} from now on} =1{1 other payment with {name} filed too} other{{count} other payments with {name} filed too}}",
+  "@fileAlso": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

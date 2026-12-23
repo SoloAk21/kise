@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/model/models.dart';
 import '../core/sms/providers.dart';
+import '../data/filing.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
+import 'to_file_screen.dart';
 import 'wallets_screen.dart';
 import 'widgets.dart';
 
@@ -100,6 +102,7 @@ class CategoriesScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final l = L.of(context);
     final lang = langOf(context);
+    final payees = s.isOpen ? s.repo.filedPayees() : const [];
     return Scaffold(
       appBar: AppBar(title: Text(l.categories)),
       floatingActionButton: FloatingActionButton.extended(
@@ -110,6 +113,13 @@ class CategoriesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
         children: [
+          if (s.toFile.isNotEmpty)
+            ListTile(
+              leading: Icon(Icons.sell_outlined, color: positiveOf(context)),
+              title: Text(l.fileBanner(s.toFile.fold(0, (n, u) => n + u.txs.length))),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openPage(context, const ToFileScreen()),
+            ),
           for (final c in s.categories)
             ListTile(
               leading: Icon(categoryIcon(c.icon)),
@@ -125,9 +135,20 @@ class CategoriesScreen extends StatelessWidget {
                     ),
             ),
           SectionTitle(l.rules),
-          if (s.rules.isEmpty)
+          if (s.rules.isEmpty && payees.isEmpty)
             Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.rulesEmpty))
-          else
+          else ...[
+            for (final p in payees)
+              ListTile(
+                leading: const Icon(Icons.person_outline),
+                title: Text(p.name),
+                subtitle: Text('→ ${s.category(p.categoryId)?.label(lang) ?? '?'}'),
+                trailing: IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: l.delete,
+                  onPressed: () => s.mutate((r) => r.onlyThisOne(p.id, const [])),
+                ),
+              ),
             for (final r in s.rules)
               ListTile(
                 leading: const Icon(Icons.rule),
@@ -139,6 +160,7 @@ class CategoriesScreen extends StatelessWidget {
                   onPressed: () => s.mutate((repo) => repo.deleteRule(r.id)),
                 ),
               ),
+          ],
         ],
       ),
     );
