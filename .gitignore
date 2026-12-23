@@ -31,3 +31,7 @@ android/hs_err_pid*.log
 
 # Local design reference clones (large, not part of the app)
 docs/design-references/
+
+# Private Kise handoff bundle (contains SMS backup; never commit)
+/Kise/
+/Kise.zip

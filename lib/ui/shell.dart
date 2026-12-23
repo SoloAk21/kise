@@ -7,6 +7,7 @@ import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart' show offerCloudRestore;
+import 'receipt_flow.dart';
 import 'shared_text.dart';
 import 'resume.dart';
 import 'tx_screens.dart' show openAddTransaction;
@@ -53,6 +54,11 @@ class ShellState extends State<Shell> {
     final a = await Native.takeAction();
     if (!mounted || a == null) return;
     Navigator.of(context).popUntil((r) => r.isFirst);
+    if (a == 'receipt') {
+      final pdf = await Native.takeSharedPdf();
+      if (pdf != null && mounted) await openReceiptPdf(context, pdf);
+      return;
+    }
     if (a.startsWith('share:')) {
       await openSharedText(context, a.substring(6));
       return;

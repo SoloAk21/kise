@@ -2301,4 +2301,30 @@ class LAm extends L {
   String whoseAskBody(String name) {
     return 'መልእክቶቹ እርስዎን ሳይሆን $nameን ነው የሚጠሩት። ይንኩና ይምረጡ፦ የጋራ፣ የድርጅት፣ የሌላ ሰው ወይም የእርስዎ።';
   }
+
+  @override
+  String get receiptTitle => 'የደረሰኙን ዝርዝር ይጨምሩ';
+
+  @override
+  String get receiptBody =>
+      'ኪሴ ይህ ደረሰኝ የሆነለትን ግብይት አግኝቷል። መልዕክቱ ያልገለጸውን ይጨምራል።';
+
+  @override
+  String get receiptAdd => 'ዝርዝሩን ጨምር';
+
+  @override
+  String get receiptYourAccount => 'የእርስዎ ሂሳብ';
+
+  @override
+  String get receiptAdded => 'የደረሰኙ ዝርዝር ተጨምሯል';
+
+  @override
+  String get receiptNothingNew => 'ይህ ግብይት በደረሰኙ ላይ ያለውን ሁሉ አስቀድሞ ይዟል';
+
+  @override
+  String get receiptNoMatch =>
+      'ከዚህ ደረሰኝ ጋር የሚዛመድ ግብይት ገና የለም፤ ስለዚህ እንደ አዲስ ምዝገባ ተከፍቷል';
+
+  @override
+  String get receiptUnreadable => 'ኪሴ ይህን ደረሰኝ ማንበብ አልቻለም';
 }

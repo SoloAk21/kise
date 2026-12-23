@@ -1345,5 +1345,13 @@
   "whoseAskTitle": "Whose account is {account}?",
   "whoseAskBody": "Its messages greet {name}, not you. Tap to choose: joint, business, someone else's or yours.",
   "@whoseAskTitle": {"placeholders": {"account": {"type": "String"}}},
-  "@whoseAskBody": {"placeholders": {"name": {"type": "String"}}}
+  "@whoseAskBody": {"placeholders": {"name": {"type": "String"}}},
+  "receiptTitle": "Add receipt details",
+  "receiptBody": "Kise found the transaction this receipt is for. It will add what the message didn't say.",
+  "receiptAdd": "Add details",
+  "receiptYourAccount": "Your account",
+  "receiptAdded": "Receipt details added",
+  "receiptNothingNew": "This transaction already has everything on the receipt",
+  "receiptNoMatch": "No transaction matches this receipt yet, so it's opened as a new entry",
+  "receiptUnreadable": "Kise couldn't read this receipt"
 }

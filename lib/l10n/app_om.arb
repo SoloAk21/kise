@@ -648,5 +648,13 @@
   "apartOther": "Herrega nama biraa waan ta'eef ida'ama kee keessatti hin lakkaa'amu",
   "whoseAuto": "Ergaa baankii irraa kan murtaa'e",
   "whoseAskTitle": "{account} herrega eenyuuti?",
-  "whoseAskBody": "Ergaan isaa si utuu hin taane {name} waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee."
+  "whoseAskBody": "Ergaan isaa si utuu hin taane {name} waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee.",
+  "receiptTitle": "Odeeffannoo nagahee dabali",
+  "receiptBody": "Kiseen daddabarsa nagaheen kun kan isaa ta'e argateera. Waan ergaan hin ibsine ni dabala.",
+  "receiptAdd": "Dabali",
+  "receiptYourAccount": "Herrega kee",
+  "receiptAdded": "Odeeffannoon nagahee dabalameera",
+  "receiptNothingNew": "Daddabarsi kun waan nagahee irra jiru hunda duraanuu qaba",
+  "receiptNoMatch": "Daddabarsi nagahee kanaan walsimu hin jiru, kanaaf akka galmee haaraatti banameera",
+  "receiptUnreadable": "Kiseen nagahee kana dubbisuu hin dandeenye"
 }

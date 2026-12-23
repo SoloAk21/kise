@@ -2313,4 +2313,30 @@ class LTi extends L {
   String whoseAskBody(String name) {
     return 'መልእኽትታቱ ንዓኻ ዘይኮነ ን$name እዮም ዝጽውዑ። ጠውቕ እሞ ምረጽ፦ ናይ ሓባር፡ ናይ ትካል፡ ናይ ካልእ ሰብ ወይ ናትካ።';
   }
+
+  @override
+  String get receiptTitle => 'ዝርዝር ቅብሊት ወስኹ';
+
+  @override
+  String get receiptBody =>
+      'ኪሴ እዚ ቅብሊት ዝምልከቶ ልውውጥ ረኺቡ ኣሎ። እቲ መልእኽቲ ዘይገለጾ ክውስኽ እዩ።';
+
+  @override
+  String get receiptAdd => 'ወስኽ';
+
+  @override
+  String get receiptYourAccount => 'ሕሳብካ';
+
+  @override
+  String get receiptAdded => 'ዝርዝር ቅብሊት ተወሲኹ';
+
+  @override
+  String get receiptNothingNew => 'እዚ ልውውጥ ኣብቲ ቅብሊት ዘሎ ኩሉ ኣቐዲሙ ሒዙ ኣሎ';
+
+  @override
+  String get receiptNoMatch =>
+      'ምስዚ ቅብሊት ዝሰማማዕ ልውውጥ ገና የለን፣ ስለዚ ከም ሓድሽ መዝገብ ተኸፊቱ';
+
+  @override
+  String get receiptUnreadable => 'ኪሴ እዚ ቅብሊት ከንብቦ ኣይከኣለን';
 }

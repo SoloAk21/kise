@@ -648,5 +648,13 @@
   "apartOther": "Akoon qof kale weeye, markaa laguma daro wadartaada gaarka ah",
   "whoseAuto": "Laga go'aamiyay fariimaha bangiga",
   "whoseAskTitle": "{account} waa akoonka yaa?",
-  "whoseAskBody": "Fariimihiisu waxay salaamaan {name}, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga."
+  "whoseAskBody": "Fariimihiisu waxay salaamaan {name}, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga.",
+  "receiptTitle": "Ku dar faahfaahinta rasiidka",
+  "receiptBody": "Kise wuxuu helay dhaqdhaqaaqa rasiidkani u yahay. Wuxuu ku dari doonaa waxa fariinta aan sheegin.",
+  "receiptAdd": "Ku dar",
+  "receiptYourAccount": "Koontadaada",
+  "receiptAdded": "Faahfaahinta rasiidka waa la daray",
+  "receiptNothingNew": "Dhaqdhaqaaqan horey ayuu u haystaa wax kasta oo rasiidka ku jira",
+  "receiptNoMatch": "Weli ma jiro dhaqdhaqaaq u dhigma rasiidkan, sidaas darteed waxaa loo furay diiwaan cusub",
+  "receiptUnreadable": "Kise ma akhrin karin rasiidkan"
 }

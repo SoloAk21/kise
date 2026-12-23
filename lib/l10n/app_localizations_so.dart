@@ -2366,4 +2366,31 @@ class LSo extends L {
   String whoseAskBody(String name) {
     return 'Fariimihiisu waxay salaamaan $name, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga.';
   }
+
+  @override
+  String get receiptTitle => 'Ku dar faahfaahinta rasiidka';
+
+  @override
+  String get receiptBody =>
+      'Kise wuxuu helay dhaqdhaqaaqa rasiidkani u yahay. Wuxuu ku dari doonaa waxa fariinta aan sheegin.';
+
+  @override
+  String get receiptAdd => 'Ku dar';
+
+  @override
+  String get receiptYourAccount => 'Koontadaada';
+
+  @override
+  String get receiptAdded => 'Faahfaahinta rasiidka waa la daray';
+
+  @override
+  String get receiptNothingNew =>
+      'Dhaqdhaqaaqan horey ayuu u haystaa wax kasta oo rasiidka ku jira';
+
+  @override
+  String get receiptNoMatch =>
+      'Weli ma jiro dhaqdhaqaaq u dhigma rasiidkan, sidaas darteed waxaa loo furay diiwaan cusub';
+
+  @override
+  String get receiptUnreadable => 'Kise ma akhrin karin rasiidkan';
 }

@@ -1,0 +1,2 @@
+- Bank receipts: open the receipt link in your browser, then share or open the downloaded PDF (or the receipt page's text) with Kise. It is read on your phone and fills in the matching transaction: who it was to or from, the reason, the reference, the fees and your full account number.
+- Nothing is sent anywhere; Kise still has no internet access.

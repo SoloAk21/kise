@@ -3993,6 +3993,54 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Its messages greet {name}, not you. Tap to choose: joint, business, someone else\'s or yours.'**
   String whoseAskBody(String name);
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipt details'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise found the transaction this receipt is for. It will add what the message didn\'t say.'**
+  String get receiptBody;
+
+  /// No description provided for @receiptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get receiptAdd;
+
+  /// No description provided for @receiptYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get receiptYourAccount;
+
+  /// No description provided for @receiptAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt details added'**
+  String get receiptAdded;
+
+  /// No description provided for @receiptNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction already has everything on the receipt'**
+  String get receiptNothingNew;
+
+  /// No description provided for @receiptNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction matches this receipt yet, so it\'s opened as a new entry'**
+  String get receiptNoMatch;
+
+  /// No description provided for @receiptUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t read this receipt'**
+  String get receiptUnreadable;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -165,6 +165,9 @@ class Native {
   /// "add" or "plan" from the widget, app shortcuts or a budget alert; null when there is none.
   static Future<String?> takeAction() => _ch.invokeMethod<String>('app.takeAction');
 
+  /// The receipt PDF shared or opened with Kise, taken once.
+  static Future<Uint8List?> takeSharedPdf() => _ch.invokeMethod<Uint8List>('app.takePdf');
+
   /// Text for the home-screen widget, already formatted (and masked when amounts are hidden).
   static Future<void> updateWidget(String label, String value, String sub) =>
       _ch.invokeMethod('widget.update', {'label': label, 'value': value, 'sub': sub});

@@ -13,6 +13,7 @@ import '../core/owner_name.dart' show greetedPerson, sameFirstName;
 import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
+import '../core/sms/receipt.dart';
 import 'database.dart';
 
 class ImportResult {
@@ -126,7 +127,9 @@ class Repository {
     // Accounts split off for someone else ("@yohannes") only take messages that greet that person;
     // splitForeign moves those there after each import.
     final all = db
-        .select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id', [providerId])
+        .select('SELECT id, number_hint, balance, balance_at FROM accounts WHERE provider = ? ORDER BY id', [
+          providerId,
+        ])
         .where((r) => !isPersonKey(r['number_hint'] as String))
         .toList();
     if (hint.isEmpty) {
@@ -675,7 +678,11 @@ class Repository {
         [acct, other, excluded, t['amount'], ms - window, ms + window, ms],
       );
       if (match.isEmpty) continue;
-      db.execute('UPDATE transactions SET is_excluded = ? WHERE id IN (?, ?)', [apart ? 0 : 1, t['id'], match.first['id']]);
+      db.execute('UPDATE transactions SET is_excluded = ? WHERE id IN (?, ?)', [
+        apart ? 0 : 1,
+        t['id'],
+        match.first['id'],
+      ]);
     }
   }
 
@@ -752,8 +759,12 @@ class Repository {
         final provider = providerOf[acct]!;
         for (final (tx, first, full) in keep) {
           final key = '@${first.toLowerCase()}';
-          var to = db.select('SELECT id FROM accounts WHERE provider = ? AND number_hint = ?', [provider, key])
-              .firstOrNull?['id'] as int?;
+          var to =
+              db.select('SELECT id FROM accounts WHERE provider = ? AND number_hint = ?', [
+                    provider,
+                    key,
+                  ]).firstOrNull?['id']
+                  as int?;
           if (to == null) {
             db.execute(
               "INSERT INTO accounts(provider, label, number_hint, whose, in_total) VALUES (?, ?, ?, 'other', 0)",
@@ -762,7 +773,8 @@ class Repository {
             to = db.lastInsertRowId;
             setSetting('whose_auto_$to', '1');
             setSetting('acct_holder_$to', full);
-          } else if (full.length > (getSetting('acct_holder_$to') ?? '').length && getSetting('whose_by_user_$to') == null) {
+          } else if (full.length > (getSetting('acct_holder_$to') ?? '').length &&
+              getSetting('whose_by_user_$to') == null) {
             setSetting('acct_holder_$to', full);
           }
           db.execute('UPDATE transactions SET account_id = ? WHERE id = ?', [to, tx]);
@@ -1018,10 +1030,11 @@ class Repository {
     if (old['is_hidden'] == 0) db.execute('UPDATE accounts SET is_hidden = 0 WHERE id = ?', [into]);
     // A choice made on the copy that goes away (joint, business, someone else's) carries over.
     if (old['whose'] != Whose.mine.name) {
-      db.execute(
-        "UPDATE accounts SET whose = ?, in_total = ? WHERE id = ? AND whose = 'mine'",
-        [old['whose'], old['in_total'], into],
-      );
+      db.execute("UPDATE accounts SET whose = ?, in_total = ? WHERE id = ? AND whose = 'mine'", [
+        old['whose'],
+        old['in_total'],
+        into,
+      ]);
     }
     for (final g in db.select('SELECT id, account_ids FROM goals WHERE account_ids != \'\'')) {
       final ids = (g['account_ids'] as String).split(',').map((e) => e == '$from' ? '$into' : e).toSet().join(',');
@@ -1235,6 +1248,74 @@ class Repository {
       '%${_escapeLike(pattern.toLowerCase())}%',
     ]);
     return db.updatedRows;
+  }
+
+  /// The transaction a shared receipt is for: the same reference, else the same amount within a day
+  /// of the receipt's time (only when exactly one fits). Deleted rows are never matched.
+  Tx? receiptMatch(Receipt r) {
+    const cols = 'SELECT * FROM transactions WHERE deleted_at IS NULL';
+    if (r.reference != null) {
+      final rows = db.select('$cols AND UPPER(reference) = ? LIMIT 1', [r.reference!.toUpperCase()]);
+      if (rows.isNotEmpty) return _tx(rows.first);
+      // Some messages carry the reference only inside the text or the receipt link.
+      final like = db.select("$cols AND raw LIKE ? ESCAPE '\\' LIMIT 2", ['%${_escapeLike(r.reference!)}%']);
+      if (like.length == 1) return _tx(like.first);
+    }
+    final amount = r.amount;
+    final at = r.at;
+    if (amount == null || at == null) return null;
+    final ms = at.millisecondsSinceEpoch;
+    final rows = db.select('$cols AND ABS(amount - ?) < 0.005 AND occurred_at BETWEEN ? AND ?', [
+      amount,
+      ms - 86400000,
+      ms + 86400000,
+    ]);
+    return rows.length == 1 ? _tx(rows.first) : null;
+  }
+
+  /// Fills in what the receipt knows and the message did not: the other side's name, the reason as
+  /// the note, the reference, fees, and the person's own account number. Anything the person typed
+  /// stays. Returns the fields that changed.
+  List<String> applyReceipt(Tx t, Receipt r) {
+    final changed = <String>[];
+    final credit = t.direction == Direction.credit;
+    final other = credit ? r.payer : r.receiver;
+    if (other != null && (t.counterparty == null || t.counterparty!.trim().isEmpty)) {
+      db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [tidyName(other), t.id]);
+      changed.add('name');
+    }
+    if (r.reason != null && (t.note == null || t.note!.trim().isEmpty)) {
+      db.execute('UPDATE transactions SET note = ? WHERE id = ?', [r.reason, t.id]);
+      changed.add('note');
+    }
+    if (r.reference != null && (t.reference == null || t.reference!.isEmpty)) {
+      final taken = db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [
+        t.providerId,
+        r.reference,
+      ]);
+      if (taken.isEmpty) {
+        db.execute('UPDATE transactions SET reference = ? WHERE id = ?', [r.reference, t.id]);
+        changed.add('reference');
+      }
+    }
+    if (t.fee == 0 && t.vat == 0 && (r.fee > 0 || r.vat > 0)) {
+      db.execute('UPDATE transactions SET fee = ?, vat = ? WHERE id = ?', [r.fee, r.vat, t.id]);
+      changed.add('fee');
+      if (t.accountId != null) recomputeBalance(t.accountId!);
+    }
+    final own = credit ? r.receiverAccount : r.payerAccount;
+    if (own != null && t.accountId != null) {
+      final before = getSetting('acct_seen_${t.accountId}') ?? '';
+      final hint = db.select('SELECT number_hint FROM accounts WHERE id = ?', [t.accountId]);
+      final digits = own.replaceAll(RegExp(r'[^0-9*xX]'), '');
+      final ending = hint.isEmpty ? '' : hint.first['number_hint'] as String;
+      // Only a number that ends like this account's own does: never the other person's.
+      if (digits.length >= 6 && (ending.isEmpty || digits.endsWith(ending))) {
+        learnNumber(t.accountId!, digits);
+        if ((getSetting('acct_seen_${t.accountId}') ?? '') != before) changed.add('account');
+      }
+    }
+    return changed;
   }
 
   static String _escapeLike(String s) => s.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');

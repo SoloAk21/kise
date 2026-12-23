@@ -2370,4 +2370,31 @@ class LOm extends L {
   String whoseAskBody(String name) {
     return 'Ergaan isaa si utuu hin taane $name waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee.';
   }
+
+  @override
+  String get receiptTitle => 'Odeeffannoo nagahee dabali';
+
+  @override
+  String get receiptBody =>
+      'Kiseen daddabarsa nagaheen kun kan isaa ta\'e argateera. Waan ergaan hin ibsine ni dabala.';
+
+  @override
+  String get receiptAdd => 'Dabali';
+
+  @override
+  String get receiptYourAccount => 'Herrega kee';
+
+  @override
+  String get receiptAdded => 'Odeeffannoon nagahee dabalameera';
+
+  @override
+  String get receiptNothingNew =>
+      'Daddabarsi kun waan nagahee irra jiru hunda duraanuu qaba';
+
+  @override
+  String get receiptNoMatch =>
+      'Daddabarsi nagahee kanaan walsimu hin jiru, kanaaf akka galmee haaraatti banameera';
+
+  @override
+  String get receiptUnreadable => 'Kiseen nagahee kana dubbisuu hin dandeenye';
 }

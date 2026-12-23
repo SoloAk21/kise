@@ -2352,4 +2352,31 @@ class LEn extends L {
   String whoseAskBody(String name) {
     return 'Its messages greet $name, not you. Tap to choose: joint, business, someone else\'s or yours.';
   }
+
+  @override
+  String get receiptTitle => 'Add receipt details';
+
+  @override
+  String get receiptBody =>
+      'Kise found the transaction this receipt is for. It will add what the message didn\'t say.';
+
+  @override
+  String get receiptAdd => 'Add details';
+
+  @override
+  String get receiptYourAccount => 'Your account';
+
+  @override
+  String get receiptAdded => 'Receipt details added';
+
+  @override
+  String get receiptNothingNew =>
+      'This transaction already has everything on the receipt';
+
+  @override
+  String get receiptNoMatch =>
+      'No transaction matches this receipt yet, so it\'s opened as a new entry';
+
+  @override
+  String get receiptUnreadable => 'Kise couldn\'t read this receipt';
 }

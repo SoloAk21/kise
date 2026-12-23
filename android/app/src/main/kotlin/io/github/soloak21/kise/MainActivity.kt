@@ -131,7 +131,43 @@ class MainActivity : FlutterFragmentActivity() {
     // app shares into Kise (a receipt, a screenshot's extracted text) comes as "share:<text>".
     private var pendingAction: String? = null
 
+    // A receipt PDF shared or opened with Kise, held until Dart takes it ("receipt" action).
+    private var sharedPdf: ByteArray? = null
+
+    private fun pdfUri(intent: Intent): Uri? = when (intent.action) {
+        Intent.ACTION_SEND -> if (android.os.Build.VERSION.SDK_INT >= 33) {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
+        }
+        Intent.ACTION_VIEW -> intent.data
+        else -> null
+    }
+
     private fun actionOf(intent: Intent?): String? {
+        if (intent != null && intent.type == "application/pdf") {
+            val uri = pdfUri(intent) ?: return null
+            // Only content the sharing app granted; a file:// path or another app's private file is refused.
+            if (uri.scheme != "content") return null
+            sharedPdf = try {
+                contentResolver.openInputStream(uri)?.use { input ->
+                    val out = java.io.ByteArrayOutputStream()
+                    val buf = ByteArray(16384)
+                    var total = 0
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > 8 * 1024 * 1024) return null // Receipts are small; refuse anything huge.
+                        out.write(buf, 0, n)
+                    }
+                    out.toByteArray()
+                }
+            } catch (_: Exception) {
+                null
+            }
+            return if (sharedPdf == null) null else "receipt"
+        }
         if (intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
             val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.take(4000) ?: return null
             return "share:$text"
@@ -277,6 +313,7 @@ class MainActivity : FlutterFragmentActivity() {
                     result.success(null)
                 }
                 "app.takeAction" -> result.success(pendingAction.also { pendingAction = null })
+                "app.takePdf" -> result.success(sharedPdf.also { sharedPdf = null })
                 "widget.update" -> {
                     KiseWidget.save(
                         this, call.argument<String>("label") ?: "", call.argument<String>("value") ?: "",
