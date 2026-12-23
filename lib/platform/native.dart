@@ -198,6 +198,15 @@ class Native {
     return (r['lines'] as List).cast<String>();
   }
 
+  /// Every permission this installed copy asks Android for.
+  static Future<List<String>> permissions() async => await _ch.invokeListMethod<String>('sys.permissions') ?? const [];
+
+  /// SHA-256 of the certificate this copy is signed with, in groups of four.
+  static Future<String> signer() async => await _ch.invokeMethod<String>('sys.signer') ?? '';
+
+  /// Android's own page about Kise (permissions, storage, uninstall).
+  static Future<void> openAppInfo() => _ch.invokeMethod('sys.appInfo');
+
   /// Opens a bank's receipt page in the browser (https only).
   static Future<void> openReceipt(String url) => _ch.invokeMethod('open.receipt', {'url': url});
 

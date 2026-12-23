@@ -31,6 +31,11 @@ backup** > **Back up now**. The date under Google backup there shows when it las
 
 **Want a second copy?** Settings > Files and export > **Back up now**, or **Automatic backup** to a folder or Google Drive. These files use the same key as the Google backup, so no passphrase: they open on any phone where your Google backup came back.
 
+**Backup password (optional).** Settings > Backup > **Backup password** adds a second way to open your
+backups on any phone. Kise then shows a **recovery key** once: write it on paper. If someone may have
+seen it, use **Make a new recovery key** and delete old backup files you don't need, because copies
+made before still open with the old key.
+
 ## New phone
 1. Sign in to the **same Google account**.
 2. When the phone asks, enter your **old phone's screen lock** and restore your apps.
@@ -43,7 +48,8 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 - **Fees and VAT** (Reports): what charges cost you each week, month or year, per bank.
 - **Phone packages** (Home): data, minutes and SMS left, from your 994 or Safaricom messages.
 - **Split** (open a payment): share it with friends, or across categories.
-- **Statements** (Settings > Files and export): a PDF for one month, or Excel for any period.
+- **Statements** (Settings > Files and export): a PDF for one month, or Excel for any period. Choose **Lock with a password** before sending one to anyone. Locked CSV and JSON files are zips: open them with 7-Zip, WinRAR or ZArchiver.
+- **Is this payment real?** (open money you received): checks whether the balance adds up. Only your bank's own app can confirm that money arrived.
 - **Your year with Kise** (Reports): the year in a few cards.
 - **To check** (Home, when there are any): payments Kise wasn't fully sure about. Tap **Looks right**, or open one and **Fix amount**.
 - **Teach Kise** (To check, on a message Kise couldn't read): pick money in or out and tap the amount (and the balance, if shown). Kise then reads messages like it by itself. Settings > Messages > **Formats you taught Kise** forgets them.
@@ -52,6 +58,11 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 - **Open receipt** (open a payment): the bank's receipt page, in your browser.
 - **Find anything** (Activity): type a name, or `>1000` / `<500` for amounts; Filters add a period and account, with totals.
 - **Banks and wallets** (Settings): every licensed bank, microfinance institution and mobile-money wallet, grouped by type. Payments to insurers, government offices and payment services are recognised and filed under Insurance, Taxes & fees or Bills.
+
+## If your phone is lost or stolen
+1. On any phone or computer, open google.com/android/find, sign in to your Google account, and lock or erase the phone.
+2. Ask your operator to block the SIM, and tell your bank and wallet.
+3. On the new phone, follow **New phone** above.
 
 ## If something looks wrong
 | Problem | Fix |
@@ -68,5 +79,5 @@ example Telegram Saved Messages). On the new phone: **Settings > Backup > Restor
 More answers: **Settings > Help**. Report a problem: https://github.com/SoloAk21/kise/issues
 
 ## Privacy in one line
-No internet permission, no account, no tracking. Backups are locked before they leave the app.
+No internet permission, no account, no tracking, no OTPs kept. See **Settings > Is Kise safe?** Backups are locked before they leave the app.
 Full policy: [PRIVACY.md](../PRIVACY.md)

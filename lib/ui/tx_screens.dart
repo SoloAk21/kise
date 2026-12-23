@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../core/model/models.dart';
+import '../core/sms/official_links.dart';
 import '../core/sms/parser.dart' show receiptUrl;
+import 'payment_check_sheet.dart';
 import '../core/sms/providers.dart';
 import '../platform/native.dart';
 import '../l10n/app_localizations.dart';
@@ -268,6 +270,27 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
     }
   }
 
+  /// A bank's own receipt page opens at once; any other link only after a warning, because a
+  /// message's sender name can be faked.
+  Future<void> _openReceipt(String url) async {
+    if (!isOfficialLink(url)) {
+      final l = L.of(context);
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.linkUnknown),
+          content: Text(l.linkUnknownBody(Uri.tryParse(url)?.host ?? url)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.linkOpen)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    await Native.openReceipt(url);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -360,9 +383,21 @@ class _TxDetailScreenState extends State<TxDetailScreen> {
             child: TextButton.icon(
               icon: const Icon(Icons.receipt_long_outlined),
               label: Text(l.openReceipt(Uri.tryParse(receipt)?.host ?? '')),
-              onPressed: () => Native.openReceipt(receipt),
+              onPressed: () => _openReceipt(receipt),
             ),
           ),
+        if (credit && t.raw != null) ...[
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.verified_outlined),
+              title: Text(l.payCheck),
+              subtitle: Text(l.payCheckHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showPaymentCheck(context, t),
+            ),
+          ),
+        ],
         const SizedBox(height: 8),
         Card(
           child: ListTile(

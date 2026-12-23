@@ -14,6 +14,7 @@ import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
 import '../core/sms/receipt.dart';
+import '../core/sms/secret_codes.dart';
 import 'database.dart';
 
 class ImportResult {
@@ -267,13 +268,15 @@ class Repository {
         if (m.id > maxId) maxId = m.id;
         final provider = providerForSender(m.address);
         if (provider == null || muted.contains(provider.id)) continue;
+        // One-time codes and PINs are none of Kise's business: not stored, not even as "unrecognised".
+        if (isCodeMessage(m.body)) continue;
         final p = parseBody(provider.id, m.body) ?? _readTaught(provider.id, m.body);
         if (p == null) {
           if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
             db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)', [
               m.id,
               provider.id,
-              m.body,
+              maskCodes(m.body),
               m.date.millisecondsSinceEpoch,
             ]);
             if (db.updatedRows > 0) unrec++;
@@ -300,12 +303,32 @@ class Repository {
     var added = false;
     inTransaction(db, () {
       added = _store(null, text, at, p, categorizer());
+      if (added) setSetting('shared_tx_${db.select('SELECT max(id) AS id FROM transactions').first['id']}', '1');
       for (final id in _touched) {
         recomputeBalance(id);
       }
       _touched.clear();
     });
     return added;
+  }
+
+  /// Added from text another app shared, so it is no proof that a bank sent it.
+  bool isShared(int txId) => getSetting('shared_tx_$txId') == '1';
+
+  /// Removes codes that earlier versions kept inside stored messages.
+  void _dropStoredCodes() {
+    for (final r in db.select('SELECT sms_id, body FROM unparsed')) {
+      final body = r['body'] as String;
+      if (isCodeMessage(body)) {
+        dismissUnparsed(r['sms_id'] as int);
+      } else if (maskCodes(body) != body) {
+        db.execute('UPDATE unparsed SET body = ? WHERE sms_id = ?', [maskCodes(body), r['sms_id']]);
+      }
+    }
+    for (final r in db.select('SELECT id, raw FROM transactions WHERE raw IS NOT NULL')) {
+      final raw = r['raw'] as String, clean = maskCodes(raw);
+      if (clean != raw) db.execute('UPDATE transactions SET raw = ? WHERE id = ?', [clean, r['id']]);
+    }
   }
 
   /// Which statement rows are already in Kise for [accountId]: same reference, or the same amount
@@ -500,7 +523,8 @@ class Repository {
     return null;
   }
 
-  bool _store(int? smsId, String body, DateTime at, ParsedSms p, Categorizer cz) {
+  bool _store(int? smsId, String text, DateTime at, ParsedSms p, Categorizer cz) {
+    final body = maskCodes(text);
     final ms = at.millisecondsSinceEpoch;
     final exists = db.select(
       // The same alert sent twice (banks do this, minutes apart) has the same amount and the same
@@ -866,6 +890,10 @@ class Repository {
   void reconcile() {
     inTransaction(db, () {
       emptyTrash(all: false);
+      if (getSetting('codes_v1') == null) {
+        _dropStoredCodes();
+        setSetting('codes_v1', '1');
+      }
       // The parser learned new formats or senders: read the whole inbox again once. Messages
       // already imported are skipped by their id, so this only adds what was missed.
       if (getSetting('categories_v6') == null) {
@@ -1633,6 +1661,7 @@ class Repository {
     'auto_backup_key',
     'auto_backup_salt',
     'auto_backup_kdf',
+    'backup_locks',
     'auto_backup_days',
     'cloud_backup',
     'last_cloud_backup',

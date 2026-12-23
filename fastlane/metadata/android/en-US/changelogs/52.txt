@@ -1,0 +1,6 @@
+- "Is Kise safe?" (Settings) shows what Kise can and can't do, checked with Android, and how to check your copy is the real one.
+- One-time codes (OTP) are never saved. Any kept by older versions are removed.
+- Lock PDF, Excel, CSV and JSON files with a password when you export them.
+- Optional backup password and recovery key: open your backups on any phone.
+- "Is this payment real?" and warnings for fake bank messages.
+- Help answers what to do if your phone is lost.

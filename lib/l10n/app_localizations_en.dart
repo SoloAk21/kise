@@ -87,7 +87,7 @@ class LEn extends L {
 
   @override
   String get smsBody =>
-      'Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.';
+      'Kise saves only messages from banks and wallets, like CBE, Telebirr, Awash or Dashen. One-time codes (OTP) are skipped, and messages from people are never saved.';
 
   @override
   String get allowSms => 'Allow access to messages';
@@ -1438,7 +1438,7 @@ class LEn extends L {
 
   @override
   String get faq5A =>
-      'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.';
+      'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder. For a second way in, set a backup password in Settings > Backup.';
 
   @override
   String get faq6Q => 'How do I move to a new phone?';
@@ -2379,4 +2379,313 @@ class LEn extends L {
 
   @override
   String get receiptUnreadable => 'Kise couldn\'t read this receipt';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get safetyTitle => 'Is Kise safe?';
+
+  @override
+  String get safetyBody => 'What Kise can and can\'t do on this phone';
+
+  @override
+  String get safeNet => 'Kise can\'t go online';
+
+  @override
+  String get safeNetBody =>
+      'Checked with Android just now: this copy has no internet permission, so it can\'t send your data to anyone, the developer included.';
+
+  @override
+  String get safeNetBad => 'This copy can go online';
+
+  @override
+  String get safeNetBadBody =>
+      'The real Kise never asks for internet. Uninstall this copy and get Kise from its GitHub page.';
+
+  @override
+  String get safeCodes => 'One-time codes are skipped';
+
+  @override
+  String get safeCodesBody =>
+      'When a message brings an OTP, PIN or password, Kise doesn\'t save it, show it or back it up. A code inside a payment message is blanked out.';
+
+  @override
+  String get safePeople => 'Private messages stay private';
+
+  @override
+  String get safePeopleBody =>
+      'Kise saves only bank and wallet messages. To warn you about scams, it checks each new message as it arrives and keeps nothing of it.';
+
+  @override
+  String get safePin => 'Kise never asks for your bank PIN';
+
+  @override
+  String get safePinBody =>
+      'It can\'t log in to your bank or move money. If anyone asks for your PIN in Kise\'s name, it\'s a scam.';
+
+  @override
+  String get safeStore => 'Your records stay on this phone';
+
+  @override
+  String get safeStoreBody =>
+      'They are encrypted here. A copy leaves only when you back up, export or share. Backups are encrypted too; exported PDF, Excel, CSV and JSON files are not.';
+
+  @override
+  String get safeNotBank => 'Kise is not a bank';
+
+  @override
+  String get safeNotBankBody =>
+      'It is an independent record book, not part of any bank, Ethio telecom or the National Bank. It holds no money and needs no ID or Fayda number.';
+
+  @override
+  String get safeCheck => 'Check it yourself';
+
+  @override
+  String get safePerms => 'See Kise\'s permissions in Android';
+
+  @override
+  String get safePermsBody =>
+      'Android\'s own page. Tap Permissions to see or take back what Kise may use.';
+
+  @override
+  String get safeSigner => 'This copy\'s signature';
+
+  @override
+  String get safeSignerBody =>
+      'It should match the one on Kise\'s GitHub page. If it doesn\'t, someone changed the app. Tap to copy.';
+
+  @override
+  String get fakePayTitle => 'Possible fake payment message';
+
+  @override
+  String get fakePayBody =>
+      'It looks like a bank message, but it came from a personal number. Check your bank or wallet app before you trust it.';
+
+  @override
+  String get payCheck => 'Is this payment real?';
+
+  @override
+  String get payCheckHint => 'See what your messages show';
+
+  @override
+  String get payOk => 'The balance adds up';
+
+  @override
+  String get payOkBody =>
+      'It follows from the message before this one. That\'s a good sign, but not proof.';
+
+  @override
+  String get payOff => 'The balance doesn\'t add up';
+
+  @override
+  String get payOffBody =>
+      'It doesn\'t follow from the message before this one. A message may be missing, or this one may be fake.';
+
+  @override
+  String get payUnknown => 'Kise can\'t tell';
+
+  @override
+  String get payUnknownBody =>
+      'There\'s no balance to compare in this message or the ones before it.';
+
+  @override
+  String get payShared => 'This isn\'t from a bank\'s SMS';
+
+  @override
+  String get paySharedBody =>
+      'It was added from text shared into Kise. Anyone can write text like this.';
+
+  @override
+  String get payAdvice =>
+      'Before you hand over goods or money, open your own bank or wallet app and check that the money is there. A screenshot or a forwarded message is not proof.';
+
+  @override
+  String get linkUnknown => 'Kise doesn\'t know this site';
+
+  @override
+  String linkUnknownBody(String site) {
+    return '$site isn\'t on Kise\'s list of bank sites. Never type your PIN or password there.';
+  }
+
+  @override
+  String get linkOpen => 'Open anyway';
+
+  @override
+  String get recTitle => 'Kise couldn\'t open your records';
+
+  @override
+  String get recBody =>
+      'The key that opens them is no longer on this phone. This can happen after a repair or a system reset. Kise can read your bank messages again, and a backup can bring back the rest.';
+
+  @override
+  String get recBodyRetry =>
+      'Something went wrong while opening. Nothing was deleted. Try again, or restart the phone first.';
+
+  @override
+  String get recRetry => 'Try again';
+
+  @override
+  String get recFresh => 'Start again';
+
+  @override
+  String get recConfirm =>
+      'This removes the records on this phone that can\'t be opened, then sets Kise up again. If a Google backup is here, Kise offers it after setup.';
+
+  @override
+  String get bkPw => 'Backup password';
+
+  @override
+  String get bkPwOff =>
+      'Optional. A second way to open your backups on any phone';
+
+  @override
+  String get bkPwOn => 'On. Tap to change it';
+
+  @override
+  String get bkPwBody =>
+      'Google backup keeps working by itself, with nothing to remember. This password also opens your backup files if Google\'s copy doesn\'t come back. Forgot it? Set a new one here any time.';
+
+  @override
+  String get bkPwAsk => 'Type the backup password or the recovery key.';
+
+  @override
+  String get bkPwWrong =>
+      'That password or recovery key doesn\'t open this backup.';
+
+  @override
+  String get bkKeyTitle => 'Your recovery key';
+
+  @override
+  String get bkKeyBody =>
+      'It opens your backups if you forget the password. Write it down and keep it away from the phone. Kise shows it only once.';
+
+  @override
+  String get bkKeySaved => 'I wrote it down';
+
+  @override
+  String get bkWho => 'Who can open my backup?';
+
+  @override
+  String get bkWho1 =>
+      'The file is encrypted before it leaves Kise. Someone who finds it, Google included, sees only scrambled data.';
+
+  @override
+  String get bkWho2 =>
+      'You can open it with the same Google account and your old screen lock, or with the backup password or recovery key if you set them.';
+
+  @override
+  String get bkWho3 =>
+      'If all of those are lost, nobody can open it, not even the developer.';
+
+  @override
+  String get faqCodesQ => 'Does Kise read my OTP, PIN or private messages?';
+
+  @override
+  String get faqCodesA =>
+      'Android\'s message permission covers the whole inbox, so Kise limits itself. It saves only bank and wallet messages, skips one-time codes, and never asks for your PIN. If scam warnings are on, it checks new messages as they arrive and keeps nothing. It has no internet permission, so nothing it sees can be sent out.';
+
+  @override
+  String get faqWhoQ =>
+      'Is Kise from my bank, Ethio telecom or the National Bank?';
+
+  @override
+  String get faqWhoA =>
+      'No. Kise is an independent, open-source app that keeps your records. It holds no money, makes no transfers and isn\'t licensed or endorsed by any of them. Their logos only show which bank a record is from.';
+
+  @override
+  String get faqFakeQ => 'Can Kise tell if a payment message is fake?';
+
+  @override
+  String get faqFakeA =>
+      'It can warn you, not prove it. Kise warns when a personal number sends something that looks like a bank message, and \"Is this payment real?\" on a transaction checks whether the balance adds up. Only your own bank or wallet app can confirm that money arrived.';
+
+  @override
+  String get faqInstallQ => 'Why does Android warn me when I install Kise?';
+
+  @override
+  String get faqInstallA =>
+      'Android shows that warning for every app that doesn\'t come from Play Store. Get Kise only from its GitHub page, never from a Telegram or forwarded file. To check your copy, compare its signature in Settings > Is Kise safe? with the one on GitHub.';
+
+  @override
+  String get faqCostQ => 'Does Kise cost money or use mobile data?';
+
+  @override
+  String get faqCostA =>
+      'No. Kise is free, with no ads, fees or subscription, and it works fully offline. Android\'s Google backup may use some Wi-Fi or data, which you control in the phone\'s backup settings.';
+
+  @override
+  String get faqNoSmsQ => 'Can I use Kise without giving it my messages?';
+
+  @override
+  String get faqNoSmsA =>
+      'Yes. Add cash and payments by hand, or import a bank statement file. You can also stop Kise from reading one bank in Settings > Banks and wallets, or take the permission back in Android at any time.';
+
+  @override
+  String get faqWipeQ => 'How do I delete everything?';
+
+  @override
+  String get faqWipeA =>
+      'Settings > About Kise > Erase all data removes everything Kise keeps on this phone. Backup files you saved in Drive or a folder, and exported files, are yours to delete there. Your SMS messages stay in the phone\'s inbox.';
+
+  @override
+  String get exLockTitle => 'Lock this file?';
+
+  @override
+  String get exLockBody =>
+      'Anyone who gets a file without a lock can read every payment in it. A locked file is encrypted and opens only with the password you choose.';
+
+  @override
+  String get exLockYes => 'Lock with a password';
+
+  @override
+  String get exLockNo => 'Save without a lock';
+
+  @override
+  String get exPw => 'File password';
+
+  @override
+  String get exPwBody =>
+      'Kise doesn\'t keep this password, and without it nobody can open the file. If you send the file, give the password another way, such as a phone call.';
+
+  @override
+  String get exPwZip =>
+      'It is saved as a locked zip. Open it with 7-Zip or WinRAR on a computer, or ZArchiver on a phone.';
+
+  @override
+  String get exSaved => 'File saved';
+
+  @override
+  String get exFailed =>
+      'Kise couldn\'t lock the file, so nothing was saved. Try again.';
+
+  @override
+  String pwMinLength(int n) {
+    return 'Use at least $n characters.';
+  }
+
+  @override
+  String get pwTooEasy =>
+      'Too easy to guess. Use four or five random words, or let Kise make one.';
+
+  @override
+  String get pwEnglishOnly =>
+      'Use English letters, numbers and signs, so the file opens in every program.';
+
+  @override
+  String get bkNewKey => 'Make a new recovery key';
+
+  @override
+  String get bkNewKeyBody => 'For when someone may have seen the old one';
+
+  @override
+  String get bkNewKeyAsk =>
+      'Type your backup password. Backups made from now on won\'t open with the old key. Copies someone already has still will, so delete old backup files you don\'t need.';
+
+  @override
+  String get faqLostQ => 'My phone was lost or stolen. What should I do?';
+
+  @override
+  String get faqLostA =>
+      '1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise\'s data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.';
 }

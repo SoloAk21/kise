@@ -364,7 +364,7 @@
     <li>Install and open Kise. It finds the backup and brings everything back, with nothing to type.</li>
   </ol>
   <div class="card"><b>A second copy you hold yourself</b><br>
-    <span class="path">Settings › Files and export › Back up now</span> saves a <b>.kise</b> file anywhere you choose (Downloads, a USB drive, Google Drive, or Telegram Saved Messages). <span class="path">Automatic backup</span> does it every day to a folder you pick. Restore it with <span class="path">Restore from backup</span>. These files are locked with the same key as your Google backup, so there's no passphrase: they open on any phone where your Google backup came back.</div>
+    <span class="path">Settings › Files and export › Back up now</span> saves a <b>.kise</b> file anywhere you choose (Downloads, a USB drive, Google Drive, or Telegram Saved Messages). <span class="path">Automatic backup</span> does it every day to a folder you pick. Restore it with <span class="path">Restore from backup</span>. These files are locked with the same key as your Google backup, so there's no passphrase: they open on any phone where your Google backup came back. For a second way in, set a <b>Backup password</b> in <span class="path">Settings › Backup</span> and write down the recovery key it shows once.</div>
   <div class="tip"><b>Used a backup passphrase before?</b>Nothing to do. Once your phone has a screen lock, Kise switches the Google backup to automatic by itself. Old <b>.kise</b> files made with a passphrase still open with that passphrase.</div>
 </section>
 
@@ -376,13 +376,14 @@
     <tr><th style="width:34mm">File</th><th>What it looks like</th><th style="width:36mm">Good for</th></tr>
     <tr><td><b>Statement (PDF)</b></td><td>A4. Green Kise header with the logo, the month and your name; four summary cards (in, out, fees, net); a table with a dark-green header that repeats on every page, striped rows, money in in green and money out in red; "Page 1 / 3" and the logo in the footer.</td><td>Printing, sending to family, a landlord or an accountant</td></tr>
     <tr><td><b>Excel (.xlsx)</b></td><td>Kise logo and title at the top, a dark-green header row that stays in place as you scroll, filters on every column, striped rows, green and red amounts, real dates and numbers you can add up, prints landscape on one page width.</td><td>Your own sums, charts, a business book</td></tr>
-    <tr><td><b>CSV</b></td><td>Plain text table. <span class="out">Not encrypted.</span></td><td>Other apps</td></tr>
+    <tr><td><b>CSV</b></td><td>Plain text table. Locked as a zip if you set a password.</td><td>Other apps</td></tr>
     <tr><td><b>JSON</b></td><td>Everything, for developers.</td><td>Moving data</td></tr>
   </table>
   <h3>Make a PDF statement</h3>
   <ol class="steps">
     <li>Open <span class="path">Settings › Files and export › Statement (PDF)</span>.</li>
     <li>Pick the month, for example <b>December 2026</b>.</li>
+    <li>Tap <b>Lock with a password</b> if anyone else could get the file, or save it without a lock.</li>
     <li>Choose where to save it and tap <b>Save</b>. Open it from Files, or share it.</li>
   </ol>
   <div class="shots"><figure><img src="img/statement.png" style="width:120mm;border-radius:2mm" alt="Sample PDF statement"><figcaption>A real statement made by Kise on the test phone (made-up data)</figcaption></figure></div>

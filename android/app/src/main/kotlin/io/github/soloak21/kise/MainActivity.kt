@@ -283,6 +283,18 @@ class MainActivity : FlutterFragmentActivity() {
                     // Split and universal APKs add 1000 × CPU type (or 5000) to the build number.
                     result.success("${info.versionName ?: ""} (${build % 1000})")
                 }
+                // What Android itself says about this copy of Kise, for the "Is Kise safe?" page.
+                "sys.permissions" -> {
+                    @Suppress("DEPRECATION")
+                    val info = packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
+                    result.success(info.requestedPermissions?.toList() ?: emptyList<String>())
+                }
+                "sys.signer" -> result.success(signer())
+                "sys.appInfo" -> {
+                    startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName")))
+                    result.success(null)
+                }
                 "popup.state" -> result.success(PopupCard.enabled(this) && PopupCard.allowed(this))
                 "popup.allowed" -> result.success(PopupCard.allowed(this))
                 "popup.set" -> {
@@ -470,6 +482,19 @@ class MainActivity : FlutterFragmentActivity() {
             out.write(buf, 0, n)
         }
         return out.toByteArray()
+    }
+
+    /** SHA-256 of the certificate this copy is signed with, as "15D5 8B53 …". */
+    private fun signer(): String {
+        @Suppress("DEPRECATION")
+        val cert = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+                .signingInfo?.apkContentsSigners?.firstOrNull()
+        } else {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES).signatures?.firstOrNull()
+        } ?: return ""
+        return java.security.MessageDigest.getInstance("SHA-256").digest(cert.toByteArray())
+            .joinToString("") { "%02X".format(it) }.chunked(4).joinToString(" ")
     }
 
     // ------------------------------------------------------------------ SMS

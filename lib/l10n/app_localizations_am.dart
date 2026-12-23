@@ -86,7 +86,7 @@ class LAm extends L {
 
   @override
   String get smsBody =>
-      'ኪሴ መልዕክት የሚያነበው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ከታወቁ ባንኮች ብቻ ነው። ከግለሰቦች የሚላኩ መልዕክቶች በፍጹም አይነበቡም።';
+      'ኪሴ የሚያስቀምጠው እንደ ንግድ ባንክ፣ ቴሌብር፣ አዋሽ ወይም ዳሽን ካሉ ባንኮችና ዋሌቶች የሚመጡ መልዕክቶችን ብቻ ነው። የአንድ ጊዜ ኮዶች (OTP) ይታለፋሉ፤ ከሰዎች የሚላኩ መልዕክቶችም በፍጹም አይቀመጡም።';
 
   @override
   String get allowSms => 'መልዕክቶችን እንዲያነብ ይፍቀዱ';
@@ -1408,7 +1408,7 @@ class LAm extends L {
 
   @override
   String get faq5A =>
-      'ቅንብሮች > ባክአፕ ውስጥ የጉግል ባክአፕን አብርተው ይተዉት። በየጥቂት ሰዓቱ ራሱ የተቆለፈ ቅጂ ያስቀምጣል። ለተጨማሪ ቅጂ ወደ ፎልደር የሚደረግ ራስ-ሰር ባክአፕን ያብሩ።';
+      'ቅንብሮች > ባክአፕ ውስጥ የጉግል ባክአፕን አብርተው ይተዉት። በየጥቂት ሰዓቱ ራሱ የተቆለፈ ቅጂ ያስቀምጣል። ለተጨማሪ ቅጂ ወደ ፎልደር የሚደረግ ራስ-ሰር ባክአፕን ያብሩ። ተጨማሪ መክፈቻ ከፈለጉ በቅንብሮች > ባክአፕ ውስጥ የባክአፕ ፓስወርድ ያዘጋጁ።';
 
   @override
   String get faq6Q => 'ወደ አዲስ ስልክ እንዴት እዛወራለሁ?';
@@ -2327,4 +2327,308 @@ class LAm extends L {
 
   @override
   String get receiptUnreadable => 'ኪሴ ይህን ደረሰኝ ማንበብ አልቻለም';
+
+  @override
+  String get done => 'ጨርሻለሁ';
+
+  @override
+  String get safetyTitle => 'ኪሴ ደህንነቱ የተጠበቀ ነው?';
+
+  @override
+  String get safetyBody => 'ኪሴ በዚህ ስልክ ላይ የሚችለውና የማይችለው';
+
+  @override
+  String get safeNet => 'ኪሴ ኢንተርኔት መጠቀም አይችልም';
+
+  @override
+  String get safeNetBody =>
+      'አሁን ከአንድሮይድ ተረጋግጧል፦ ይህ መተግበሪያ የኢንተርኔት ፈቃድ የለውም። ስለዚህ መረጃዎን ለማንም፣ ለገንቢውም ጭምር፣ መላክ አይችልም።';
+
+  @override
+  String get safeNetBad => 'ይህ ቅጂ ኢንተርኔት መጠቀም ይችላል';
+
+  @override
+  String get safeNetBadBody =>
+      'እውነተኛው ኪሴ የኢንተርኔት ፈቃድ በፍጹም አይጠይቅም። ይህን ያጥፉና ኪሴን ከGitHub ገጹ ያውርዱ።';
+
+  @override
+  String get safeCodes => 'የአንድ ጊዜ ኮዶች (OTP) ይታለፋሉ';
+
+  @override
+  String get safeCodesBody =>
+      'OTP፣ ፒን ወይም የይለፍ ቃል የያዘ መልዕክት ሲመጣ ኪሴ አያስቀምጠውም፣ አያሳየውም፣ ባክአፕም አያደርገውም። በክፍያ መልዕክት ውስጥ ያለ ኮድም ይሸፈናል።';
+
+  @override
+  String get safePeople => 'የግል መልዕክቶች የግል ሆነው ይቆያሉ';
+
+  @override
+  String get safePeopleBody =>
+      'ኪሴ የሚያስቀምጠው የባንክና የዋሌት መልዕክቶችን ብቻ ነው። ከማጭበርበር ሊያስጠነቅቅዎ አዲስ መልዕክት ሲደርስ ያየዋል፤ ከዚያ ምንም አያስቀርም።';
+
+  @override
+  String get safePin => 'ኪሴ የባንክ ፒንዎን በፍጹም አይጠይቅም';
+
+  @override
+  String get safePinBody =>
+      'ወደ ባንክ ሂሳብዎ መግባትም ሆነ ገንዘብ ማንቀሳቀስ አይችልም። በኪሴ ስም ፒንዎን የሚጠይቅ ሰው አጭበርባሪ ነው።';
+
+  @override
+  String get safeStore => 'መረጃዎ በዚህ ስልክ ላይ ይቆያል';
+
+  @override
+  String get safeStoreBody =>
+      'እዚህ ተመስጥሮ ይቀመጣል። ቅጂ የሚወጣው ባክአፕ ሲያደርጉ፣ ፋይል ሲያወጡ ወይም ሲያጋሩ ብቻ ነው። ባክአፕም ይመሰጠራል፤ የሚያወጧቸው PDF፣ Excel፣ CSV እና JSON ፋይሎች ግን አይመሰጠሩም።';
+
+  @override
+  String get safeNotBank => 'ኪሴ ባንክ አይደለም';
+
+  @override
+  String get safeNotBankBody =>
+      'ራሱን የቻለ የሂሳብ መዝገብ ነው፤ የየትኛውም ባንክ፣ የኢትዮ ቴሌኮም ወይም የብሔራዊ ባንክ አካል አይደለም። ገንዘብ አይይዝም፤ መታወቂያም ሆነ የፋይዳ ቁጥር አይጠይቅም።';
+
+  @override
+  String get safeCheck => 'ራስዎ ያረጋግጡ';
+
+  @override
+  String get safePerms => 'የኪሴን ፈቃዶች በአንድሮይድ ላይ ይመልከቱ';
+
+  @override
+  String get safePermsBody =>
+      'ይህ የአንድሮይድ የራሱ ገጽ ነው። Permissions የሚለውን ሲነኩ ኪሴ የተፈቀደለትን ያያሉ፤ መከልከልም ይችላሉ።';
+
+  @override
+  String get safeSigner => 'የዚህ ቅጂ ፊርማ';
+
+  @override
+  String get safeSignerBody =>
+      'በኪሴ የGitHub ገጽ ላይ ካለው ጋር አንድ መሆን አለበት። ካልሆነ መተግበሪያው በሌላ ሰው ተቀይሯል ማለት ነው። ለመቅዳት ይንኩ።';
+
+  @override
+  String get fakePayTitle => 'የሐሰት የክፍያ መልዕክት ሊሆን ይችላል';
+
+  @override
+  String get fakePayBody =>
+      'የባንክ መልዕክት ይመስላል፤ የተላከው ግን ከግለሰብ ስልክ ቁጥር ነው። ከማመንዎ በፊት የባንክ ወይም የዋሌት መተግበሪያዎን ያረጋግጡ።';
+
+  @override
+  String get payCheck => 'ይህ ክፍያ እውነተኛ ነው?';
+
+  @override
+  String get payCheckHint => 'መልዕክቶችዎ የሚያሳዩትን ይመልከቱ';
+
+  @override
+  String get payOk => 'ቀሪ ሂሳቡ ይገጥማል';
+
+  @override
+  String get payOkBody =>
+      'ከዚህ በፊት ከመጣው መልዕክት ጋር ይስማማል። ጥሩ ምልክት ነው፤ ማረጋገጫ ግን አይደለም።';
+
+  @override
+  String get payOff => 'ቀሪ ሂሳቡ አይገጥምም';
+
+  @override
+  String get payOffBody =>
+      'ከዚህ በፊት ከመጣው መልዕክት ጋር አይስማማም። ያልደረሰ መልዕክት ሊኖር ይችላል፤ ወይም ይህ የሐሰት ሊሆን ይችላል።';
+
+  @override
+  String get payUnknown => 'ኪሴ ማወቅ አልቻለም';
+
+  @override
+  String get payUnknownBody =>
+      'በዚህም ሆነ ከዚህ በፊት በመጡት መልዕክቶች ላይ የሚነጻጸር ቀሪ ሂሳብ የለም።';
+
+  @override
+  String get payShared => 'ይህ ከባንክ SMS የመጣ አይደለም';
+
+  @override
+  String get paySharedBody =>
+      'ወደ ኪሴ ከተጋራ ጽሑፍ የተጨመረ ነው። እንዲህ ያለ ጽሑፍ ማንም ሰው ሊጽፍ ይችላል።';
+
+  @override
+  String get payAdvice =>
+      'ዕቃ ወይም ገንዘብ ከመስጠትዎ በፊት የራስዎን የባንክ ወይም የዋሌት መተግበሪያ ከፍተው ገንዘቡ መግባቱን ያረጋግጡ። ስክሪንሾት ወይም የተላለፈ መልዕክት ማረጋገጫ አይደለም።';
+
+  @override
+  String get linkUnknown => 'ኪሴ ይህን ድረ-ገጽ አያውቀውም';
+
+  @override
+  String linkUnknownBody(String site) {
+    return '$site ኪሴ በሚያውቃቸው የባንክ ድረ-ገጾች ዝርዝር ውስጥ የለም። እዚያ ፒንዎን ወይም የይለፍ ቃልዎን በፍጹም አይጻፉ።';
+  }
+
+  @override
+  String get linkOpen => 'ሆኖም ክፈት';
+
+  @override
+  String get recTitle => 'ኪሴ መዝገብዎን መክፈት አልቻለም';
+
+  @override
+  String get recBody =>
+      'የሚከፍተው ቁልፍ በዚህ ስልክ ላይ የለም። ይህ ከጥገና ወይም ሲስተሙ ዳግም ከተስተካከለ በኋላ ሊያጋጥም ይችላል። ኪሴ የባንክ መልዕክቶችዎን እንደገና ማንበብ ይችላል፤ የቀረውንም ከባክአፕ መመለስ ይችላሉ።';
+
+  @override
+  String get recBodyRetry =>
+      'ሲከፈት ችግር አጋጥሟል። ምንም አልተሰረዘም። እንደገና ይሞክሩ፤ ወይም መጀመሪያ ስልኩን ያስነሱ።';
+
+  @override
+  String get recRetry => 'እንደገና ሞክር';
+
+  @override
+  String get recFresh => 'እንደ አዲስ ጀምር';
+
+  @override
+  String get recConfirm =>
+      'በዚህ ስልክ ላይ ያለው የማይከፈት መዝገብ ይሰረዝና ኪሴ እንደ አዲስ ይዘጋጃል። የGoogle ባክአፕ ካለ ከዝግጅቱ በኋላ ኪሴ ያቀርብልዎታል።';
+
+  @override
+  String get bkPw => 'የባክአፕ ፓስወርድ';
+
+  @override
+  String get bkPwOff => 'በፍላጎት የሚጨመር። ባክአፕዎን በማንኛውም ስልክ ለመክፈት ሁለተኛ መንገድ';
+
+  @override
+  String get bkPwOn => 'በርቷል። ለመቀየር ይንኩ';
+
+  @override
+  String get bkPwBody =>
+      'የGoogle ባክአፕ ምንም ማስታወስ ሳያስፈልግ በራሱ መስራቱን ይቀጥላል። የGoogle ቅጂው ካልተመለሰ ይህ ፓስወርድ የባክአፕ ፋይልዎን ይከፍታል። ቢረሱት እዚህ በማንኛውም ጊዜ አዲስ ማውጣት ይችላሉ።';
+
+  @override
+  String get bkPwAsk => 'የባክአፕ ፓስወርዱን ወይም የመመለሻ ቁልፉን ያስገቡ።';
+
+  @override
+  String get bkPwWrong => 'ይህ ፓስወርድ ወይም የመመለሻ ቁልፍ ባክአፑን አይከፍትም።';
+
+  @override
+  String get bkKeyTitle => 'የመመለሻ ቁልፍዎ';
+
+  @override
+  String get bkKeyBody =>
+      'ፓስወርዱን ቢረሱ ባክአፕዎን ይከፍታል። ይጻፉትና ከስልኩ ውጭ ያስቀምጡት። ኪሴ የሚያሳየው አንድ ጊዜ ብቻ ነው።';
+
+  @override
+  String get bkKeySaved => 'ጽፌ አስቀምጫለሁ';
+
+  @override
+  String get bkWho => 'ባክአፔን ማን ሊከፍተው ይችላል?';
+
+  @override
+  String get bkWho1 =>
+      'ፋይሉ ከኪሴ ከመውጣቱ በፊት ይመሰጠራል። ያገኘው ሰው፣ Google ጭምር፣ የሚያየው የማይነበብ ነገር ብቻ ነው።';
+
+  @override
+  String get bkWho2 =>
+      'እርስዎ በተመሳሳይ የGoogle መለያና በቀድሞው ስልክ የስክሪን መቆለፊያ ይከፍቱታል፤ ወይም ካዘጋጁ በባክአፕ ፓስወርዱ ወይም በመመለሻ ቁልፉ።';
+
+  @override
+  String get bkWho3 => 'እነዚህ ሁሉ ከጠፉ ማንም ሊከፍተው አይችልም፤ ገንቢውም ጭምር።';
+
+  @override
+  String get faqCodesQ => 'ኪሴ OTP፣ ፒን ወይም የግል መልዕክቶቼን ያነባል?';
+
+  @override
+  String get faqCodesA =>
+      'የአንድሮይድ የመልዕክት ፈቃድ ሁሉንም መልዕክቶች ያካትታል፤ ስለዚህ ኪሴ ራሱን ይገድባል። የሚያስቀምጠው የባንክና የዋሌት መልዕክቶችን ብቻ ነው፤ የአንድ ጊዜ ኮዶችን ያልፋል፤ ፒንዎንም በፍጹም አይጠይቅም። የማጭበርበር ማስጠንቀቂያ ከበራ አዲስ መልዕክት ሲደርስ ያየዋል፤ ምንም ግን አያስቀርም። የኢንተርኔት ፈቃድ ስለሌለው ያየውን ወደ ውጭ መላክ አይችልም።';
+
+  @override
+  String get faqWhoQ => 'ኪሴ የባንኬ፣ የኢትዮ ቴሌኮም ወይም የብሔራዊ ባንክ ነው?';
+
+  @override
+  String get faqWhoA =>
+      'አይደለም። ኪሴ ራሱን የቻለ፣ ኮዱ ለሁሉም ክፍት የሆነ የሂሳብ መዝገብ መተግበሪያ ነው። ገንዘብ አይይዝም፣ አያስተላልፍም፤ ከእነሱ ፈቃድም ሆነ ድጋፍ የተሰጠው አይደለም። አርማዎቻቸው የሚያሳዩት መዝገቡ ከየትኛው ባንክ እንደሆነ ብቻ ነው።';
+
+  @override
+  String get faqFakeQ => 'ኪሴ የሐሰት የክፍያ መልዕክትን መለየት ይችላል?';
+
+  @override
+  String get faqFakeA =>
+      'ሊያስጠነቅቅዎ ይችላል፤ ማረጋገጥ ግን አይችልም። ከግለሰብ ቁጥር የባንክ የሚመስል መልዕክት ሲመጣ ኪሴ ያስጠነቅቃል፤ በግብይቱ ገጽ ላይ ያለው «ይህ ክፍያ እውነተኛ ነው?» ደግሞ ቀሪ ሂሳቡ መግጠሙን ያያል። ገንዘብ መግባቱን የሚያረጋግጠው የራስዎ የባንክ ወይም የዋሌት መተግበሪያ ብቻ ነው።';
+
+  @override
+  String get faqInstallQ => 'ኪሴን ስጭን አንድሮይድ ለምን ያስጠነቅቀኛል?';
+
+  @override
+  String get faqInstallA =>
+      'አንድሮይድ ይህን ማስጠንቀቂያ የሚያሳየው ከPlay Store ላልመጣ መተግበሪያ ሁሉ ነው። ኪሴን ከGitHub ገጹ ብቻ ያውርዱ፤ በቴሌግራም ከተላከ ፋይል አይጫኑ። ቅጂዎን ለማረጋገጥ በቅንብሮች > ኪሴ ደህንነቱ የተጠበቀ ነው? ውስጥ ያለውን ፊርማ GitHub ላይ ካለው ጋር ያነጻጽሩ።';
+
+  @override
+  String get faqCostQ => 'ኪሴ ያስከፍላል? ዳታስ ይጠቀማል?';
+
+  @override
+  String get faqCostA =>
+      'አይ። ኪሴ ነጻ ነው፤ ማስታወቂያ፣ ክፍያ ወይም ምዝገባ የለውም፤ ሙሉ በሙሉ ያለ ኢንተርኔት ይሰራል። የአንድሮይድ የGoogle ባክአፕ ጥቂት Wi-Fi ወይም ዳታ ሊጠቀም ይችላል፤ ይህንንም በስልኩ የባክአፕ ቅንብር ይቆጣጠራሉ።';
+
+  @override
+  String get faqNoSmsQ => 'የመልዕክት ፈቃድ ሳልሰጥ ኪሴን መጠቀም እችላለሁ?';
+
+  @override
+  String get faqNoSmsA =>
+      'አዎ። ጥሬ ገንዘብና ክፍያዎችን በእጅ ማስገባት ወይም የባንክ ስቴትመንት ፋይል ማስገባት ይችላሉ። በቅንብሮች > ባንኮችና ዋሌቶች ውስጥ የአንድን ባንክ መልዕክት እንዳያነብ ማድረግ፣ ወይም ፈቃዱን በማንኛውም ጊዜ ከአንድሮይድ መከልከል ይችላሉ።';
+
+  @override
+  String get faqWipeQ => 'ሁሉንም መረጃ እንዴት ማጥፋት እችላለሁ?';
+
+  @override
+  String get faqWipeA =>
+      'ቅንብሮች > ስለ ኪሴ > ሁሉንም መረጃ ያጥፉ የሚለው ኪሴ በዚህ ስልክ ላይ ያስቀመጠውን ሁሉ ያጠፋል። በDrive ወይም በፎልደር ያስቀመጧቸውን የባክአፕና የወጡ ፋይሎች እዚያው ራስዎ ያጥፉ። SMS መልዕክቶችዎ በስልኩ ውስጥ ይቆያሉ።';
+
+  @override
+  String get exLockTitle => 'ይህን ፋይል በፓስወርድ ይቆልፉት?';
+
+  @override
+  String get exLockBody =>
+      'ያልተቆለፈ ፋይል ሌላ ሰው እጅ ከገባ በውስጡ ያለውን ክፍያ ሁሉ ማንበብ ይችላል። የተቆለፈ ፋይል ግን ኢንክሪፕት ስለሚደረግ የሚከፈተው እርስዎ በመረጡት ፓስወርድ ብቻ ነው።';
+
+  @override
+  String get exLockYes => 'በፓስወርድ ቆልፍ';
+
+  @override
+  String get exLockNo => 'ሳይቆለፍ አስቀምጥ';
+
+  @override
+  String get exPw => 'የፋይሉ ፓስወርድ';
+
+  @override
+  String get exPwBody =>
+      'ኪሴ ይህን ፓስወርድ አያስቀምጥም፤ ያለ እሱም ፋይሉን ማንም ሊከፍተው አይችልም። ፋይሉን ለሌላ ሰው ከላኩ ፓስወርዱን በሌላ መንገድ፣ ለምሳሌ በስልክ ደውለው፣ ይንገሩት።';
+
+  @override
+  String get exPwZip =>
+      'ፋይሉ በተቆለፈ zip ይቀመጣል። በኮምፒውተር በ7-Zip ወይም በWinRAR፣ በስልክ ደግሞ በZArchiver ይከፈታል።';
+
+  @override
+  String get exSaved => 'ፋይሉ ተቀምጧል';
+
+  @override
+  String get exFailed => 'ኪሴ ፋይሉን መቆለፍ ስላልቻለ ምንም አልተቀመጠም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String pwMinLength(int n) {
+    return 'እባክዎ ቢያንስ $n ፊደላት ይጠቀሙ።';
+  }
+
+  @override
+  String get pwTooEasy =>
+      'በቀላሉ ሊገመት ይችላል። አራት ወይም አምስት የማይገናኙ ቃላት ይጠቀሙ፣ ወይም ኪሴ ይፍጠርልዎ።';
+
+  @override
+  String get pwEnglishOnly =>
+      'ፋይሉ በሁሉም ፕሮግራም እንዲከፈት በእንግሊዝኛ ፊደላት፣ ቁጥሮችና ምልክቶች ይጻፉ።';
+
+  @override
+  String get bkNewKey => 'አዲስ የመመለሻ ቁልፍ ይፍጠሩ';
+
+  @override
+  String get bkNewKeyBody => 'የድሮውን ሌላ ሰው አይቶት ሊሆን ይችላል ብለው ካሰቡ';
+
+  @override
+  String get bkNewKeyAsk =>
+      'የባክአፕ ፓስወርድዎን ያስገቡ። ከአሁን በኋላ የሚሰሩ ባክአፖች በድሮው ቁልፍ አይከፈቱም። ሌላ ሰው አስቀድሞ የያዘው ቅጂ ግን በድሮው ቁልፍ ይከፈታል፤ ስለዚህ የማይፈልጓቸውን የድሮ ባክአፕ ፋይሎች ያጥፉ።';
+
+  @override
+  String get faqLostQ => 'ስልኬ ጠፋብኝ ወይም ተሰረቀብኝ። ምን ላድርግ?';
+
+  @override
+  String get faqLostA =>
+      '1. በማንኛውም ስልክ ወይም ኮምፒውተር google.com/android/find ይክፈቱና በGoogle አካውንትዎ ይግቡ። ስልኩን ከርቀት መቆለፍ ወይም በውስጡ ያለውን ማጥፋት ይችላሉ።\n2. ሲም ካርዱን እንዲዘጋ ለቴሌኮም ድርጅትዎ፣ እንዲሁም ለባንክዎና ለዋሌትዎ ያሳውቁ።\n3. በጠፋው ስልክ ላይ ያለው የኪሴ መረጃ እንደተቆለፈ ይቆያል፤ የመተግበሪያ መቆለፊያ ከበራ ኪሴ የጣት አሻራ ወይም የስልክ መቆለፊያ ይጠይቃል።\n4. በአዲሱ ስልክ በዚያው የGoogle አካውንት ይግቡ፣ ኪሴን ይጫኑና ባክአፕዎን ይመልሱ።';
 }

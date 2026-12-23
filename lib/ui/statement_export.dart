@@ -9,6 +9,7 @@ import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
+import 'export_lock.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -36,6 +37,9 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
     ]),
   );
   if (pick == null) return false;
+  if (!context.mounted) return false;
+  final lock = await askExportLock(context);
+  if (lock == null) return false;
   final all = pick.year == 1900;
   final from = all ? DateTime(1900) : pick;
   final to = all ? DateTime(9999) : monthEndIn(pick);
@@ -61,7 +65,7 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
           l.statementFooter,
         ].join('  ·  '),
         logoPng: (await rootBundle.load('assets/brand/kise-logo-192.png')).buffer.asUint8List());
-    return Native.saveFile('$file.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', bytes);
+    return saveExport('$file.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', bytes, lock);
   }
 
   final n = NumberFormat('#,##0.00', 'en');
@@ -107,5 +111,5 @@ Future<bool> exportStatement(BuildContext context, StatementFormat format) async
     tones: const ['muted', '', '', 'in', 'out', 'out', ''],
     owner: s.profileName ?? '',
   );
-  return Native.saveFile('$file.pdf', 'application/pdf', bytes);
+  return saveExport('$file.pdf', 'application/pdf', bytes, lock);
 }

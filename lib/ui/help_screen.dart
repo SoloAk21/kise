@@ -16,6 +16,15 @@ class HelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final faqs = [
+      // What people ask before they trust a money app comes first.
+      (l.faqCodesQ, l.faqCodesA),
+      (l.faqWhoQ, l.faqWhoA),
+      (l.faqFakeQ, l.faqFakeA),
+      (l.faqLostQ, l.faqLostA),
+      (l.faqInstallQ, l.faqInstallA),
+      (l.faqCostQ, l.faqCostA),
+      (l.faqNoSmsQ, l.faqNoSmsA),
+      (l.faqWipeQ, l.faqWipeA),
       (l.faq1Q, l.faq1A),
       (l.faq2Q, l.faq2A),
       (l.faq3Q, l.faq3A),

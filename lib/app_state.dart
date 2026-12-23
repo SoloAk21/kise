@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
@@ -27,16 +28,34 @@ import 'ui/resume.dart';
 import 'ui/theme.dart' show amountsHidden, money, timeOnly;
 
 // Top-level so the isolate closures capture nothing but their arguments.
-Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass) =>
-    Isolate.run(() => BackupCodec.encode(snap, pass));
+Future<Uint8List> _encodeInBackground(Map<String, dynamic> snap, String pass, List<BackupLock> locks) =>
+    Isolate.run(() => BackupCodec.encode(snap, pass, locks: locks));
+
+Future<String?> _secretInBackground(Uint8List bytes, String typed) =>
+    Isolate.run(() => BackupCodec.secretFor(bytes, typed));
+
+Future<List<BackupLock>> _makeLocks(String password, String recovery, String secret) => Isolate.run(
+  () async => [
+    await BackupLock.seal(BackupLock.password, password, secret),
+    await BackupLock.seal(BackupLock.recovery, recovery, secret),
+  ],
+);
 
 Future<Map<String, dynamic>> _decodeInBackground(Uint8List bytes, String pass) =>
     Isolate.run(() => BackupCodec.decode(bytes, pass));
 
-Future<Uint8List> _encodeWithKeyInBackground(Map<String, dynamic> snap, Uint8List key, Uint8List salt, KdfParams kdf) =>
-    Isolate.run(() => BackupCodec.encodeWithKey(snap, key, salt, kdf));
+Future<Uint8List> _encodeWithKeyInBackground(
+  Map<String, dynamic> snap,
+  Uint8List key,
+  Uint8List salt,
+  KdfParams kdf,
+  List<BackupLock> locks,
+) => Isolate.run(() => BackupCodec.encodeWithKey(snap, key, salt, kdf, locks: locks));
 
-enum Phase { starting, onboarding, locked, ready }
+enum Phase { starting, onboarding, locked, ready, unreadable }
+
+/// The key that opens the database is gone or damaged (see [AppState.unreadableForGood]).
+class _KeyLost implements Exception {}
 
 /// Lets [AppState] close every open page when it locks, so no screen with data stays above the lock.
 final rootNavigator = GlobalKey<NavigatorState>();
@@ -83,7 +102,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool get isOpen => _repo != null;
   Locale? get locale {
     if (phase == Phase.onboarding || !keys.exists) return _onboardingLocale;
-    final l = keys.load().lang;
+    final l = keys.tryLoad()?.lang;
     return l == null ? null : Locale(l);
   }
 
@@ -92,7 +111,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Light, dark or the phone's setting (the default).
   ThemeMode get themeMode {
     if (!keys.exists) return ThemeMode.system;
-    return switch (keys.load().theme) {
+    return switch (keys.tryLoad()?.theme) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
@@ -120,12 +139,69 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       await Native.deleteDatabaseFiles(); // A database without its key is unreadable anyway.
       await Native.setSecureWindow(true);
       phase = Phase.onboarding;
+    } else if (keys.tryLoad() == null) {
+      await Native.setSecureWindow(true);
+      _cannotOpen(forGood: true); // The key file itself is damaged.
     } else {
       await Native.setSecureWindow(secureWindow);
       phase = Phase.locked;
       if (mode == ProtectionMode.device && !appLock) await unlockDevice(skipPrompt: true);
     }
     notifyListeners();
+  }
+
+  /// On [Phase.unreadable]: true when the key is lost, so only starting again helps; false when
+  /// opening failed for another reason and the data may be fine.
+  bool unreadableForGood = false;
+
+  void _cannotOpen({required bool forGood}) {
+    _repo = null;
+    if (_dbKey != null) wipe(_dbKey!);
+    _dbKey = null;
+    unreadableForGood = forGood;
+    phase = Phase.unreadable;
+    notifyListeners();
+  }
+
+  /// "Try again" on the page for data that would not open.
+  Future<void> retryOpen() async {
+    if (keys.tryLoad() == null) return _cannotOpen(forGood: true);
+    phase = Phase.locked;
+    notifyListeners();
+    if (mode == ProtectionMode.device && !appLock) await unlockDevice(skipPrompt: true);
+  }
+
+  /// "Start again": removes the data that cannot be opened and goes back to setup. The Google
+  /// backup file and its key stay, so setup offers to bring everything back from them.
+  Future<void> startOver() async {
+    await Native.deleteDatabaseFiles();
+    await keys.destroy();
+    phase = Phase.onboarding;
+    notifyListeners();
+  }
+
+  /// Unwraps the key and opens the database; anything that fails leads to a page that says so
+  /// instead of an endless spinner. A wrong passphrase is the caller's to handle.
+  Future<bool> _unlockAndOpen({String? passphrase}) async {
+    try {
+      final Uint8List key;
+      try {
+        key = await keys.unlock(passphrase: passphrase);
+      } on PlatformException {
+        throw _KeyLost(); // The Keystore no longer has, or refuses, the key that wraps ours.
+      }
+      _open(key);
+      return true;
+    } on WrongPassphraseException {
+      rethrow;
+    } on _KeyLost {
+      _cannotOpen(forGood: true);
+    } on WrongKeyException {
+      _cannotOpen(forGood: true);
+    } catch (_) {
+      _cannotOpen(forGood: false);
+    }
+    return false;
   }
 
   void setOnboardingLocale(Locale? l) {
@@ -142,7 +218,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       final away = _pausedAt == null ? Duration.zero : DateTime.now().difference(_pausedAt!);
       _pausedAt = null;
       final needsLock = appLock || mode == ProtectionMode.passphrase;
-      if (needsLock && away > const Duration(seconds: 60)) {
+      // A negative time away means the phone's clock was turned back: lock then too.
+      if (needsLock && (away > const Duration(seconds: 60) || away.isNegative)) {
         lock();
       } else {
         importNew().then((_) => runAutoBackupIfDue());
@@ -203,13 +280,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (!skipPrompt && appLock && await Native.canAuthenticate()) {
       if (!await Native.authenticate(title, subtitle)) return false;
     }
-    _open(await keys.unlock());
-    return true;
+    return _unlockAndOpen();
   }
 
   Future<bool> unlockPassphrase(String passphrase) async {
     try {
-      _open(await keys.unlock(passphrase: passphrase));
+      await _unlockAndOpen(passphrase: passphrase);
       return true;
     } on WrongPassphraseException {
       return false;
@@ -501,6 +577,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         l.nkReceived, l.nkSent, l.nkPaid, l.nkAirtime, l.nkCash, l.nkRefund, l.nkReason,
         // 20+: loans and deposits.
         l.nkLoanIn, l.nkLoanPaid, l.nkDeposit,
+        // 23+: a person's number sending what looks like a bank's payment message.
+        l.fakePayTitle, l.fakePayBody,
       ],
     );
   }
@@ -797,7 +875,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// (see [_backupKey]), so there is no passphrase to type, remember or lose.
   Future<bool> backupNow() async {
     final snap = repo.snapshot();
-    final bytes = await _encodeInBackground(snap, await _backupKey());
+    final bytes = await _encodeInBackground(snap, await _backupKey(), backupLocks);
     final name = 'kise-${_stamp(DateTime.now())}.kise';
     return Native.saveFile(name, 'application/octet-stream', bytes);
   }
@@ -807,6 +885,74 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final bytes = await Native.openFile();
     if (bytes == null) return null;
     return (bytes, BackupCodec.inspect(bytes));
+  }
+
+  /// The password and recovery-key locks written into every backup; empty when no backup password
+  /// is set. They seal this phone's backup secret, so they are never copied to another phone's data.
+  List<BackupLock> get backupLocks {
+    try {
+      return BackupLock.listFrom(jsonDecode(_repo?.getSetting('backup_locks') ?? '[]'));
+    } on FormatException {
+      return const [];
+    }
+  }
+
+  bool get hasBackupPassword => backupLocks.isNotEmpty;
+
+  /// Sets or replaces the backup password. Returns the recovery key to show once: it opens the
+  /// backups too, for when the password is forgotten. Kise keeps neither.
+  ///
+  /// Replacing them also replaces the secret they seal. Otherwise someone holding an old file and
+  /// its old password or recovery key could work out the secret and open every later backup too.
+  Future<String> setBackupPassword(String password) async {
+    final recovery = generateRecoveryKey();
+    final hadLegacy = cloudBackupOn && !await cloudBackupAutomatic;
+    final replacing = hasBackupPassword;
+    final secret = replacing ? _newSecret() : await _backupKey();
+    final locks = await _makeLocks(password, recovery, secret);
+    if (replacing) await _replaceBackupKey(secret);
+    if (hadLegacy) await enableCloudBackup(); // Every copy must use the one secret the locks seal.
+    _saveLocks(locks);
+    await runAutoBackupIfDue(force: true);
+    notifyListeners();
+    return recovery;
+  }
+
+  /// "Make a new recovery key": the same password, a new recovery key. Null when [password] is wrong.
+  Future<String?> renewRecoveryKey(String password) async {
+    final lock = backupLocks.where((l) => l.kind == BackupLock.password).firstOrNull;
+    if (lock == null || await Isolate.run(() => lock.open(password)) == null) return null;
+    return setBackupPassword(password);
+  }
+
+  /// New backups open only with the phone's own key again. Files made before keep their password.
+  Future<void> removeBackupPassword() async {
+    await _replaceBackupKey(_newSecret());
+    repo.deleteSetting('backup_locks');
+    await runAutoBackupIfDue(force: true);
+    notifyListeners();
+  }
+
+  void _saveLocks(List<BackupLock> locks) => locks.isEmpty
+      ? repo.deleteSetting('backup_locks')
+      : repo.setSetting('backup_locks', jsonEncode([for (final l in locks) l.toJson()]));
+
+  /// Restores [bytes] with its backup password or recovery key. This phone takes over the backup's
+  /// secret and locks, so older files and new ones all open with the same password. False when
+  /// [typed] is wrong.
+  Future<bool> restoreWithPassword(Uint8List bytes, String typed) async {
+    final secret = await _secretInBackground(bytes, typed);
+    if (secret == null) return false;
+    final snap = await _decodeInBackground(bytes, secret);
+    repo.restore(snap);
+    await _writeBackupKey(secret);
+    _saveLocks(BackupCodec.inspect(bytes).locks);
+    if (repo.getSetting('auto_backup_key') != null) await _setBackupKey(secret);
+    reload();
+    // Automatic Google backup starts or carries on with the taken-over secret.
+    if (cloudBackupOn || await Native.autoBackupOk()) await enableCloudBackup();
+    await importNew();
+    return true;
   }
 
   /// Restores [bytes]. A backup from Google keeps going to Google with the same passphrase.
@@ -828,31 +974,67 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       final k = (await f.readAsString()).trim();
       if (k.isNotEmpty) return k;
     }
-    final k = base64UrlEncode(randomBytes(32));
-    f.parent.createSync(recursive: true);
-    final tmp = File('${f.path}.tmp');
-    await tmp.writeAsString(k, flush: true);
-    await tmp.rename(f.path);
+    final k = _newSecret();
+    await _writeBackupKey(k);
     await Native.cloudBackupChanged();
     return k;
+  }
+
+  String _newSecret() => base64UrlEncode(randomBytes(32));
+
+  Future<void> _writeBackupKey(String secret) async {
+    final f = File(await Native.cloudKeyPath());
+    f.parent.createSync(recursive: true);
+    final tmp = File('${f.path}.tmp');
+    await tmp.writeAsString(secret, flush: true);
+    await tmp.rename(f.path);
+  }
+
+  /// Switches every new backup to [secret]. The old one is kept in the encrypted database, and so
+  /// inside later backups, because files made without a password open with nothing else.
+  Future<void> _replaceBackupKey(String secret) async {
+    final old = {..._oldSecrets, await _backupKey()}.toList();
+    repo.setSetting('old_backup_secrets', jsonEncode(old.skip(old.length > 20 ? old.length - 20 : 0).toList()));
+    await _writeBackupKey(secret);
+    if (repo.getSetting('auto_backup_key') != null) await _setBackupKey(secret);
+  }
+
+  List<String> get _oldSecrets {
+    try {
+      return (jsonDecode(_repo?.getSetting('old_backup_secrets') ?? '[]') as List).cast<String>();
+    } catch (_) {
+      return const [];
+    }
   }
 
   /// Opens a backup with this phone's backup key, with nothing to type. False when the key is
   /// missing or did not make this backup (an older passphrase backup: then the UI asks for it).
   Future<bool> restoreWithKey(Uint8List bytes, {bool fromCloud = false}) async {
     final keyFile = File(await Native.cloudKeyPath());
-    if (!keyFile.existsSync()) return false;
-    final pass = (await keyFile.readAsString()).trim();
-    try {
-      final snap = await _decodeInBackground(bytes, pass);
+    final current = keyFile.existsSync() ? (await keyFile.readAsString()).trim() : null;
+    final old = _oldSecrets.reversed.toList();
+    for (final pass in [?current, ...old]) {
+      final Map<String, dynamic> snap;
+      try {
+        snap = await _decodeInBackground(bytes, pass);
+      } on BackupException {
+        continue;
+      }
       repo.restore(snap);
+      if (pass == current) {
+        final locks = BackupCodec.inspect(bytes).locks;
+        if (locks.isNotEmpty) _saveLocks(locks); // Same secret, so the same password keeps working.
+      }
+      // The restored settings don't know the secrets replaced after that backup was made.
+      if (old.isNotEmpty) {
+        repo.setSetting('old_backup_secrets', jsonEncode({..._oldSecrets, ...old.reversed}.toList()));
+      }
       reload();
       if (fromCloud || cloudBackupOn) await enableCloudBackup();
       await importNew();
       return true;
-    } on BackupException {
-      return false;
     }
+    return false;
   }
 
   // ---------------------------------------------------------------- Google backup
@@ -869,8 +1051,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final keyFile = File(await Native.cloudKeyPath());
     if (passphrase == null) {
       passphrase = await _backupKey(); // Reused, so backup files made earlier still open.
-    } else if (keyFile.existsSync()) {
-      keyFile.deleteSync();
+    } else {
+      if (keyFile.existsSync()) keyFile.deleteSync();
+      _saveLocks(const []); // They sealed the secret that was just dropped.
     }
     await _setBackupKey(passphrase);
     repo
@@ -1002,6 +1185,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         base64Decode(r.getSetting('auto_backup_key')!),
         base64Decode(r.getSetting('auto_backup_salt')!),
         KdfParams.fromJson(jsonDecode(r.getSetting('auto_backup_kdf')!) as Map<String, dynamic>),
+        backupLocks,
       );
       uri = await Native.linkFile('kise-backup.kise', bytes);
     } else {
@@ -1052,6 +1236,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         base64Decode(keyB64),
         base64Decode(r.getSetting('auto_backup_salt')!),
         KdfParams.fromJson(jsonDecode(r.getSetting('auto_backup_kdf')!) as Map<String, dynamic>),
+        backupLocks,
       );
       if (cloudDue) {
         final path = await Native.cloudBackupPath();
@@ -1075,21 +1260,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  /// Plain, unencrypted JSON of everything except security settings. The UI warns first.
-  Future<bool> exportJson() {
-    final json = const JsonEncoder.withIndent('  ').convert(repo.snapshot());
-    return Native.saveFile(
-      'kise-export-${_stamp(DateTime.now())}.json',
-      'application/json',
-      Uint8List.fromList(utf8.encode(json)),
-    );
+  /// Everything except security settings, as readable JSON.
+  Uint8List jsonExport() {
+    final snap = repo.snapshot();
+    ((snap['tables'] as Map)['settings'] as List).removeWhere((r) => (r as Map)['key'] == 'old_backup_secrets');
+    return utf8.encode(const JsonEncoder.withIndent('  ').convert(snap));
   }
-
-  Future<bool> exportCsv(String csv) => Native.saveFile(
-    'kise-transactions-${_stamp(DateTime.now())}.csv',
-    'text/csv',
-    Uint8List.fromList(utf8.encode(csv)),
-  );
 
   Future<void> eraseEverything() async {
     for (final p in [await Native.cloudBackupPath(), await Native.cloudKeyPath()]) {
