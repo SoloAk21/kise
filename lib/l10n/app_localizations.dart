@@ -4593,6 +4593,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'What Kise reads and where it stays. Opens in your browser'**
   String get privacyPolicyBody;
+
+  /// No description provided for @smsAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get smsAgree;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

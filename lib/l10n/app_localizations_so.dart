@@ -2721,4 +2721,7 @@ class LSo extends L {
   @override
   String get privacyPolicyBody =>
       'Waxa Kise akhriyo iyo meesha ay ku jiraan. Wuxuu ka furmaa browser-kaaga';
+
+  @override
+  String get smsAgree => 'Waan oggolahay, sii wad';
 }

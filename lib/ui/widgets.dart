@@ -733,7 +733,7 @@ Future<bool> askSmsAccess(BuildContext context) async {
       content: Text('${l.smsDisclosure}\n\n${l.smsBody}'),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.notNow)),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.allowSms)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.smsAgree)),
       ],
     ),
   );

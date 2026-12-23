@@ -1483,5 +1483,6 @@
   "smsDisclosure": "Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.",
   "checkUpdatesPlay": "Opens Kise in Google Play",
   "privacyPolicy": "Privacy policy",
-  "privacyPolicyBody": "What Kise reads and where it stays. Opens in your browser"
+  "privacyPolicyBody": "What Kise reads and where it stays. Opens in your browser",
+  "smsAgree": "Agree and continue"
 }

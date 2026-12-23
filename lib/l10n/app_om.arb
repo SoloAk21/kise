@@ -748,5 +748,6 @@
   "smsDisclosure": "Kiseen ergaa baankii fi waalleetii kee argachuuf SMS bilbila kana irra jiru ni dubbisa; achiis gara haftee herregaa, baajataa fi gabaasaatti jijjiira. Beeksisa maallaqaa fi akeekkachiisa gowwoomsaa agarsiisuuf, yeroo Kiseen cufamee jirutti illee ergaa haaraa yeroo ga'u ni ilaala. Wanti bilbila kee keessaa gara alaatti ergamu hin jiru.",
   "checkUpdatesPlay": "Kisee Google Play irratti bana",
   "privacyPolicy": "Imaammata dhuunfaa",
-  "privacyPolicyBody": "Kiseen maal akka dubbisuu fi eessa akka taa'u. Browser keetiin banama"
+  "privacyPolicyBody": "Kiseen maal akka dubbisuu fi eessa akka taa'u. Browser keetiin banama",
+  "smsAgree": "Waliin gala, itti fufi"
 }

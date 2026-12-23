@@ -45,7 +45,7 @@ void main() {
     final l = L.of(tester.element(find.text('go')));
     expect(find.textContaining(l.smsDisclosure), findsOneWidget);
     expect(calls, isNot(contains('sms.requestPermission')));
-    await tester.tap(find.text(l.allowSms));
+    await tester.tap(find.text(l.smsAgree));
     await tester.pumpAndSettle();
     expect(calls, contains('sms.requestPermission'));
     expect(results, [true]);

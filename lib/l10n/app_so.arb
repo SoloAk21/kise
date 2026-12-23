@@ -748,5 +748,6 @@
   "smsDisclosure": "Kise wuxuu akhriyaa SMS-ka taleefankan ku jira si uu u helo fariimaha bangigaaga iyo boorsadaada, kadibna wuxuu u beddelaa haraa, miisaaniyad iyo warbixinno. Wuxuu sidoo kale eegaa fariimaha cusub marka ay yimaadaan, xitaa marka Kise xiran yahay, si uu kuu tuso ogeysiisyada lacagta iyo digniinaha khiyaanada. Waxba lagama diro taleefankaaga.",
   "checkUpdatesPlay": "Wuxuu Kise ka furayaa Google Play",
   "privacyPolicy": "Siyaasadda asturnaanta",
-  "privacyPolicyBody": "Waxa Kise akhriyo iyo meesha ay ku jiraan. Wuxuu ka furmaa browser-kaaga"
+  "privacyPolicyBody": "Waxa Kise akhriyo iyo meesha ay ku jiraan. Wuxuu ka furmaa browser-kaaga",
+  "smsAgree": "Waan oggolahay, sii wad"
 }

@@ -2644,4 +2644,7 @@ class LAm extends L {
 
   @override
   String get privacyPolicyBody => 'ኪሴ ምን እንደሚያነብና የት እንደሚቀመጥ። በብራውዘርዎ ይከፈታል';
+
+  @override
+  String get smsAgree => 'ተስማምቻለሁ፣ ቀጥል';
 }

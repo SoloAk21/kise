@@ -2726,4 +2726,7 @@ class LOm extends L {
   @override
   String get privacyPolicyBody =>
       'Kiseen maal akka dubbisuu fi eessa akka taa\'u. Browser keetiin banama';
+
+  @override
+  String get smsAgree => 'Waliin gala, itti fufi';
 }

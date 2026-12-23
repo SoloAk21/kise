@@ -2702,4 +2702,7 @@ class LEn extends L {
   @override
   String get privacyPolicyBody =>
       'What Kise reads and where it stays. Opens in your browser';
+
+  @override
+  String get smsAgree => 'Agree and continue';
 }

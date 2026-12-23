@@ -2656,4 +2656,7 @@ class LTi extends L {
   @override
   String get privacyPolicyBody =>
       'ኪሴ እንታይ ከም ዘንብብን ኣበይ ከም ዝቕመጥን። ብብራውዘርኩም ይኽፈት';
+
+  @override
+  String get smsAgree => 'ተሰማሚዐ፡ ቀጽል';
 }
