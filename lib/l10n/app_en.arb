@@ -92,22 +92,6 @@
   "originalMessage": "Original message",
   "excludeFromTotals": "Leave out of totals and budgets",
   "excludeHint": "For moves between your own accounts",
-  "alwaysUseCategory": "Use this category for everything with \"{name}\"?",
-  "@alwaysUseCategory": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "updatedSimilar": "Updated {count} similar transactions",
-  "@updatedSimilar": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "budgets": "Monthly budgets",
   "budgetsEmpty": "Set a monthly limit for a category to see how much is left.",
   "addBudget": "Add budget",
@@ -208,7 +192,7 @@
   "exportCsvBody": "Not encrypted. Anyone with the file can read it.",
   "categories": "Categories and rules",
   "rules": "Rules",
-  "rulesEmpty": "When you pick a category and tick \"always use\", a rule appears here.",
+  "rulesEmpty": "When you file a payment under a category, its payee appears here and Kise files the rest the same way.",
   "newCategory": "New category",
   "name": "Name",
   "income": "Income",
@@ -266,7 +250,6 @@
     }
   },
   "onlyThisOne": "Only this one",
-  "always": "Always",
   "restoreAction": "Restore",
   "copy": "Copy",
   "writeItDown": "Write this down and keep it somewhere safe. Kise cannot show it again.",
@@ -1346,7 +1329,7 @@
   "whoseMine": "Mine",
   "whoseMineBody": "Your own money. Counts in everything.",
   "whoseJoint": "Joint",
-  "whoseJointBody": "Shared with your spouse or family. Counts as yours.",
+  "whoseJointBody": "Shared with your spouse or family. Not counted unless you switch it on.",
   "whoseBusiness": "Business",
   "whoseBusinessBody": "A company or shop account. Kept out of your own totals.",
   "whoseOther": "Someone else's",
@@ -1354,22 +1337,6 @@
   "apartBusiness": "On a business account, so it's kept out of your own totals",
   "apartOther": "On someone else's account, so it's kept out of your own totals",
   "whoseAuto": "Set from the bank's messages",
-  "whoseAskTitle": "Whose account is {account}?",
-  "whoseAskBody": "Its messages greet {name}, not you. Tap to choose: joint, business, someone else's or yours.",
-  "@whoseAskTitle": {
-    "placeholders": {
-      "account": {
-        "type": "String"
-      }
-    }
-  },
-  "@whoseAskBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "receiptTitle": "Add receipt details",
   "receiptBody": "Kise found the transaction this receipt is for. It will add what the message didn't say.",
   "receiptAdd": "Add details",
@@ -1479,5 +1446,205 @@
   "bkNewKeyBody": "For when someone may have seen the old one",
   "bkNewKeyAsk": "Type your backup password. Backups made from now on won't open with the old key. Copies someone already has still will, so delete old backup files you don't need.",
   "faqLostQ": "My phone was lost or stolen. What should I do?",
-  "faqLostA": "1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise's data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup."
+  "faqLostA": "1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise's data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.",
+  "smsDisclosure": "Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.",
+  "checkUpdatesPlay": "Opens Kise in Google Play",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicyBody": "What Kise reads and where it stays. Opens in your browser",
+  "smsAgree": "Agree and continue",
+  "countJointBody": "On: its money and payments count as yours in net worth, budgets and reports.",
+  "apartJoint": "On a joint account that isn't counted, so it's kept out of your own totals",
+  "unnamedBody": "These messages don't say whose account it is. Tap if one isn't yours.",
+  "unnamedWhich": "Which one isn't only yours?",
+  "myShare": "My share",
+  "myShareBody": "How much of this balance counts in your net worth",
+  "dropAccount": "Remove and stop reading",
+  "dropAccountBody": "For the other person's privacy: Kise forgets this account",
+  "dropAccountAsk": "Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone's inbox. To read it again: Settings > Accounts.",
+  "droppedTitle": "Accounts Kise doesn't read",
+  "readAgain": "Read again",
+  "exOthers": "Include accounts that aren't mine",
+  "whoseGreets": "Its messages greet {name}. Not counted in your totals.",
+  "@whoseGreets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gapTitle": "Balance differences",
+  "gapHelp": "The bank's balance moved by more than the messages Kise read can explain. Your balance is still the bank's own figure; only the transaction is missing.",
+  "gapBanner": "{count, plural, =1{1 balance difference to look at} other{{count} balance differences to look at}}",
+  "@gapBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapOut": "{amount} went out without a message",
+  "@gapOut": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapIn": "{amount} came in without a message",
+  "@gapIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapBetween": "Between {from} and {to}",
+  "@gapBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "gapWhyCash": "Probably cash from an ATM, or a card payment.",
+  "gapWhyUnread": "Kise couldn't read a message from these days. It may be this one.",
+  "gapWhyOwn": "The same amount moved on your {account} account.",
+  "@gapWhyOwn": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "gapWhyDoubled": "Kise counted {amount} that never moved the bank's balance. It may be counted twice.",
+  "@gapWhyDoubled": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapWhyTurned": "{amount} seems to be recorded the wrong way round: in instead of out, or out instead of in.",
+  "@gapWhyTurned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapWhyOther": "A message may not have reached this phone.",
+  "gapCash": "It was cash",
+  "gapFee": "Bank charge",
+  "gapSpent": "Something I paid",
+  "gapGot": "Money I received",
+  "gapInterest": "Interest or profit",
+  "gapOwn": "Between my own accounts",
+  "gapRead": "Read the message",
+  "gapSee": "See it",
+  "gapRemove": "Remove it",
+  "gapTurn": "Turn it round",
+  "gapOther": "Something else",
+  "gapLeave": "Leave it",
+  "gapAdded": "Added. If the real message arrives later, Kise replaces this entry with it.",
+  "gapFixed": "Fixed",
+  "gapCharges": "Likely bank charges: {amount}",
+  "@gapCharges": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapInterests": "Likely interest or profit: {amount}",
+  "@gapInterests": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gapSmall": "{count, plural, =1{1 small amount no message explains} other{{count} small amounts no message explains}}",
+  "@gapSmall": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapAddAll": "Add them",
+  "balMatches": "Matches the bank",
+  "balMatchesOn": "Last checked against its message of {date}",
+  "@balMatchesOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balDiffers": "{count, plural, =1{1 difference with the bank} other{{count} differences with the bank}}",
+  "@balDiffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balDiffersBody": "The balance is the bank's own. See what is missing.",
+  "balStated": "The bank's own balance",
+  "balStatedOn": "From its message of {date}",
+  "@balStatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balWorkedOut": "Worked out by Kise",
+  "balWorkedOutBody": "These messages don't state a balance. Check your bank or wallet app now and then, and type what it shows.",
+  "balConfirm": "Time to check this balance",
+  "payRefBody": "Its transaction number is from another day than the message. It may be an old or a made-up message.",
+  "fileTitle": "What were these for?",
+  "fileHelp": "Answer once for a person or shop, and Kise files the rest by itself, before and after.",
+  "fileBanner": "{count, plural, =1{1 payment without a category} other{{count} payments without a category}}",
+  "@fileBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileMonthly": "{amount} every month. Is it rent?",
+  "@fileMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "filePayments": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "@filePayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileOther": "Something else",
+  "fileLeave": "Leave it",
+  "fileDone": "Everything has a category",
+  "fileNoName": "Payment without a name",
+  "fileAlso": "{count, plural, =0{Kise will do the same for {name} from now on} =1{1 other payment with {name} filed too} other{{count} other payments with {name} filed too}}",
+  "@fileAlso": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

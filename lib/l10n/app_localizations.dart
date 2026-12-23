@@ -568,18 +568,6 @@ abstract class L {
   /// **'For moves between your own accounts'**
   String get excludeHint;
 
-  /// No description provided for @alwaysUseCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Use this category for everything with \"{name}\"?'**
-  String alwaysUseCategory(String name);
-
-  /// No description provided for @updatedSimilar.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {count} similar transactions'**
-  String updatedSimilar(int count);
-
   /// No description provided for @budgets.
   ///
   /// In en, this message translates to:
@@ -937,7 +925,7 @@ abstract class L {
   /// No description provided for @rulesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'When you pick a category and tick \"always use\", a rule appears here.'**
+  /// **'When you file a payment under a category, its payee appears here and Kise files the rest the same way.'**
   String get rulesEmpty;
 
   /// No description provided for @newCategory.
@@ -1155,12 +1143,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Only this one'**
   String get onlyThisOne;
-
-  /// No description provided for @always.
-  ///
-  /// In en, this message translates to:
-  /// **'Always'**
-  String get always;
 
   /// No description provided for @restoreAction.
   ///
@@ -3937,7 +3919,7 @@ abstract class L {
   /// No description provided for @whoseJointBody.
   ///
   /// In en, this message translates to:
-  /// **'Shared with your spouse or family. Counts as yours.'**
+  /// **'Shared with your spouse or family. Not counted unless you switch it on.'**
   String get whoseJointBody;
 
   /// No description provided for @whoseBusiness.
@@ -3981,18 +3963,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Set from the bank\'s messages'**
   String get whoseAuto;
-
-  /// No description provided for @whoseAskTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Whose account is {account}?'**
-  String whoseAskTitle(String account);
-
-  /// No description provided for @whoseAskBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Its messages greet {name}, not you. Tap to choose: joint, business, someone else\'s or yours.'**
-  String whoseAskBody(String name);
 
   /// No description provided for @receiptTitle.
   ///
@@ -4569,6 +4539,414 @@ abstract class L {
   /// In en, this message translates to:
   /// **'1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise\'s data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.'**
   String get faqLostA;
+
+  /// No description provided for @smsDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.'**
+  String get smsDisclosure;
+
+  /// No description provided for @checkUpdatesPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Kise in Google Play'**
+  String get checkUpdatesPlay;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What Kise reads and where it stays. Opens in your browser'**
+  String get privacyPolicyBody;
+
+  /// No description provided for @smsAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get smsAgree;
+
+  /// No description provided for @countJointBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On: its money and payments count as yours in net worth, budgets and reports.'**
+  String get countJointBody;
+
+  /// No description provided for @apartJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'On a joint account that isn\'t counted, so it\'s kept out of your own totals'**
+  String get apartJoint;
+
+  /// No description provided for @unnamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These messages don\'t say whose account it is. Tap if one isn\'t yours.'**
+  String get unnamedBody;
+
+  /// No description provided for @unnamedWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one isn\'t only yours?'**
+  String get unnamedWhich;
+
+  /// No description provided for @myShare.
+  ///
+  /// In en, this message translates to:
+  /// **'My share'**
+  String get myShare;
+
+  /// No description provided for @myShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of this balance counts in your net worth'**
+  String get myShareBody;
+
+  /// No description provided for @dropAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and stop reading'**
+  String get dropAccount;
+
+  /// No description provided for @dropAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For the other person\'s privacy: Kise forgets this account'**
+  String get dropAccountBody;
+
+  /// No description provided for @dropAccountAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone\'s inbox. To read it again: Settings > Accounts.'**
+  String get dropAccountAsk;
+
+  /// No description provided for @droppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts Kise doesn\'t read'**
+  String get droppedTitle;
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get readAgain;
+
+  /// No description provided for @exOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Include accounts that aren\'t mine'**
+  String get exOthers;
+
+  /// No description provided for @whoseGreets.
+  ///
+  /// In en, this message translates to:
+  /// **'Its messages greet {name}. Not counted in your totals.'**
+  String whoseGreets(String name);
+
+  /// No description provided for @gapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance differences'**
+  String get gapTitle;
+
+  /// No description provided for @gapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank\'s balance moved by more than the messages Kise read can explain. Your balance is still the bank\'s own figure; only the transaction is missing.'**
+  String get gapHelp;
+
+  /// No description provided for @gapBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 balance difference to look at} other{{count} balance differences to look at}}'**
+  String gapBanner(int count);
+
+  /// No description provided for @gapOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} went out without a message'**
+  String gapOut(String amount);
+
+  /// No description provided for @gapIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} came in without a message'**
+  String gapIn(String amount);
+
+  /// No description provided for @gapBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {from} and {to}'**
+  String gapBetween(String from, String to);
+
+  /// No description provided for @gapWhyCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Probably cash from an ATM, or a card payment.'**
+  String get gapWhyCash;
+
+  /// No description provided for @gapWhyUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t read a message from these days. It may be this one.'**
+  String get gapWhyUnread;
+
+  /// No description provided for @gapWhyOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'The same amount moved on your {account} account.'**
+  String gapWhyOwn(String account);
+
+  /// No description provided for @gapWhyDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise counted {amount} that never moved the bank\'s balance. It may be counted twice.'**
+  String gapWhyDoubled(String amount);
+
+  /// No description provided for @gapWhyTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} seems to be recorded the wrong way round: in instead of out, or out instead of in.'**
+  String gapWhyTurned(String amount);
+
+  /// No description provided for @gapWhyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'A message may not have reached this phone.'**
+  String get gapWhyOther;
+
+  /// No description provided for @gapCash.
+  ///
+  /// In en, this message translates to:
+  /// **'It was cash'**
+  String get gapCash;
+
+  /// No description provided for @gapFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charge'**
+  String get gapFee;
+
+  /// No description provided for @gapSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Something I paid'**
+  String get gapSpent;
+
+  /// No description provided for @gapGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Money I received'**
+  String get gapGot;
+
+  /// No description provided for @gapInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest or profit'**
+  String get gapInterest;
+
+  /// No description provided for @gapOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Between my own accounts'**
+  String get gapOwn;
+
+  /// No description provided for @gapRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the message'**
+  String get gapRead;
+
+  /// No description provided for @gapSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See it'**
+  String get gapSee;
+
+  /// No description provided for @gapRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it'**
+  String get gapRemove;
+
+  /// No description provided for @gapTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it round'**
+  String get gapTurn;
+
+  /// No description provided for @gapOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get gapOther;
+
+  /// No description provided for @gapLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get gapLeave;
+
+  /// No description provided for @gapAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added. If the real message arrives later, Kise replaces this entry with it.'**
+  String get gapAdded;
+
+  /// No description provided for @gapFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get gapFixed;
+
+  /// No description provided for @gapCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely bank charges: {amount}'**
+  String gapCharges(String amount);
+
+  /// No description provided for @gapInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely interest or profit: {amount}'**
+  String gapInterests(String amount);
+
+  /// No description provided for @gapSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 small amount no message explains} other{{count} small amounts no message explains}}'**
+  String gapSmall(int count);
+
+  /// No description provided for @gapAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them'**
+  String get gapAddAll;
+
+  /// No description provided for @balMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the bank'**
+  String get balMatches;
+
+  /// No description provided for @balMatchesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked against its message of {date}'**
+  String balMatchesOn(String date);
+
+  /// No description provided for @balDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 difference with the bank} other{{count} differences with the bank}}'**
+  String balDiffers(int count);
+
+  /// No description provided for @balDiffersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance is the bank\'s own. See what is missing.'**
+  String get balDiffersBody;
+
+  /// No description provided for @balStated.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank\'s own balance'**
+  String get balStated;
+
+  /// No description provided for @balStatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'From its message of {date}'**
+  String balStatedOn(String date);
+
+  /// No description provided for @balWorkedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out by Kise'**
+  String get balWorkedOut;
+
+  /// No description provided for @balWorkedOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These messages don\'t state a balance. Check your bank or wallet app now and then, and type what it shows.'**
+  String get balWorkedOutBody;
+
+  /// No description provided for @balConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to check this balance'**
+  String get balConfirm;
+
+  /// No description provided for @payRefBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its transaction number is from another day than the message. It may be an old or a made-up message.'**
+  String get payRefBody;
+
+  /// No description provided for @fileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What were these for?'**
+  String get fileTitle;
+
+  /// No description provided for @fileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer once for a person or shop, and Kise files the rest by itself, before and after.'**
+  String get fileHelp;
+
+  /// No description provided for @fileBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment without a category} other{{count} payments without a category}}'**
+  String fileBanner(int count);
+
+  /// No description provided for @fileMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} every month. Is it rent?'**
+  String fileMonthly(String amount);
+
+  /// No description provided for @filePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String filePayments(int count);
+
+  /// No description provided for @fileOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get fileOther;
+
+  /// No description provided for @fileLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get fileLeave;
+
+  /// No description provided for @fileDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything has a category'**
+  String get fileDone;
+
+  /// No description provided for @fileNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment without a name'**
+  String get fileNoName;
+
+  /// No description provided for @fileAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Kise will do the same for {name} from now on} =1{1 other payment with {name} filed too} other{{count} other payments with {name} filed too}}'**
+  String fileAlso(int count, String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

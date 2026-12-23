@@ -257,16 +257,6 @@ class LSo extends L {
   String get excludeHint => 'Marka lacag aad dhex dhigto akoonnadaada';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Qaybtan ma loo isticmaalaa dhammaan kuwa \"$name\" leh?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return '$count dhaqdhaqaaq oo la mid ah ayaa la beddelay';
-  }
-
-  @override
   String get budgets => 'Miisaaniyadda bisha';
 
   @override
@@ -471,7 +461,7 @@ class LSo extends L {
 
   @override
   String get rulesEmpty =>
-      'Marka aad qayb doorato oo aad riixdo \"had iyo jeer\", xeer ayaa halkan ka muuqda.';
+      'Markaad lacag-bixin qayb geliso, magaca qofka ayaa halkan ka muuqda, Kise-na inta kale sidaas oo kale ayay u kala saartaa.';
 
   @override
   String get newCategory => 'Qayb cusub';
@@ -592,9 +582,6 @@ class LSo extends L {
 
   @override
   String get onlyThisOne => 'Kan oo keliya';
-
-  @override
-  String get always => 'Had iyo jeer';
 
   @override
   String get restoreAction => 'Soo celi';
@@ -2330,7 +2317,7 @@ class LSo extends L {
 
   @override
   String get whoseJointBody =>
-      'Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Waxaa loo tiriyaa sida kaaga.';
+      'Waxaad la wadaagtaa xaaskaaga ama qoyskaaga. Lama tiriyo ilaa aad shiddo.';
 
   @override
   String get whoseBusiness => 'Ganacsi';
@@ -2356,16 +2343,6 @@ class LSo extends L {
 
   @override
   String get whoseAuto => 'Laga go\'aamiyay fariimaha bangiga';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account waa akoonka yaa?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Fariimihiisu waxay salaamaan $name, adiga ma aha. Taabo oo dooro: wadaag, ganacsi, qof kale ama kaaga.';
-  }
 
   @override
   String get receiptTitle => 'Ku dar faahfaahinta rasiidka';
@@ -2707,4 +2684,297 @@ class LSo extends L {
   @override
   String get faqLostA =>
       '1. Taleefan ama kombiyuutar kasta ka fur google.com/android/find oo ku gal akoonkaaga Google. Taleefanka meel fog ayaad ka xiri kartaa ama ka masixi kartaa.\n2. Shirkadda taleefanka ka codso inay xirto SIM-ka, una sheeg bangigaaga iyo boorsadaada.\n3. Xogta Kise way sirsan tahay taleefanka lumay, haddii qufulka app-ku shidan yahayna wuxuu weydiiyaa faraha ama qufulka shaashadda.\n4. Taleefankaaga cusub ku gal isla akoonka Google, ku rakib Kise oo soo celi kaydkaaga.';
+
+  @override
+  String get smsDisclosure =>
+      'Kise wuxuu akhriyaa SMS-ka taleefankan ku jira si uu u helo fariimaha bangigaaga iyo boorsadaada, kadibna wuxuu u beddelaa haraa, miisaaniyad iyo warbixinno. Wuxuu sidoo kale eegaa fariimaha cusub marka ay yimaadaan, xitaa marka Kise xiran yahay, si uu kuu tuso ogeysiisyada lacagta iyo digniinaha khiyaanada. Waxba lagama diro taleefankaaga.';
+
+  @override
+  String get checkUpdatesPlay => 'Wuxuu Kise ka furayaa Google Play';
+
+  @override
+  String get privacyPolicy => 'Siyaasadda asturnaanta';
+
+  @override
+  String get privacyPolicyBody =>
+      'Waxa Kise akhriyo iyo meesha ay ku jiraan. Wuxuu ka furmaa browser-kaaga';
+
+  @override
+  String get smsAgree => 'Waan oggolahay, sii wad';
+
+  @override
+  String get countJointBody =>
+      'Marka la shido: lacagteeda iyo bixinteeda waxaa loo tiriyaa kuwaaga hantida, miisaaniyadda iyo warbixinnada.';
+
+  @override
+  String get apartJoint =>
+      'Akoon wadaag ah oo aan la tirin weeye, markaa laguma daro wadartaada gaarka ah';
+
+  @override
+  String get unnamedBody =>
+      'Fariimahani ma sheegaan cidda akoonka leh. Taabo haddii mid aanu kaaga ahayn.';
+
+  @override
+  String get unnamedWhich => 'Kee baan kaaga oo keliya ahayn?';
+
+  @override
+  String get myShare => 'Qaybtayda';
+
+  @override
+  String get myShareBody => 'Inta haraagan lagu tiriyo hantidaada guud';
+
+  @override
+  String get dropAccount => 'Ka saar oo jooji akhrinta';
+
+  @override
+  String get dropAccountBody =>
+      'Asturnaanta qofka kale: Kise akoonkan way iloobaysaa';
+
+  @override
+  String get dropAccountAsk =>
+      'Kise wuxuu tirtirayaa akoonkan iyo dhammaan bixintiisa, hadda ka dibna wuu ka boodayaa fariimihiisa. Fariimuhu taleefankaaga ayay ku harayaan. Si mar kale loo akhriyo: Dejinta > Akoonno.';
+
+  @override
+  String get droppedTitle => 'Akoonnada Kise uusan akhriyin';
+
+  @override
+  String get readAgain => 'Mar kale akhri';
+
+  @override
+  String get exOthers => 'Ku dar akoonnada aan kayga ahayn';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Fariimihiisu waxay salaamaan $name. Laguma daro wadartaada.';
+  }
+
+  @override
+  String get gapTitle => 'Farqiga haraaga';
+
+  @override
+  String get gapHelp =>
+      'Haraaga bangigu wuxuu isu beddelay in ka badan inta ay sharxayaan fariimaha Kise akhriyay. Haraagaagu wali waa kii bangiga; waxa maqan waa dhaqdhaqaaqa lacagta oo keliya.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farqi haraag ah ayaa jira',
+      one: '1 farqi haraag ah ayaa jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ayaa baxay fariin la\'aan';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ayaa soo galay fariin la\'aan';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'Inta u dhaxaysa $from iyo $to';
+  }
+
+  @override
+  String get gapWhyCash =>
+      'Waxay u badan tahay lacag ATM laga soo saaray ama kaar lagu bixiyay.';
+
+  @override
+  String get gapWhyUnread =>
+      'Maalmahaas waxaa jirta fariin Kise akhriyi waayay; waxay noqon kartaa tan.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'Isla lacagtaas ayaa ka dhaqaaqday koontadaada $account.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'Kise wuxuu tiriyay $amount oo aan beddelin haraaga bangiga. Waxaa laga yaabaa in laba jeer la tiriyay.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount waxay u muuqataa in si khaldan loo diiwaangeliyay: soo gal halkii bax, ama bax halkii soo gal.';
+  }
+
+  @override
+  String get gapWhyOther =>
+      'Waxaa laga yaabaa fariin aan soo gaadhin taleefankan.';
+
+  @override
+  String get gapCash => 'Waa lacag caddaan ah';
+
+  @override
+  String get gapFee => 'Waa khidmad bangi';
+
+  @override
+  String get gapSpent => 'Wax aan bixiyay';
+
+  @override
+  String get gapGot => 'Lacag aan helay';
+
+  @override
+  String get gapInterest => 'Dulsaar ama faa\'iido';
+
+  @override
+  String get gapOwn => 'Koontooyinkayga dhexdooda';
+
+  @override
+  String get gapRead => 'Eeg fariinta';
+
+  @override
+  String get gapSee => 'Eeg';
+
+  @override
+  String get gapRemove => 'Ka saar';
+
+  @override
+  String get gapTurn => 'Sax';
+
+  @override
+  String get gapOther => 'Wax kale';
+
+  @override
+  String get gapLeave => 'Iska daa';
+
+  @override
+  String get gapAdded =>
+      'Waa la daray. Haddii fariinta dhabta ahi gadaal ka timaado, Kise ayaa ku beddela.';
+
+  @override
+  String get gapFixed => 'Waa la saxay';
+
+  @override
+  String gapCharges(String amount) {
+    return 'U eg khidmad bangi: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'U eg dulsaar ama faa\'iido: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count qadar yar oo aan fariin sharxin',
+      one: '1 qadar yar oo aan fariin sharxin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Ku dar dhammaan';
+
+  @override
+  String get balMatches => 'Waa la mid bangiga';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Markii ugu dambaysay waxaa lala barbar dhigay fariinta $date';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farqi oo bangiga lala leeyahay',
+      one: '1 farqi oo bangiga lala leeyahay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'Haraagu waa kii bangiga. Eeg waxa maqan.';
+
+  @override
+  String get balStated => 'Haraaga bangiga laftiisa';
+
+  @override
+  String balStatedOn(String date) {
+    return 'Fariinta $date';
+  }
+
+  @override
+  String get balWorkedOut => 'Waxaa xisaabiyay Kise';
+
+  @override
+  String get balWorkedOutBody =>
+      'Fariimahani ma sheegaan haraaga. Mararka qaar fiiri app-ka bangigaaga ama boorsadaada, geli waxa uu muujiyo.';
+
+  @override
+  String get balConfirm => 'Waa waqtigii la hubin lahaa haraagan';
+
+  @override
+  String get payRefBody =>
+      'Lambarka macaamilku waa maalin kale oo aan ahayn tan fariinta. Waxay noqon kartaa fariin hore ama been abuur ah.';
+
+  @override
+  String get fileTitle => 'Maxaa loo bixiyay kuwan?';
+
+  @override
+  String get fileHelp =>
+      'Hal mar uga jawaab qof ama dukaan; Kise ayaa iskeed u kala saari doonta kuwii hore iyo kuwa soo socda.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lacag-bixin oo aan qayb lahayn',
+      one: '1 lacag-bixin oo aan qayb lahayn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return '$amount bil kasta. Ma kiro baa?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lacag-bixin',
+      one: '1 lacag-bixin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Wax kale';
+
+  @override
+  String get fileLeave => 'Sidaas ha ahaado';
+
+  @override
+  String get fileDone => 'Wax walba qayb bay leeyihiin';
+
+  @override
+  String get fileNoName => 'Lacag-bixin aan magac lahayn';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lacag-bixin oo kale oo $name ah sidoo kale waa la kala saaray',
+      one: '1 lacag-bixin kale oo $name ah sidoo kale waa la kala saaray',
+      zero: 'Hadda kadib sidaas ayaa loo kala saari doonaa $name',
+    );
+    return '$_temp0';
+  }
 }

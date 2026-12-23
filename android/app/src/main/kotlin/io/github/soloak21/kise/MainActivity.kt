@@ -25,6 +25,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.renderer.FlutterUiDisplayListener
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -125,6 +126,12 @@ class MainActivity : FlutterFragmentActivity() {
         // Tapjacking: ignore touches while another app draws over Kise.
         window.decorView.filterTouchesWhenObscured = true
         pendingAction = actionOf(intent)
+        // Until Flutter's first frame, the window itself shows the splash's circle, so Android's splash
+        // can leave (or fade) over the same picture instead of a bare page: no blink before the animation.
+        window.setBackgroundDrawableResource(R.drawable.launch_background)
+        // Android 12+ would cross-fade its splash into the app, dimming both halfway (a visible blink).
+        // The window underneath already shows the same circle, so the splash can simply go.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener { it.remove() }
     }
 
     // From the home-screen widget, app shortcuts and budget alerts: "add" or "plan". Text another
@@ -198,6 +205,14 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.renderer.addIsDisplayingFlutterUiListener(object : FlutterUiDisplayListener {
+            override fun onFlutterUiDisplayed() {
+                // Flutter draws the circle from here on; behind it, only the plain page.
+                window.setBackgroundDrawableResource(R.color.kise_page)
+                flutterEngine.renderer.removeIsDisplayingFlutterUiListener(this)
+            }
+            override fun onFlutterUiNoLongerDisplayed() {}
+        })
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kise/native")
             .apply { setMethodCallHandler { call, result -> handle(call, result) } }
     }
@@ -275,13 +290,22 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     result.success(null)
                 }
+                "app.fromPlay" -> result.success(fromPlay())
+                "open.update" -> {
+                    // A copy from Google Play may only be updated by Play; any other copy opens the GitHub page.
+                    val page = if (fromPlay()) "market://details?id=$packageName"
+                        else "https://github.com/SoloAk21/kise/releases/latest"
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(page))) } catch (_: Exception) {}
+                    result.success(null)
+                }
                 "app.version" -> {
                     // "1.0.0 (45)": the build number tells two releases of the same version apart.
                     val info = packageManager.getPackageInfo(packageName, 0)
                     val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
                         else @Suppress("DEPRECATION") info.versionCode.toLong()
-                    // Split and universal APKs add 1000 × CPU type (or 5000) to the build number.
-                    result.success("${info.versionName ?: ""} (${build % 1000})")
+                    // Release files use 10000 + build × 10 + CPU digit (tool/build_release.ps1); older ones
+                    // and plain Flutter builds add 1000 × CPU type (or 5000) or nothing.
+                    result.success("${info.versionName ?: ""} (${if (build >= 10000) (build - 10000) / 10 else build % 1000})")
                 }
                 // What Android itself says about this copy of Kise, for the "Is Kise safe?" page.
                 "sys.permissions" -> {
@@ -313,7 +337,8 @@ class MainActivity : FlutterFragmentActivity() {
                         senders.mapKeys { BankSenders.normalize(it.key) },
                         call.argument<String>("public") ?: "", call.argument<String>("channel") ?: "",
                         call.argument<String>("balance") ?: "",
-                        call.argument<List<String>>("labels") ?: emptyList()
+                        call.argument<List<String>>("labels") ?: emptyList(),
+                        call.argument<List<String>>("dropped") ?: emptyList()
                     )
                     result.success(null)
                 }
@@ -436,6 +461,13 @@ class MainActivity : FlutterFragmentActivity() {
                     for (s in listOf("", "-wal", "-shm", "-journal")) File(getDatabasePath("kise.db").path + s).delete()
                     result.success(null)
                 }
+                "sys.launchShift" -> {
+                    // Where the system bars push the app's view off the window's middle (the splash is centred there).
+                    val view = findViewById<android.view.View>(android.R.id.content)
+                    val at = IntArray(2).also { view.getLocationInWindow(it) }
+                    val laidOut = view.height > 0
+                    result.success(if (laidOut) at[1] + view.height / 2.0 - window.decorView.height / 2.0 else 0.0)
+                }
                 "sys.secure" -> {
                     if (call.argument<Boolean>("on") == true) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -482,6 +514,18 @@ class MainActivity : FlutterFragmentActivity() {
             out.write(buf, 0, n)
         }
         return out.toByteArray()
+    }
+
+    /** Whether Google Play installed (or last updated) this copy. */
+    private fun fromPlay(): Boolean {
+        val installer = try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                packageManager.getInstallSourceInfo(packageName).installingPackageName
+            } else {
+                @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+            }
+        } catch (_: Exception) { null }
+        return installer == "com.android.vending"
     }
 
     /** SHA-256 of the certificate this copy is signed with, as "15D5 8B53 …". */

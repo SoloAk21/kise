@@ -38,7 +38,7 @@ Flutter, Android only. GPL-3.0-or-later.
   date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
 
 ## Shared helpers (use these, don't re-write them)
-- Pages: `openPage(context, page)` (records open pages in `Resume`, so after an auto-lock within 5 min the Shell reopens the same tab and pages); logo: `KiseLogo`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
+- Pages: `openPage(context, page)` (records open pages in `Resume`, so after an auto-lock within 5 min the Shell reopens the same tab and pages); logo: `KiseLogo`, sewn together at a cold start by `LaunchCover` (its first frame must match `res/drawable/launch_circle.xml`); faint card logos: `assets/marks/`, made from `assets/providers/` by `tool/make_marks.py`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
 - Dates: `daysBetween`, `dayStart`, `weekStart`, `monthStartIn`/`monthEndIn`, `addMonths` (`core/calendar`).
 - Money: `money()` / `compact()`; digits are tabular in every theme text style, so don't add `fontFeatures`.
 - Totals and lookups: `AppState.netWorth`, `fundedAccounts`, `category(id)`, `account(id)`,
@@ -65,8 +65,16 @@ Flutter, Android only. GPL-3.0-or-later.
   Scam and fake-payment warnings: `Scam.kt` (pure Kotlin, no Android imports).
 - Whose account: `AppState.autoWhose` runs after every scan. `Repository.splitForeign` moves messages greeting
   someone else out of the person's accounts (wallets into a `@name`-keyed account, never merged or matched by
-  `accountFor`); `guessWhose` sets business/joint. Only `mine` counts in net worth by default; a person's choice
-  (`whose_by_user_<id>`) is never overridden.
+  `accountFor`); `guessWhose` files business/joint/someone else's without asking. `apart` (business, other, or
+  joint not switched on) keeps an account out of net worth, budgets, reports and exports. `whoseQuestions` and
+  `unnamedAccounts` are only "Confirm" marks in Wallets; a person's choice (`whose_by_user_<id>`) is never overridden.
+  `dropAccount` deletes someone else's account and lists it in `dropped_accounts`, which `importSms` and
+  `SmsAlerts.kt` skip. New per-account settings go in `Repository.accountSettings`.
+- Balance check: `core/analytics/balance_check.dart` puts messages in the bank's order and finds gaps (derived, never
+  stored); `data/balance_repair.dart` books an answer as a manual transaction marked `gap_fill_<id>`, taken back when the
+  real message arrives. Transaction numbers carry their day: `core/sms/reference.dart`.
+- Categories: always file through `Repository.fileTx` (`data/filing.dart`), never `updateTx`. `transactions.filed`: 0 Kise,
+  1 the person for this payee (`payeeKey`), 2 only this one; Kise never changes 1 or 2. `reasonOf` reads the typed reason.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
 
@@ -83,6 +91,7 @@ flutter pub get
 flutter analyze
 flutter test
 flutter build apk --release                      # R8 + resource shrinking are on
+dart compile exe tool/sms_stress.dart -o build/sms_stress; build/sms_stress 1000000 7   # millions of made-up messages, every core
 powershell -File tool/check_manifest.ps1         # fails on any network permission
 powershell -File tool/build_release.ps1          # all of the above, writes dist/<version>/ + SHA256SUMS
 ```

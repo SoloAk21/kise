@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import 'core/languages.dart';
 import 'core/analytics/analytics.dart';
+import 'core/analytics/balance_check.dart';
+import 'core/analytics/unfiled.dart';
 import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
@@ -19,6 +21,8 @@ import 'core/model/models.dart';
 import 'core/owner_name.dart';
 import 'core/sms/providers.dart';
 import 'core/sms/telecom.dart';
+import 'data/balance_repair.dart';
+import 'data/filing.dart';
 import 'data/database.dart';
 import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
@@ -74,6 +78,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   late KeyManager keys;
   late String _dbPath;
   Repository? _repo;
+
+  /// Tests give the state a database without going through the lock screen and the Keystore.
+  @visibleForTesting
+  void useRepository(Repository repo) {
+    _repo = repo;
+    reload();
+  }
+
   Uint8List? _dbKey;
   DateTime? _pausedAt;
   bool busy = false;
@@ -251,6 +263,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
+    _unfiled = null;
     _owner = null;
     spendingCap = null;
     phase = Phase.locked;
@@ -305,6 +320,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _firstRunAlerts().then((_) => syncAlerts());
   }
 
+  /// Shows [r] without keys, files or a phone, for screen tests.
+  @visibleForTesting
+  void openForTest(Repository r) {
+    _repo = r;
+    phase = Phase.ready;
+    reload();
+  }
+
   // ---------------------------------------------------------------- data
   void reload() {
     final r = _repo;
@@ -325,6 +348,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = {for (final a in accounts) a.id: a};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
+    _unfiled = null;
     _owner = null;
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
@@ -344,13 +370,96 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<Recurring> get detectedRecurring => _detected ??= detectRecurring(txs);
   List<PersonSummary> get peopleSummary => _people ??= people(txs);
 
+  List<Unfiled>? _unfiled;
+
+  /// Payments with no real category yet, one entry per payee.
+  List<Unfiled> get toFile => _unfiled ??= unfiled(
+    txs,
+    categories: categories,
+    recurring: detectedRecurring,
+    now: DateTime.now(),
+    answered: repo.chosenCategories().keys.toSet(),
+  );
+
+  /// Whether to offer [toFile] on Home: once a week, never after each payment.
+  bool get fileThisWeek {
+    if (toFile.isEmpty) return false;
+    final seen = int.tryParse(repo.getSetting(_filedSeen) ?? '');
+    return seen == null || DateTime.now().millisecondsSinceEpoch - seen >= 7 * Duration.millisecondsPerDay;
+  }
+
+  static const _filedSeen = 'to_file_seen_at';
+  void toFileSeen() => mutate((r) => r.setSetting(_filedSeen, '${DateTime.now().millisecondsSinceEpoch}'));
+
+  Map<int, BalanceHealth>? _health;
+  List<BalanceGap>? _gaps;
+
+  /// How each of the person's bank and wallet balances follows from its messages.
+  Map<int, BalanceHealth> get balanceHealth => _health ??= () {
+    final events = <int, List<BalanceEvent>>{
+      for (final a in accounts)
+        if (!a.apart && a.providerId != 'cash') a.id: [],
+    };
+    for (final t in txs.reversed) {
+      events[t.accountId]?.add(BalanceEvent.of(t)); // [txs] is newest first.
+    }
+    return {for (final e in events.entries) e.key: checkBalances(e.key, e.value)};
+  }();
+
+  /// Money that moved without a message, with its likely cause, newest first. Without the ones the
+  /// person chose to leave.
+  List<BalanceGap> get balanceGaps => _gaps ??= () {
+    final r = _repo;
+    if (r == null) return const <BalanceGap>[];
+    final open = [
+      for (final h in balanceHealth.values)
+        for (final g in h.gaps)
+          if (!r.gapLeft(g)) g,
+    ]..sort((a, b) => b.to.compareTo(a.to));
+    if (open.isEmpty) return open;
+    final unread = r.unparsed();
+    return [
+      for (final g in open)
+        explainGap(
+          g,
+          providerId: account(g.accountId)!.providerId,
+          wallet: providerById(account(g.accountId)!.providerId)?.isWallet ?? false,
+          unread: unread,
+          all: txs,
+        ),
+    ];
+  }();
+
+  /// The ones worth a line on Home: recent, and not small charges or interest.
+  int get gapCount {
+    final since = DateTime.now().subtract(const Duration(days: 45));
+    return balanceGaps.where((g) => !g.quiet && g.to.isAfter(since)).length;
+  }
+
+  /// When the person last typed the balance of [accountId] themselves.
+  DateTime? balanceTypedAt(int accountId) {
+    final at = int.tryParse(repo.getSetting('anchor_$accountId')?.split('|').last ?? '');
+    return at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+  }
+
   /// Accounts with a known balance, largest first.
   List<Account> get fundedAccounts =>
       accounts.where((a) => a.balance != null && a.inTotal && !a.apart).toList()
         ..sort((a, b) => b.balance!.compareTo(a.balance!));
 
   /// Sum of every known balance on the person's own and joint accounts that count in net worth.
-  double get netWorth => accounts.fold(0, (t, a) => t + (a.inTotal && !a.apart ? a.balance ?? 0 : 0));
+  /// Of a joint account, only the person's share.
+  double get netWorth =>
+      accounts.fold(0, (t, a) => t + (a.inTotal && !a.apart ? (a.balance ?? 0) * shareOf(a) / 100 : 0));
+
+  /// How much of a joint account's balance is the person's, in percent.
+  int shareOf(Account a) => a.whose != Whose.joint
+      ? 100
+      : (int.tryParse(_repo?.getSetting('acct_share_${a.id}') ?? '') ?? 100).clamp(1, 100);
+
+  void setShare(int id, int percent) => mutate(
+    (r) => percent == 100 ? r.deleteSetting('acct_share_$id') : r.setSetting('acct_share_$id', '$percent'),
+  );
 
   /// What open loans change: money people still owe the person, less what they still owe others.
   /// Zero when there are none.
@@ -437,7 +546,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   String? holderName(Account a) {
     final typed = _repo?.getSetting('acct_holder_${a.id}')?.trim();
     if (typed != null && typed.isNotEmpty) return typed;
-    if (!a.apart) return profileName;
+    if (a.whose == Whose.mine || a.whose == Whose.joint) return profileName;
     for (final t in txs) {
       if (t.accountId != a.id || t.raw == null) continue;
       final g = greetingName(t.raw!);
@@ -458,20 +567,61 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void setWhose(int id, Whose whose) {
     repo.setSetting('whose_by_user_$id', '1');
     repo.deleteSetting('whose_auto_$id');
+    repo.deleteSetting('whose_ask_$id');
     whoseQuestions = [for (final q in whoseQuestions) if (q.$1.id != id) q];
     mutate((r) => r.updateAccount(id, whose: whose));
   }
 
-  /// Kise set this account's "whose" from its messages; the person hasn't chosen.
-  bool whoseAuto(int id) => _repo?.getSetting('whose_auto_$id') == '1';
+  /// The person's accounts whose messages never say a name ("Dear Customer"): one opened by someone
+  /// else with this phone's number looks exactly like the person's own, so Kise counts it but marks
+  /// it once to be confirmed.
+  List<Account> get unnamedAccounts => _unnamed;
+  List<Account> _unnamed = const [];
 
-  /// Accounts whose messages greet someone other than the person, with the name they greet.
-  /// Wallets asks whose each one is, until the person answers.
+  /// Kise filed the account right: keep it so, and don't mark it again.
+  void confirmWhose(int id) {
+    repo.setSetting('whose_by_user_$id', '1');
+    repo.deleteSetting('whose_auto_$id');
+    repo.deleteSetting('whose_ask_$id');
+    whoseQuestions = [for (final q in whoseQuestions) if (q.$1.id != id) q];
+    notifyListeners();
+  }
+
+  /// Confirmed as the person's own: not marked again.
+  void confirmMine(Iterable<Account> list) {
+    for (final a in list) {
+      repo.setSetting('whose_ok_${a.id}', '1');
+    }
+    _unnamed = const [];
+    notifyListeners();
+  }
+
+  /// Removes someone else's account and stops reading its messages (see [Repository.dropAccount]).
+  Future<void> dropAccount(int id) async {
+    whoseQuestions = [for (final q in whoseQuestions) if (q.$1.id != id) q];
+    mutate((r) => r.dropAccount(id));
+    await syncAlerts();
+    await runAutoBackupIfDue(force: true); // The newest backup must not keep what was just removed.
+  }
+
+  Future<void> readDroppedAgain(String provider, String key) async {
+    repo.readDroppedAgain(provider, key);
+    await syncAlerts();
+    notifyListeners();
+    await importNew();
+  }
+
+  /// Kise set this account's "whose" from its messages; the person hasn't chosen.
+  bool whoseAuto(int id) =>
+      _repo?.getSetting('whose_auto_$id') == '1' || _repo?.getSetting('whose_ask_$id') == '1';
+
+  /// Accounts Kise filed as someone else's or joint without being sure, with the name they greet.
+  /// They are already filed; Wallets only marks them until the person confirms or changes it.
   List<(Account, String)> whoseQuestions = const [];
 
   /// Reads each account's greetings and sets what they make plain: a company greeted
-  /// ("Dear ABC TRADING PLC") is a business account, two people greeted is a joint one. An account
-  /// that greets another person by name is only asked about. Accounts the person set are left alone.
+  /// ("Dear ABC TRADING PLC") is a business account, two people greeted is a joint one, and
+  /// another person greeted is someone else's. Accounts the person set are left alone.
   void autoWhose() {
     final r = _repo;
     if (r == null) return;
@@ -485,7 +635,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     // Banks write names in Latin letters: a name typed in Ge'ez can't be compared with them.
     final typed = typedName?.split(' ').first;
     final latinTyped = typed != null && RegExp(r'^[A-Za-z]').hasMatch(typed);
-    final owner = latinTyped ? typed : detectedName?.split(' ').first;
+    final owner = latinTyped
+        ? typed
+        : (typed == null ? null : greetedLike(typed, raws.values.expand((e) => e))) ?? detectedName?.split(' ').first;
+    final full = (latinTyped ? typedName : detectedName)?.split(' ') ?? const [];
+    final father = full.length > 1 && owner != null && sameFirstName(full.first, owner) ? full[1] : null;
     // Messages that greet someone else (a friend's SIM in this phone) leave the person's accounts first.
     if (owner != null && r.splitForeign(owner)) {
       _owner = null;
@@ -498,25 +652,75 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       if (a.providerId == 'cash' || r.getSetting('whose_by_user_${a.id}') == '1') continue;
       final mine = raws[a.id];
       if (mine == null) continue;
-      final guess = guessWhose(mine, owner);
+      final guess = guessWhose(mine, owner, father);
       final set = switch (guess) {
         WhoseGuess.business => Whose.business,
         WhoseGuess.joint => Whose.joint,
         _ => null,
       };
-      if (set != null && a.whose == Whose.mine) {
+      final asked = r.getSetting('whose_ask_${a.id}') == '1';
+      if (set != null && (a.whose == Whose.mine || asked)) {
         r.updateAccount(a.id, whose: set);
         r.setSetting('whose_auto_${a.id}', '1');
+        r.deleteSetting('whose_ask_${a.id}');
         changed = true;
-      } else if (guess == WhoseGuess.someoneElse && a.whose == Whose.mine) {
+      } else if (guess == WhoseGuess.someoneElse && (a.whose == Whose.mine || asked)) {
         final name = greetedName(mine);
         if (name != null) asks.add((a, name));
       }
     }
     // If every account that greets anyone greets someone else, it is the name Kise has that is wrong.
     final greeting = accounts.where((a) => raws.containsKey(a.id) && greetedName(raws[a.id]!) != null).length;
-    whoseQuestions = asks.length >= greeting ? const [] : asks;
-    changed ? reload() : notifyListeners();
+    final filed = asks.length >= greeting ? const <(Account, String)>[] : asks;
+    // An account that greets someone else is filed as theirs, out of the person's figures. It comes
+    // back by itself if the messages no longer say so (Kise had the person's name wrong).
+    final open = {for (final q in filed) q.$1.id};
+    for (final a in accounts) {
+      final asked = r.getSetting('whose_ask_${a.id}') == '1';
+      if (asked == open.contains(a.id) || r.getSetting('whose_by_user_${a.id}') == '1') continue;
+      if (asked) {
+        r.deleteSetting('whose_ask_${a.id}');
+        // Turned into a joint or business account above: that stands.
+        if (a.whose == Whose.other) r.updateAccount(a.id, whose: Whose.mine);
+      } else {
+        r.setSetting('whose_ask_${a.id}', '1');
+        r.updateAccount(a.id, whose: Whose.other);
+      }
+      changed = true;
+    }
+    final banks = accounts.where((a) => a.providerId != 'cash').toList();
+    final heard = {for (final t in txs) if (!t.manual && t.raw != null) t.accountId};
+    _unnamed = banks.length < 2
+        ? const []
+        : [
+            for (final a in banks)
+              if (a.whose == Whose.mine &&
+                  heard.contains(a.id) &&
+                  greetedName(raws[a.id] ?? const []) == null &&
+                  r.getSetting('whose_by_user_${a.id}') != '1' &&
+                  r.getSetting('whose_ok_${a.id}') != '1')
+                a,
+          ];
+    if (changed) reload();
+    whoseQuestions = [
+      for (final a in accounts)
+        if (whoseAuto(a.id) && r.getSetting('whose_by_user_${a.id}') != '1')
+          if (_doubt(a, raws[a.id] ?? const [], owner) case final name?) (a, name),
+    ];
+    if (!changed || whoseQuestions.isNotEmpty) notifyListeners();
+  }
+
+  /// The name behind a filing Kise isn't sure of, or null when the messages leave no doubt: two
+  /// names on one greeting, or at least three greetings that all name someone else.
+  String? _doubt(Account a, List<String> raws, String? owner) {
+    if (a.whose != Whose.other && a.whose != Whose.joint) return null;
+    if (a.whose == Whose.joint && guessWhose(raws, owner) == WhoseGuess.joint) return null;
+    final people = [
+      for (final raw in raws) ?greetedPerson(raw),
+    ];
+    final others = owner == null ? people : people.where((g) => !sameFirstName(g.first, owner)).toList();
+    if (a.whose == Whose.other && others.length >= 3 && others.length == people.length) return null;
+    return (others.firstOrNull ?? people.firstOrNull)?.full;
   }
 
   void setProfileName(String name) {
@@ -567,6 +771,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             alias: '${muted.contains(p.id) ? 'muted' : p.id}\u0001${providerName(p.id, lang)}',
         for (final e in customSenders.entries) e.key: '${e.value}\u0001${providerName(e.value, lang)}',
       },
+      dropped: [for (final (p, k) in _repo?.droppedAccounts ?? const <(String, String)>[]) '$p|$k'],
       publicText: l.alertPublic,
       channel: l.alertChannel,
       balanceLabel: l.alertBalance,
@@ -1295,6 +1500,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
+    _unfiled = null;
     _owner = null;
     phase = Phase.onboarding;
     notifyListeners();

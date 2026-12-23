@@ -258,16 +258,6 @@ class LOm extends L {
       'Herregoota kee gidduutti maallaqa yeroo socharsitu';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Kanneen \"$name\" qaban hundaaf ramaddii kanatti haa fayyadamu?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return 'Sochiiwwan wal fakkaatan $count jijjiiraman';
-  }
-
-  @override
   String get budgets => 'Baajata ji\'aa';
 
   @override
@@ -472,7 +462,7 @@ class LOm extends L {
 
   @override
   String get rulesEmpty =>
-      'Yeroo ramaddii filattee \"yeroo hunda\" tuqxu, seerri asitti mul\'ata.';
+      'Yeroo kaffaltii tokkoof ramaddii kennitu, maqaan namichaa asitti mul\'ata; kan hafan Kiseen akkasuma ramada.';
 
   @override
   String get newCategory => 'Ramaddii haaraa';
@@ -592,9 +582,6 @@ class LOm extends L {
 
   @override
   String get onlyThisOne => 'Kana qofa';
-
-  @override
-  String get always => 'Yeroo hunda';
 
   @override
   String get restoreAction => 'Deebisi';
@@ -2334,7 +2321,7 @@ class LOm extends L {
 
   @override
   String get whoseJointBody =>
-      'Hiriyaa gaa\'elaa ykn maatii waliin kan qooddattu. Akka kan keetiitti lakkaa\'ama.';
+      'Hiriyaa gaa\'elaa ykn maatii waliin kan qooddattu. Yoo ati hin banne ida\'ama kee keessatti hin lakkaa\'amu.';
 
   @override
   String get whoseBusiness => 'Kan daldalaa';
@@ -2360,16 +2347,6 @@ class LOm extends L {
 
   @override
   String get whoseAuto => 'Ergaa baankii irraa kan murtaa\'e';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account herrega eenyuuti?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Ergaan isaa si utuu hin taane $name waama. Tuqii filadhu: kan waloo, kan daldalaa, kan nama biraa ykn kan kee.';
-  }
 
   @override
   String get receiptTitle => 'Odeeffannoo nagahee dabali';
@@ -2712,4 +2689,297 @@ class LOm extends L {
   @override
   String get faqLostA =>
       '1. Bilbila ykn kompiitara kamiyyuu irratti google.com/android/find banii herrega Google keetiin seeni. Bilbilicha fagootti cufuu ykn haquu dandeessa.\n2. Siim kaardichi akka cufamu dhaabbata bilbilaa kee gaafadhu; baankii fi waalleetii keettis himi.\n3. Odeeffannoon Kisee bilbila bade irratti akka iccitaa\'etti hafa; cufaan appii yoo hojjechaa jiraate, ashaaraa qubaa ykn cufaa iskiriinii gaafata.\n4. Bilbila haaraa irratti herrega Google sanaan seeni, Kisee fe\'iitii kuusaa kee deebisi.';
+
+  @override
+  String get smsDisclosure =>
+      'Kiseen ergaa baankii fi waalleetii kee argachuuf SMS bilbila kana irra jiru ni dubbisa; achiis gara haftee herregaa, baajataa fi gabaasaatti jijjiira. Beeksisa maallaqaa fi akeekkachiisa gowwoomsaa agarsiisuuf, yeroo Kiseen cufamee jirutti illee ergaa haaraa yeroo ga\'u ni ilaala. Wanti bilbila kee keessaa gara alaatti ergamu hin jiru.';
+
+  @override
+  String get checkUpdatesPlay => 'Kisee Google Play irratti bana';
+
+  @override
+  String get privacyPolicy => 'Imaammata dhuunfaa';
+
+  @override
+  String get privacyPolicyBody =>
+      'Kiseen maal akka dubbisuu fi eessa akka taa\'u. Browser keetiin banama';
+
+  @override
+  String get smsAgree => 'Waliin gala, itti fufi';
+
+  @override
+  String get countJointBody =>
+      'Yoo banamu: maallaqni fi kaffaltiin isaa qabeenya waliigalaa, baajataa fi gabaasa keessatti akka kan keetiitti lakkaa\'ama.';
+
+  @override
+  String get apartJoint =>
+      'Herrega waloo hin lakkaa\'amne irra waan jiruuf ida\'ama kee keessatti hin lakkaa\'amu';
+
+  @override
+  String get unnamedBody =>
+      'Ergaan kun herregni kan eenyuu akka ta\'e hin ibsu. Kan kee hin taane yoo jiraate tuqi.';
+
+  @override
+  String get unnamedWhich => 'Kamtu kan kee qofa miti?';
+
+  @override
+  String get myShare => 'Qooda koo';
+
+  @override
+  String get myShareBody =>
+      'Hafteen kana keessaa qabeenya waliigalaa kee keessatti kan lakkaa\'amu';
+
+  @override
+  String get dropAccount => 'Balleessiitii dubbisuu dhaabi';
+
+  @override
+  String get dropAccountBody =>
+      'Iccitii nama biraatiif: Kiseen herrega kana ni irraanfata';
+
+  @override
+  String get dropAccountAsk =>
+      'Kiseen herrega kana fi kaffaltii isaa hunda haqa, kana booda ergaa isaa ni darba. Ergaawwan bilbila kee keessa turu. Irra deebi\'ee dubbisuuf: Qindaa\'ina > Herregoota.';
+
+  @override
+  String get droppedTitle => 'Herregoota Kiseen hin dubbifne';
+
+  @override
+  String get readAgain => 'Irra deebi\'ii dubbisi';
+
+  @override
+  String get exOthers => 'Herregoota kan koo hin taanes dabali';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Ergaan isaa $name jedhee waama. Ida\'ama kee keessatti hin lakkaa\'amu.';
+  }
+
+  @override
+  String get gapTitle => 'Garaagarummaa haftee';
+
+  @override
+  String get gapHelp =>
+      'Hafteen baankii ergaawwan Kiseen dubbise caalaa jijjiirameera. Hafteen ati argitu ammas kan baankichaati; kan hanqate galmee sochii maallaqaa qofa.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Garaagarummaan haftee $count jiru',
+      one: 'Garaagarummaan haftee 1 jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ergaa malee ba\'eera';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ergaa malee galeera';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return '$from fi $to gidduutti';
+  }
+
+  @override
+  String get gapWhyCash =>
+      'Maallaqa callaa ATM irraa ba\'e ykn kaffaltii kaardii ta\'uu hin oolu.';
+
+  @override
+  String get gapWhyUnread =>
+      'Guyyoota kana ergaan Kiseen dubbisuu dadhabe jira; isa ta\'uu danda\'a.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'Hammi wal fakkaatu herrega $account kee irratti socho\'eera.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return '$amount Kiseen lakkaa\'e haftee baankii hin jijjiirre; yeroo lama lakkaa\'amuu danda\'a.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount galiin akka baasiitti, ykn baasiin akka galiitti galmaa\'e fakkaata.';
+  }
+
+  @override
+  String get gapWhyOther =>
+      'Ergaan bilbila kana hin geenye jiraachuu danda\'a.';
+
+  @override
+  String get gapCash => 'Maallaqa callaadha';
+
+  @override
+  String get gapFee => 'Kaffaltii baankiiti';
+
+  @override
+  String get gapSpent => 'Waan ani kaffaledha';
+
+  @override
+  String get gapGot => 'Maallaqa ani argadhedha';
+
+  @override
+  String get gapInterest => 'Dhala ykn bu\'aadha';
+
+  @override
+  String get gapOwn => 'Herrega koo gidduutti';
+
+  @override
+  String get gapRead => 'Ergicha ilaali';
+
+  @override
+  String get gapSee => 'Ilaali';
+
+  @override
+  String get gapRemove => 'Haqi';
+
+  @override
+  String get gapTurn => 'Sirreessi';
+
+  @override
+  String get gapOther => 'Waan biraati';
+
+  @override
+  String get gapLeave => 'Akkasumatti dhiisi';
+
+  @override
+  String get gapAdded =>
+      'Dabalameera. Ergaan dhugaa booda yoo dhufe Kiseen isaan bakka buusa.';
+
+  @override
+  String get gapFixed => 'Sirreeffameera';
+
+  @override
+  String gapCharges(String amount) {
+    return 'Kaffaltii baankii fakkaata: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'Dhala ykn bu\'aa fakkaata: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hammoota xixiqqoo ergaan hin ibsine $count',
+      one: 'Hamma xiqqaa ergaan hin ibsine 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Hunda dabali';
+
+  @override
+  String get balMatches => 'Baankii waliin wal sima';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Dhuma irratti ergaa $date waliin wal bira qabame';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Baankii waliin garaagarummaa $count qaba',
+      one: 'Baankii waliin garaagarummaa 1 qaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'Hafteen kan baankichaati. Kan hanqate ilaali.';
+
+  @override
+  String get balStated => 'Haftee baankii ofii isaa';
+
+  @override
+  String balStatedOn(String date) {
+    return 'Ergaa $date irraa';
+  }
+
+  @override
+  String get balWorkedOut => 'Kiseen shallagame';
+
+  @override
+  String get balWorkedOutBody =>
+      'Ergaawwan kun haftee hin ibsan. Darbee darbee appii baankii ykn waalleetii keetii ilaaliitii waan inni agarsiisu galchi.';
+
+  @override
+  String get balConfirm => 'Haftee kana mirkaneessuun yeroon isaa ga\'eera';
+
+  @override
+  String get payRefBody =>
+      'Lakkoofsi galmee kaffaltichaa guyyaa ergaa kanaa waliin wal hin simu. Ergaa duraanii ykn soba ta\'uu danda\'a.';
+
+  @override
+  String get fileTitle => 'Kun maaliif kaffalaman?';
+
+  @override
+  String get fileHelp =>
+      'Nama ykn suuqii tokkoof al tokko deebisi; kan darbes kan dhufus Kiseen ofumaan ramada.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan ramaddii hin qabne $count jiru',
+      one: 'Kaffaltiin ramaddii hin qabne 1 jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return 'Ji\'a ji\'aan $amount. Kiraa dhaa?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan $count',
+      one: 'Kaffaltii 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Kan biraa';
+
+  @override
+  String get fileLeave => 'Akkuma jirutti dhiisi';
+
+  @override
+  String get fileDone => 'Hundi ramaddii qaba';
+
+  @override
+  String get fileNoName => 'Kaffaltii maqaa hin qabne';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kaffaltiiwwan $name $count kan biroos ramadamaniiru',
+      one: 'Kaffaltiin $name 1 kan biraas ramadameera',
+      zero: 'Kana booda kaffaltiin $name akkasitti ramadama',
+    );
+    return '$_temp0';
+  }
 }

@@ -1,0 +1,4 @@
+- Kise now explains why it needs your SMS, and that nothing leaves your phone, every time before it asks for the permission.
+- Settings > About has a short privacy policy.
+- If you installed Kise from Google Play, "Check for updates" opens Google Play.
+- About shows the correct build number.

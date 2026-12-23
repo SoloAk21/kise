@@ -170,17 +170,141 @@ const _hints = <String, List<String>>{
   'Salary': ['salary', 'payroll', 'ደመወዝ', 'wage', 'per diem'],
 };
 
+/// Words people type as the reason of a transfer, in the languages they type them in. Only looked for
+/// in the reason itself: "buna" is also a bank, "lij" part of many names.
+const _reasonHints = <String, List<String>>{
+  'Rent & home': ['rent', 'kiray', 'kira', 'kiraa', 'kiro', 'ኪራይ', 'ክራይ'],
+  'Education': [
+    'school',
+    'tuition',
+    'timhirt',
+    'timihirt',
+    'temhirt',
+    'barnoota',
+    'waxbarasho',
+    'course',
+    'registration',
+    'ትምህርት',
+  ],
+  'Food & groceries': [
+    'food',
+    'lunch',
+    'dinner',
+    'breakfast',
+    'coffee',
+    'buna',
+    'migib',
+    'megeb',
+    'mesa',
+    'asbeza',
+    'grocery',
+    'groceries',
+    'nyaata',
+    'cunto',
+    'ምግብ',
+    'አስቤዛ',
+    'ምሳ',
+    'እራት',
+    'ቁርስ',
+    'ቡና',
+    'መግቢ',
+  ],
+  'Family & gifts': [
+    'gift',
+    'birthday',
+    'wedding',
+    'family',
+    'mom',
+    'mother',
+    'mum',
+    'dad',
+    'father',
+    'brother',
+    'sister',
+    'serg',
+    'lidet',
+    'maatii',
+    'kennaa',
+    'qoys',
+    'ስጦታ',
+    'ቤተሰብ',
+    'ሰርግ',
+    'ልደት',
+    'ለእናቴ',
+    'ለአባቴ',
+    'ስድራ',
+    'ህያብ',
+  ],
+  'Health': [
+    'medicine',
+    'medication',
+    'doctor',
+    'hikmna',
+    'hikimina',
+    'medhanit',
+    'qoricha',
+    'daawo',
+    'ህክምና',
+    'ሕክምና',
+    'መድኃኒት',
+    'መድሃኒት',
+  ],
+  'Transport': ['taxi', 'transport', 'fare', 'ticket', 'geejjiba', 'gaadiid', 'ታክሲ', 'ትራንስፖርት', 'ቲኬት'],
+  'Car & fuel': ['benzin', 'nafta', 'fuel', 'ቤንዚን', 'ናፍጣ', 'ነዳጅ'],
+  'Bills & utilities': ['electricity', 'electric', 'water', 'mebrat', 'wuha', 'bill', 'መብራት', 'ውሃ', 'ውኃ'],
+  'Charity & faith': ['asrat', 'zekat', 'zeka', 'sadaka', 'ምጽዋት', 'አስራት', 'ዘካ'],
+  'Loan repayment': ['debt', 'repay', 'repayment', 'eda', 'idaa', 'deyn', 'ዕዳ', 'እዳ'],
+  'Shopping': ['clothes', 'clothing', 'shoes', 'dress', 'libs', 'chama', 'uffata', 'dhar', 'ልብስ', 'ጫማ', 'ክዳን'],
+  'Salary': ['salary', 'payroll', 'wage', 'demoz', 'demewoz', 'mindaa', 'mushahar', 'ደመወዝ', 'ደሞዝ'],
+};
+
+final _reasonRe = RegExp(
+  r'(?:\b(?:reason|remark|narration|narrative|purpose|description)|ምክንያት)\s*[:\-–፡፦]+\s*([^\n,.;።]{2,60})',
+  caseSensitive: false,
+);
+
+/// What a bank writes there by itself says how the money moved, not what it was for.
+final _bankReason = RegExp(
+  r'^(?:pos|atm|cash|internet|transfer|payment|mobile|telebirr|own account|fund|p2p|b2c|account)\b',
+  caseSensitive: false,
+);
+
+/// The reason the sender typed ("Reason: kiray"), or null.
+String? reasonOf(String text) {
+  final r = _reasonRe.firstMatch(text)?.group(1)?.trim();
+  return r == null || _bankReason.hasMatch(r) ? null : r;
+}
+
+/// Payments to one payee that belong together: cash taken out at a shop and things bought there are
+/// not the same.
+String payeeKey(Direction direction, TxKind kind, String name) {
+  final group = switch (kind) {
+    TxKind.withdrawal || TxKind.airtime || TxKind.loan => kind.name,
+    _ => 'pay',
+  };
+  return '${direction.name}|$group|${name.trim().toLowerCase()}';
+}
+
 class Categorizer {
   /// [learned] maps a lower-case counterparty to the category used most for it so far,
-  /// so a person you once filed under "Family & gifts" stays there.
-  Categorizer({required List<Rule> rules, required List<Category> categories, Map<String, int> learned = const {}})
-    : _rules = [...rules]..sort((a, b) => b.priority.compareTo(a.priority)),
-      _byName = {for (final c in categories) c.name: c.id},
-      _income = {for (final c in categories) c.id: c.isIncome},
-      _learned = learned;
+  /// so a person you once filed under "Family & gifts" stays there. [chosen] maps a [payeeKey] to the
+  /// category the person filed that payee under themselves, which wins over everything else.
+  Categorizer({
+    required List<Rule> rules,
+    required List<Category> categories,
+    Map<String, int> learned = const {},
+    this.chosen = const {},
+  }) : _rules = [...rules]..sort((a, b) => b.priority.compareTo(a.priority)),
+       _byName = {for (final c in categories) c.name: c.id},
+       _income = {for (final c in categories) c.id: c.isIncome},
+       _learned = learned;
 
-  static final Map<String, RegExp> _hintRes = {
-    for (final e in _hints.entries)
+  final Map<String, int> chosen;
+
+  static final _hintRes = _patterns(_hints), _reasonRes = _patterns(_reasonHints);
+
+  static Map<String, RegExp> _patterns(Map<String, List<String>> hints) => {
+    for (final e in hints.entries)
       e.key: RegExp(
         e.value
             .map((k) {
@@ -216,7 +340,8 @@ class Categorizer {
   }
 
   /// The category for one transaction. In order: the person's own rules; a hint in the other
-  /// party's name; the category this party was filed under before; a hint in the message itself;
+  /// party's name; the reason the sender typed; the category this party was filed under before; a hint
+  /// in the message itself;
   /// then the kind of transaction. [legacy] reproduces the order used up to build 28, only to tell
   /// which saved categories Kise chose (and may now improve) from ones the person picked.
   int? categorize({
@@ -225,7 +350,12 @@ class Categorizer {
     required Direction direction,
     required TxKind kind,
     bool legacy = false,
+    String? reason,
   }) {
+    if (!legacy && counterparty != null && chosen.isNotEmpty) {
+      final id = chosen[payeeKey(direction, kind, counterparty)];
+      if (id != null) return id;
+    }
     final cp = (counterparty ?? '').toLowerCase();
     final body = (legacy ? text : clean(text)).toLowerCase();
     final hay = '$cp $body';
@@ -235,15 +365,23 @@ class Categorizer {
       if (p.isNotEmpty && hay.contains(p)) return r.categoryId;
     }
 
-    int? hint(String s) {
-      for (final e in _hints.entries) {
+    int? hint(String s, [Map<String, RegExp>? from]) {
+      for (final e in (from ?? _hintRes).entries) {
         final id = _byName[e.key];
         if (id == null) continue;
         final salary = e.key == 'Salary';
         if (salary != (direction == Direction.credit)) continue;
-        if (_hintRes[e.key]!.hasMatch(s)) return id;
+        if (e.value.hasMatch(s)) return id;
       }
       return null;
+    }
+
+    // What the sender wrote it was for ("Reason: kiray") says more than how payments to this person
+    // were filed before.
+    if (!legacy && (kind == TxKind.transfer || kind == TxKind.other)) {
+      final why = (reason ?? reasonOf(text))?.toLowerCase();
+      final id = why == null ? null : hint(why, _reasonRes) ?? hint(why);
+      if (id != null) return id;
     }
 
     // A payee Kise knows (an insurer, the revenue office, EEU) decides it, unless the person

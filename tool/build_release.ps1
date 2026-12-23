@@ -10,6 +10,15 @@ if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 & $flutter analyze
 if ($LASTEXITCODE -ne 0) { throw "analyze failed" }
 
+# A million new messages every time (about a minute on four cores): one read wrongly, a gap in a balance
+# missed or a false alarm too many, and there is no release.
+$dart = Join-Path (Split-Path (Get-Command $flutter).Source) 'cache\dart-sdk\bin\dart.exe'
+New-Item -ItemType Directory -Force build | Out-Null
+& $dart compile exe tool/sms_stress.dart -o build/sms_stress.exe
+if ($LASTEXITCODE -ne 0) { throw "sms_stress did not compile" }
+& build/sms_stress.exe 1000000 (Get-Random -Minimum 1000 -Maximum 1000000)
+if ($LASTEXITCODE -ne 0) { throw "messages were read wrongly (above); the seed in the first line repeats the run" }
+
 # Version codes: 10000 + build * 10 + CPU digit (universal 0, armeabi-v7a 1, arm64-v8a 2, x86_64 4).
 # Any file of a newer build updates any file of an older one, whichever was installed, and within a
 # build a CPU-specific APK updates the universal one. The old scheme (CPU * 1000 + build, universal

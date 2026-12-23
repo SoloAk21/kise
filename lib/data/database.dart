@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:sqlite3/sqlite3.dart';
 
-const schemaVersion = 8;
+const schemaVersion = 9;
 
 /// Columns of every table. Backups are restored through this whitelist only.
 const tableColumns = <String, List<String>>{
@@ -14,7 +14,7 @@ const tableColumns = <String, List<String>>{
   'transactions': [
     'id', 'account_id', 'sms_id', 'provider', 'direction', 'kind', 'amount', 'fee', 'vat',
     'balance_after', 'counterparty', 'reference', 'occurred_at', 'category_id', 'note', 'raw',
-    'is_manual', 'is_excluded', 'deleted_at', 'splits', 'review',
+    'is_manual', 'is_excluded', 'deleted_at', 'splits', 'review', 'filed',
   ],
   'rules': ['id', 'pattern', 'category_id', 'priority'],
   'budgets': ['id', 'category_id', 'monthly_limit', 'rollover'],
@@ -27,7 +27,7 @@ const tableColumns = <String, List<String>>{
 };
 
 /// Values for columns added after schema 1, used when restoring an older backup.
-const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0, 'in_total': 1, 'deleted_at': null, 'splits': null, 'review': 0, 'whose': 'mine'};
+const columnDefaults = <String, Object?>{'kind': 'manual', 'account_ids': '', 'rollover': 0, 'in_total': 1, 'deleted_at': null, 'splits': null, 'review': 0, 'filed': 0, 'whose': 'mine'};
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS accounts(
@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS transactions(
   counterparty TEXT, reference TEXT, occurred_at INTEGER NOT NULL,
   category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, note TEXT, raw TEXT,
   is_manual INTEGER NOT NULL DEFAULT 0, is_excluded INTEGER NOT NULL DEFAULT 0, deleted_at INTEGER, splits TEXT, review INTEGER NOT NULL DEFAULT 0,
+  filed INTEGER NOT NULL DEFAULT 0,
   UNIQUE(provider, reference));
 CREATE INDEX IF NOT EXISTS tx_time ON transactions(occurred_at DESC);
 CREATE TABLE IF NOT EXISTS rules(
@@ -185,5 +186,9 @@ CREATE TABLE IF NOT EXISTS recurring(
   if (from < 8) {
     // Whose money an account holds: 'mine', 'joint', 'business' or 'other' (someone else's).
     db.execute("ALTER TABLE accounts ADD COLUMN whose TEXT NOT NULL DEFAULT 'mine';");
+  }
+  if (from < 9) {
+    // Who chose the category: 0 Kise, 1 the person for this payee, 2 the person for this one only.
+    db.execute('ALTER TABLE transactions ADD COLUMN filed INTEGER NOT NULL DEFAULT 0;');
   }
 }

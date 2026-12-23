@@ -4,6 +4,10 @@ One 192x192 WebP per provider id (see lib/core/sms/providers.dart). Kise draws i
 logos with their own square background fill the whole square; transparent logos sit in the middle
 72 % so they don't touch the edge. A provider without a file gets a monogram in its brand colour.
 
+The large faint logo on an account's card is a separate one-colour shape without the background,
+assets/marks/<id>.webp. After adding or replacing a logo here, run `python tool/make_marks.py <id>`
+and look at the result (a test fails while a logo has no mark).
+
 Sources (downloaded 2026-12-15 from each provider's own website or its official Google Play listing):
 official sites: abay, ahadu, awash, berhan, boa, bunna, coop, enat, global, hibret, nib, oromia, siinqee,
 amhara, zamzam, zemen, ebirr. Google Play app icons published by the provider: cbe, telebirr, cbebirr,

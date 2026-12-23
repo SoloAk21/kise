@@ -221,4 +221,44 @@ void main() {
     p = read('telebirr', 'Dear Abebe You have re\u200Bceived ETB 50.00 from Hana Girma(2519****1234) on 01/12/2026 10:00:00. Your transaction number is DK12AB34CD. Your current E-Money Account balance is ETB 150.00.');
     expect((p.direction, p.amount, p.counterparty), (Direction.credit, 50.0, 'Hana Girma'));
   });
+
+  test('build 55: a long package name, names after a till number and between two accounts', () {
+    var p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 25.00 for package Weekly Birr 25 for 84Min from telebirr to be expired after 7 days with 42Min night package bonus purchase made for 911223344 on 01/12/2026 10:00:00. Your transaction number is DL12AB34CD. Your current balance is ETB 150.00.',
+    );
+    expect((p.kind, p.amount, p.balance), (TxKind.airtime, 25.0, 150.0));
+    expect(p.counterparty, startsWith('Weekly Birr 25'));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 300.00 for\n1234 - SAMPLE TRADING System PLC service on 01/12/2026 10:00:00. Your transaction number is DL12AB34CE. Your current balance is ETB 150.00.',
+    );
+    expect(p.counterparty, contains('Trading System PLC'));
+    p = read(
+      'tsedey',
+      'Dear Customer, You have Transfered 500.00 ETB from 1*****1234 to HANA GIRMA account no 1*****5678. Service fee(including 0% VAT) is 0.00. Your Available balance is 1,500.00',
+    );
+    expect((p.direction, p.amount, p.balance, p.counterparty), (Direction.debit, 500.0, 1500.0, 'Hana Girma'));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 400.00 for Fayda Card Printing Service on 01/12/2026 10:00:00. Your Pick up Location is Addis Ababa. Your transaction number is DL12AB34CF. Your current balance is ETB 150.00.',
+    );
+    expect((p.kind, p.counterparty), (TxKind.payment, 'Fayda Card Printing Service'));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 5.00 for package purchase made for 911223344 on 01/12/2026 10:00:00. Your transaction number is DL12AB34CG. Your current balance is ETB 150.00.',
+    );
+    expect((p.kind, p.counterparty), (TxKind.airtime, null));
+    p = read(
+      'cbebirr',
+      'Dear Abebe, you paid 250.00Br. to 123456 - The Sample Office of Ethiopia in the General Head Payment on 01/12/26 10:00Txn ID DL12AB34CH.Your CBE Birr account balance is 90.00Br. Thank you!',
+    );
+    expect((p.kind, p.amount, p.balance), (TxKind.payment, 250.0, 90.0));
+    expect(p.counterparty, startsWith('The Sample Office'));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 90.00 for goods purchased from 1234 - SAMPLE SHOP on 01/12/2026 10:00:00. Your transaction number is DT2AGENTJ5. Your current balance is ETB 150.00.',
+    );
+    expect(p.kind, TxKind.payment, reason: 'a word inside a transaction number');
+  });
 }

@@ -15,7 +15,7 @@ Repo: https://github.com/SoloAk21/kise.git
 
 Builds:
   - versionName: 1.0.0
-    versionCode: 52
+    versionCode: 55
     commit: v1.0.0
     output: build/app/outputs/flutter-apk/app-release.apk
     srclibs:
@@ -36,4 +36,4 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 CurrentVersion: 1.0.0
-CurrentVersionCode: 52
+CurrentVersionCode: 55

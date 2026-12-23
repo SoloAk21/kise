@@ -1,0 +1,4 @@
+- Kise works out whose each account is from the names in the bank's messages, and marks the ones to confirm.
+- Joint and other people's accounts stay out of net worth, budgets, reports and exports. A joint one can be switched on, with your share.
+- Remove someone else's account and stop reading its messages.
+- A name typed in Amharic letters now matches the bank's spelling.

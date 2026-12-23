@@ -69,8 +69,25 @@ void main() {
       expect(guessWhose(['Dear Abeb$body', 'Dear Abebe$body'], 'Abebe'), isNull); // one letter off
       expect(guessWhose(['Dear Customer$body', 'Dear Valued Customer$body'], 'Abebe'), isNull);
       expect(guessWhose(['Dear Meron$body'], 'Abebe'), isNull); // once is not enough
+      // Another Abebe: a different father's name. An initial or a spelling slip is not.
+      expect(guessWhose(List.filled(3, 'Dear ABEBE TESFAYE,$body'), 'Abebe', 'Kebede'), WhoseGuess.someoneElse);
+      expect(guessWhose(List.filled(3, 'Dear Abebe K.$body'), 'Abebe', 'Kebede'), isNull);
+      expect(guessWhose(List.filled(3, 'Dear ABEBE KEBEDDE,$body'), 'Abebe', 'Kebede'), isNull);
+      expect(guessWhose(List.filled(3, 'Dear Abe$body'), 'Abebe'), isNull);
       expect(guessWhose(['Dear Meron$body', 'Dear Meron$body'], null), isNull); // the person unknown
       expect(guessWhose(['Dear Abebe You have received ETB 150.00 from Sara Ali.'], 'Abebe'), isNull);
     });
+  });
+
+  test("a name typed in Ge'ez letters matches the bank's Latin spelling", () {
+    for (final (g, l) in const [
+      ('ሰለሞን', 'Solomon'), ('አበበ', 'ABEBE'), ('ዮሐንስ', 'Yohannes'), ('ኃይሌ', 'Haile'), ('ተስፋዬ', 'Tesfaye'), //
+      ('ፀጋዬ', 'Tsegaye'), ('መሐመድ', 'Mohammed'), ('ኤልያስ', 'Elias'), ('ሙሉጌታ', 'Mulugeta'), ('ትዕግስት', 'Tigist'),
+    ]) {
+      expect(nameSounds(g), nameSounds(l), reason: '$g / $l');
+    }
+    expect(nameSounds('ሰለሞን'), isNot(nameSounds('Yohannes')));
+    expect(greetedLike('ሰለሞን', ['Dear Meron you paid', 'Dear Meron you paid', 'Dear SOLOMON you paid']), 'Solomon');
+    expect(greetedLike('ሰለሞን', ['Dear Meron you paid']), isNull);
   });
 }

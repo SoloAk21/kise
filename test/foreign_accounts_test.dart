@@ -2,9 +2,14 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kise/app_state.dart';
+import 'package:kise/core/crypto/crypto.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/data/database.dart';
 import 'package:kise/data/repository.dart';
+import 'package:kise/security/key_manager.dart';
+
+import 'key_manager_test.dart' show FakeWrapper;
 
 // Made-up people and numbers only.
 RawSms sms(int id, String from, String body) =>
@@ -24,6 +29,7 @@ String cbeOut(String name, String acct, num amount, num bal) =>
     'Your Current Balance is ETB ${bal.toStringAsFixed(2)}. Thank you for Banking with CBE!';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;
   late Repository r;
   setUp(() {
@@ -178,5 +184,131 @@ void main() {
     final sent = r.transactions().where((t) => t.amount == 2000 && t.direction == Direction.debit).single;
     expect(sent.excluded, isFalse);
     expect(accts('telebirr').singleWhere((a) => a.whose == Whose.mine).balance, 200);
+  });
+
+  group('filed without asking', () {
+    late AppState s;
+    void open() {
+      s = AppState()
+        ..keys = KeyManager(FakeWrapper(), File('${dir.path}/keys.json'), kdf: KdfParams.testing)
+        ..useRepository(r);
+      s.autoWhose();
+    }
+
+    Account at(String hint) => s.accounts.singleWhere((a) => a.numberHint == hint);
+
+    setUp(() => r.importSms([
+      for (var i = 1; i <= 5; i++) sms(i, 'CBE', cbeIn('Abebe', '1234', 100, 1000.0 * i)),
+    ]));
+
+    test('a clear stranger is filed silently, a single greeting is filed and marked', () {
+      r.importSms([
+        for (var i = 10; i <= 13; i++) sms(i, 'CBE', cbeIn('Yohannes', '7777', 100, 100.0 * i)),
+        sms(20, 'CBE', cbeIn('Meron', '5555', 100, 900)),
+      ]);
+      open();
+      expect(at('7777').whose, Whose.other);
+      expect(at('5555').whose, Whose.other);
+      expect(s.netWorth, 5000);
+      expect(s.whoseQuestions.map((q) => (q.$1.numberHint, q.$2)), [('5555', 'Meron')]);
+      s.confirmWhose(at('5555').id);
+      s.autoWhose();
+      expect(s.whoseQuestions, isEmpty);
+      expect(at('5555').whose, Whose.other);
+    });
+
+    test('another person with the same first name is filed and marked; a correction stays', () {
+      r.setSetting('profile_name', 'Abebe Kebede');
+      r.importSms([
+        for (var i = 10; i <= 13; i++) sms(i, 'CBE', cbeIn('ABEBE TESFAYE', '7777', 100, 100.0 * i)),
+      ]);
+      open();
+      expect(at('7777').whose, Whose.other);
+      expect(s.whoseQuestions.single.$1.numberHint, '7777');
+      s.setWhose(at('7777').id, Whose.mine);
+      s.autoWhose();
+      expect(at('7777').whose, Whose.mine);
+      expect(s.whoseQuestions, isEmpty);
+    });
+
+    test('comes back by itself when the name Kise had was wrong', () {
+      r.setSetting('profile_name', 'Abebe Kebede');
+      r.importSms([
+        for (var i = 10; i <= 13; i++) sms(i, 'CBE', cbeIn('ABEBE TESFAYE', '7777', 100, 100.0 * i)),
+      ]);
+      open();
+      expect(at('7777').apart, isTrue);
+      s.setProfileName('Abebe');
+      s.autoWhose();
+      expect(at('7777').whose, Whose.mine);
+      expect(at('7777').inTotal, isTrue);
+    });
+
+    test('two names on one greeting: joint, off, counted by the share once switched on', () {
+      r.importSms([
+        for (var i = 10; i <= 12; i++) sms(i, 'CBE', cbeIn('ABEBE AND SARA', '7777', 100, 2000)),
+      ]);
+      open();
+      final id = at('7777').id;
+      expect(at('7777').whose, Whose.joint);
+      expect(at('7777').apart, isTrue);
+      expect(s.whoseQuestions, isEmpty);
+      expect(s.netWorth, 5000);
+      s.mutate((r) => r.updateAccount(id, inTotal: true));
+      expect(s.netWorth, 7000);
+      s.setShare(id, 50);
+      expect(s.netWorth, 6000);
+    });
+
+    test('accounts that name nobody count, and are marked once', () {
+      r.importSms([sms(10, 'CBE', cbeIn('Customer', '7777', 100, 300))]);
+      open();
+      expect(s.netWorth, 5300);
+      expect(s.unnamedAccounts.single.numberHint, '7777');
+      s.confirmMine(s.unnamedAccounts);
+      s.autoWhose();
+      expect(s.unnamedAccounts, isEmpty);
+    });
+  });
+
+  test("a removed account leaves nothing behind, isn't read again, and can be brought back", () {
+    final all = [
+      sms(1, 'CBE', cbeIn('Abebe', '1234', 1000, 5000)),
+      sms(2, 'CBE', cbeIn('Abebe', '1234', 1000, 6000)),
+      sms(3, 'CBE', cbeIn('Yohannes', '7777', 3000, 3000)),
+      sms(4, '127', teleIn('Abebe', 500, 500, 'DR11BB22C1')),
+      sms(5, '127', teleIn('Abebe', 100, 600, 'DR11BB22C2')),
+      sms(6, '127', teleIn('Yohannes', 2000, 2000, 'DR11BB22C3')),
+    ];
+    r.importSms(all);
+    r.splitForeign('Abebe');
+    final his = r.accounts().where((a) => a.whose == Whose.other).toList();
+    expect(his, hasLength(2));
+    for (final a in his) {
+      expect(r.canDrop(a.id), isTrue);
+      r.dropAccount(a.id);
+    }
+    expect(r.droppedAccounts, unorderedEquals([('cbe', '7777'), ('telebirr', '@yohannes')]));
+    expect(r.transactions().where((t) => t.raw!.contains('Yohannes')), isEmpty);
+    r.importSms([...all, sms(7, 'CBE', cbeIn('Yohannes', '7777', 10, 3010)), sms(8, '127', teleIn('Abebe', 5, 605, 'DR11BB22C4'))]);
+    r.splitForeign('Abebe');
+    expect(r.accounts(), hasLength(2));
+    expect(netWorth(), 6605);
+    r.readDroppedAgain('cbe', '7777');
+    r.importSms(all);
+    r.splitForeign('Abebe');
+    expect(accts('cbe').singleWhere((a) => a.numberHint == '7777').whose, Whose.other);
+    expect(accts('telebirr'), hasLength(1));
+  });
+
+  test('money moved between an own and a joint account is neither income nor spending', () {
+    r.importSms([
+      sms(1, 'CBE',
+          'Dear Abebe You have successfully transferred ETB400.00 from account 1**1234 to account 1**7318 '
+          '(Almaz Tesfaye). Your current balance is ETB4,600.00. Thanks for Banking with CBE.'),
+      RawSms(id: 2, address: '127', date: DateTime(2026, 12, 1, 9, 2), body: teleIn('Abebe', 400, 400, 'JJ11BB22C1')),
+    ]);
+    r.updateAccount(accts('telebirr').single.id, whose: Whose.joint);
+    expect(r.transactions().every((t) => t.excluded), isTrue);
   });
 }

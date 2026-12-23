@@ -216,8 +216,8 @@ enum WhoseGuess {
   /// The bank greets two people ("Dear ABEBE KEBEDE AND/OR SARA ALI").
   joint,
 
-  /// The bank greets someone other than the person, by a different first name. Kise can't tell
-  /// whether that is a joint holder, a business or a relative, so it asks.
+  /// The bank greets someone other than the person, by a different name. Filed as
+  /// someone else's, and marked to be confirmed while few messages say so.
   someoneElse,
 }
 
@@ -241,9 +241,10 @@ final _twoNames = RegExp(r"^[A-Za-z'.-]+(?:\s+[A-Za-z'.-]+){0,3}\s*(?:\band\b|\b
     caseSensitive: false);
 
 /// Reads the greetings in one account's messages ([raws], newest first) and guesses whose account
-/// it is. [ownerFirst] is the person's own first name, when known. Null when nothing points away
+/// it is. [ownerFirst] is the person's own first name, when known; [ownerFather] their father's
+/// name, so another Abebe isn't taken for them. Null when nothing points away
 /// from the person: most accounts greet "Dear Customer" or the person themselves.
-WhoseGuess? guessWhose(Iterable<String> raws, String? ownerFirst) {
+WhoseGuess? guessWhose(Iterable<String> raws, String? ownerFirst, [String? ownerFather]) {
   var named = 0, other = 0, joint = 0;
   for (final raw in raws) {
     final line = _greetLine.firstMatch(raw)?.group(1)?.split(RegExp(r'\.\s')).first.trim();
@@ -264,7 +265,13 @@ WhoseGuess? guessWhose(Iterable<String> raws, String? ownerFirst) {
     if (_businessWord.hasMatch(name)) return WhoseGuess.business;
     named++;
     if (_twoNames.hasMatch(name)) joint++;
-    if (ownerFirst != null && !_alike(words.first.replaceAll(RegExp(r'[^A-Za-z]'), ''), ownerFirst)) other++;
+    String letters(String w) => w.replaceAll(RegExp(r'[^A-Za-z]'), '');
+    if (ownerFirst == null) continue;
+    if (!sameFirstName(letters(words.first), ownerFirst)) {
+      other++;
+    } else if (ownerFather != null && words.length > 1 && _otherFather(letters(words[1]), ownerFather)) {
+      other++;
+    }
   }
   if (named == 0) return null;
   if (joint * 2 > named) return WhoseGuess.joint;
@@ -312,6 +319,63 @@ String? greetedName(Iterable<String> raws) {
   ];
   if (clean.isEmpty || clean.first.length < 3) return null;
   return (first: clean.first, full: clean.join(' '));
+}
+
+/// Clearly another father's name: not an initial, a spelling slip, or the same sounds spelled another way.
+bool _otherFather(String a, String b) =>
+    a.length > 2 && b.length > 2 && !sameFirstName(a, b) && nameSounds(a) != nameSounds(b);
+
+// The consonant of each row of the Ethiopic alphabet from U+1200, eight letters a row; '-' has none.
+const _geezRows = 'hlhmsrsskkkkbvtchhnn-kkkkw-zzyddjgggtcpssfp';
+
+/// The consonants of a name, so one written in Ge'ez letters can be compared with the bank's Latin
+/// spelling: "ሰለሞን" and "Solomon" both give "slmn". W and Y count only at the start, because Latin
+/// spellings use them for vowels; a starting vowel is "a".
+String nameSounds(String name) {
+  final out = StringBuffer();
+  void add(String c, bool start) {
+    if (c == '-') {
+      if (start) out.write('a');
+    } else if (start || (c != 'w' && c != 'y' && c != 'h')) {
+      out.write(c);
+    }
+  }
+
+  if (RegExp('[\u1200-\u1357]').hasMatch(name)) {
+    var start = true;
+    for (final u in name.runes) {
+      if (u < 0x1200 || u > 0x1357) continue;
+      add(_geezRows[(u - 0x1200) >> 3], start);
+      start = false;
+    }
+    return out.toString();
+  }
+  final latin = name
+      .toLowerCase()
+      .replaceAll(RegExp('[^a-z]'), '')
+      .replaceAll('ph', 'f')
+      .replaceAll(RegExp('sh|ts|tz'), 's')
+      .replaceAll('ch', 'c')
+      .replaceAll(RegExp('kh|q'), 'k')
+      .replaceAll('zh', 'z')
+      .replaceAllMapped(RegExp(r'([a-z])\1+'), (m) => m[1]!);
+  for (var i = 0; i < latin.length; i++) {
+    add('aeiou'.contains(latin[i]) ? '-' : latin[i], i == 0);
+  }
+  return out.toString();
+}
+
+/// The greeted first name that sounds like [typed] (a name in Ge'ez letters), the most used first.
+String? greetedLike(String typed, Iterable<String> raws) {
+  final want = nameSounds(typed);
+  if (want.length < 2) return null;
+  final counts = <String, int>{};
+  for (final raw in raws) {
+    final g = greetedPerson(raw)?.first;
+    if (g != null && nameSounds(g) == want) counts[g] = (counts[g] ?? 0) + 1;
+  }
+  if (counts.isEmpty) return null;
+  return counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
 }
 
 /// Whether [a] and [b] are the same first name: alike spellings (Solomon / Solomen) or one cut

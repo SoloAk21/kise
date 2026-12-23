@@ -1,0 +1,4 @@
+- Bank messages are read more accurately: many wordings from every bank, microfinance and wallet were checked and fixed.
+- Kise compares your balance with the bank's and shows money that moved without a message, with the likely reason and a one-tap fix.
+- File one payment and the rest from the same person or shop follow. The reason typed on a transfer (rent, taxi) picks the category.
+- Once a week, Home offers the payments still without a category, all together.

@@ -6,10 +6,15 @@
 library;
 
 import '../model/models.dart';
+import '../sms/parser.dart' show textDate;
+import '../sms/reference.dart';
 
 enum PaymentCheck {
   /// Not from the bank's SMS: added from text another app shared into Kise.
   notFromSms,
+
+  /// Its transaction number was made on another day than the message.
+  wrongDay,
 
   /// No balance in this message or no earlier one to compare with.
   unknown,
@@ -25,6 +30,15 @@ enum PaymentCheck {
 /// from text shared into Kise. (A missing SMS id does not say that: restoring a backup clears it.)
 PaymentCheck checkPayment(Tx t, Iterable<Tx> all, {bool shared = false}) {
   if (shared || t.raw == null) return PaymentCheck.notFromSms;
+  final result = _byBalance(t, all);
+  // The balance is the stronger sign; without one, the day inside the transaction number still tells.
+  return result == PaymentCheck.unknown &&
+          referenceFits(t.providerId, t.reference, t.occurredAt, body: t.raw!, written: textDate(t.raw!)) == false
+      ? PaymentCheck.wrongDay
+      : result;
+}
+
+PaymentCheck _byBalance(Tx t, Iterable<Tx> all) {
   final stated = t.balanceAfter;
   if (stated == null || t.accountId == null) return PaymentCheck.unknown;
   final before = [

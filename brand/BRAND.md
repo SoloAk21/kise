@@ -94,6 +94,10 @@ Short and functional: 150–250 ms, ease-out for things arriving, ease-in for th
 explains a change (a step dot growing, a sheet rising); it never decorates. Respect the phone's
 "remove animations" setting.
 
+One exception, the opening (`lib/ui/launch_animation.dart`): two pieces of cloth meet on the green circle,
+the hem comes down, a thread sews them, and the pocket opens to take in a banknote. It ends on the exact
+logo, takes under a second while the app loads behind it, and a tap skips it.
+
 ## 6. Voice and tone
 
 Kise talks like a sensible friend who is good with money, not like a bank and not like a robot.

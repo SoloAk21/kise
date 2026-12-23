@@ -6,12 +6,14 @@ import '../core/model/models.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
+import 'balance_gaps.dart';
 import 'recurring_screen.dart';
 import 'profile_screen.dart';
 import 'settings_screen.dart';
 import 'shell.dart';
 import '../core/sms/telecom.dart';
 import 'theme.dart';
+import 'to_file_screen.dart';
 import 'tx_screens.dart';
 import 'unrecognised_screen.dart';
 import 'wallets_screen.dart';
@@ -97,10 +99,24 @@ class HomeScreen extends StatelessWidget {
             _QuickActions(shell: shell),
             const SizedBox(height: 12),
             _AllowanceCard(cap: s.spendingCap, onTap: () => shell?.go(2)),
-            if (s.unparsedCount > 0 || s.reviewCount > 0) ...[
+            if (s.unparsedCount > 0 || s.reviewCount > 0 || s.gapCount > 0 || s.fileThisWeek) ...[
               const SizedBox(height: 12),
               Group(
                 children: [
+                  if (s.gapCount > 0)
+                    ListTile(
+                      leading: const Icon(Icons.balance_outlined),
+                      title: Text(l.gapBanner(s.gapCount)),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openPage(context, const BalanceGapsScreen()),
+                    ),
+                  if (s.fileThisWeek)
+                    ListTile(
+                      leading: const Icon(Icons.sell_outlined),
+                      title: Text(l.fileBanner(s.toFile.fold(0, (n, u) => n + u.txs.length))),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openPage(context, const ToFileScreen()),
+                    ),
                   if (s.reviewCount > 0)
                     ListTile(
                       leading: const Icon(Icons.fact_check_outlined),

@@ -253,16 +253,6 @@ class LAm extends L {
   String get excludeHint => 'በራስዎ የተለያዩ የባንክ ሂሳቦች መካከል ለተደረገ ዝውውር';
 
   @override
-  String alwaysUseCategory(String name) {
-    return '\"$name\" ላለባቸው ግብይቶች ሁልጊዜ ይህ ምድብ ይሁን?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return '$count ተመሳሳይ ግብይቶች ተቀይረዋል';
-  }
-
-  @override
   String get budgets => 'ወርሃዊ በጀቶች';
 
   @override
@@ -461,7 +451,8 @@ class LAm extends L {
   String get rules => 'ደንቦች';
 
   @override
-  String get rulesEmpty => 'ምድብ መርጠው \"ሁልጊዜ\"ን ሲጫኑ ደንቡ እዚህ ይታያል።';
+  String get rulesEmpty =>
+      'አንድ ክፍያ ምድብ ሲሰጡት ተከፋዩ እዚህ ይታያል፤ ቀሪዎቹንም ኪሴ በዚያው ይመድባል።';
 
   @override
   String get newCategory => 'አዲስ ምድብ';
@@ -581,9 +572,6 @@ class LAm extends L {
 
   @override
   String get onlyThisOne => 'ይህን ብቻ';
-
-  @override
-  String get always => 'ሁልጊዜ';
 
   @override
   String get restoreAction => 'ይመልሱ';
@@ -2268,7 +2256,8 @@ class LAm extends L {
   String get whoseJoint => 'የጋራ';
 
   @override
-  String get whoseJointBody => 'ከትዳር አጋርዎ ወይም ከቤተሰብ ጋር የሚጋሩት። እንደ ራስዎ ይቆጠራል።';
+  String get whoseJointBody =>
+      'ከትዳር አጋርዎ ወይም ከቤተሰብ ጋር የሚጋሩት። እርስዎ ካላበሩት በድምርዎ ውስጥ አይቆጠርም።';
 
   @override
   String get whoseBusiness => 'የድርጅት';
@@ -2291,16 +2280,6 @@ class LAm extends L {
 
   @override
   String get whoseAuto => 'ከባንኩ መልእክቶች የተወሰነ';
-
-  @override
-  String whoseAskTitle(String account) {
-    return '$account የማን ሂሳብ ነው?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'መልእክቶቹ እርስዎን ሳይሆን $nameን ነው የሚጠሩት። ይንኩና ይምረጡ፦ የጋራ፣ የድርጅት፣ የሌላ ሰው ወይም የእርስዎ።';
-  }
 
   @override
   String get receiptTitle => 'የደረሰኙን ዝርዝር ይጨምሩ';
@@ -2631,4 +2610,288 @@ class LAm extends L {
   @override
   String get faqLostA =>
       '1. በማንኛውም ስልክ ወይም ኮምፒውተር google.com/android/find ይክፈቱና በGoogle አካውንትዎ ይግቡ። ስልኩን ከርቀት መቆለፍ ወይም በውስጡ ያለውን ማጥፋት ይችላሉ።\n2. ሲም ካርዱን እንዲዘጋ ለቴሌኮም ድርጅትዎ፣ እንዲሁም ለባንክዎና ለዋሌትዎ ያሳውቁ።\n3. በጠፋው ስልክ ላይ ያለው የኪሴ መረጃ እንደተቆለፈ ይቆያል፤ የመተግበሪያ መቆለፊያ ከበራ ኪሴ የጣት አሻራ ወይም የስልክ መቆለፊያ ይጠይቃል።\n4. በአዲሱ ስልክ በዚያው የGoogle አካውንት ይግቡ፣ ኪሴን ይጫኑና ባክአፕዎን ይመልሱ።';
+
+  @override
+  String get smsDisclosure =>
+      'ኪሴ የባንክና የዋሌት መልዕክቶችዎን ለማግኘት በዚህ ስልክ ላይ ያሉትን የጽሑፍ መልዕክቶች (SMS) ያነባል፤ ከዚያም ወደ ቀሪ ሂሳብ፣ በጀትና ሪፖርት ይቀይራቸዋል። የገንዘብ ማሳወቂያና የማጭበርበር ማስጠንቀቂያ ለማሳየትም፣ ኪሴ ተዘግቶ ቢሆን እንኳ አዲስ መልዕክት ሲደርስ ያየዋል። ከስልክዎ ወደ ውጭ የሚላክ ምንም ነገር የለም።';
+
+  @override
+  String get checkUpdatesPlay => 'ኪሴን በGoogle Play ላይ ይከፍታል';
+
+  @override
+  String get privacyPolicy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get privacyPolicyBody => 'ኪሴ ምን እንደሚያነብና የት እንደሚቀመጥ። በብራውዘርዎ ይከፈታል';
+
+  @override
+  String get smsAgree => 'ተስማምቻለሁ፣ ቀጥል';
+
+  @override
+  String get countJointBody =>
+      'ሲበራ፦ ገንዘቡና ክፍያዎቹ በጠቅላላ ሀብት፣ በበጀትና በሪፖርት ውስጥ እንደ እርስዎ ይቆጠራሉ።';
+
+  @override
+  String get apartJoint => 'በማይቆጠር የጋራ ሂሳብ ላይ ስለሆነ ከግል ድምርዎ ውጭ ነው';
+
+  @override
+  String get unnamedBody => 'መልእክቶቹ የማን ሂሳብ እንደሆነ አይገልጹም። የእርስዎ ያልሆነ ካለ ይንኩ።';
+
+  @override
+  String get unnamedWhich => 'የትኛው ነው የእርስዎ ብቻ ያልሆነው?';
+
+  @override
+  String get myShare => 'የእኔ ድርሻ';
+
+  @override
+  String get myShareBody => 'ከዚህ ቀሪ ሂሳብ በጠቅላላ ሀብትዎ ውስጥ የሚቆጠረው';
+
+  @override
+  String get dropAccount => 'ያስወግዱና ማንበብ ያቁሙ';
+
+  @override
+  String get dropAccountBody => 'ለሌላው ሰው ግላዊነት ሲባል ኪሴ ይህን ሂሳብ ይረሳዋል';
+
+  @override
+  String get dropAccountAsk =>
+      'ኪሴ ይህን ሂሳብና ክፍያዎቹን በሙሉ ያጠፋል፤ ከአሁን በኋላም መልዕክቶቹን ይዘላል። መልዕክቶቹ በስልክዎ ውስጥ ይቆያሉ። እንደገና ለማንበብ፦ ቅንብሮች > ሂሳቦች።';
+
+  @override
+  String get droppedTitle => 'ኪሴ የማያነባቸው ሂሳቦች';
+
+  @override
+  String get readAgain => 'እንደገና ያንብብ';
+
+  @override
+  String get exOthers => 'የእኔ ያልሆኑ ሂሳቦችም ይካተቱ';
+
+  @override
+  String whoseGreets(String name) {
+    return 'መልእክቶቹ የሚጠሩት $name ብለው ነው። በድምርዎ ውስጥ አይቆጠርም።';
+  }
+
+  @override
+  String get gapTitle => 'የሂሳብ ልዩነቶች';
+
+  @override
+  String get gapHelp =>
+      'የባንኩ ቀሪ ሂሳብ ኪሴ ካነበባቸው መልዕክቶች በላይ ተለውጧል። የሚያዩት ቀሪ ሂሳብ አሁንም የባንኩ ነው፤ የጎደለው ግብይቱ ብቻ ነው።';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count የሂሳብ ልዩነቶች አሉ',
+      one: '1 የሂሳብ ልዩነት አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ያለ መልዕክት ወጥቷል';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ያለ መልዕክት ገብቷል';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'ከ$from እስከ $to ባለው ጊዜ';
+  }
+
+  @override
+  String get gapWhyCash => 'ምናልባት ከATM የወጣ ጥሬ ገንዘብ ወይም በካርድ የተከፈለ ነው።';
+
+  @override
+  String get gapWhyUnread => 'በእነዚህ ቀናት ኪሴ ያላነበበው መልዕክት አለ፤ ምናልባት እሱ ሊሆን ይችላል።';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'ተመሳሳይ መጠን በ$account ሂሳብዎ ላይ ተንቀሳቅሷል።';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'ኪሴ የቆጠረው $amount የባንኩን ቀሪ ሂሳብ አልቀየረም፤ ሁለት ጊዜ ተቆጥሮ ሊሆን ይችላል።';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount ገቢው እንደ ወጪ፣ ወይም ወጪው እንደ ገቢ ተመዝግቦ ይመስላል።';
+  }
+
+  @override
+  String get gapWhyOther => 'ወደዚህ ስልክ ያልደረሰ መልዕክት ሊኖር ይችላል።';
+
+  @override
+  String get gapCash => 'ጥሬ ገንዘብ ነው';
+
+  @override
+  String get gapFee => 'የባንክ ክፍያ ነው';
+
+  @override
+  String get gapSpent => 'የከፈልኩት ነው';
+
+  @override
+  String get gapGot => 'የተቀበልኩት ነው';
+
+  @override
+  String get gapInterest => 'ወለድ ወይም ትርፍ ነው';
+
+  @override
+  String get gapOwn => 'በራሴ ሂሳቦች መካከል ነው';
+
+  @override
+  String get gapRead => 'መልዕክቱን ያሳዩኝ';
+
+  @override
+  String get gapSee => 'ይመልከቱት';
+
+  @override
+  String get gapRemove => 'ያስወግዱት';
+
+  @override
+  String get gapTurn => 'ያስተካክሉት';
+
+  @override
+  String get gapOther => 'ሌላ ነገር ነው';
+
+  @override
+  String get gapLeave => 'ይተዉት';
+
+  @override
+  String get gapAdded => 'ተጨምሯል። እውነተኛው መልዕክት በኋላ ከደረሰ ኪሴ በእሱ ይተካዋል።';
+
+  @override
+  String get gapFixed => 'ተስተካክሏል';
+
+  @override
+  String gapCharges(String amount) {
+    return 'የባንክ ክፍያ የሚመስል፦ $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'ወለድ ወይም ትርፍ የሚመስል፦ $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'መልዕክት ያልመጣባቸው $count አነስተኛ መጠኖች',
+      one: 'መልዕክት ያልመጣበት 1 አነስተኛ መጠን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'ሁሉንም ይጨምሩ';
+
+  @override
+  String get balMatches => 'ከባንኩ ጋር ይገጥማል';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'በመጨረሻ የተመሳከረው፦ የ$date መልዕክት';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ከባንኩ ጋር $count ልዩነቶች አሉ',
+      one: 'ከባንኩ ጋር 1 ልዩነት አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'ቀሪ ሂሳቡ የባንኩ ነው። የጎደለውን ይመልከቱ።';
+
+  @override
+  String get balStated => 'የባንኩ ቀሪ ሂሳብ';
+
+  @override
+  String balStatedOn(String date) {
+    return 'ከ$date መልዕክት የተወሰደ';
+  }
+
+  @override
+  String get balWorkedOut => 'ኪሴ ያሰላው ሂሳብ';
+
+  @override
+  String get balWorkedOutBody =>
+      'የዚህ ተቋም መልዕክቶች ቀሪ ሂሳብ አይነግሩም። አልፎ አልፎ የባንክዎን ወይም የዋሌትዎን መተግበሪያ አይተው የሚያሳየውን ያስገቡ።';
+
+  @override
+  String get balConfirm => 'ይህን ቀሪ ሂሳብ የማመሳከሪያ ጊዜ ነው';
+
+  @override
+  String get payRefBody =>
+      'የግብይት ቁጥሩ ከመልዕክቱ ቀን ጋር አይገጥምም። የቆየ ወይም የሐሰት መልዕክት ሊሆን ይችላል።';
+
+  @override
+  String get fileTitle => 'ለምን የተከፈሉ ናቸው?';
+
+  @override
+  String get fileHelp =>
+      'ለአንድ ሰው ወይም ሱቅ አንድ ጊዜ ይመልሱ፤ ያለፉትንም የሚመጡትንም ኪሴ ራሱ ይመድባል።';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ምድብ ያልተሰጣቸው $count ክፍያዎች አሉ',
+      one: 'ምድብ ያልተሰጠው 1 ክፍያ አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return 'በየወሩ $amount ይከፈላል። ኪራይ ነው?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ክፍያዎች',
+      one: '1 ክፍያ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'ሌላ ምድብ';
+
+  @override
+  String get fileLeave => 'እንዳለ ይቆይ';
+
+  @override
+  String get fileDone => 'ሁሉም ምድብ ተሰጥቷቸዋል';
+
+  @override
+  String get fileNoName => 'ስም የሌለው ክፍያ';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ሌሎች $count የ$name ክፍያዎችም ተመድበዋል',
+      one: 'ሌላው 1 የ$name ክፍያም ተመድቧል',
+      zero: 'ከአሁን በኋላ የ$name ክፍያዎች በዚህ ምድብ ይገባሉ',
+    );
+    return '$_temp0';
+  }
 }

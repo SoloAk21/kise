@@ -506,6 +506,15 @@ class Legend extends StatelessWidget {
   );
 }
 
+/// The logo's pocket on its 108-unit grid. [dip] lets the mouth hang open (launch animation only).
+Path kisePocket({double dip = 0}) => Path()
+  ..moveTo(36, 38)
+  ..quadraticBezierTo(54, 38 + dip, 72, 38)
+  ..lineTo(72, 60)
+  ..cubicTo(72, 69, 63, 75, 54, 79)
+  ..cubicTo(45, 75, 36, 69, 36, 60)
+  ..close();
+
 /// The Kise mark, drawn like the launcher icon: a white pocket on the brand-green circle.
 class KiseLogo extends StatelessWidget {
   const KiseLogo({super.key, this.size = 32});
@@ -523,27 +532,20 @@ class _KiseLogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Same geometry as res/drawable/ic_launcher_foreground.xml (a 108-unit adaptive icon).
-    final k = size.width / 108;
-    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 2, Paint()..color = Kc.accent);
-    final pocket = Path()
-      ..moveTo(36 * k, 38 * k)
-      ..lineTo(72 * k, 38 * k)
-      ..lineTo(72 * k, 60 * k)
-      ..cubicTo(72 * k, 69 * k, 63 * k, 75 * k, 54 * k, 79 * k)
-      ..cubicTo(45 * k, 75 * k, 36 * k, 69 * k, 36 * k, 60 * k)
-      ..close();
+    canvas.scale(size.width / 108);
+    canvas.drawCircle(const Offset(54, 54), 54, Paint()..color = Kc.accent);
     canvas.drawPath(
-      pocket,
+      kisePocket(),
       Paint()
         ..color = Colors.white
         ..isAntiAlias = true,
     );
     canvas.drawLine(
-      Offset(40 * k, 47 * k),
-      Offset(68 * k, 47 * k),
+      const Offset(40, 47),
+      const Offset(68, 47),
       Paint()
         ..color = Kc.accent
-        ..strokeWidth = 2.5 * k
+        ..strokeWidth = 2.5
         ..strokeCap = StrokeCap.round,
     );
   }
@@ -716,6 +718,28 @@ class FitLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: child);
+}
+
+/// Asks for access to messages, always after saying what Kise reads and why: Google Play requires that
+/// explanation, with a clear yes or no, before every request for SMS. True when access is given.
+Future<bool> askSmsAccess(BuildContext context) async {
+  if (await Native.hasSmsPermission()) return true;
+  if (!context.mounted) return false;
+  final l = L.of(context);
+  final go = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (ctx) => AlertDialog(
+      scrollable: true,
+      title: Text(l.smsTitle),
+      content: Text('${l.smsDisclosure}\n\n${l.smsBody}'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.notNow)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.smsAgree)),
+      ],
+    ),
+  );
+  return go == true && await Native.requestSmsPermission();
 }
 
 /// Turns the pop-up card on. When Android still has to allow it, says first what to do there:

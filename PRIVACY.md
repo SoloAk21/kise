@@ -1,7 +1,9 @@
 # Kise privacy policy
 
 Effective 23 December 2026 · applies to Kise 1.0.0 and later for Android.
-Kise is free, open-source software (GPL-3.0). "We" means its developer.
+Kise is free, open-source software (GPL-3.0) made by SoloAk21, an independent developer in Ethiopia.
+"We" means that developer. Kise is not a bank and is not connected to any bank, wallet or government office.
+[በአማርኛ](PRIVACY.am.md)
 
 **In short: Kise collects nothing. It has no internet permission, no account, no analytics, no
 crash reporting and no ads. Your money data never leaves your phone unless you move it yourself,
@@ -11,10 +13,16 @@ and every backup is locked first.**
 | Data | Why | Where it stays |
 |---|---|---|
 | Transaction SMS from banks and wallets it recognises (for example CBE, Telebirr, Awash, Dashen) | To turn them into transactions, balances and alerts | On your phone |
+| Phone package SMS from Ethio telecom (994) and Safaricom (you can turn this off) | To show what is left of your package | On your phone |
+| Statement files, receipt PDFs and text you choose to add to Kise | To turn them into transactions | On your phone |
 | What you type: transactions, budgets, goals, people, account names, your profile name | To show your own records | On your phone |
 | Settings such as language, theme and alert choices | To remember how you like the app | On your phone |
 
 Kise never uses contacts, location, photos, call logs or advertising IDs.
+
+**Your permission comes first.** Before Android asks for SMS access, Kise says what it reads and why, and
+you choose "Agree and continue" or "Not now". Kise works without it: you add transactions by hand. You
+can take the permission back any time in your phone's Settings > Apps > Kise > Permissions.
 
 **About your other messages.** Android's SMS permission covers the whole inbox, so this is what Kise
 does with it:
@@ -23,6 +31,9 @@ does with it:
   is blanked out before anything is saved.
 - If alerts are on, Kise looks at each new message for a moment to warn you about scams, such as a
   personal number sending what looks like a bank message. This happens on your phone and nothing is kept.
+- If someone else's bank account sends its messages to your phone, Kise keeps those apart from your money.
+  You can remove that account: Kise deletes what it saved from it and skips its messages from then on. It
+  remembers only the account's last digits, or the first name its messages greet, to know what to skip.
 - When you search for a bank Kise doesn't know, it lists senders whose messages contain amounts.
 
 ## 2. What Kise does not do
@@ -57,8 +68,10 @@ does with it:
   (AES-256). A file saved without a lock can be read by anyone who gets it.
 
 ## 5. When something leaves the app because you asked
-- **Check for updates** and **Report a problem** open Kise's GitHub page in your browser. The
-  browser, not Kise, connects, and GitHub's privacy policy applies there.
+- **Check for updates** opens Google Play if you installed Kise from there, otherwise Kise's GitHub page
+  in your browser. **Report a problem**, the guide and this policy open on GitHub. The browser or Google
+  Play, not Kise, connects, and their own privacy policies apply there.
+- **A payment's receipt** opens the bank's own page in your browser, only when you tap it.
 - **Send to the developer** (on a message Kise couldn't read) opens Android's share menu with the
   message text. Names, account and phone numbers and references are removed first, and you choose the app
   and the recipient.
@@ -91,4 +104,5 @@ If this policy changes, the new version is published here with a new date, and t
 changelog says so. We will never add data collection silently.
 
 ## 11. Contact
-Open an issue at https://github.com/SoloAk21/kise/issues.
+Questions about privacy: open an issue at https://github.com/SoloAk21/kise/issues (it is public, so
+leave out personal details), or write to the developer's email address on Kise's Google Play page.

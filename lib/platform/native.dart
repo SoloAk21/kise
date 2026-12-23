@@ -142,6 +142,16 @@ class Native {
   static const _screenshotBuild = bool.fromEnvironment('KISE_SCREENSHOTS');
   static Future<void> setSecureWindow(bool on) => _ch.invokeMethod('sys.secure', {'on': on && !_screenshotBuild});
 
+  /// How far (pixels) the system bars push Kise's view below the window's middle. Only places the
+  /// launch animation, so any failure means 0 and never holds up the start.
+  static Future<double> launchShift() async {
+    try {
+      return await _ch.invokeMethod<double>('sys.launchShift') ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   static Future<void> deleteDatabaseFiles() => _ch.invokeMethod('sys.deleteDb');
 
   /// The one file Android's backup copies to the user's Google account (already encrypted by us).
@@ -211,6 +221,12 @@ class Native {
   static Future<void> openReceipt(String url) => _ch.invokeMethod('open.receipt', {'url': url});
 
   static Future<void> openUrl(String url) => _ch.invokeMethod('open.url', {'url': url});
+
+  /// Whether this copy came from Google Play, which then also delivers its updates.
+  static Future<bool> fromPlay() async => await _ch.invokeMethod<bool>('app.fromPlay') ?? false;
+
+  /// Kise's page in Google Play for a copy from there, otherwise the GitHub download page.
+  static Future<void> openUpdate() => _ch.invokeMethod('open.update');
   static Future<String> appVersion() async => await _ch.invokeMethod<String>('app.version') ?? '';
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
   static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;
@@ -222,6 +238,7 @@ class Native {
     required bool on,
     required bool hide,
     required Map<String, String> senders,
+    List<String> dropped = const [],
     required String publicText,
     required String channel,
     required String balanceLabel,
@@ -230,6 +247,7 @@ class Native {
     'on': on,
     'hide': hide,
     'senders': senders,
+    'dropped': dropped,
     'public': publicText,
     'channel': channel,
     'balance': balanceLabel,

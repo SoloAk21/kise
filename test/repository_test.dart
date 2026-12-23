@@ -257,7 +257,7 @@ void main() {
       r.db.execute('ALTER TABLE goals DROP COLUMN kind;');
       r.db.execute('ALTER TABLE goals DROP COLUMN account_ids;');
       r.db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover;');
-      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review;');
+      r.db.execute('ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review; ALTER TABLE transactions DROP COLUMN filed;');
       r.db.execute('PRAGMA user_version = 1;');
       r.close();
       final again = openRepo();
@@ -340,7 +340,7 @@ void main() {
   test('a schema 2 database is upgraded in place', () {
     final key = Uint8List(32)..fillRange(0, 32, 7);
     var db = openDatabase('${dir.path}/t.db', key);
-    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review; PRAGMA user_version = 2;');
+    db.execute('DROP TABLE loans; DROP TABLE circles; ALTER TABLE budgets DROP COLUMN rollover; ALTER TABLE accounts DROP COLUMN in_total; ALTER TABLE accounts DROP COLUMN whose; ALTER TABLE transactions DROP COLUMN deleted_at; ALTER TABLE transactions DROP COLUMN splits; ALTER TABLE transactions DROP COLUMN review; ALTER TABLE transactions DROP COLUMN filed; PRAGMA user_version = 2;');
     db.close();
     final r = Repository(openDatabase('${dir.path}/t.db', key));
     r.seedIfEmpty();
@@ -418,9 +418,12 @@ void main() {
       final txs = r.transactions();
       expect(txs.single.apart, isTrue);
       expect(summarize(txs, t0).income, 0);
-      // Back to joint: no longer apart, but out of net worth until the person switches it on.
+      // Back to joint: still out of every figure until the person switches it on, then in all of them.
       r.updateAccount(id, whose: Whose.joint);
-      expect(r.accounts().single.inTotal, isFalse);
+      expect(r.accounts().single.apart, isTrue);
+      expect(summarize(r.transactions(), t0).income, 0);
+      r.updateAccount(id, inTotal: true);
+      expect(r.accounts().single.apart, isFalse);
       expect(summarize(r.transactions(), t0).income, 150);
       r.close();
     });

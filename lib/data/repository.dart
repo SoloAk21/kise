@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:sqlite3/sqlite3.dart';
 
+import '../core/analytics/balance_check.dart';
 import '../core/categorize/categorizer.dart';
 import '../core/csv/statement_import.dart' show StatementRow;
 import '../core/model/models.dart';
@@ -14,8 +15,11 @@ import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
 import '../core/sms/receipt.dart';
+import '../core/sms/reference.dart';
 import '../core/sms/secret_codes.dart';
+import 'balance_repair.dart';
 import 'database.dart';
+import 'filing.dart';
 
 class ImportResult {
   const ImportResult(this.added, this.duplicates, this.unrecognised);
@@ -55,7 +59,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 39;
+  static const parserVersion = 41;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -237,7 +241,6 @@ class Repository {
       final wasApart = _apart(id);
       db.execute('UPDATE accounts SET whose = ? WHERE id = ?', [whose.name, id]);
       if (_apart(id) != wasApart) _reconsiderPairs(id);
-      // A business's or someone else's balance isn't the person's money; their own or a joint one is.
       // Only the person's own account counts by default; a joint one is theirs to switch on.
       inTotal ??= whose == Whose.mine;
     }
@@ -257,6 +260,7 @@ class Repository {
     final cz = categorizer();
     var added = 0, dup = 0, unrec = 0, maxId = lastSmsId;
     final muted = {...?getSetting('muted_providers')?.split(',')};
+    final dropped = droppedAccounts;
     // Oldest first, so balances always end on the newest message whatever order the phone gave.
     final ordered = [...messages]
       ..sort((a, b) {
@@ -271,6 +275,7 @@ class Repository {
         // One-time codes and PINs are none of Kise's business: not stored, not even as "unrecognised".
         if (isCodeMessage(m.body)) continue;
         final p = parseBody(provider.id, m.body) ?? _readTaught(provider.id, m.body);
+        if (dropped.isNotEmpty && _isDropped(dropped, provider.id, m.body, p?.accountHint)) continue;
         if (p == null) {
           if (whyNotParsed(m.body) == SmsClass.other && _looksFinancial(m.body)) {
             db.execute('INSERT OR IGNORE INTO unparsed(sms_id, provider, body, received_at) VALUES (?, ?, ?, ?)', [
@@ -294,6 +299,78 @@ class Repository {
       lastSmsId = maxId;
     });
     return ImportResult(added, dup, unrec);
+  }
+
+  // ---------------------------------------------------------------- accounts Kise stopped reading
+  /// Someone else's accounts the person removed: (provider, key). The key is the account's last
+  /// digits, or "@yohannes" for a wallet known only by the name its messages greet.
+  List<(String, String)> get droppedAccounts => [
+    for (final line in (getSetting('dropped_accounts') ?? '').split('\n'))
+      if (line.contains('|')) (line.split('|')[0], line.split('|')[1]),
+  ];
+
+  bool _isDropped(List<(String, String)> dropped, String providerId, String body, String? rawHint) {
+    final hint = normalizeHint(rawHint);
+    for (final (provider, key) in dropped) {
+      if (provider != providerId) continue;
+      if (isPersonKey(key)) {
+        final g = greetedPerson(body);
+        if (g != null && sameFirstName(g.first, key.substring(1))) return true;
+      } else if (hint == key) {
+        return true;
+      } else if (sameHint(hint, key)) {
+        // A shorter mask could be one of the person's own accounts at the same bank: then it is read.
+        final own = db.select('SELECT number_hint FROM accounts WHERE provider = ?', [providerId]);
+        if (!own.any((r) => sameHint(r['number_hint'] as String, hint))) return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether [dropAccount] can tell this account's later messages apart from the person's own.
+  bool canDrop(int id) =>
+      (db.select('SELECT number_hint FROM accounts WHERE id = ?', [id]).firstOrNull?['number_hint'] as String? ?? '')
+          .isNotEmpty;
+
+  /// Removes someone else's account with everything Kise kept from it, and skips its messages from
+  /// now on. The messages themselves stay in the phone's inbox, so [readDroppedAgain] can undo it.
+  void dropAccount(int id) {
+    final a = db.select('SELECT provider, number_hint FROM accounts WHERE id = ?', [id]).firstOrNull;
+    if (a == null || (a['number_hint'] as String).isEmpty) return;
+    final provider = a['provider'] as String, key = a['number_hint'] as String;
+    inTransaction(db, () {
+      setSetting('dropped_accounts', {...droppedAccounts, (provider, key)}.map((e) => '${e.$1}|${e.$2}').join('\n'));
+      for (final t in db.select('SELECT id FROM transactions WHERE account_id = ?', [id])) {
+        deleteSetting('shared_tx_${t['id']}');
+      }
+      db.execute('DELETE FROM transactions WHERE account_id = ?', [id]);
+      for (final u in db.select('SELECT sms_id, body FROM unparsed WHERE provider = ?', [provider])) {
+        if (_isDropped([(provider, key)], provider, u['body'] as String, null)) dismissUnparsed(u['sms_id'] as int);
+      }
+      for (final g in db.select("SELECT id, account_ids FROM goals WHERE account_ids != ''")) {
+        final ids = (g['account_ids'] as String).split(',').where((e) => e != '$id').join(',');
+        db.execute('UPDATE goals SET account_ids = ? WHERE id = ?', [ids, g['id']]);
+      }
+      for (final k in accountSettings) {
+        deleteSetting('$k$id');
+      }
+      db.execute('DELETE FROM accounts WHERE id = ?', [id]);
+    });
+  }
+
+  /// Everything kept per account in settings, as key prefixes before the account's id.
+  static const accountSettings = [
+    'anchor_', 'acct_seen_', 'acct_number_', 'acct_holder_', 'acct_share_', //
+    'whose_by_user_', 'whose_auto_', 'whose_ask_', 'whose_ok_',
+  ];
+
+  /// Reads a removed account again, its old messages included.
+  void readDroppedAgain(String provider, String key) {
+    setSetting('dropped_accounts', [
+      for (final e in droppedAccounts)
+        if (e != (provider, key)) '${e.$1}|${e.$2}',
+    ].join('\n'));
+    lastSmsId = 0;
   }
 
   /// Saves one parsed message. False when it is already stored.
@@ -412,8 +489,8 @@ class Repository {
     final touched = <int>{};
     final cz = categorizer();
     for (final r in db.select(
-      'SELECT id, account_id, provider, direction, kind, amount, fee, vat, raw, counterparty, '
-      'category_id FROM transactions '
+      'SELECT id, account_id, provider, direction, kind, amount, fee, vat, balance_after, raw, counterparty, '
+      'category_id, filed FROM transactions '
       'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL',
     )) {
       var p = parseBody(r['provider'] as String, r['raw'] as String);
@@ -450,18 +527,20 @@ class Repository {
           p.kind.name == r['kind'] &&
           p.amount == (r['amount'] as num).toDouble() &&
           p.fee == (r['fee'] as num).toDouble() &&
-          p.vat == (r['vat'] as num).toDouble()) {
+          p.vat == (r['vat'] as num).toDouble() &&
+          p.balance == (r['balance_after'] as num?)?.toDouble()) {
         continue;
       }
-      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ? WHERE id = ?', [
+      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ?, balance_after = ? WHERE id = ?', [
         p.direction.name,
         p.kind.name,
         p.amount,
         p.fee,
         p.vat,
+        p.balance,
         r['id'],
       ]);
-      if (p.kind == TxKind.loan && r['kind'] != 'loan') {
+      if (p.ownMove || (p.kind == TxKind.loan && r['kind'] != 'loan')) {
         db.execute('UPDATE transactions SET is_excluded = 1 WHERE id = ?', [r['id']]);
       } else if (p.kind != TxKind.loan && r['kind'] == 'loan') {
         // Read as a loan by mistake before ("Postpaid to Prepaid" has "repaid" in it): count it again.
@@ -475,7 +554,7 @@ class Repository {
           direction: p.direction,
           kind: p.kind,
         );
-        db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [cat, r['id']]);
+        db.execute('UPDATE transactions SET category_id = ?, filed = 0 WHERE id = ?', [cat, r['id']]);
       }
       if (acct != null) touched.add(acct);
     }
@@ -503,6 +582,7 @@ class Repository {
     final oldCp = r['counterparty'] as String?;
     final cp = _betterName(oldCp, p.counterparty) ?? oldCp;
     if (cp != oldCp) db.execute('UPDATE transactions SET counterparty = ? WHERE id = ?', [cp, r['id']]);
+    if (r['filed'] != 0) return;
     final cat = r['category_id'] as int?;
     final oldDir = Direction.values.byName(r['direction'] as String);
     final oldKind = TxKind.values.byName(r['kind'] as String);
@@ -584,8 +664,13 @@ class Repository {
         ms,
         cat,
         body,
-        p.confidence == Confidence.medium ? 1 : 0,
-        p.kind == TxKind.loan ? 1 : 0,
+        // A transaction number from another day than its message: shown for checking, never dropped.
+        p.confidence == Confidence.medium ||
+                (smsId != null &&
+                    referenceFits(p.providerId, p.reference, at, body: body, written: textDate(body)) == false)
+            ? 1
+            : 0,
+        p.kind == TxKind.loan || p.ownMove ? 1 : 0,
       ],
     );
     _moveBalance(acct, ms, p);
@@ -611,7 +696,7 @@ class Repository {
     )) {
       final dir = loan['direction'] as String;
       final twin = db.select(
-        'SELECT id, account_id, raw, kind, counterparty, category_id FROM transactions WHERE id != ? AND provider = ? '
+        'SELECT id, account_id, raw, kind, counterparty, category_id, filed FROM transactions WHERE id != ? AND provider = ? '
         "AND direction = ? AND kind IN ('other', 'loan', 'transfer') AND balance_after IS NOT NULL "
         'AND is_manual = 0 AND deleted_at IS NULL '
         // The same sum, or (a loan paid out) the sum less the fee taken from it.
@@ -639,7 +724,7 @@ class Repository {
         direction: direction,
         kind: TxKind.values.byName(t['kind'] as String),
       );
-      final cat = t['category_id'] == null || t['category_id'] == oldCat
+      final cat = t['filed'] == 0 && (t['category_id'] == null || t['category_id'] == oldCat)
           ? cz.categorize(counterparty: cp, text: raw, direction: direction, kind: TxKind.loan)
           : t['category_id'];
       db.execute(
@@ -849,18 +934,13 @@ class Repository {
   /// way, instead of nudging a stored number, means a late, missing or doubled message can't
   /// leave it wrong for good.
   void recomputeBalance(int acct) {
-    final events = <(int, double?, double)>[]; // (time, stated balance, change)
-    for (final r in db.select(
-      'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
-      'WHERE account_id = ? AND is_manual = 0 AND deleted_at IS NULL ORDER BY occurred_at, id',
-      [acct],
-    )) {
-      final amount = (r['amount'] as num).toDouble();
-      final change = r['direction'] == Direction.credit.name
-          ? amount
-          : -amount - (r['fee'] as num).toDouble() - (r['vat'] as num).toDouble();
-      events.add((r['occurred_at'] as int, (r['balance_after'] as num?)?.toDouble(), change));
-    }
+    // In the bank's order: when two messages overtook each other, the balance is the later one's.
+    var latest = 0;
+    final events = <(int, double?, double)>[
+      for (final e in checkBalances(acct, balanceEvents(acct, onlyMessages: true)).order)
+        // Never earlier than the message before, so sorting in a typed balance keeps this order.
+        (latest = math.max(latest, e.at.millisecondsSinceEpoch), e.stated, e.change),
+    ]; // (time, stated balance, change)
     if (events.isEmpty) return; // Nothing from messages: keep what the person typed.
     final anchor = getSetting('anchor_$acct')?.split('|');
     if (anchor != null && anchor.length == 2) {
@@ -882,6 +962,7 @@ class Repository {
     }
     if (bal == null) return;
     db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [bal, at, acct]);
+    recheckBalances(acct);
   }
 
   /// Repairs accounts and balances saved by earlier versions; safe to run on every start.
@@ -893,6 +974,16 @@ class Repository {
       if (getSetting('codes_v1') == null) {
         _dropStoredCodes();
         setSetting('codes_v1', '1');
+      }
+      if (getSetting('joint_v1') == null) {
+        // Accounts Kise itself found to be joint used to count in net worth; now that is the
+        // person's to switch on. One they marked joint themselves keeps their setting.
+        for (final a in db.select("SELECT id FROM accounts WHERE whose = 'joint' AND in_total = 1")) {
+          if (getSetting('whose_auto_${a['id']}') == '1') {
+            db.execute('UPDATE accounts SET in_total = 0 WHERE id = ?', [a['id']]);
+          }
+        }
+        setSetting('joint_v1', '1');
       }
       // The parser learned new formats or senders: read the whole inbox again once. Messages
       // already imported are skipped by their id, so this only adds what was missed.
@@ -961,6 +1052,10 @@ class Repository {
         _refileCategories();
         setSetting('categories_v2', '1');
       }
+      if (getSetting('filed_v1') == null) {
+        _markFiledByHand();
+        setSetting('filed_v1', '1');
+      }
       if (getSetting('categories_v3') == null) {
         _addNewCategories();
         setSetting('categories_v3', '1');
@@ -993,7 +1088,7 @@ class Repository {
     final cz = categorizer();
     for (final r in db.select(
       'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-      "WHERE is_manual = 0 AND raw IS NOT NULL AND direction = 'debit'",
+      "WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL AND direction = 'debit'",
     )) {
       if (!fromIds.contains(r['category_id'])) continue;
       final now = cz.categorize(
@@ -1013,7 +1108,7 @@ class Repository {
   void _refileCategories() {
     final rows = db.select(
       'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
-      'WHERE is_manual = 0 AND raw IS NOT NULL',
+      'WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL',
     );
     if (rows.isEmpty) return;
     final old = categorizer();
@@ -1052,6 +1147,35 @@ class Repository {
     }
   }
 
+  /// Before Kise kept who chose a category: one that neither its rules nor the payee's usual category
+  /// explain was picked by the person, and stays.
+  void _markFiledByHand() {
+    final now = categorizer();
+    final plain = Categorizer(rules: rules(), categories: categories());
+    for (final r in db.select(
+      'SELECT id, counterparty, raw, direction, kind, category_id FROM transactions '
+      'WHERE is_manual = 0 AND filed = 0 AND raw IS NOT NULL AND category_id IS NOT NULL',
+    )) {
+      int? by(Categorizer cz, {bool legacy = false}) => cz.categorize(
+        counterparty: r['counterparty'] as String?,
+        text: r['raw'] as String,
+        direction: Direction.values.byName(r['direction'] as String),
+        kind: TxKind.values.byName(r['kind'] as String),
+        legacy: legacy,
+      );
+      final cat = r['category_id'];
+      if (cat == by(now) || cat == by(plain) || cat == by(plain, legacy: true)) {
+        // Typed reasons are read since the same build.
+        final better = reasonOf(r['raw'] as String) == null ? null : by(now);
+        if (better != null && better != cat) {
+          db.execute('UPDATE transactions SET category_id = ? WHERE id = ?', [better, r['id']]);
+        }
+        continue;
+      }
+      db.execute('UPDATE transactions SET filed = ${Filed.once} WHERE id = ?', [r['id']]);
+    }
+  }
+
   void _mergeAccount(int from, int into) {
     db.execute('UPDATE transactions SET account_id = ? WHERE account_id = ?', [into, from]);
     final old = db.select('SELECT is_hidden, whose, in_total FROM accounts WHERE id = ?', [from]).first;
@@ -1080,7 +1204,7 @@ class Repository {
     deleteSetting('acct_seen_$from');
     deleteSetting('acct_number_$from');
     deleteSetting('acct_holder_$from');
-    for (final k in ['whose_by_user_', 'whose_auto_']) {
+    for (final k in ['whose_by_user_', 'whose_auto_', 'whose_ask_', 'whose_ok_', 'acct_share_']) {
       final v = getSetting('$k$from');
       if (v != null && getSetting('$k$into') == null) setSetting('$k$into', v);
       deleteSetting('$k$from');
@@ -1187,7 +1311,7 @@ class Repository {
   // ---------------------------------------------------------------- transactions
   List<Tx> transactions() => db
       .select(
-        'SELECT t.*, a.whose AS acct_whose FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id '
+        'SELECT t.*, a.whose AS acct_whose, a.in_total AS acct_in_total FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id '
         'WHERE t.deleted_at IS NULL ORDER BY t.occurred_at DESC, t.id DESC',
       )
       .map(_tx)
@@ -1230,7 +1354,7 @@ class Repository {
     final acct = accountFor('cash', null);
     db.execute(
       'INSERT INTO transactions(account_id, provider, direction, kind, amount, occurred_at, category_id, '
-      'counterparty, note, is_manual) VALUES (?,?,?,?,?,?,?,?,?,1)',
+      'counterparty, note, filed, is_manual) VALUES (?,?,?,?,?,?,?,?,?,?,1)',
       [
         acct,
         'cash',
@@ -1241,6 +1365,7 @@ class Repository {
         categoryId,
         counterparty,
         note,
+        categoryId == null ? Filed.byKise : Filed.once,
       ],
     );
     return db.lastInsertRowId;
@@ -1269,9 +1394,10 @@ class Repository {
     if (acct != null) recomputeBalance(acct);
   }
 
-  /// Applies [categoryId] to every transaction whose counterparty contains [pattern].
+  /// Applies [categoryId] to every transaction whose counterparty contains [pattern], except the ones
+  /// filed by hand.
   int recategorize(String pattern, int categoryId) {
-    db.execute("UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\'", [
+    db.execute("UPDATE transactions SET category_id = ? WHERE lower(coalesce(counterparty, '')) LIKE ? ESCAPE '\\' AND filed = 0", [
       categoryId,
       '%${_escapeLike(pattern.toLowerCase())}%',
     ]);
@@ -1316,6 +1442,7 @@ class Repository {
       db.execute('UPDATE transactions SET note = ? WHERE id = ?', [r.reason, t.id]);
       changed.add('note');
     }
+    if (refile(t.id, reason: r.reason)) changed.add('category');
     if (r.reference != null && (t.reference == null || t.reference!.isEmpty)) {
       final taken = db.select('SELECT 1 FROM transactions WHERE provider = ? AND reference = ?', [
         t.providerId,
@@ -1369,7 +1496,9 @@ class Repository {
     smsId: r['sms_id'] as int?,
     splits: Tx.parseSplits(r['splits'] as String?),
     needsReview: r['review'] == 1,
+    filedByPerson: r['filed'] != 0,
     whose: r.containsKey('acct_whose') ? whoseFromName(r['acct_whose'] as String?) : Whose.mine,
+    accountCounts: !r.containsKey('acct_in_total') || r['acct_in_total'] != 0,
   );
 
   static DateTime? _date(Object? ms) => ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms as int);
@@ -1423,7 +1552,7 @@ class Repository {
 
   void deleteRule(int id) => db.execute('DELETE FROM rules WHERE id = ?', [id]);
 
-  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories(), learned: _learnedCategories());
+  Categorizer categorizer() => Categorizer(rules: rules(), categories: categories(), learned: _learnedCategories(), chosen: chosenCategories());
 
   /// The category each counterparty was filed under most often.
   Map<String, int> _learnedCategories() {

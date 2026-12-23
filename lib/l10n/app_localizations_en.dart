@@ -255,16 +255,6 @@ class LEn extends L {
   String get excludeHint => 'For moves between your own accounts';
 
   @override
-  String alwaysUseCategory(String name) {
-    return 'Use this category for everything with \"$name\"?';
-  }
-
-  @override
-  String updatedSimilar(int count) {
-    return 'Updated $count similar transactions';
-  }
-
-  @override
   String get budgets => 'Monthly budgets';
 
   @override
@@ -467,7 +457,7 @@ class LEn extends L {
 
   @override
   String get rulesEmpty =>
-      'When you pick a category and tick \"always use\", a rule appears here.';
+      'When you file a payment under a category, its payee appears here and Kise files the rest the same way.';
 
   @override
   String get newCategory => 'New category';
@@ -587,9 +577,6 @@ class LEn extends L {
 
   @override
   String get onlyThisOne => 'Only this one';
-
-  @override
-  String get always => 'Always';
 
   @override
   String get restoreAction => 'Restore';
@@ -2316,7 +2303,7 @@ class LEn extends L {
 
   @override
   String get whoseJointBody =>
-      'Shared with your spouse or family. Counts as yours.';
+      'Shared with your spouse or family. Not counted unless you switch it on.';
 
   @override
   String get whoseBusiness => 'Business';
@@ -2342,16 +2329,6 @@ class LEn extends L {
 
   @override
   String get whoseAuto => 'Set from the bank\'s messages';
-
-  @override
-  String whoseAskTitle(String account) {
-    return 'Whose account is $account?';
-  }
-
-  @override
-  String whoseAskBody(String name) {
-    return 'Its messages greet $name, not you. Tap to choose: joint, business, someone else\'s or yours.';
-  }
 
   @override
   String get receiptTitle => 'Add receipt details';
@@ -2688,4 +2665,295 @@ class LEn extends L {
   @override
   String get faqLostA =>
       '1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise\'s data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.';
+
+  @override
+  String get smsDisclosure =>
+      'Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.';
+
+  @override
+  String get checkUpdatesPlay => 'Opens Kise in Google Play';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyPolicyBody =>
+      'What Kise reads and where it stays. Opens in your browser';
+
+  @override
+  String get smsAgree => 'Agree and continue';
+
+  @override
+  String get countJointBody =>
+      'On: its money and payments count as yours in net worth, budgets and reports.';
+
+  @override
+  String get apartJoint =>
+      'On a joint account that isn\'t counted, so it\'s kept out of your own totals';
+
+  @override
+  String get unnamedBody =>
+      'These messages don\'t say whose account it is. Tap if one isn\'t yours.';
+
+  @override
+  String get unnamedWhich => 'Which one isn\'t only yours?';
+
+  @override
+  String get myShare => 'My share';
+
+  @override
+  String get myShareBody => 'How much of this balance counts in your net worth';
+
+  @override
+  String get dropAccount => 'Remove and stop reading';
+
+  @override
+  String get dropAccountBody =>
+      'For the other person\'s privacy: Kise forgets this account';
+
+  @override
+  String get dropAccountAsk =>
+      'Kise deletes this account and all its payments, and skips its messages from now on. The messages stay in your phone\'s inbox. To read it again: Settings > Accounts.';
+
+  @override
+  String get droppedTitle => 'Accounts Kise doesn\'t read';
+
+  @override
+  String get readAgain => 'Read again';
+
+  @override
+  String get exOthers => 'Include accounts that aren\'t mine';
+
+  @override
+  String whoseGreets(String name) {
+    return 'Its messages greet $name. Not counted in your totals.';
+  }
+
+  @override
+  String get gapTitle => 'Balance differences';
+
+  @override
+  String get gapHelp =>
+      'The bank\'s balance moved by more than the messages Kise read can explain. Your balance is still the bank\'s own figure; only the transaction is missing.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count balance differences to look at',
+      one: '1 balance difference to look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount went out without a message';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount came in without a message';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'Between $from and $to';
+  }
+
+  @override
+  String get gapWhyCash => 'Probably cash from an ATM, or a card payment.';
+
+  @override
+  String get gapWhyUnread =>
+      'Kise couldn\'t read a message from these days. It may be this one.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'The same amount moved on your $account account.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'Kise counted $amount that never moved the bank\'s balance. It may be counted twice.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount seems to be recorded the wrong way round: in instead of out, or out instead of in.';
+  }
+
+  @override
+  String get gapWhyOther => 'A message may not have reached this phone.';
+
+  @override
+  String get gapCash => 'It was cash';
+
+  @override
+  String get gapFee => 'Bank charge';
+
+  @override
+  String get gapSpent => 'Something I paid';
+
+  @override
+  String get gapGot => 'Money I received';
+
+  @override
+  String get gapInterest => 'Interest or profit';
+
+  @override
+  String get gapOwn => 'Between my own accounts';
+
+  @override
+  String get gapRead => 'Read the message';
+
+  @override
+  String get gapSee => 'See it';
+
+  @override
+  String get gapRemove => 'Remove it';
+
+  @override
+  String get gapTurn => 'Turn it round';
+
+  @override
+  String get gapOther => 'Something else';
+
+  @override
+  String get gapLeave => 'Leave it';
+
+  @override
+  String get gapAdded =>
+      'Added. If the real message arrives later, Kise replaces this entry with it.';
+
+  @override
+  String get gapFixed => 'Fixed';
+
+  @override
+  String gapCharges(String amount) {
+    return 'Likely bank charges: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'Likely interest or profit: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count small amounts no message explains',
+      one: '1 small amount no message explains',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Add them';
+
+  @override
+  String get balMatches => 'Matches the bank';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Last checked against its message of $date';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count differences with the bank',
+      one: '1 difference with the bank',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody =>
+      'The balance is the bank\'s own. See what is missing.';
+
+  @override
+  String get balStated => 'The bank\'s own balance';
+
+  @override
+  String balStatedOn(String date) {
+    return 'From its message of $date';
+  }
+
+  @override
+  String get balWorkedOut => 'Worked out by Kise';
+
+  @override
+  String get balWorkedOutBody =>
+      'These messages don\'t state a balance. Check your bank or wallet app now and then, and type what it shows.';
+
+  @override
+  String get balConfirm => 'Time to check this balance';
+
+  @override
+  String get payRefBody =>
+      'Its transaction number is from another day than the message. It may be an old or a made-up message.';
+
+  @override
+  String get fileTitle => 'What were these for?';
+
+  @override
+  String get fileHelp =>
+      'Answer once for a person or shop, and Kise files the rest by itself, before and after.';
+
+  @override
+  String fileBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments without a category',
+      one: '1 payment without a category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileMonthly(String amount) {
+    return '$amount every month. Is it rent?';
+  }
+
+  @override
+  String filePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileOther => 'Something else';
+
+  @override
+  String get fileLeave => 'Leave it';
+
+  @override
+  String get fileDone => 'Everything has a category';
+
+  @override
+  String get fileNoName => 'Payment without a name';
+
+  @override
+  String fileAlso(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other payments with $name filed too',
+      one: '1 other payment with $name filed too',
+      zero: 'Kise will do the same for $name from now on',
+    );
+    return '$_temp0';
+  }
 }

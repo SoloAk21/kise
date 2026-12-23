@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kise/core/model/models.dart';
 import 'package:kise/core/sms/parser.dart';
@@ -6,6 +9,7 @@ import 'package:kise/data/repository.dart';
 import 'package:kise/l10n/app_localizations.dart';
 import 'package:kise/main.dart' show kiseLocalizationsDelegates;
 import 'package:kise/ui/bank_card.dart';
+import 'package:kise/ui/provider_logos.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -108,5 +112,93 @@ void main() {
         expect(t.takeException(), isNull);
       });
     }
+  }
+
+  Set<String> files(String folder) => {
+    for (final f in Directory(folder).listSync())
+      if (f.path.endsWith('.webp')) f.uri.pathSegments.last.replaceAll('.webp', ''),
+  };
+
+  test('every logo has its card mark (run tool/make_marks.py after adding one)', () {
+    expect(files('assets/marks'), files('assets/providers'));
+  });
+
+  testWidgets('no card mark is a block: the background is gone and the shape has gaps', (t) async {
+    await t.runAsync(() async {
+      for (final id in files('assets/marks')) {
+        final codec = await ui.instantiateImageCodec(File('assets/marks/$id.webp').readAsBytesSync());
+        final im = (await codec.getNextFrame()).image;
+        final px = (await im.toByteData())!;
+        final n = im.width;
+        var left = n, top = n, right = 0, bottom = 0, ink = 0.0;
+        for (var y = 0; y < n; y++) {
+          for (var x = 0; x < n; x++) {
+            final a = px.getUint8((y * n + x) * 4 + 3);
+            ink += a / 255;
+            if (a < 40) continue;
+            if (x < left) left = x;
+            if (x > right) right = x;
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+          }
+        }
+        final w = right - left + 1, h = bottom - top + 1;
+        // All the same size and in the middle, so that every card looks alike.
+        expect(w > h ? w : h, closeTo(n * 0.72, 6), reason: '$id size');
+        expect((left + right) / 2, closeTo(n / 2, 5), reason: '$id across');
+        expect((top + bottom) / 2, closeTo(n / 2, 5), reason: '$id down');
+        // A plain rectangle would fill its box; a disc fills 79 %.
+        expect(ink / (w * h), inInclusiveRange(0.05, 0.82), reason: '$id is a block or is empty');
+        im.dispose();
+      }
+    });
+  });
+
+  for (final (width, scale, brightness) in [
+    (265.0, 1.0, Brightness.light), // the card on a 320 wide phone
+    (265.0, 2.0, Brightness.light),
+    (320.0, 2.0, Brightness.dark),
+    (412.0, 1.3, Brightness.light),
+    (800.0, 1.0, Brightness.dark),
+  ]) {
+    testWidgets('every institution at ${width.toInt()}, text x$scale, ${brightness.name}: its mark, no letters', (
+      t,
+    ) async {
+      await t.runAsync(loadProviderLogos);
+      t.view.physicalSize = Size(width, 700);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      for (final p in [...providers, cashProvider]) {
+        await t.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            supportedLocales: L.supportedLocales,
+            localizationsDelegates: kiseLocalizationsDelegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: Center(
+                child: BankCard(
+                  account: Account(id: 1, providerId: p.id, label: '', numberHint: '4669', balance: 37854459),
+                  lang: 'en',
+                  holder: 'Abebe Kebede',
+                ),
+              ),
+            ),
+          ),
+        );
+        await t.pump();
+        expect(t.takeException(), isNull, reason: p.id);
+        final mark = find.byWidgetPredicate(
+          (w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/marks/'),
+        );
+        expect(mark, providerLogos.containsKey(p.id) ? findsOneWidget : findsNothing, reason: p.id);
+        if (providerLogos.containsKey(p.id)) {
+          expect(((t.widget(mark) as Image).image as AssetImage).assetName, 'assets/marks/${p.id}.webp');
+        }
+      }
+    });
   }
 }

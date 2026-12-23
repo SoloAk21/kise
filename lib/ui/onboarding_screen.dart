@@ -52,11 +52,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// "display over other apps" list unasked surprised people.
   Future<void> _askAlerts() async {
     setState(() => _asking = true);
-    final ok = await Native.requestAlertPermissions();
+    // Alerts need the messages: someone who skipped that step gets the explanation again first.
+    final sms = await askSmsAccess(context);
+    final ok = sms && await Native.requestAlertPermissions();
     if (!mounted) return;
     setState(() {
       _asking = false;
       _alerts = ok;
+      if (sms) _smsGranted = true;
     });
   }
 
@@ -91,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final theme = Theme.of(context);
     final (body, action, enabled) = switch (_step) {
       0 => (_welcome(l, theme), l.getStarted, true),
-      1 => (_sms(l, theme), _smsGranted == null ? l.allowSms : l.next, !_asking),
+      1 => (_sms(l, theme), _smsGranted == null ? l.smsAgree : l.next, !_asking),
       2 => (_alertsStep(l, theme), _alerts == null ? l.turnOn : l.next, !_asking),
       3 => (_protect(l, theme), l.next, true),
       _ => (_backupStep(l, theme), l.getStarted, true),
@@ -219,6 +222,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const Avatar(icon: Icons.sms_outlined, size: 56),
         const SizedBox(height: 24),
         Text(l.smsTitle, style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 12),
+        Text(l.smsDisclosure, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 12),
         Text(l.smsBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
         const SizedBox(height: 32),

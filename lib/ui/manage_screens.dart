@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/model/models.dart';
+import '../core/sms/providers.dart';
+import '../data/filing.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import 'theme.dart';
+import 'to_file_screen.dart';
 import 'wallets_screen.dart';
 import 'widgets.dart';
 
@@ -65,11 +68,26 @@ class AccountsScreen extends StatelessWidget {
                   PopupMenuItem(value: 'rename', child: Text(l.rename)),
                   if (a.providerId != 'cash') PopupMenuItem(value: 'balance', child: Text(l.correctBalance)),
                   if (a.providerId != 'cash') PopupMenuItem(value: 'whose', child: Text(l.whoseAccount)),
-                  if (!a.apart) CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
+                  if (a.whose == Whose.mine || a.whose == Whose.joint) CheckedPopupMenuItem(value: 'total', checked: a.inTotal, child: Text(l.countInTotal)),
                   PopupMenuItem(value: 'hide', child: Text(a.hidden ? l.show : l.hide)),
                 ],
               ),
             ),
+          if (s.repo.droppedAccounts.isNotEmpty) ...[
+            SectionTitle(l.droppedTitle),
+            for (final (provider, key) in s.repo.droppedAccounts)
+              ListTile(
+                leading: ProviderBadge(provider),
+                title: Text(
+                  '${providerName(provider, lang)} · '
+                  '${key.startsWith('@') ? '${key[1].toUpperCase()}${key.substring(2)}' : '••$key'}',
+                ),
+                trailing: TextButton(
+                  onPressed: () => s.readDroppedAgain(provider, key),
+                  child: Text(l.readAgain),
+                ),
+              ),
+          ],
         ],
       ),
     );
@@ -84,6 +102,7 @@ class CategoriesScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final l = L.of(context);
     final lang = langOf(context);
+    final payees = s.isOpen ? s.repo.filedPayees() : const [];
     return Scaffold(
       appBar: AppBar(title: Text(l.categories)),
       floatingActionButton: FloatingActionButton.extended(
@@ -94,6 +113,13 @@ class CategoriesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
         children: [
+          if (s.toFile.isNotEmpty)
+            ListTile(
+              leading: Icon(Icons.sell_outlined, color: positiveOf(context)),
+              title: Text(l.fileBanner(s.toFile.fold(0, (n, u) => n + u.txs.length))),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openPage(context, const ToFileScreen()),
+            ),
           for (final c in s.categories)
             ListTile(
               leading: Icon(categoryIcon(c.icon)),
@@ -109,9 +135,20 @@ class CategoriesScreen extends StatelessWidget {
                     ),
             ),
           SectionTitle(l.rules),
-          if (s.rules.isEmpty)
+          if (s.rules.isEmpty && payees.isEmpty)
             Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.rulesEmpty))
-          else
+          else ...[
+            for (final p in payees)
+              ListTile(
+                leading: const Icon(Icons.person_outline),
+                title: Text(p.name),
+                subtitle: Text('→ ${s.category(p.categoryId)?.label(lang) ?? '?'}'),
+                trailing: IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: l.delete,
+                  onPressed: () => s.mutate((r) => r.onlyThisOne(p.id, const [])),
+                ),
+              ),
             for (final r in s.rules)
               ListTile(
                 leading: const Icon(Icons.rule),
@@ -123,6 +160,7 @@ class CategoriesScreen extends StatelessWidget {
                   onPressed: () => s.mutate((repo) => repo.deleteRule(r.id)),
                 ),
               ),
+          ],
         ],
       ),
     );

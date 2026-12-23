@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page colour, as Kc.page and Kc.bgDark in lib/ui/theme.dart. -->
+    <color name="kise_page">#FFF1F4F2</color>
+</resources>
