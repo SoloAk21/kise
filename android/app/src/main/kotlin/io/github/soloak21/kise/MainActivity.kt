@@ -25,6 +25,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.renderer.FlutterUiDisplayListener
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -125,6 +126,12 @@ class MainActivity : FlutterFragmentActivity() {
         // Tapjacking: ignore touches while another app draws over Kise.
         window.decorView.filterTouchesWhenObscured = true
         pendingAction = actionOf(intent)
+        // Until Flutter's first frame, the window itself shows the splash's circle, so Android's splash
+        // can leave (or fade) over the same picture instead of a bare page: no blink before the animation.
+        window.setBackgroundDrawableResource(R.drawable.launch_background)
+        // Android 12+ would cross-fade its splash into the app, dimming both halfway (a visible blink).
+        // The window underneath already shows the same circle, so the splash can simply go.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener { it.remove() }
     }
 
     // From the home-screen widget, app shortcuts and budget alerts: "add" or "plan". Text another
@@ -198,6 +205,14 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.renderer.addIsDisplayingFlutterUiListener(object : FlutterUiDisplayListener {
+            override fun onFlutterUiDisplayed() {
+                // Flutter draws the circle from here on; behind it, only the plain page.
+                window.setBackgroundDrawableResource(R.color.kise_page)
+                flutterEngine.renderer.removeIsDisplayingFlutterUiListener(this)
+            }
+            override fun onFlutterUiNoLongerDisplayed() {}
+        })
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kise/native")
             .apply { setMethodCallHandler { call, result -> handle(call, result) } }
     }
