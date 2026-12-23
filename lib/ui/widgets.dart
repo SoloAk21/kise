@@ -718,6 +718,28 @@ class FitLine extends StatelessWidget {
       FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: child);
 }
 
+/// Asks for access to messages, always after saying what Kise reads and why: Google Play requires that
+/// explanation, with a clear yes or no, before every request for SMS. True when access is given.
+Future<bool> askSmsAccess(BuildContext context) async {
+  if (await Native.hasSmsPermission()) return true;
+  if (!context.mounted) return false;
+  final l = L.of(context);
+  final go = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (ctx) => AlertDialog(
+      scrollable: true,
+      title: Text(l.smsTitle),
+      content: Text('${l.smsDisclosure}\n\n${l.smsBody}'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.notNow)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.allowSms)),
+      ],
+    ),
+  );
+  return go == true && await Native.requestSmsPermission();
+}
+
 /// Turns the pop-up card on. When Android still has to allow it, says first what to do there:
 /// since Android 11 its page is a list of every app, not Kise's own switch. False when the person
 /// chose "Not now"; true once it is switched on (Android's own permission may follow).

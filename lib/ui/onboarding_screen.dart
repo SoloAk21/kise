@@ -52,11 +52,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// "display over other apps" list unasked surprised people.
   Future<void> _askAlerts() async {
     setState(() => _asking = true);
-    final ok = await Native.requestAlertPermissions();
+    // Alerts need the messages: someone who skipped that step gets the explanation again first.
+    final sms = await askSmsAccess(context);
+    final ok = sms && await Native.requestAlertPermissions();
     if (!mounted) return;
     setState(() {
       _asking = false;
       _alerts = ok;
+      if (sms) _smsGranted = true;
     });
   }
 
@@ -219,6 +222,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const Avatar(icon: Icons.sms_outlined, size: 56),
         const SizedBox(height: 24),
         Text(l.smsTitle, style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 12),
+        Text(l.smsDisclosure, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 12),
         Text(l.smsBody, style: theme.textTheme.bodyLarge?.copyWith(color: mutedOf(context))),
         const SizedBox(height: 32),

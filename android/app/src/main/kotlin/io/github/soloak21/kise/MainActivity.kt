@@ -275,13 +275,22 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     result.success(null)
                 }
+                "app.fromPlay" -> result.success(fromPlay())
+                "open.update" -> {
+                    // A copy from Google Play may only be updated by Play; any other copy opens the GitHub page.
+                    val page = if (fromPlay()) "market://details?id=$packageName"
+                        else "https://github.com/SoloAk21/kise/releases/latest"
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(page))) } catch (_: Exception) {}
+                    result.success(null)
+                }
                 "app.version" -> {
                     // "1.0.0 (45)": the build number tells two releases of the same version apart.
                     val info = packageManager.getPackageInfo(packageName, 0)
                     val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
                         else @Suppress("DEPRECATION") info.versionCode.toLong()
-                    // Split and universal APKs add 1000 × CPU type (or 5000) to the build number.
-                    result.success("${info.versionName ?: ""} (${build % 1000})")
+                    // Release files use 10000 + build × 10 + CPU digit (tool/build_release.ps1); older ones
+                    // and plain Flutter builds add 1000 × CPU type (or 5000) or nothing.
+                    result.success("${info.versionName ?: ""} (${if (build >= 10000) (build - 10000) / 10 else build % 1000})")
                 }
                 // What Android itself says about this copy of Kise, for the "Is Kise safe?" page.
                 "sys.permissions" -> {
@@ -482,6 +491,18 @@ class MainActivity : FlutterFragmentActivity() {
             out.write(buf, 0, n)
         }
         return out.toByteArray()
+    }
+
+    /** Whether Google Play installed (or last updated) this copy. */
+    private fun fromPlay(): Boolean {
+        val installer = try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                packageManager.getInstallSourceInfo(packageName).installingPackageName
+            } else {
+                @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+            }
+        } catch (_: Exception) { null }
+        return installer == "com.android.vending"
     }
 
     /** SHA-256 of the certificate this copy is signed with, as "15D5 8B53 …". */

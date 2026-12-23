@@ -1479,5 +1479,9 @@
   "bkNewKeyBody": "For when someone may have seen the old one",
   "bkNewKeyAsk": "Type your backup password. Backups made from now on won't open with the old key. Copies someone already has still will, so delete old backup files you don't need.",
   "faqLostQ": "My phone was lost or stolen. What should I do?",
-  "faqLostA": "1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise's data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup."
+  "faqLostA": "1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise's data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.",
+  "smsDisclosure": "Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.",
+  "checkUpdatesPlay": "Opens Kise in Google Play",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicyBody": "What Kise reads and where it stays. Opens in your browser"
 }

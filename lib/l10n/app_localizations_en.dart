@@ -2688,4 +2688,18 @@ class LEn extends L {
   @override
   String get faqLostA =>
       '1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise\'s data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.';
+
+  @override
+  String get smsDisclosure =>
+      'Kise reads the SMS on this phone to find your bank and wallet messages and turn them into balances, budgets and reports. It also checks new messages as they arrive, even when Kise is closed, to show money alerts and scam warnings. Nothing is sent off your phone.';
+
+  @override
+  String get checkUpdatesPlay => 'Opens Kise in Google Play';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyPolicyBody =>
+      'What Kise reads and where it stays. Opens in your browser';
 }

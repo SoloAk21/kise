@@ -2707,4 +2707,18 @@ class LSo extends L {
   @override
   String get faqLostA =>
       '1. Taleefan ama kombiyuutar kasta ka fur google.com/android/find oo ku gal akoonkaaga Google. Taleefanka meel fog ayaad ka xiri kartaa ama ka masixi kartaa.\n2. Shirkadda taleefanka ka codso inay xirto SIM-ka, una sheeg bangigaaga iyo boorsadaada.\n3. Xogta Kise way sirsan tahay taleefanka lumay, haddii qufulka app-ku shidan yahayna wuxuu weydiiyaa faraha ama qufulka shaashadda.\n4. Taleefankaaga cusub ku gal isla akoonka Google, ku rakib Kise oo soo celi kaydkaaga.';
+
+  @override
+  String get smsDisclosure =>
+      'Kise wuxuu akhriyaa SMS-ka taleefankan ku jira si uu u helo fariimaha bangigaaga iyo boorsadaada, kadibna wuxuu u beddelaa haraa, miisaaniyad iyo warbixinno. Wuxuu sidoo kale eegaa fariimaha cusub marka ay yimaadaan, xitaa marka Kise xiran yahay, si uu kuu tuso ogeysiisyada lacagta iyo digniinaha khiyaanada. Waxba lagama diro taleefankaaga.';
+
+  @override
+  String get checkUpdatesPlay => 'Wuxuu Kise ka furayaa Google Play';
+
+  @override
+  String get privacyPolicy => 'Siyaasadda asturnaanta';
+
+  @override
+  String get privacyPolicyBody =>
+      'Waxa Kise akhriyo iyo meesha ay ku jiraan. Wuxuu ka furmaa browser-kaaga';
 }

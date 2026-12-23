@@ -2642,4 +2642,18 @@ class LTi extends L {
   @override
   String get faqLostA =>
       '1. ኣብ ዝኾነ ስልኪ ወይ ኮምፒተር google.com/android/find ክፈቱ እሞ ብGoogle ኣካውንትኩም እተዉ። ነቲ ስልኪ ካብ ርሑቕ ክትዓጽውዎ ወይ ክትድምስስዎ ትኽእሉ።\n2. ሲም ካርድ ክዕጾ ንትካል ቴሌኮም ሕተቱ፡ ንባንክኹምን ንዋሌትኩምን እውን ኣፍልጡ።\n3. ኣብቲ ዝጠፍአ ስልኪ ዘሎ ሓበሬታ ኪሴ ከም ዝተዓጽወ ይጸንሕ፤ መዕጸዊ ኣፕ እንተ በሪሁ ኪሴ ኣሰር ኣጻብዕ ወይ መዕጸዊ ስክሪን ይሓትት።\n4. ኣብ ሓድሽ ስልኪ ብናይ ቀደም Google ኣካውንትኩም እተዉ፡ ንኪሴ ጽዓኑ እሞ ባክኣፕኩም ምለሱ።';
+
+  @override
+  String get smsDisclosure =>
+      'ኪሴ ናይ ባንክን ዋሌትን መልእኽትታትኩም ንምርካብ ኣብዚ ስልኪ ዘሎ SMS የንብብ፤ ናብ ዝተረፈ ሒሳብ፡ በጀትን ጸብጻብን ድማ ይቕይሮ። ናይ ገንዘብ ሓበሬታን ናይ ምትላል መጠንቀቕታን ንምርኣይ፡ ኪሴ ተዓጽዩ እንተሎ እውን ሓድሽ መልእኽቲ ክኣቱ ከሎ ይርእዮ። ካብ ስልክኹም ናብ ደገ ዝለኣኽ ዋላ ሓንቲ ነገር የለን።';
+
+  @override
+  String get checkUpdatesPlay => 'ንኪሴ ኣብ Google Play ይኸፍት';
+
+  @override
+  String get privacyPolicy => 'ፖሊሲ ውልቃውነት';
+
+  @override
+  String get privacyPolicyBody =>
+      'ኪሴ እንታይ ከም ዘንብብን ኣበይ ከም ዝቕመጥን። ብብራውዘርኩም ይኽፈት';
 }

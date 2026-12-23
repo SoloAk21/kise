@@ -42,6 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late final Future<String> _cloudPath = Native.cloudBackupPath();
 
   bool? _sms;
+  bool _fromPlay = false;
   bool _canLock = true;
   String? _folder;
   bool _working = false;
@@ -71,6 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _refreshPopup();
     Native.appVersion().then((v) => mounted && v.isNotEmpty ? setState(() => _version = v) : null);
     Native.hasSmsPermission().then((v) => mounted ? setState(() => _sms = v) : null);
+    Native.fromPlay().then((v) => mounted ? setState(() => _fromPlay = v) : null);
     Native.canAuthenticate().then((v) => mounted ? setState(() => _canLock = v) : null);
     final uri = AppScope.read(context).autoBackupFolder;
     if (uri != null) Native.folderName(uri).then((n) => mounted ? setState(() => _folder = n) : null);
@@ -399,6 +401,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l.alerts),
             value: s.alertsOn,
             onChanged: (on) async {
+              if (on && !await askSmsAccess(context)) return _snack(l.alertsDenied);
               if (!await s.setAlerts(on)) _snack(l.alertsDenied);
             },
           ),
@@ -447,7 +450,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ? null
                 : TextButton(
                     onPressed: () async {
-                      final ok = await Native.requestSmsPermission();
+                      final ok = await askSmsAccess(context);
+                      if (!mounted) return;
                       setState(() => _sms = ok);
                       if (ok) await s.importNew();
                     },
@@ -789,9 +793,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.system_update_outlined),
             title: Text(l.checkUpdates),
-            subtitle: Text(l.checkUpdatesBody),
+            subtitle: Text(_fromPlay ? l.checkUpdatesPlay : l.checkUpdatesBody),
             trailing: const Icon(Icons.open_in_new),
-            onTap: () => Native.openUrl('https://github.com/SoloAk21/kise/releases/latest'),
+            onTap: Native.openUpdate,
+          ),
+          ListTile(
+            leading: const Icon(Icons.policy_outlined),
+            title: Text(l.privacyPolicy),
+            subtitle: Text(l.privacyPolicyBody),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => Native.openUrl('https://github.com/SoloAk21/kise/blob/main/PRIVACY.md'),
           ),
         ],
       ),

@@ -2712,4 +2712,18 @@ class LOm extends L {
   @override
   String get faqLostA =>
       '1. Bilbila ykn kompiitara kamiyyuu irratti google.com/android/find banii herrega Google keetiin seeni. Bilbilicha fagootti cufuu ykn haquu dandeessa.\n2. Siim kaardichi akka cufamu dhaabbata bilbilaa kee gaafadhu; baankii fi waalleetii keettis himi.\n3. Odeeffannoon Kisee bilbila bade irratti akka iccitaa\'etti hafa; cufaan appii yoo hojjechaa jiraate, ashaaraa qubaa ykn cufaa iskiriinii gaafata.\n4. Bilbila haaraa irratti herrega Google sanaan seeni, Kisee fe\'iitii kuusaa kee deebisi.';
+
+  @override
+  String get smsDisclosure =>
+      'Kiseen ergaa baankii fi waalleetii kee argachuuf SMS bilbila kana irra jiru ni dubbisa; achiis gara haftee herregaa, baajataa fi gabaasaatti jijjiira. Beeksisa maallaqaa fi akeekkachiisa gowwoomsaa agarsiisuuf, yeroo Kiseen cufamee jirutti illee ergaa haaraa yeroo ga\'u ni ilaala. Wanti bilbila kee keessaa gara alaatti ergamu hin jiru.';
+
+  @override
+  String get checkUpdatesPlay => 'Kisee Google Play irratti bana';
+
+  @override
+  String get privacyPolicy => 'Imaammata dhuunfaa';
+
+  @override
+  String get privacyPolicyBody =>
+      'Kiseen maal akka dubbisuu fi eessa akka taa\'u. Browser keetiin banama';
 }

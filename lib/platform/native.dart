@@ -211,6 +211,12 @@ class Native {
   static Future<void> openReceipt(String url) => _ch.invokeMethod('open.receipt', {'url': url});
 
   static Future<void> openUrl(String url) => _ch.invokeMethod('open.url', {'url': url});
+
+  /// Whether this copy came from Google Play, which then also delivers its updates.
+  static Future<bool> fromPlay() async => await _ch.invokeMethod<bool>('app.fromPlay') ?? false;
+
+  /// Kise's page in Google Play for a copy from there, otherwise the GitHub download page.
+  static Future<void> openUpdate() => _ch.invokeMethod('open.update');
   static Future<String> appVersion() async => await _ch.invokeMethod<String>('app.version') ?? '';
   static Future<bool> popupState() async => await _ch.invokeMethod<bool>('popup.state') ?? false;
   static Future<bool> setPopup(bool on) async => await _ch.invokeMethod<bool>('popup.set', {'on': on}) ?? false;
