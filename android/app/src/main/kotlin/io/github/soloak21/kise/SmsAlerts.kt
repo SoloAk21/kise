@@ -275,9 +275,11 @@ object Alerts {
                 val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
                 p.color = 0xFFFFFFFF.toInt()
                 c.drawCircle(size / 2f, size / 2f, size / 2f, p)
-                val pad = size * 0.14f
-                c.drawBitmap(src, null, android.graphics.RectF(pad, pad, size - pad, size - pad),
-                    android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+                // As ProviderBadge draws it: the files already leave room for the circle, and a logo on
+                // its own coloured square fills it instead of showing as a square inside.
+                p.isFilterBitmap = true
+                p.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_ATOP)
+                c.drawBitmap(src, null, android.graphics.RectF(0f, 0f, size.toFloat(), size.toFloat()), p)
                 out
             }
         } catch (_: Exception) { null }
