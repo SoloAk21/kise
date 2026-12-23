@@ -185,7 +185,8 @@ BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool b
     if (gap.abs() <= _rounding) {
       good++;
       proven.addAll([for (final x in between) x.id, e.id]);
-      matchedAt = e.at;
+      // The newest by time, not by the bank's order: a late message put back in its place still counts.
+      matchedAt = matchedAt == null || e.at.isAfter(matchedAt) ? e.at : matchedAt;
       freeBase = false;
     } else {
       // Did messages overtake each other? Take the next few and look for an order that adds up.
@@ -203,7 +204,7 @@ BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool b
         order.insert(order.length - 1, e);
         good++;
         proven.addAll([baseEvent.id, e.id]);
-        matchedAt = baseEvent.at;
+        matchedAt = matchedAt == null || baseEvent.at.isAfter(matchedAt) ? baseEvent.at : matchedAt;
         freeBase = false;
         continue; // The base, being later, stays the base.
       }

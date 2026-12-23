@@ -38,6 +38,10 @@ void main() {
     final h = run([ev(1, 0, 0, 1000), ev(3, 5, 50, 850), ev(4, 6, -100, 750), ev(2, 7, -200, 800), ev(5, 60, 10, 760)]);
     expect(h.gaps, isEmpty);
     expect([for (final e in h.order) e.id], [1, 2, 3, 4, 5]);
+    // A message that arrives last but belongs before the newest one: the account still matches.
+    final late = run([ev(1, 0, 0, 7000), ev(2, 1, -300, 6700), ev(3, 2, -150, 5550), ev(4, 4, -1000, 5700)]);
+    expect(late.gaps, isEmpty);
+    expect(late.matchedAt, late.statedAt);
     // At the very start, and at the very end.
     expect(run([ev(2, 5, -200, 800), ev(1, 6, 300, 1000)]).gaps, isEmpty);
     expect(
