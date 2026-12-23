@@ -14,7 +14,7 @@ and every backup is locked first.**
 |---|---|---|
 | Transaction SMS from banks and wallets it recognises (for example CBE, Telebirr, Awash, Dashen) | To turn them into transactions, balances and alerts | On your phone |
 | Phone package SMS from Ethio telecom (994) and Safaricom (you can turn this off) | To show what is left of your package | On your phone |
-| Statement files and text you choose to add to Kise | To turn them into transactions | On your phone |
+| Statement files, receipt PDFs and text you choose to add to Kise | To turn them into transactions | On your phone |
 | What you type: transactions, budgets, goals, people, account names, your profile name | To show your own records | On your phone |
 | Settings such as language, theme and alert choices | To remember how you like the app | On your phone |
 
