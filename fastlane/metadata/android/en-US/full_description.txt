@@ -1,26 +1,31 @@
-Kise (ኪሴ, "my pocket") turns the transaction SMS your bank and wallet already send you into balances, budgets and reports, entirely on your phone.
+Kise (ኪሴ, "my pocket") is a budget and expense tracker for Ethiopia. It reads the transaction SMS your bank and wallet already send you and turns them into balances, budgets and reports, entirely on your phone.
+
+<b>Why Kise asks for SMS access</b>
+Reading bank and wallet SMS is how Kise tracks your money for you. It saves only messages from banks and wallets, skips one-time codes (OTP), and never saves messages from people. You can say no and add transactions by hand.
 
 <b>Private by design</b>
 • No internet permission: Kise cannot send anything anywhere.
 • No account, no sign-up, no ads, no tracking.
 • Everything is stored encrypted on the phone, with the key kept in Android's secure hardware.
-• Optional Google backup: Kise locks a copy with your passphrase, and Android's own phone backup keeps it in your Google account.
+• Optional Google backup: Kise locks a copy, and Android's own phone backup keeps it in your Google account.
 
-<b>Knows Ethiopian banks</b>
-CBE, Telebirr, Awash, Dashen, Bank of Abyssinia, M-PESA and more. Only messages from known banks and wallets are read; messages from people are never touched.
+<b>Reads messages from Ethiopian banks and wallets</b>
+CBE, Telebirr, Awash, Dashen, Bank of Abyssinia, M-PESA and more. If yours isn't read yet, mark its sender in Settings.
 
 <b>See where you stand</b>
 • Net worth across every bank and wallet
 • What you can spend today, and how long your money lasts at your pace
 • Monthly budgets, saving goals, equb and loans
-• Repeating payments and who you send money to most
+• Repeating payments, and fees you paid
 • Money moved between your own accounts is not counted as spending
-• A pop-up card and notification when a bank message arrives, plus scam-message warnings
+• An alert when a bank message arrives, and warnings about scam messages
 • Home-screen widget
 
 <b>Made for Ethiopia</b>
 • English, አማርኛ, Afaan Oromoo, ትግርኛ and Soomaali
 • Gregorian or Ethiopian calendar
 • Light and dark themes, and a one-tap switch that hides every amount
+
+Kise is an independent record book. It is not a bank, is not connected to or endorsed by any bank, wallet or government office, holds no money, cannot make payments and gives no loans. Bank names and logos belong to their owners and only show which messages are yours.
 
 Free software under GPL-3.0-or-later.
