@@ -30,9 +30,15 @@ enum PaymentCheck {
 /// from text shared into Kise. (A missing SMS id does not say that: restoring a backup clears it.)
 PaymentCheck checkPayment(Tx t, Iterable<Tx> all, {bool shared = false}) {
   if (shared || t.raw == null) return PaymentCheck.notFromSms;
-  if (referenceFits(t.providerId, t.reference, t.occurredAt, body: t.raw!, written: textDate(t.raw!)) == false) {
-    return PaymentCheck.wrongDay;
-  }
+  final result = _byBalance(t, all);
+  // The balance is the stronger sign; without one, the day inside the transaction number still tells.
+  return result == PaymentCheck.unknown &&
+          referenceFits(t.providerId, t.reference, t.occurredAt, body: t.raw!, written: textDate(t.raw!)) == false
+      ? PaymentCheck.wrongDay
+      : result;
+}
+
+PaymentCheck _byBalance(Tx t, Iterable<Tx> all) {
   final stated = t.balanceAfter;
   if (stated == null || t.accountId == null) return PaymentCheck.unknown;
   final before = [
