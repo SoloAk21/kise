@@ -78,79 +78,6 @@ const cardBrands = <String, (int, int?)>{
   'yagoutpay': (0xFF050451, 0xFF840604),
 };
 
-/// Logo files with their own opaque square background (see assets/providers/README.md).
-const _squareLogos = {
-  'aarb',
-  'abayins',
-  'addis',
-  'africains',
-  'amal',
-  'amhara',
-  'anbesa',
-  'apollo',
-  'arifpay',
-  'avfs',
-  'binget',
-  'bunnains',
-  'cbebirr',
-  'chapa',
-  'dashen',
-  'debo',
-  'dire',
-  'dynamic',
-  'eic',
-  'elig',
-  'eshet',
-  'esx',
-  'ethiopian',
-  'ethiopost',
-  'ethiotelecom',
-  'gasha',
-  'globalins',
-  'gogiba',
-  'gohbetoch',
-  'grand',
-  'halalpay',
-  'harar',
-  'lideta',
-  'lion',
-  'liyu',
-  'lucy',
-  'meklit',
-  'midregeez',
-  'mpesa',
-  'nbe',
-  'neo',
-  'nibins',
-  'nile',
-  'nisir',
-  'omo',
-  'oromiains',
-  'poessa',
-  'pssa',
-  'rammis',
-  'rays',
-  'sahal',
-  'santimpay',
-  'shabelle',
-  'sidama',
-  'siket',
-  'starpay',
-  'tana',
-  'tirit',
-  'tsedey',
-  'tsehayins',
-  'united',
-  'visionfund',
-  'wasasa',
-  'wegagen',
-  'yagoutpay',
-  'yaya',
-  'yegna',
-  'zamzam',
-  'zemenins',
-};
-
 /// The colours a card is drawn in: the gradient, the ink for text, and the accent band.
 class CardPalette {
   const CardPalette(this.top, this.bottom, this.ink, this.soft, this.accent);
@@ -179,6 +106,9 @@ double _contrast(Color a, Color b) {
   final x = a.computeLuminance(), y = b.computeLuminance();
   return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
 }
+
+/// How strongly the large mark shows on a card: there, but never in the way of the balance over it.
+const _markAlpha = 0.10;
 
 /// An account drawn as the card it stands for: the bank's own colour, its logo, the account number,
 /// the holder's name and the balance. Banks get a chip, wallets a phone mark, cash a note.
@@ -213,7 +143,7 @@ class BankCard extends StatelessWidget {
     final p = providerById(account.providerId) ?? cashProvider;
     final pal = CardPalette.of(p.id, p.color);
     final top = pal.top, bottom = pal.bottom;
-    final logo = providerLogos[p.id];
+    final mark = providerMarks[p.id];
     final isCash = p.id == cashProvider.id;
     final kind = isCash ? l.cardCash : (p.isWallet ? l.cardWallet : l.cardBank);
     final white = pal.ink;
@@ -238,42 +168,37 @@ class BankCard extends StatelessWidget {
               // The bank's second colour as a sweep across the corner, as printed cards carry it.
               if (pal.accent != null) CustomPaint(painter: _Sweep(pal.accent!)),
               CustomPaint(painter: RingLines(white, center: const Alignment(1.15, 1.3), step: 14, alpha: 0.07)),
-              // Logos drawn on their own square background can't be stamped; their initials are.
-              if (logo == null || _squareLogos.contains(p.id))
-                Positioned(
-                  right: -6,
-                  bottom: -18,
-                  child: ExcludeSemantics(
-                    child: Text(
-                      isCash ? 'ብር' : providerInitials(p.id),
-                      style: TextStyle(
-                        color: white.withValues(alpha: 0.07),
-                        fontSize: 120,
-                        fontWeight: FontWeight.w800,
-                        height: 1,
-                        letterSpacing: -4,
-                      ),
-                    ),
+              // The bank's own mark, large and faint, the way it is embossed on a real card. The few
+              // institutions with no published logo get a plain symbol of what they are.
+              Positioned(
+                right: -28,
+                top: 18,
+                bottom: 18,
+                child: ExcludeSemantics(
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: mark != null
+                        ? Image.asset(
+                            mark,
+                            color: white.withValues(alpha: _markAlpha),
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.medium,
+                          )
+                        : FractionallySizedBox(
+                            widthFactor: 0.72,
+                            heightFactor: 0.72,
+                            child: FittedBox(
+                              child: Icon(
+                                isCash
+                                    ? Icons.payments_outlined
+                                    : (p.isWallet ? Icons.phone_iphone : Icons.account_balance),
+                                color: white.withValues(alpha: _markAlpha),
+                              ),
+                            ),
+                          ),
                   ),
                 ),
-              // The bank's own mark, large and faint, the way it is embossed on a real card.
-              if (logo != null && !_squareLogos.contains(p.id))
-                Positioned(
-                  right: -28,
-                  top: 18,
-                  bottom: 18,
-                  child: ExcludeSemantics(
-                    child: Opacity(
-                      opacity: 0.10,
-                      child: ClipOval(
-                        child: ColorFiltered(
-                          colorFilter: ColorFilter.mode(white, BlendMode.srcIn),
-                          child: Image.asset(logo, fit: BoxFit.contain, cacheWidth: 360),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              ),
               // Light falling across the plastic.
               DecoratedBox(
                 decoration: BoxDecoration(
@@ -295,133 +220,137 @@ class BankCard extends StatelessWidget {
                 child: LayoutBuilder(
                   builder: (context, box) {
                     final big = box.maxWidth > 300;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            ProviderBadge(p.id, size: big ? 36 : 30),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    providerFullName(p.id, lang),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: white,
-                                      fontSize: big ? 15 : 13,
-                                      fontWeight: FontWeight.w600,
+                    // A card has a fixed height: very large text grows only as far as it fits.
+                    return MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: big ? 1.6 : 1.3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              ProviderBadge(p.id, size: big ? 36 : 30),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      providerFullName(p.id, lang),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: white,
+                                        fontSize: big ? 15 : 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  ),
-                                  Text(
-                                    kind,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: soft, fontSize: 11),
-                                  ),
-                                ],
+                                    Text(
+                                      kind,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(color: soft, fontSize: 11),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            Icon(
-                              isCash
-                                  ? Icons.payments_outlined
-                                  : (p.isWallet ? Icons.phone_iphone : Icons.contactless_outlined),
-                              color: soft,
-                              size: big ? 24 : 20,
-                            ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Row(
-                          children: [
-                            if (!isCash && !p.isWallet) ...[
-                              SizedBox(
-                                width: big ? 40 : 34,
-                                height: big ? 30 : 26,
-                                child: CustomPaint(painter: _Chip(white)),
+                              Icon(
+                                isCash
+                                    ? Icons.payments_outlined
+                                    : (p.isWallet ? Icons.phone_iphone : Icons.contactless_outlined),
+                                color: soft,
+                                size: big ? 24 : 20,
                               ),
-                              const SizedBox(width: 12),
                             ],
-                            Expanded(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  isCash ? '' : (number.isEmpty ? l.cardAddNumber : number),
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    color: number.isEmpty ? soft : white,
-                                    fontSize: number.isEmpty ? (big ? 14 : 12) : (big ? 19 : 16),
-                                    letterSpacing: number.isEmpty ? 0.5 : 2,
-                                    fontWeight: FontWeight.w500,
-                                    fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                          const Spacer(),
+                          Row(
+                            children: [
+                              if (!isCash && !p.isWallet) ...[
+                                SizedBox(
+                                  width: big ? 40 : 34,
+                                  height: big ? 30 : 26,
+                                  child: CustomPaint(painter: _Chip(white)),
+                                ),
+                                const SizedBox(width: 12),
+                              ],
+                              Expanded(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    isCash ? '' : (number.isEmpty ? l.cardAddNumber : number),
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      color: number.isEmpty ? soft : white,
+                                      fontSize: number.isEmpty ? (big ? 14 : 12) : (big ? 19 : 16),
+                                      letterSpacing: number.isEmpty ? 0.5 : 2,
+                                      fontWeight: FontWeight.w500,
+                                      fontFeatures: const [FontFeature.tabularFigures()],
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    l.cardHolder.toUpperCase(),
-                                    style: label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    (holder ?? '—').toUpperCase(),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: white,
-                                      fontSize: big ? 14 : 12,
-                                      letterSpacing: 1,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            ConstrainedBox(
-                              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.55),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(l.cardBalance.toUpperCase(), style: label, maxLines: 1),
-                                  const SizedBox(height: 2),
-                                  FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    alignment: Alignment.centerRight,
-                                    child: Text(
-                                      account.balance == null ? '—' : money(account.balance!, lang),
+                            ],
+                          ),
+                          const Spacer(),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      l.cardHolder.toUpperCase(),
+                                      style: label,
                                       maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      (holder ?? '—').toUpperCase(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: white,
-                                        fontSize: big ? 20 : 17,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize: big ? 14 : 12,
+                                        letterSpacing: 1,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                              const SizedBox(width: 12),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(maxWidth: box.maxWidth * 0.55),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(l.cardBalance.toUpperCase(), style: label, maxLines: 1),
+                                    const SizedBox(height: 2),
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerRight,
+                                      child: Text(
+                                        account.balance == null ? '—' : money(account.balance!, lang),
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                          color: white,
+                                          fontSize: big ? 20 : 17,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),

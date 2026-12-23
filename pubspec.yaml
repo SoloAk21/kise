@@ -27,6 +27,7 @@ flutter:
   generate: true
   assets:
     - assets/providers/
+    - assets/marks/
     - assets/brand/
 
 # Bundle SQLite3MultipleCiphers instead of plain SQLite: whole-database encryption.
