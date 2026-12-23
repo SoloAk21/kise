@@ -67,9 +67,8 @@ backup, so if a reviewer asks, say exactly that.
 - **Access:** all functionality is available without special access
 - **Instructions for review:**
 
-> Kise is an offline budget tracker for Ethiopia. Banks and wallets there report each transaction by SMS. Kise reads those SMS to build the user's transactions, balances and budgets, and alerts on new ones.
-> It has no INTERNET permission. Only bank and wallet messages are saved; OTPs are skipped.
-> To test: tap Agree and continue at setup, or skip it and add by hand. On an emulator, send an SMS from CBE: "Dear Abebe your Account 1*****5678 has been Credited by Selam Bekele with ETB 500.00. Your Current Balance is ETB 900.00."
+> Kise is an offline budget tracker for Ethiopia, where banks and wallets report transactions by SMS. Kise reads those SMS to build transactions, balances and budgets, and alerts on new ones. It has no INTERNET permission; OTPs and personal messages are not saved.
+> To test: tap "Agree and continue", or skip and add by hand. Emulator: SMS from CBE "Dear Abebe your Account 1*****5678 has been Credited by Selam Bekele with ETB 500.00. Your Current Balance is ETB 900.00."
 
 **If Google asks why there is no other way:**
 
