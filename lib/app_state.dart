@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import 'core/languages.dart';
 import 'core/analytics/analytics.dart';
+import 'core/analytics/balance_check.dart';
 import 'core/backup/backup_codec.dart';
 import 'core/calendar/calendar.dart';
 import 'core/crypto/crypto.dart';
@@ -19,6 +20,7 @@ import 'core/model/models.dart';
 import 'core/owner_name.dart';
 import 'core/sms/providers.dart';
 import 'core/sms/telecom.dart';
+import 'data/balance_repair.dart';
 import 'data/database.dart';
 import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
@@ -259,6 +261,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
     _owner = null;
     spendingCap = null;
     phase = Phase.locked;
@@ -313,6 +317,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _firstRunAlerts().then((_) => syncAlerts());
   }
 
+  /// Shows [r] without keys, files or a phone, for screen tests.
+  @visibleForTesting
+  void openForTest(Repository r) {
+    _repo = r;
+    phase = Phase.ready;
+    reload();
+  }
+
   // ---------------------------------------------------------------- data
   void reload() {
     final r = _repo;
@@ -333,6 +345,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = {for (final a in accounts) a.id: a};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
     _owner = null;
     spendingCap = double.tryParse(r.getSetting('spending_cap') ?? '');
     amountsHidden = r.getSetting('hide_amounts') == '1';
@@ -351,6 +365,57 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   List<PersonSummary>? _people;
   List<Recurring> get detectedRecurring => _detected ??= detectRecurring(txs);
   List<PersonSummary> get peopleSummary => _people ??= people(txs);
+
+  Map<int, BalanceHealth>? _health;
+  List<BalanceGap>? _gaps;
+
+  /// How each of the person's bank and wallet balances follows from its messages.
+  Map<int, BalanceHealth> get balanceHealth => _health ??= () {
+    final events = <int, List<BalanceEvent>>{
+      for (final a in accounts)
+        if (!a.apart && a.providerId != 'cash') a.id: [],
+    };
+    for (final t in txs.reversed) {
+      events[t.accountId]?.add(BalanceEvent.of(t)); // [txs] is newest first.
+    }
+    return {for (final e in events.entries) e.key: checkBalances(e.key, e.value)};
+  }();
+
+  /// Money that moved without a message, with its likely cause, newest first. Without the ones the
+  /// person chose to leave.
+  List<BalanceGap> get balanceGaps => _gaps ??= () {
+    final r = _repo;
+    if (r == null) return const <BalanceGap>[];
+    final open = [
+      for (final h in balanceHealth.values)
+        for (final g in h.gaps)
+          if (!r.gapLeft(g)) g,
+    ]..sort((a, b) => b.to.compareTo(a.to));
+    if (open.isEmpty) return open;
+    final unread = r.unparsed();
+    return [
+      for (final g in open)
+        explainGap(
+          g,
+          providerId: account(g.accountId)!.providerId,
+          wallet: providerById(account(g.accountId)!.providerId)?.isWallet ?? false,
+          unread: unread,
+          all: txs,
+        ),
+    ];
+  }();
+
+  /// The ones worth a line on Home: recent, and not small charges or interest.
+  int get gapCount {
+    final since = DateTime.now().subtract(const Duration(days: 45));
+    return balanceGaps.where((g) => !g.quiet && g.to.isAfter(since)).length;
+  }
+
+  /// When the person last typed the balance of [accountId] themselves.
+  DateTime? balanceTypedAt(int accountId) {
+    final at = int.tryParse(repo.getSetting('anchor_$accountId')?.split('|').last ?? '');
+    return at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+  }
 
   /// Accounts with a known balance, largest first.
   List<Account> get fundedAccounts =>
@@ -1410,6 +1475,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _accountById = const {};
     _detected = null;
     _people = null;
+    _health = null;
+    _gaps = null;
     _owner = null;
     phase = Phase.onboarding;
     notifyListeners();

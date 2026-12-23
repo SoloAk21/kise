@@ -191,7 +191,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             icon: Icons.sms_outlined,
             title: l.secMessages,
             subtitle: _sms == true ? l.allowed : l.notAllowed,
-            badge: s.unparsedCount + s.reviewCount,
+            badge: s.unparsedCount + s.reviewCount + s.gapCount,
             onTap: () => go(SettingsPage.messages),
           ),
           _AreaTile(
@@ -489,8 +489,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.fact_check_outlined),
             title: Text(l.toCheck),
-            trailing: s.unparsedCount + s.reviewCount > 0
-                ? Badge(label: Text('${s.unparsedCount + s.reviewCount}'))
+            trailing: s.unparsedCount + s.reviewCount + s.gapCount > 0
+                ? Badge(label: Text('${s.unparsedCount + s.reviewCount + s.gapCount}'))
                 : const Icon(Icons.chevron_right),
             onTap: () => openPage(context, const UnrecognisedScreen()),
           ),

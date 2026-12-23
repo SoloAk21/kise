@@ -2681,4 +2681,171 @@ class LAm extends L {
   String whoseGreets(String name) {
     return 'መልእክቶቹ የሚጠሩት $name ብለው ነው። በድምርዎ ውስጥ አይቆጠርም።';
   }
+
+  @override
+  String get gapTitle => 'የሂሳብ ልዩነቶች';
+
+  @override
+  String get gapHelp =>
+      'የባንኩ ቀሪ ሂሳብ ኪሴ ካነበባቸው መልዕክቶች በላይ ተለውጧል። የሚያዩት ቀሪ ሂሳብ አሁንም የባንኩ ነው፤ የጎደለው ግብይቱ ብቻ ነው።';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count የሂሳብ ልዩነቶች አሉ',
+      one: '1 የሂሳብ ልዩነት አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ያለ መልዕክት ወጥቷል';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ያለ መልዕክት ገብቷል';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'ከ$from እስከ $to ባለው ጊዜ';
+  }
+
+  @override
+  String get gapWhyCash => 'ምናልባት ከATM የወጣ ጥሬ ገንዘብ ወይም በካርድ የተከፈለ ነው።';
+
+  @override
+  String get gapWhyUnread => 'በእነዚህ ቀናት ኪሴ ያላነበበው መልዕክት አለ፤ ምናልባት እሱ ሊሆን ይችላል።';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'ተመሳሳይ መጠን በ$account ሂሳብዎ ላይ ተንቀሳቅሷል።';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'ኪሴ የቆጠረው $amount የባንኩን ቀሪ ሂሳብ አልቀየረም፤ ሁለት ጊዜ ተቆጥሮ ሊሆን ይችላል።';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount ገቢው እንደ ወጪ፣ ወይም ወጪው እንደ ገቢ ተመዝግቦ ይመስላል።';
+  }
+
+  @override
+  String get gapWhyOther => 'ወደዚህ ስልክ ያልደረሰ መልዕክት ሊኖር ይችላል።';
+
+  @override
+  String get gapCash => 'ጥሬ ገንዘብ ነው';
+
+  @override
+  String get gapFee => 'የባንክ ክፍያ ነው';
+
+  @override
+  String get gapSpent => 'የከፈልኩት ነው';
+
+  @override
+  String get gapGot => 'የተቀበልኩት ነው';
+
+  @override
+  String get gapInterest => 'ወለድ ወይም ትርፍ ነው';
+
+  @override
+  String get gapOwn => 'በራሴ ሂሳቦች መካከል ነው';
+
+  @override
+  String get gapRead => 'መልዕክቱን ያሳዩኝ';
+
+  @override
+  String get gapSee => 'ይመልከቱት';
+
+  @override
+  String get gapRemove => 'ያስወግዱት';
+
+  @override
+  String get gapTurn => 'ያስተካክሉት';
+
+  @override
+  String get gapOther => 'ሌላ ነገር ነው';
+
+  @override
+  String get gapLeave => 'ይተዉት';
+
+  @override
+  String get gapAdded => 'ተጨምሯል። እውነተኛው መልዕክት በኋላ ከደረሰ ኪሴ በእሱ ይተካዋል።';
+
+  @override
+  String get gapFixed => 'ተስተካክሏል';
+
+  @override
+  String gapCharges(String amount) {
+    return 'የባንክ ክፍያ የሚመስል፦ $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'ወለድ ወይም ትርፍ የሚመስል፦ $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'መልዕክት ያልመጣባቸው $count አነስተኛ መጠኖች',
+      one: 'መልዕክት ያልመጣበት 1 አነስተኛ መጠን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'ሁሉንም ይጨምሩ';
+
+  @override
+  String get balMatches => 'ከባንኩ ጋር ይገጥማል';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'በመጨረሻ የተመሳከረው፦ የ$date መልዕክት';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ከባንኩ ጋር $count ልዩነቶች አሉ',
+      one: 'ከባንኩ ጋር 1 ልዩነት አለ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'ቀሪ ሂሳቡ የባንኩ ነው። የጎደለውን ይመልከቱ።';
+
+  @override
+  String get balStated => 'የባንኩ ቀሪ ሂሳብ';
+
+  @override
+  String balStatedOn(String date) {
+    return 'ከ$date መልዕክት የተወሰደ';
+  }
+
+  @override
+  String get balWorkedOut => 'ኪሴ ያሰላው ሂሳብ';
+
+  @override
+  String get balWorkedOutBody =>
+      'የዚህ ተቋም መልዕክቶች ቀሪ ሂሳብ አይነግሩም። አልፎ አልፎ የባንክዎን ወይም የዋሌትዎን መተግበሪያ አይተው የሚያሳየውን ያስገቡ።';
+
+  @override
+  String get balConfirm => 'ይህን ቀሪ ሂሳብ የማመሳከሪያ ጊዜ ነው';
+
+  @override
+  String get payRefBody =>
+      'የግብይት ቁጥሩ ከመልዕክቱ ቀን ጋር አይገጥምም። የቆየ ወይም የሐሰት መልዕክት ሊሆን ይችላል።';
 }

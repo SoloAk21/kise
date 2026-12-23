@@ -16,6 +16,7 @@ Future<void> showPaymentCheck(BuildContext context, Tx t) {
   final (icon, title, body, color) = switch (result) {
     PaymentCheck.addsUp => (Icons.check_circle_outline, l.payOk, l.payOkBody, positiveOf(context)),
     PaymentCheck.doesNotAddUp => (Icons.error_outline, l.payOff, l.payOffBody, negativeOf(context)),
+    PaymentCheck.wrongDay => (Icons.error_outline, l.payOff, l.payRefBody, negativeOf(context)),
     PaymentCheck.notFromSms => (Icons.error_outline, l.payShared, l.paySharedBody, negativeOf(context)),
     PaymentCheck.unknown => (Icons.help_outline, l.payUnknown, l.payUnknownBody, mutedOf(context)),
   };

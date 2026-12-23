@@ -4665,6 +4665,246 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Its messages greet {name}. Not counted in your totals.'**
   String whoseGreets(String name);
+
+  /// No description provided for @gapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance differences'**
+  String get gapTitle;
+
+  /// No description provided for @gapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank\'s balance moved by more than the messages Kise read can explain. Your balance is still the bank\'s own figure; only the transaction is missing.'**
+  String get gapHelp;
+
+  /// No description provided for @gapBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 balance difference to look at} other{{count} balance differences to look at}}'**
+  String gapBanner(int count);
+
+  /// No description provided for @gapOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} went out without a message'**
+  String gapOut(String amount);
+
+  /// No description provided for @gapIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} came in without a message'**
+  String gapIn(String amount);
+
+  /// No description provided for @gapBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {from} and {to}'**
+  String gapBetween(String from, String to);
+
+  /// No description provided for @gapWhyCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Probably cash from an ATM, or a card payment.'**
+  String get gapWhyCash;
+
+  /// No description provided for @gapWhyUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t read a message from these days. It may be this one.'**
+  String get gapWhyUnread;
+
+  /// No description provided for @gapWhyOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'The same amount moved on your {account} account.'**
+  String gapWhyOwn(String account);
+
+  /// No description provided for @gapWhyDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise counted {amount} that never moved the bank\'s balance. It may be counted twice.'**
+  String gapWhyDoubled(String amount);
+
+  /// No description provided for @gapWhyTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} seems to be recorded the wrong way round: in instead of out, or out instead of in.'**
+  String gapWhyTurned(String amount);
+
+  /// No description provided for @gapWhyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'A message may not have reached this phone.'**
+  String get gapWhyOther;
+
+  /// No description provided for @gapCash.
+  ///
+  /// In en, this message translates to:
+  /// **'It was cash'**
+  String get gapCash;
+
+  /// No description provided for @gapFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charge'**
+  String get gapFee;
+
+  /// No description provided for @gapSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Something I paid'**
+  String get gapSpent;
+
+  /// No description provided for @gapGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Money I received'**
+  String get gapGot;
+
+  /// No description provided for @gapInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest or profit'**
+  String get gapInterest;
+
+  /// No description provided for @gapOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Between my own accounts'**
+  String get gapOwn;
+
+  /// No description provided for @gapRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the message'**
+  String get gapRead;
+
+  /// No description provided for @gapSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See it'**
+  String get gapSee;
+
+  /// No description provided for @gapRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it'**
+  String get gapRemove;
+
+  /// No description provided for @gapTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it round'**
+  String get gapTurn;
+
+  /// No description provided for @gapOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get gapOther;
+
+  /// No description provided for @gapLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get gapLeave;
+
+  /// No description provided for @gapAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added. If the real message arrives later, Kise replaces this entry with it.'**
+  String get gapAdded;
+
+  /// No description provided for @gapFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get gapFixed;
+
+  /// No description provided for @gapCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely bank charges: {amount}'**
+  String gapCharges(String amount);
+
+  /// No description provided for @gapInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely interest or profit: {amount}'**
+  String gapInterests(String amount);
+
+  /// No description provided for @gapSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 small amount no message explains} other{{count} small amounts no message explains}}'**
+  String gapSmall(int count);
+
+  /// No description provided for @gapAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them'**
+  String get gapAddAll;
+
+  /// No description provided for @balMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the bank'**
+  String get balMatches;
+
+  /// No description provided for @balMatchesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked against its message of {date}'**
+  String balMatchesOn(String date);
+
+  /// No description provided for @balDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 difference with the bank} other{{count} differences with the bank}}'**
+  String balDiffers(int count);
+
+  /// No description provided for @balDiffersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance is the bank\'s own. See what is missing.'**
+  String get balDiffersBody;
+
+  /// No description provided for @balStated.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank\'s own balance'**
+  String get balStated;
+
+  /// No description provided for @balStatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'From its message of {date}'**
+  String balStatedOn(String date);
+
+  /// No description provided for @balWorkedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out by Kise'**
+  String get balWorkedOut;
+
+  /// No description provided for @balWorkedOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These messages don\'t state a balance. Check your bank or wallet app now and then, and type what it shows.'**
+  String get balWorkedOutBody;
+
+  /// No description provided for @balConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to check this balance'**
+  String get balConfirm;
+
+  /// No description provided for @payRefBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its transaction number is from another day than the message. It may be an old or a made-up message.'**
+  String get payRefBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

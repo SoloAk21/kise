@@ -2694,4 +2694,172 @@ class LTi extends L {
   String whoseGreets(String name) {
     return 'መልእኽትታቱ $name ኢሎም እዮም ዝጽውዑ። ኣብ ድምርኩም ኣይቑጸርን።';
   }
+
+  @override
+  String get gapTitle => 'ፍልልይ ተረፍ ሕሳብ';
+
+  @override
+  String get gapHelp =>
+      'ተረፍ ናይቲ ባንኪ ካብቶም ኪሴ ዘንበቦም መልእኽትታት ንላዕሊ ተቐይሩ ኣሎ። እቲ ትርእዮ ተረፍ ሕጂ\'ውን ናይቲ ባንኪ እዩ፤ ዝጎደለ እቲ ምንቅስቓስ ገንዘብ ጥራይ እዩ።';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ፍልልያት ተረፍ ሕሳብ ኣለዉ',
+      one: '1 ፍልልይ ተረፍ ሕሳብ ኣሎ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ብዘይ መልእኽቲ ወጺኡ';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ብዘይ መልእኽቲ ኣትዩ';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'ኣብ መንጎ $fromን $toን';
+  }
+
+  @override
+  String get gapWhyCash => 'ምናልባት ካብ ATM ዝወጸ ጥረ ገንዘብ ወይ ብካርድ ዝተኸፍለ እዩ።';
+
+  @override
+  String get gapWhyUnread =>
+      'ኣብዘን መዓልትታት ኪሴ ከንብቦ ዘይከኣለ መልእኽቲ ኣሎ፤ ንሱ ክኸውን ይኽእል።';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'ተመሳሳሊ መጠን ኣብ $account ሕሳብካ ተንቀሳቒሱ።';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'እቲ ኪሴ ዝቖጸሮ $amount ንተረፍ ባንኪ ኣይቀየሮን፤ ክልተ ግዜ ተቖጺሩ ክኸውን ይኽእል።';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount ዝኣተወ ከም ዝወጸ፡ ወይ ዝወጸ ከም ዝኣተወ ተመዝጊቡ ይመስል።';
+  }
+
+  @override
+  String get gapWhyOther => 'ናብዚ ስልኪ ዘይበጽሐ መልእኽቲ ክህሉ ይኽእል።';
+
+  @override
+  String get gapCash => 'ጥረ ገንዘብ እዩ';
+
+  @override
+  String get gapFee => 'ክፍሊት ባንኪ እዩ';
+
+  @override
+  String get gapSpent => 'ዝኸፈልክዎ እዩ';
+
+  @override
+  String get gapGot => 'ዝተቐበልክዎ እዩ';
+
+  @override
+  String get gapInterest => 'ወለድ ወይ መኽሰብ እዩ';
+
+  @override
+  String get gapOwn => 'ኣብ መንጎ ሕሳባተይ እዩ';
+
+  @override
+  String get gapRead => 'ነቲ መልእኽቲ ርአ';
+
+  @override
+  String get gapSee => 'ርአዮ';
+
+  @override
+  String get gapRemove => 'ኣወግዶ';
+
+  @override
+  String get gapTurn => 'ኣስተኻኽሎ';
+
+  @override
+  String get gapOther => 'ካልእ እዩ';
+
+  @override
+  String get gapLeave => 'ሕደጎ';
+
+  @override
+  String get gapAdded => 'ተወሲኹ። እቲ ናይ ሓቂ መልእኽቲ ድሓር እንተመጺኡ ኪሴ ብኡ ይትክኦ።';
+
+  @override
+  String get gapFixed => 'ተስተኻኺሉ';
+
+  @override
+  String gapCharges(String amount) {
+    return 'ክፍሊት ባንኪ ዝመስል፦ $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'ወለድ ወይ መኽሰብ ዝመስል፦ $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'መልእኽቲ ዘይመጾም $count ንኣሽቱ መጠናት',
+      one: 'መልእኽቲ ዘይመጾ 1 ንእሽቶ መጠን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'ኩሎም ወስኾም';
+
+  @override
+  String get balMatches => 'ምስ ባንኪ ይሰማማዕ';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'ንመወዳእታ ግዜ ምስ መልእኽቲ $date ተነጻጺሩ';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ምስ ባንኪ $count ፍልልያት ኣለዉ',
+      one: 'ምስ ባንኪ 1 ፍልልይ ኣሎ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'እቲ ተረፍ ናይቲ ባንኪ እዩ። ዝጎደለ ርአ።';
+
+  @override
+  String get balStated => 'ናይቲ ባንኪ ተረፍ';
+
+  @override
+  String balStatedOn(String date) {
+    return 'ካብ መልእኽቲ $date';
+  }
+
+  @override
+  String get balWorkedOut => 'ኪሴ ዘስልሖ';
+
+  @override
+  String get balWorkedOutBody =>
+      'እዞም መልእኽትታት ተረፍ ሕሳብ ኣይሕብሩን። ሓሓሊፍካ ኣፕ ባንክኻ ወይ ዋሌትካ ርኢኻ ዘርእዮ ኣእቱ።';
+
+  @override
+  String get balConfirm => 'ነዚ ተረፍ እትረጋግጸሉ ግዜ በጺሑ';
+
+  @override
+  String get payRefBody =>
+      'ቁጽሪ ናይቲ ምንቅስቓስ ምስ መዓልቲ እቲ መልእኽቲ ኣይሰማማዕን። ናይ ቀደም ወይ ናይ ሓሶት መልእኽቲ ክኸውን ይኽእል።';
 }

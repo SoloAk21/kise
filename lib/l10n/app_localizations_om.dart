@@ -2766,4 +2766,175 @@ class LOm extends L {
   String whoseGreets(String name) {
     return 'Ergaan isaa $name jedhee waama. Ida\'ama kee keessatti hin lakkaa\'amu.';
   }
+
+  @override
+  String get gapTitle => 'Garaagarummaa haftee';
+
+  @override
+  String get gapHelp =>
+      'Hafteen baankii ergaawwan Kiseen dubbise caalaa jijjiirameera. Hafteen ati argitu ammas kan baankichaati; kan hanqate galmee sochii maallaqaa qofa.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Garaagarummaan haftee $count jiru',
+      one: 'Garaagarummaan haftee 1 jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ergaa malee ba\'eera';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ergaa malee galeera';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return '$from fi $to gidduutti';
+  }
+
+  @override
+  String get gapWhyCash =>
+      'Maallaqa callaa ATM irraa ba\'e ykn kaffaltii kaardii ta\'uu hin oolu.';
+
+  @override
+  String get gapWhyUnread =>
+      'Guyyoota kana ergaan Kiseen dubbisuu dadhabe jira; isa ta\'uu danda\'a.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'Hammi wal fakkaatu herrega $account kee irratti socho\'eera.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return '$amount Kiseen lakkaa\'e haftee baankii hin jijjiirre; yeroo lama lakkaa\'amuu danda\'a.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount galiin akka baasiitti, ykn baasiin akka galiitti galmaa\'e fakkaata.';
+  }
+
+  @override
+  String get gapWhyOther =>
+      'Ergaan bilbila kana hin geenye jiraachuu danda\'a.';
+
+  @override
+  String get gapCash => 'Maallaqa callaadha';
+
+  @override
+  String get gapFee => 'Kaffaltii baankiiti';
+
+  @override
+  String get gapSpent => 'Waan ani kaffaledha';
+
+  @override
+  String get gapGot => 'Maallaqa ani argadhedha';
+
+  @override
+  String get gapInterest => 'Dhala ykn bu\'aadha';
+
+  @override
+  String get gapOwn => 'Herrega koo gidduutti';
+
+  @override
+  String get gapRead => 'Ergicha ilaali';
+
+  @override
+  String get gapSee => 'Ilaali';
+
+  @override
+  String get gapRemove => 'Haqi';
+
+  @override
+  String get gapTurn => 'Sirreessi';
+
+  @override
+  String get gapOther => 'Waan biraati';
+
+  @override
+  String get gapLeave => 'Akkasumatti dhiisi';
+
+  @override
+  String get gapAdded =>
+      'Dabalameera. Ergaan dhugaa booda yoo dhufe Kiseen isaan bakka buusa.';
+
+  @override
+  String get gapFixed => 'Sirreeffameera';
+
+  @override
+  String gapCharges(String amount) {
+    return 'Kaffaltii baankii fakkaata: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'Dhala ykn bu\'aa fakkaata: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hammoota xixiqqoo ergaan hin ibsine $count',
+      one: 'Hamma xiqqaa ergaan hin ibsine 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Hunda dabali';
+
+  @override
+  String get balMatches => 'Baankii waliin wal sima';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Dhuma irratti ergaa $date waliin wal bira qabame';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Baankii waliin garaagarummaa $count qaba',
+      one: 'Baankii waliin garaagarummaa 1 qaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'Hafteen kan baankichaati. Kan hanqate ilaali.';
+
+  @override
+  String get balStated => 'Haftee baankii ofii isaa';
+
+  @override
+  String balStatedOn(String date) {
+    return 'Ergaa $date irraa';
+  }
+
+  @override
+  String get balWorkedOut => 'Kiseen shallagame';
+
+  @override
+  String get balWorkedOutBody =>
+      'Ergaawwan kun haftee hin ibsan. Darbee darbee appii baankii ykn waalleetii keetii ilaaliitii waan inni agarsiisu galchi.';
+
+  @override
+  String get balConfirm => 'Haftee kana mirkaneessuun yeroon isaa ga\'eera';
+
+  @override
+  String get payRefBody =>
+      'Lakkoofsi galmee kaffaltichaa guyyaa ergaa kanaa waliin wal hin simu. Ergaa duraanii ykn soba ta\'uu danda\'a.';
 }

@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:sqlite3/sqlite3.dart';
 
+import '../core/analytics/balance_check.dart';
 import '../core/categorize/categorizer.dart';
 import '../core/csv/statement_import.dart' show StatementRow;
 import '../core/model/models.dart';
@@ -14,7 +15,9 @@ import '../core/sms/learned.dart';
 import '../core/sms/parser.dart';
 import '../core/sms/providers.dart';
 import '../core/sms/receipt.dart';
+import '../core/sms/reference.dart';
 import '../core/sms/secret_codes.dart';
+import 'balance_repair.dart';
 import 'database.dart';
 
 class ImportResult {
@@ -55,7 +58,7 @@ class Repository {
   }
 
   /// Raise this whenever the parser or the sender list learns something, so old messages are read again.
-  static const parserVersion = 39;
+  static const parserVersion = 40;
 
   int get lastSmsId => int.tryParse(getSetting('last_sms_id') ?? '') ?? 0;
   set lastSmsId(int v) => setSetting('last_sms_id', '$v');
@@ -485,7 +488,7 @@ class Repository {
     final touched = <int>{};
     final cz = categorizer();
     for (final r in db.select(
-      'SELECT id, account_id, provider, direction, kind, amount, fee, vat, raw, counterparty, '
+      'SELECT id, account_id, provider, direction, kind, amount, fee, vat, balance_after, raw, counterparty, '
       'category_id FROM transactions '
       'WHERE sms_id IS NOT NULL AND raw IS NOT NULL AND is_manual = 0 AND review >= 0 AND deleted_at IS NULL',
     )) {
@@ -523,18 +526,20 @@ class Repository {
           p.kind.name == r['kind'] &&
           p.amount == (r['amount'] as num).toDouble() &&
           p.fee == (r['fee'] as num).toDouble() &&
-          p.vat == (r['vat'] as num).toDouble()) {
+          p.vat == (r['vat'] as num).toDouble() &&
+          p.balance == (r['balance_after'] as num?)?.toDouble()) {
         continue;
       }
-      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ? WHERE id = ?', [
+      db.execute('UPDATE transactions SET direction = ?, kind = ?, amount = ?, fee = ?, vat = ?, balance_after = ? WHERE id = ?', [
         p.direction.name,
         p.kind.name,
         p.amount,
         p.fee,
         p.vat,
+        p.balance,
         r['id'],
       ]);
-      if (p.kind == TxKind.loan && r['kind'] != 'loan') {
+      if (p.ownMove || (p.kind == TxKind.loan && r['kind'] != 'loan')) {
         db.execute('UPDATE transactions SET is_excluded = 1 WHERE id = ?', [r['id']]);
       } else if (p.kind != TxKind.loan && r['kind'] == 'loan') {
         // Read as a loan by mistake before ("Postpaid to Prepaid" has "repaid" in it): count it again.
@@ -657,7 +662,12 @@ class Repository {
         ms,
         cat,
         body,
-        p.confidence == Confidence.medium ? 1 : 0,
+        // A transaction number from another day than its message: shown for checking, never dropped.
+        p.confidence == Confidence.medium ||
+                (smsId != null &&
+                    referenceFits(p.providerId, p.reference, at, body: body, written: textDate(body)) == false)
+            ? 1
+            : 0,
         p.kind == TxKind.loan || p.ownMove ? 1 : 0,
       ],
     );
@@ -922,18 +932,13 @@ class Repository {
   /// way, instead of nudging a stored number, means a late, missing or doubled message can't
   /// leave it wrong for good.
   void recomputeBalance(int acct) {
-    final events = <(int, double?, double)>[]; // (time, stated balance, change)
-    for (final r in db.select(
-      'SELECT direction, amount, fee, vat, balance_after, occurred_at FROM transactions '
-      'WHERE account_id = ? AND is_manual = 0 AND deleted_at IS NULL ORDER BY occurred_at, id',
-      [acct],
-    )) {
-      final amount = (r['amount'] as num).toDouble();
-      final change = r['direction'] == Direction.credit.name
-          ? amount
-          : -amount - (r['fee'] as num).toDouble() - (r['vat'] as num).toDouble();
-      events.add((r['occurred_at'] as int, (r['balance_after'] as num?)?.toDouble(), change));
-    }
+    // In the bank's order: when two messages overtook each other, the balance is the later one's.
+    var latest = 0;
+    final events = <(int, double?, double)>[
+      for (final e in checkBalances(acct, balanceEvents(acct, onlyMessages: true)).order)
+        // Never earlier than the message before, so sorting in a typed balance keeps this order.
+        (latest = math.max(latest, e.at.millisecondsSinceEpoch), e.stated, e.change),
+    ]; // (time, stated balance, change)
     if (events.isEmpty) return; // Nothing from messages: keep what the person typed.
     final anchor = getSetting('anchor_$acct')?.split('|');
     if (anchor != null && anchor.length == 2) {
@@ -955,6 +960,7 @@ class Repository {
     }
     if (bal == null) return;
     db.execute('UPDATE accounts SET balance = ?, balance_at = ? WHERE id = ?', [bal, at, acct]);
+    recheckBalances(acct);
   }
 
   /// Repairs accounts and balances saved by earlier versions; safe to run on every start.

@@ -60,7 +60,8 @@ void main() {
     expect(ok, isTrue);
     expect(r.unparsed(), isEmpty);
     final txs = r.transactions()..sort((a, b) => a.amount.compareTo(b.amount));
-    expect([for (final t in txs) (t.amount, t.needsReview)], [(200.0, true), (500.0, false)]);
+    // Read from a taught shape, so unsure, but 1,700 + 200 = 1,900: the balances prove it.
+    expect([for (final t in txs) (t.amount, t.needsReview)], [(200.0, false), (500.0, false)]);
     expect(r.accounts().single.balance, 1900.0);
     r.close();
     dir.deleteSync(recursive: true);

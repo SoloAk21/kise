@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/model/models.dart';
 import '../core/sms/learned.dart';
+import '../core/sms/parser.dart' show toAmount;
 import '../core/sms/providers.dart';
 import '../core/sms/redact.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
+import 'balance_gaps.dart';
 import 'theme.dart';
 import 'tx_screens.dart';
 import 'widgets.dart';
@@ -17,12 +19,22 @@ class UnrecognisedScreen extends StatelessWidget {
 
   /// The person reads the message for Kise: money in or out, which figure is the amount and which
   /// the balance. Kise stores it and reads later messages of the same shape the same way.
-  static Future<void> _teach(BuildContext context, int id, String provider, String body, DateTime at) async {
+  /// [amount] and [credit]: what the balance says it was, chosen beforehand.
+  static Future<void> teach(
+    BuildContext context,
+    int id,
+    String provider,
+    String body,
+    DateTime at, {
+    double? amount,
+    bool credit = false,
+  }) async {
     final s = AppScope.of(context);
     final l = L.of(context);
     final figures = figuresIn(body);
-    var dir = Direction.debit;
-    var amountAt = 0;
+    var dir = credit ? Direction.credit : Direction.debit;
+    var amountAt = amount == null ? 0 : figures.indexWhere((f) => ((toAmount(f) ?? 0) - amount).abs() < 0.05);
+    if (amountAt < 0) amountAt = 0;
     int? balanceAt;
     final ok = await showModalBottomSheet<bool>(
       context: context,
@@ -129,11 +141,25 @@ class UnrecognisedScreen extends StatelessWidget {
     if (!s.isOpen) return const Scaffold();
     final items = s.repo.unparsed();
     final check = s.txs.where((t) => t.needsReview && !t.excluded).toList();
+    final gaps = s.balanceGaps.length;
     return Scaffold(
       appBar: AppBar(title: Text(l.toCheck)),
-      body: items.isEmpty && check.isEmpty
+      body: items.isEmpty && check.isEmpty && gaps == 0
           ? ListView(children: [EmptyState(title: l.unrecognisedEmpty, body: '', icon: Icons.check_circle_outline)])
           : ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+              if (gaps > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Group(children: [
+                    ListTile(
+                      leading: const Icon(Icons.balance_outlined),
+                      title: Text(l.gapTitle),
+                      subtitle: Text(l.balDiffers(gaps)),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openPage(context, const BalanceGapsScreen()),
+                    ),
+                  ]),
+                ),
               if (check.isNotEmpty) ...[
                 SectionTitle(l.checkThese),
                 Padding(
@@ -208,7 +234,7 @@ class UnrecognisedScreen extends StatelessWidget {
                           TextButton(onPressed: () => s.mutate((r) => r.dismissUnparsed(id)), child: Text(l.dismiss)),
                           if (figuresIn(body).isNotEmpty)
                             TextButton(
-                              onPressed: () => _teach(context, id, provider, body, at),
+                              onPressed: () => teach(context, id, provider, body, at),
                               child: Text(l.teachKise),
                             ),
                           FilledButton.tonal(

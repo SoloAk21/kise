@@ -2741,4 +2741,174 @@ class LEn extends L {
   String whoseGreets(String name) {
     return 'Its messages greet $name. Not counted in your totals.';
   }
+
+  @override
+  String get gapTitle => 'Balance differences';
+
+  @override
+  String get gapHelp =>
+      'The bank\'s balance moved by more than the messages Kise read can explain. Your balance is still the bank\'s own figure; only the transaction is missing.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count balance differences to look at',
+      one: '1 balance difference to look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount went out without a message';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount came in without a message';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'Between $from and $to';
+  }
+
+  @override
+  String get gapWhyCash => 'Probably cash from an ATM, or a card payment.';
+
+  @override
+  String get gapWhyUnread =>
+      'Kise couldn\'t read a message from these days. It may be this one.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'The same amount moved on your $account account.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'Kise counted $amount that never moved the bank\'s balance. It may be counted twice.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount seems to be recorded the wrong way round: in instead of out, or out instead of in.';
+  }
+
+  @override
+  String get gapWhyOther => 'A message may not have reached this phone.';
+
+  @override
+  String get gapCash => 'It was cash';
+
+  @override
+  String get gapFee => 'Bank charge';
+
+  @override
+  String get gapSpent => 'Something I paid';
+
+  @override
+  String get gapGot => 'Money I received';
+
+  @override
+  String get gapInterest => 'Interest or profit';
+
+  @override
+  String get gapOwn => 'Between my own accounts';
+
+  @override
+  String get gapRead => 'Read the message';
+
+  @override
+  String get gapSee => 'See it';
+
+  @override
+  String get gapRemove => 'Remove it';
+
+  @override
+  String get gapTurn => 'Turn it round';
+
+  @override
+  String get gapOther => 'Something else';
+
+  @override
+  String get gapLeave => 'Leave it';
+
+  @override
+  String get gapAdded =>
+      'Added. If the real message arrives later, Kise replaces this entry with it.';
+
+  @override
+  String get gapFixed => 'Fixed';
+
+  @override
+  String gapCharges(String amount) {
+    return 'Likely bank charges: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'Likely interest or profit: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count small amounts no message explains',
+      one: '1 small amount no message explains',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Add them';
+
+  @override
+  String get balMatches => 'Matches the bank';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Last checked against its message of $date';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count differences with the bank',
+      one: '1 difference with the bank',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody =>
+      'The balance is the bank\'s own. See what is missing.';
+
+  @override
+  String get balStated => 'The bank\'s own balance';
+
+  @override
+  String balStatedOn(String date) {
+    return 'From its message of $date';
+  }
+
+  @override
+  String get balWorkedOut => 'Worked out by Kise';
+
+  @override
+  String get balWorkedOutBody =>
+      'These messages don\'t state a balance. Check your bank or wallet app now and then, and type what it shows.';
+
+  @override
+  String get balConfirm => 'Time to check this balance';
+
+  @override
+  String get payRefBody =>
+      'Its transaction number is from another day than the message. It may be an old or a made-up message.';
 }

@@ -2760,4 +2760,175 @@ class LSo extends L {
   String whoseGreets(String name) {
     return 'Fariimihiisu waxay salaamaan $name. Laguma daro wadartaada.';
   }
+
+  @override
+  String get gapTitle => 'Farqiga haraaga';
+
+  @override
+  String get gapHelp =>
+      'Haraaga bangigu wuxuu isu beddelay in ka badan inta ay sharxayaan fariimaha Kise akhriyay. Haraagaagu wali waa kii bangiga; waxa maqan waa dhaqdhaqaaqa lacagta oo keliya.';
+
+  @override
+  String gapBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farqi haraag ah ayaa jira',
+      one: '1 farqi haraag ah ayaa jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gapOut(String amount) {
+    return '$amount ayaa baxay fariin la\'aan';
+  }
+
+  @override
+  String gapIn(String amount) {
+    return '$amount ayaa soo galay fariin la\'aan';
+  }
+
+  @override
+  String gapBetween(String from, String to) {
+    return 'Inta u dhaxaysa $from iyo $to';
+  }
+
+  @override
+  String get gapWhyCash =>
+      'Waxay u badan tahay lacag ATM laga soo saaray ama kaar lagu bixiyay.';
+
+  @override
+  String get gapWhyUnread =>
+      'Maalmahaas waxaa jirta fariin Kise akhriyi waayay; waxay noqon kartaa tan.';
+
+  @override
+  String gapWhyOwn(String account) {
+    return 'Isla lacagtaas ayaa ka dhaqaaqday koontadaada $account.';
+  }
+
+  @override
+  String gapWhyDoubled(String amount) {
+    return 'Kise wuxuu tiriyay $amount oo aan beddelin haraaga bangiga. Waxaa laga yaabaa in laba jeer la tiriyay.';
+  }
+
+  @override
+  String gapWhyTurned(String amount) {
+    return '$amount waxay u muuqataa in si khaldan loo diiwaangeliyay: soo gal halkii bax, ama bax halkii soo gal.';
+  }
+
+  @override
+  String get gapWhyOther =>
+      'Waxaa laga yaabaa fariin aan soo gaadhin taleefankan.';
+
+  @override
+  String get gapCash => 'Waa lacag caddaan ah';
+
+  @override
+  String get gapFee => 'Waa khidmad bangi';
+
+  @override
+  String get gapSpent => 'Wax aan bixiyay';
+
+  @override
+  String get gapGot => 'Lacag aan helay';
+
+  @override
+  String get gapInterest => 'Dulsaar ama faa\'iido';
+
+  @override
+  String get gapOwn => 'Koontooyinkayga dhexdooda';
+
+  @override
+  String get gapRead => 'Eeg fariinta';
+
+  @override
+  String get gapSee => 'Eeg';
+
+  @override
+  String get gapRemove => 'Ka saar';
+
+  @override
+  String get gapTurn => 'Sax';
+
+  @override
+  String get gapOther => 'Wax kale';
+
+  @override
+  String get gapLeave => 'Iska daa';
+
+  @override
+  String get gapAdded =>
+      'Waa la daray. Haddii fariinta dhabta ahi gadaal ka timaado, Kise ayaa ku beddela.';
+
+  @override
+  String get gapFixed => 'Waa la saxay';
+
+  @override
+  String gapCharges(String amount) {
+    return 'U eg khidmad bangi: $amount';
+  }
+
+  @override
+  String gapInterests(String amount) {
+    return 'U eg dulsaar ama faa\'iido: $amount';
+  }
+
+  @override
+  String gapSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count qadar yar oo aan fariin sharxin',
+      one: '1 qadar yar oo aan fariin sharxin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapAddAll => 'Ku dar dhammaan';
+
+  @override
+  String get balMatches => 'Waa la mid bangiga';
+
+  @override
+  String balMatchesOn(String date) {
+    return 'Markii ugu dambaysay waxaa lala barbar dhigay fariinta $date';
+  }
+
+  @override
+  String balDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farqi oo bangiga lala leeyahay',
+      one: '1 farqi oo bangiga lala leeyahay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get balDiffersBody => 'Haraagu waa kii bangiga. Eeg waxa maqan.';
+
+  @override
+  String get balStated => 'Haraaga bangiga laftiisa';
+
+  @override
+  String balStatedOn(String date) {
+    return 'Fariinta $date';
+  }
+
+  @override
+  String get balWorkedOut => 'Waxaa xisaabiyay Kise';
+
+  @override
+  String get balWorkedOutBody =>
+      'Fariimahani ma sheegaan haraaga. Mararka qaar fiiri app-ka bangigaaga ama boorsadaada, geli waxa uu muujiyo.';
+
+  @override
+  String get balConfirm => 'Waa waqtigii la hubin lahaa haraagan';
+
+  @override
+  String get payRefBody =>
+      'Lambarka macaamilku waa maalin kale oo aan ahayn tan fariinta. Waxay noqon kartaa fariin hore ama been abuur ah.';
 }

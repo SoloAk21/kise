@@ -6,6 +6,7 @@ import '../core/sms/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../platform/native.dart';
+import 'balance_gaps.dart';
 import 'bank_card.dart';
 import 'manage_screens.dart';
 import 'theme.dart';
@@ -411,6 +412,10 @@ class AccountTxScreen extends StatelessWidget {
                   ),
               ],
             ),
+          if (current.providerId != cashProvider.id && !current.apart) ...[
+            BalanceStatus(account: current),
+            const SizedBox(height: 12),
+          ],
           if (list.isEmpty) EmptyState(title: l.noTransactions, body: ''),
           for (final t in list)
             TxTile(
@@ -468,6 +473,7 @@ Future<void> correctBalance(BuildContext context, Account a) async {
   s.setAccountBalance(a.id, v);
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.balanceSet(money(v, lang)))));
+    if (a.balance != null && a.providerId != cashProvider.id) await askWhatItWas(context, a, v - a.balance!);
   }
 }
 

@@ -128,20 +128,27 @@ void main() {
     }
 
     test('the balance follows from the message before', () {
-      r.importSms([sms(1, '127', credit(150, 850, 'AA11AB22CD'))]);
+      r.importSms([sms(1, '127', credit(150, 850, 'DL11AB22CD'))]);
       expect(newest(), PaymentCheck.unknown);
-      r.importSms([sms(2, '127', credit(200, 1050, 'BB11AB22CD'))]);
+      r.importSms([sms(2, '127', credit(200, 1050, 'DL21AB22CD'))]);
       expect(newest(), PaymentCheck.addsUp);
     });
 
     test('a made-up balance is noticed', () {
-      r.importSms([sms(1, '127', credit(150, 850, 'AA11AB22CD')), sms(2, '127', credit(5000, 9000, 'BB11AB22CD'))]);
+      r.importSms([sms(1, '127', credit(150, 850, 'DL11AB22CD')), sms(2, '127', credit(5000, 9000, 'DL21AB22CD'))]);
       expect(newest(), PaymentCheck.doesNotAddUp);
     });
 
+    test('a transaction number from another day is noticed', () {
+      // CC1…: 1 March 2025, on a message of December 2026.
+      r.importSms([sms(1, '127', credit(150, 850, 'DL11AB22CD')), sms(2, '127', credit(200, 1050, 'CC11AB22CD'))]);
+      expect(newest(), PaymentCheck.wrongDay);
+      expect(r.transactions().first.needsReview, isTrue);
+    });
+
     test('text shared from another app is never proof, also after a restore', () {
-      final body = credit(200, 1050, 'BB11AB22CD');
-      r.importSms([sms(1, '127', credit(150, 850, 'AA11AB22CD'))]);
+      final body = credit(200, 1050, 'DL21AB22CD');
+      r.importSms([sms(1, '127', credit(150, 850, 'DL11AB22CD'))]);
       r.importText(body, parseBody('telebirr', body)!, DateTime(2026, 12, 2));
       expect(newest(), PaymentCheck.notFromSms);
       r.restore(r.snapshot());
