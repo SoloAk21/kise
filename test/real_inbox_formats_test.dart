@@ -255,5 +255,10 @@ void main() {
     );
     expect((p.kind, p.amount, p.balance), (TxKind.payment, 250.0, 90.0));
     expect(p.counterparty, startsWith('The Sample Office'));
+    p = read(
+      'telebirr',
+      'Dear Abebe\nYou have paid ETB 90.00 for goods purchased from 1234 - SAMPLE SHOP on 01/12/2026 10:00:00. Your transaction number is DT2AGENTJ5. Your current balance is ETB 150.00.',
+    );
+    expect(p.kind, TxKind.payment, reason: 'a word inside a transaction number');
   });
 }

@@ -46,7 +46,9 @@ ParsedSms? parseBody(String providerId, String rawBody) {
       : Confidence.high;
 
   final counterparty = _counterparty(body, low, direction);
-  var kind = _isSavingsMove(low) ? TxKind.transfer : _kind(low, direction);
+  // Without the transaction number: "DT2AGENTJ5" is not an agent.
+  final words = reference == null || !_digit.hasMatch(reference) ? low : low.replaceAll(reference.toLowerCase(), ' ');
+  var kind = _isSavingsMove(low) ? TxKind.transfer : _kind(words, direction);
   // "Credited by Selam Bekele with ETB …": money from a named person is a transfer.
   if (kind == TxKind.other && counterparty != null) kind = TxKind.transfer;
 
