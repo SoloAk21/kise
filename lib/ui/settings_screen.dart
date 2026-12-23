@@ -1,7 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
-
 import 'dart:typed_data';
 
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
@@ -14,9 +15,11 @@ import '../main.dart';
 import '../platform/native.dart';
 import '../security/key_manager.dart';
 import 'banks_screen.dart';
+import 'export_lock.dart';
 import 'help_screen.dart';
 import 'manage_screens.dart';
 import 'passphrase_field.dart';
+import 'safety_screen.dart';
 import 'statement_export.dart';
 import 'statement_import.dart';
 import 'theme.dart';
@@ -89,6 +92,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       });
     } on FormatException {
       if (mounted) _snack(l.backupNewer);
+    } on LockFailed {
+      if (mounted) _snack(l.exFailed);
     } catch (e) {
       if (mounted) _snack(l.error(e.runtimeType.toString()));
     } finally {
@@ -216,6 +221,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (s.appLock) l.appLock,
             ].join(' · '),
             onTap: () => go(SettingsPage.privacy),
+          ),
+          _AreaTile(
+            icon: Icons.verified_user_outlined,
+            title: l.safetyTitle,
+            subtitle: l.safetyBody,
+            onTap: () => openPage(context, const SafetyScreen()),
           ),
         ],
       ),
@@ -553,6 +564,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ],
       ),
+      const SizedBox(height: 12),
+      Group(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.password_outlined),
+            title: Text(l.bkPw),
+            subtitle: Text(s.hasBackupPassword ? l.bkPwOn : l.bkPwOff),
+            trailing: s.hasBackupPassword
+                ? TextButton(onPressed: () => _run(s.removeBackupPassword), child: Text(l.turnOff))
+                : const Icon(Icons.chevron_right),
+            onTap: () => setUpBackupPassword(context),
+          ),
+          if (s.hasBackupPassword)
+            ListTile(
+              leading: const Icon(Icons.key_outlined),
+              title: Text(l.bkNewKey),
+              subtitle: Text(l.bkNewKeyBody),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => renewRecoveryKey(context),
+            ),
+          StepsTile(icon: Icons.shield_outlined, title: l.bkWho, steps: [l.bkWho1, l.bkWho2, l.bkWho3]),
+        ],
+      ),
       if (on) ...[
         SectionTitle(l.bkWhereTitle),
         Group(
@@ -646,7 +680,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l.backupNow),
             subtitle: Text(l.backupNowBody),
             onTap: () async {
-              if (!await backupLockReady(context)) return;
+              if (!await backupLockReady(context, file: true)) return;
               await _run(() async {
                 if (await s.backupNow()) _snack(l.backupSaved);
               });
@@ -668,7 +702,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l.exportPdf),
             subtitle: Text(l.exportPdfBody),
             onTap: () => _run(() async {
-              if (await exportStatement(context, StatementFormat.pdf)) _snack(l.backupSaved);
+              if (await exportStatement(context, StatementFormat.pdf)) _snack(l.exSaved);
             }),
           ),
           ListTile(
@@ -676,42 +710,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l.exportXlsx),
             subtitle: Text(l.exportXlsxBody),
             onTap: () => _run(() async {
-              if (await exportStatement(context, StatementFormat.xlsx)) _snack(l.backupSaved);
+              if (await exportStatement(context, StatementFormat.xlsx)) _snack(l.exSaved);
             }),
           ),
           ListTile(
             leading: const Icon(Icons.table_view_outlined),
             title: Text(l.exportCsv),
-            subtitle: Text(l.exportCsvBody),
             onTap: () => _run(() async {
+              final lock = await askExportLock(context, zip: true);
+              if (lock == null) return;
               final csv = transactionsToCsv(
                 s.txs,
                 categoryName: (id) => s.category(id)?.label(lang) ?? '',
                 providerName: providerName,
               );
-              if (await s.exportCsv(csv)) _snack(l.backupSaved);
+              final name = 'kise-transactions-${DateFormat('yyyyMMdd-HHmm').format(DateTime.now())}.csv';
+              if (await saveExport(name, 'text/csv', utf8.encode(csv), lock)) _snack(l.exSaved);
             }),
           ),
           ListTile(
             leading: const Icon(Icons.data_object),
             title: Text(l.exportJson),
-            onTap: () async {
-              final ok = await showDialog<bool>(
-                context: context,
-                builder: (ctx) => AlertDialog(
-                  title: Text(l.exportJson),
-                  content: Text(l.exportJsonWarning),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-                    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.exportAction)),
-                  ],
-                ),
-              );
-              if (ok != true) return;
-              await _run(() async {
-                if (await s.exportJson()) _snack(l.backupSaved);
-              });
-            },
+            subtitle: Text(l.exportJsonBody),
+            onTap: () => _run(() async {
+              final lock = await askExportLock(context, zip: true);
+              if (lock == null) return;
+              final name = 'kise-export-${DateFormat('yyyyMMdd-HHmm').format(DateTime.now())}.json';
+              if (await saveExport(name, 'application/json', s.jsonExport(), lock)) _snack(l.exSaved);
+            }),
           ),
         ],
       ),
@@ -841,7 +867,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
     if (toFile == null || !context.mounted) return;
-    if (!await backupLockReady(context) || !context.mounted) return;
+    if (!await backupLockReady(context, file: true) || !context.mounted) return;
     if (toFile) {
       final go = await showDialog<bool>(
         context: context,
@@ -921,7 +947,10 @@ String _backupDate(BackupInfo info, String lang) =>
 /// Every backup is locked with the phone's backup key, which a new phone gets back from Google's
 /// end-to-end encrypted phone backup. Without a screen lock that key can't travel, so Kise asks
 /// for one (no passphrase). True when backups can go ahead.
-Future<bool> backupLockReady(BuildContext context) async {
+/// [file]: a backup file saved by hand or to a folder; a backup password opens that on any phone,
+/// so it needs no screen lock.
+Future<bool> backupLockReady(BuildContext context, {bool file = false}) async {
+  if (file && AppScope.read(context).hasBackupPassword) return true;
   if (await Native.autoBackupOk()) return true;
   if (!context.mounted) return false;
   final l = L.of(context);
@@ -947,12 +976,15 @@ Future<bool> restoreWithPassphrase(BuildContext context, Uint8List bytes, {bool 
   final l = L.of(context);
   if (await s.restoreWithKey(bytes, fromCloud: fromCloud)) return true;
   if (!context.mounted) return false;
+  final locked = BackupCodec.inspect(bytes).locks.isNotEmpty;
   final p = await askPassphrase(
     context,
-    title: l.backupPassphraseTitle,
+    title: locked ? l.bkPw : l.backupPassphraseTitle,
+    body: locked ? l.bkPwAsk : null,
     action: l.restoreAction,
     check: (p) async {
       try {
+        if (locked) return await s.restoreWithPassword(bytes, p) ? null : l.bkPwWrong;
         await s.restore(bytes, p, fromCloud: fromCloud);
         return null;
       } on BackupException catch (e) {

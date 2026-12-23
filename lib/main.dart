@@ -12,6 +12,7 @@ import 'ui/onboarding_screen.dart';
 import 'ui/provider_logos.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
+import 'ui/unreadable_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -90,6 +91,7 @@ class _Root extends StatelessWidget {
     Phase.onboarding => const OnboardingScreen(),
     Phase.locked => const LockScreen(),
     Phase.ready => const Shell(),
+    Phase.unreadable => const UnreadableScreen(),
   };
 }
 

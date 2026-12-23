@@ -24,7 +24,7 @@
   "strengthStrong": "Strong",
   "useAppLock": "Ask for fingerprint or screen lock when opening",
   "smsTitle": "Read bank messages",
-  "smsBody": "Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.",
+  "smsBody": "Kise saves only messages from banks and wallets, like CBE, Telebirr, Awash or Dashen. One-time codes (OTP) are skipped, and messages from people are never saved.",
   "allowSms": "Allow access to messages",
   "skipSms": "Not now, I'll add transactions by hand",
   "smsDenied": "Message access was not given. You can allow it later in Settings.",
@@ -230,7 +230,13 @@
   "inOutChart": "Chart of money in and out per month",
   "taughtFormats": "Formats you taught Kise",
   "taughtFormatsBody": "{count} message shapes. Tap to forget them; transactions already saved stay.",
-  "@taughtFormatsBody": {"placeholders": {"count": {"type": "int"}}},
+  "@taughtFormatsBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "forgetTaughtTitle": "Forget formats you taught?",
   "forgetTaughtBody": "Kise will stop reading these message shapes on its own. Transactions already saved stay as they are.",
   "forget": "Forget",
@@ -798,7 +804,7 @@
   "faq4Q": "Alerts arrive late or not at all",
   "faq4A": "Some phones (Tecno, Infinix, Itel, Xiaomi and others) stop apps in the background to save battery. Go to Settings > Alerts > Keep alerts working, and allow Kise.",
   "faq5Q": "How do I keep my data if I lose my phone?",
-  "faq5A": "Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.",
+  "faq5A": "Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder. For a second way in, set a backup password in Settings > Backup.",
   "faq6Q": "How do I move to a new phone?",
   "faq6A": "Sign in to the same Google account on the new phone and, when it asks, enter your old phone's screen lock so Android restores your apps. Install Kise and it brings everything back by itself. Without that, use \"Back up now\" on the old phone and Settings > Backup > Restore from backup on the new one.",
   "faq7Q": "Can anyone else see my money?",
@@ -1258,7 +1264,13 @@
   "fullGuide": "Full guide (PDF)",
   "fullGuideBody": "Every screen explained, with examples and steps",
   "nYears": "{count, plural, =1{1 year} other{{count} years}}",
-  "@nYears": {"placeholders": {"count": {"type": "int"}}},
+  "@nYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noMatches": "Nothing matches",
   "noMatchesBody": "Try fewer words, or clear the filters.",
   "loanPayment": "Loan",
@@ -1344,8 +1356,20 @@
   "whoseAuto": "Set from the bank's messages",
   "whoseAskTitle": "Whose account is {account}?",
   "whoseAskBody": "Its messages greet {name}, not you. Tap to choose: joint, business, someone else's or yours.",
-  "@whoseAskTitle": {"placeholders": {"account": {"type": "String"}}},
-  "@whoseAskBody": {"placeholders": {"name": {"type": "String"}}},
+  "@whoseAskTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@whoseAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "receiptTitle": "Add receipt details",
   "receiptBody": "Kise found the transaction this receipt is for. It will add what the message didn't say.",
   "receiptAdd": "Add details",
@@ -1353,5 +1377,107 @@
   "receiptAdded": "Receipt details added",
   "receiptNothingNew": "This transaction already has everything on the receipt",
   "receiptNoMatch": "No transaction matches this receipt yet, so it's opened as a new entry",
-  "receiptUnreadable": "Kise couldn't read this receipt"
+  "receiptUnreadable": "Kise couldn't read this receipt",
+  "done": "Done",
+  "safetyTitle": "Is Kise safe?",
+  "safetyBody": "What Kise can and can't do on this phone",
+  "safeNet": "Kise can't go online",
+  "safeNetBody": "Checked with Android just now: this copy has no internet permission, so it can't send your data to anyone, the developer included.",
+  "safeNetBad": "This copy can go online",
+  "safeNetBadBody": "The real Kise never asks for internet. Uninstall this copy and get Kise from its GitHub page.",
+  "safeCodes": "One-time codes are skipped",
+  "safeCodesBody": "When a message brings an OTP, PIN or password, Kise doesn't save it, show it or back it up. A code inside a payment message is blanked out.",
+  "safePeople": "Private messages stay private",
+  "safePeopleBody": "Kise saves only bank and wallet messages. To warn you about scams, it checks each new message as it arrives and keeps nothing of it.",
+  "safePin": "Kise never asks for your bank PIN",
+  "safePinBody": "It can't log in to your bank or move money. If anyone asks for your PIN in Kise's name, it's a scam.",
+  "safeStore": "Your records stay on this phone",
+  "safeStoreBody": "They are encrypted here. A copy leaves only when you back up, export or share. Backups are encrypted too; exported PDF, Excel, CSV and JSON files are not.",
+  "safeNotBank": "Kise is not a bank",
+  "safeNotBankBody": "It is an independent record book, not part of any bank, Ethio telecom or the National Bank. It holds no money and needs no ID or Fayda number.",
+  "safeCheck": "Check it yourself",
+  "safePerms": "See Kise's permissions in Android",
+  "safePermsBody": "Android's own page. Tap Permissions to see or take back what Kise may use.",
+  "safeSigner": "This copy's signature",
+  "safeSignerBody": "It should match the one on Kise's GitHub page. If it doesn't, someone changed the app. Tap to copy.",
+  "fakePayTitle": "Possible fake payment message",
+  "fakePayBody": "It looks like a bank message, but it came from a personal number. Check your bank or wallet app before you trust it.",
+  "payCheck": "Is this payment real?",
+  "payCheckHint": "See what your messages show",
+  "payOk": "The balance adds up",
+  "payOkBody": "It follows from the message before this one. That's a good sign, but not proof.",
+  "payOff": "The balance doesn't add up",
+  "payOffBody": "It doesn't follow from the message before this one. A message may be missing, or this one may be fake.",
+  "payUnknown": "Kise can't tell",
+  "payUnknownBody": "There's no balance to compare in this message or the ones before it.",
+  "payShared": "This isn't from a bank's SMS",
+  "paySharedBody": "It was added from text shared into Kise. Anyone can write text like this.",
+  "payAdvice": "Before you hand over goods or money, open your own bank or wallet app and check that the money is there. A screenshot or a forwarded message is not proof.",
+  "linkUnknown": "Kise doesn't know this site",
+  "linkUnknownBody": "{site} isn't on Kise's list of bank sites. Never type your PIN or password there.",
+  "@linkUnknownBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "linkOpen": "Open anyway",
+  "recTitle": "Kise couldn't open your records",
+  "recBody": "The key that opens them is no longer on this phone. This can happen after a repair or a system reset. Kise can read your bank messages again, and a backup can bring back the rest.",
+  "recBodyRetry": "Something went wrong while opening. Nothing was deleted. Try again, or restart the phone first.",
+  "recRetry": "Try again",
+  "recFresh": "Start again",
+  "recConfirm": "This removes the records on this phone that can't be opened, then sets Kise up again. If a Google backup is here, Kise offers it after setup.",
+  "bkPw": "Backup password",
+  "bkPwOff": "Optional. A second way to open your backups on any phone",
+  "bkPwOn": "On. Tap to change it",
+  "bkPwBody": "Google backup keeps working by itself, with nothing to remember. This password also opens your backup files if Google's copy doesn't come back. Forgot it? Set a new one here any time.",
+  "bkPwAsk": "Type the backup password or the recovery key.",
+  "bkPwWrong": "That password or recovery key doesn't open this backup.",
+  "bkKeyTitle": "Your recovery key",
+  "bkKeyBody": "It opens your backups if you forget the password. Write it down and keep it away from the phone. Kise shows it only once.",
+  "bkKeySaved": "I wrote it down",
+  "bkWho": "Who can open my backup?",
+  "bkWho1": "The file is encrypted before it leaves Kise. Someone who finds it, Google included, sees only scrambled data.",
+  "bkWho2": "You can open it with the same Google account and your old screen lock, or with the backup password or recovery key if you set them.",
+  "bkWho3": "If all of those are lost, nobody can open it, not even the developer.",
+  "faqCodesQ": "Does Kise read my OTP, PIN or private messages?",
+  "faqCodesA": "Android's message permission covers the whole inbox, so Kise limits itself. It saves only bank and wallet messages, skips one-time codes, and never asks for your PIN. If scam warnings are on, it checks new messages as they arrive and keeps nothing. It has no internet permission, so nothing it sees can be sent out.",
+  "faqWhoQ": "Is Kise from my bank, Ethio telecom or the National Bank?",
+  "faqWhoA": "No. Kise is an independent, open-source app that keeps your records. It holds no money, makes no transfers and isn't licensed or endorsed by any of them. Their logos only show which bank a record is from.",
+  "faqFakeQ": "Can Kise tell if a payment message is fake?",
+  "faqFakeA": "It can warn you, not prove it. Kise warns when a personal number sends something that looks like a bank message, and \"Is this payment real?\" on a transaction checks whether the balance adds up. Only your own bank or wallet app can confirm that money arrived.",
+  "faqInstallQ": "Why does Android warn me when I install Kise?",
+  "faqInstallA": "Android shows that warning for every app that doesn't come from Play Store. Get Kise only from its GitHub page, never from a Telegram or forwarded file. To check your copy, compare its signature in Settings > Is Kise safe? with the one on GitHub.",
+  "faqCostQ": "Does Kise cost money or use mobile data?",
+  "faqCostA": "No. Kise is free, with no ads, fees or subscription, and it works fully offline. Android's Google backup may use some Wi-Fi or data, which you control in the phone's backup settings.",
+  "faqNoSmsQ": "Can I use Kise without giving it my messages?",
+  "faqNoSmsA": "Yes. Add cash and payments by hand, or import a bank statement file. You can also stop Kise from reading one bank in Settings > Banks and wallets, or take the permission back in Android at any time.",
+  "faqWipeQ": "How do I delete everything?",
+  "faqWipeA": "Settings > About Kise > Erase all data removes everything Kise keeps on this phone. Backup files you saved in Drive or a folder, and exported files, are yours to delete there. Your SMS messages stay in the phone's inbox.",
+  "exLockTitle": "Lock this file?",
+  "exLockBody": "Anyone who gets a file without a lock can read every payment in it. A locked file is encrypted and opens only with the password you choose.",
+  "exLockYes": "Lock with a password",
+  "exLockNo": "Save without a lock",
+  "exPw": "File password",
+  "exPwBody": "Kise doesn't keep this password, and without it nobody can open the file. If you send the file, give the password another way, such as a phone call.",
+  "exPwZip": "It is saved as a locked zip. Open it with 7-Zip or WinRAR on a computer, or ZArchiver on a phone.",
+  "exSaved": "File saved",
+  "exFailed": "Kise couldn't lock the file, so nothing was saved. Try again.",
+  "pwMinLength": "Use at least {n} characters.",
+  "@pwMinLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwTooEasy": "Too easy to guess. Use four or five random words, or let Kise make one.",
+  "pwEnglishOnly": "Use English letters, numbers and signs, so the file opens in every program.",
+  "bkNewKey": "Make a new recovery key",
+  "bkNewKeyBody": "For when someone may have seen the old one",
+  "bkNewKeyAsk": "Type your backup password. Backups made from now on won't open with the old key. Copies someone already has still will, so delete old backup files you don't need.",
+  "faqLostQ": "My phone was lost or stolen. What should I do?",
+  "faqLostA": "1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise's data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup."
 }

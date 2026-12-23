@@ -247,7 +247,7 @@ abstract class L {
   /// No description provided for @smsBody.
   ///
   /// In en, this message translates to:
-  /// **'Kise only looks at messages from banks and wallets it knows, like CBE, Telebirr, Awash or Dashen. Messages from people are never read.'**
+  /// **'Kise saves only messages from banks and wallets, like CBE, Telebirr, Awash or Dashen. One-time codes (OTP) are skipped, and messages from people are never saved.'**
   String get smsBody;
 
   /// No description provided for @allowSms.
@@ -2533,7 +2533,7 @@ abstract class L {
   /// No description provided for @faq5A.
   ///
   /// In en, this message translates to:
-  /// **'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder.'**
+  /// **'Keep Google backup on in Settings > Backup. It saves a locked copy by itself every few hours. For a second copy, turn on automatic backups to a folder. For a second way in, set a backup password in Settings > Backup.'**
   String get faq5A;
 
   /// No description provided for @faq6Q.
@@ -4041,6 +4041,534 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Kise couldn\'t read this receipt'**
   String get receiptUnreadable;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Kise safe?'**
+  String get safetyTitle;
+
+  /// No description provided for @safetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What Kise can and can\'t do on this phone'**
+  String get safetyBody;
+
+  /// No description provided for @safeNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise can\'t go online'**
+  String get safeNet;
+
+  /// No description provided for @safeNetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked with Android just now: this copy has no internet permission, so it can\'t send your data to anyone, the developer included.'**
+  String get safeNetBody;
+
+  /// No description provided for @safeNetBad.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy can go online'**
+  String get safeNetBad;
+
+  /// No description provided for @safeNetBadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The real Kise never asks for internet. Uninstall this copy and get Kise from its GitHub page.'**
+  String get safeNetBadBody;
+
+  /// No description provided for @safeCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time codes are skipped'**
+  String get safeCodes;
+
+  /// No description provided for @safeCodesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a message brings an OTP, PIN or password, Kise doesn\'t save it, show it or back it up. A code inside a payment message is blanked out.'**
+  String get safeCodesBody;
+
+  /// No description provided for @safePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Private messages stay private'**
+  String get safePeople;
+
+  /// No description provided for @safePeopleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise saves only bank and wallet messages. To warn you about scams, it checks each new message as it arrives and keeps nothing of it.'**
+  String get safePeopleBody;
+
+  /// No description provided for @safePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise never asks for your bank PIN'**
+  String get safePin;
+
+  /// No description provided for @safePinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It can\'t log in to your bank or move money. If anyone asks for your PIN in Kise\'s name, it\'s a scam.'**
+  String get safePinBody;
+
+  /// No description provided for @safeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records stay on this phone'**
+  String get safeStore;
+
+  /// No description provided for @safeStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are encrypted here. A copy leaves only when you back up, export or share. Backups are encrypted too; exported PDF, Excel, CSV and JSON files are not.'**
+  String get safeStoreBody;
+
+  /// No description provided for @safeNotBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise is not a bank'**
+  String get safeNotBank;
+
+  /// No description provided for @safeNotBankBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is an independent record book, not part of any bank, Ethio telecom or the National Bank. It holds no money and needs no ID or Fayda number.'**
+  String get safeNotBankBody;
+
+  /// No description provided for @safeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it yourself'**
+  String get safeCheck;
+
+  /// No description provided for @safePerms.
+  ///
+  /// In en, this message translates to:
+  /// **'See Kise\'s permissions in Android'**
+  String get safePerms;
+
+  /// No description provided for @safePermsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own page. Tap Permissions to see or take back what Kise may use.'**
+  String get safePermsBody;
+
+  /// No description provided for @safeSigner.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy\'s signature'**
+  String get safeSigner;
+
+  /// No description provided for @safeSignerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It should match the one on Kise\'s GitHub page. If it doesn\'t, someone changed the app. Tap to copy.'**
+  String get safeSignerBody;
+
+  /// No description provided for @fakePayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible fake payment message'**
+  String get fakePayTitle;
+
+  /// No description provided for @fakePayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It looks like a bank message, but it came from a personal number. Check your bank or wallet app before you trust it.'**
+  String get fakePayBody;
+
+  /// No description provided for @payCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this payment real?'**
+  String get payCheck;
+
+  /// No description provided for @payCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See what your messages show'**
+  String get payCheckHint;
+
+  /// No description provided for @payOk.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance adds up'**
+  String get payOk;
+
+  /// No description provided for @payOkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It follows from the message before this one. That\'s a good sign, but not proof.'**
+  String get payOkBody;
+
+  /// No description provided for @payOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance doesn\'t add up'**
+  String get payOff;
+
+  /// No description provided for @payOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t follow from the message before this one. A message may be missing, or this one may be fake.'**
+  String get payOffBody;
+
+  /// No description provided for @payUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise can\'t tell'**
+  String get payUnknown;
+
+  /// No description provided for @payUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no balance to compare in this message or the ones before it.'**
+  String get payUnknownBody;
+
+  /// No description provided for @payShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t from a bank\'s SMS'**
+  String get payShared;
+
+  /// No description provided for @paySharedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was added from text shared into Kise. Anyone can write text like this.'**
+  String get paySharedBody;
+
+  /// No description provided for @payAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you hand over goods or money, open your own bank or wallet app and check that the money is there. A screenshot or a forwarded message is not proof.'**
+  String get payAdvice;
+
+  /// No description provided for @linkUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise doesn\'t know this site'**
+  String get linkUnknown;
+
+  /// No description provided for @linkUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{site} isn\'t on Kise\'s list of bank sites. Never type your PIN or password there.'**
+  String linkUnknownBody(String site);
+
+  /// No description provided for @linkOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open anyway'**
+  String get linkOpen;
+
+  /// No description provided for @recTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t open your records'**
+  String get recTitle;
+
+  /// No description provided for @recBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The key that opens them is no longer on this phone. This can happen after a repair or a system reset. Kise can read your bank messages again, and a backup can bring back the rest.'**
+  String get recBody;
+
+  /// No description provided for @recBodyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while opening. Nothing was deleted. Try again, or restart the phone first.'**
+  String get recBodyRetry;
+
+  /// No description provided for @recRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recRetry;
+
+  /// No description provided for @recFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get recFresh;
+
+  /// No description provided for @recConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the records on this phone that can\'t be opened, then sets Kise up again. If a Google backup is here, Kise offers it after setup.'**
+  String get recConfirm;
+
+  /// No description provided for @bkPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get bkPw;
+
+  /// No description provided for @bkPwOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. A second way to open your backups on any phone'**
+  String get bkPwOff;
+
+  /// No description provided for @bkPwOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Tap to change it'**
+  String get bkPwOn;
+
+  /// No description provided for @bkPwBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Google backup keeps working by itself, with nothing to remember. This password also opens your backup files if Google\'s copy doesn\'t come back. Forgot it? Set a new one here any time.'**
+  String get bkPwBody;
+
+  /// No description provided for @bkPwAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the backup password or the recovery key.'**
+  String get bkPwAsk;
+
+  /// No description provided for @bkPwWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That password or recovery key doesn\'t open this backup.'**
+  String get bkPwWrong;
+
+  /// No description provided for @bkKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recovery key'**
+  String get bkKeyTitle;
+
+  /// No description provided for @bkKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens your backups if you forget the password. Write it down and keep it away from the phone. Kise shows it only once.'**
+  String get bkKeyBody;
+
+  /// No description provided for @bkKeySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I wrote it down'**
+  String get bkKeySaved;
+
+  /// No description provided for @bkWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can open my backup?'**
+  String get bkWho;
+
+  /// No description provided for @bkWho1.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is encrypted before it leaves Kise. Someone who finds it, Google included, sees only scrambled data.'**
+  String get bkWho1;
+
+  /// No description provided for @bkWho2.
+  ///
+  /// In en, this message translates to:
+  /// **'You can open it with the same Google account and your old screen lock, or with the backup password or recovery key if you set them.'**
+  String get bkWho2;
+
+  /// No description provided for @bkWho3.
+  ///
+  /// In en, this message translates to:
+  /// **'If all of those are lost, nobody can open it, not even the developer.'**
+  String get bkWho3;
+
+  /// No description provided for @faqCodesQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Kise read my OTP, PIN or private messages?'**
+  String get faqCodesQ;
+
+  /// No description provided for @faqCodesA.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s message permission covers the whole inbox, so Kise limits itself. It saves only bank and wallet messages, skips one-time codes, and never asks for your PIN. If scam warnings are on, it checks new messages as they arrive and keeps nothing. It has no internet permission, so nothing it sees can be sent out.'**
+  String get faqCodesA;
+
+  /// No description provided for @faqWhoQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Kise from my bank, Ethio telecom or the National Bank?'**
+  String get faqWhoQ;
+
+  /// No description provided for @faqWhoA.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Kise is an independent, open-source app that keeps your records. It holds no money, makes no transfers and isn\'t licensed or endorsed by any of them. Their logos only show which bank a record is from.'**
+  String get faqWhoA;
+
+  /// No description provided for @faqFakeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can Kise tell if a payment message is fake?'**
+  String get faqFakeQ;
+
+  /// No description provided for @faqFakeA.
+  ///
+  /// In en, this message translates to:
+  /// **'It can warn you, not prove it. Kise warns when a personal number sends something that looks like a bank message, and \"Is this payment real?\" on a transaction checks whether the balance adds up. Only your own bank or wallet app can confirm that money arrived.'**
+  String get faqFakeA;
+
+  /// No description provided for @faqInstallQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does Android warn me when I install Kise?'**
+  String get faqInstallQ;
+
+  /// No description provided for @faqInstallA.
+  ///
+  /// In en, this message translates to:
+  /// **'Android shows that warning for every app that doesn\'t come from Play Store. Get Kise only from its GitHub page, never from a Telegram or forwarded file. To check your copy, compare its signature in Settings > Is Kise safe? with the one on GitHub.'**
+  String get faqInstallA;
+
+  /// No description provided for @faqCostQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Kise cost money or use mobile data?'**
+  String get faqCostQ;
+
+  /// No description provided for @faqCostA.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Kise is free, with no ads, fees or subscription, and it works fully offline. Android\'s Google backup may use some Wi-Fi or data, which you control in the phone\'s backup settings.'**
+  String get faqCostA;
+
+  /// No description provided for @faqNoSmsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use Kise without giving it my messages?'**
+  String get faqNoSmsQ;
+
+  /// No description provided for @faqNoSmsA.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Add cash and payments by hand, or import a bank statement file. You can also stop Kise from reading one bank in Settings > Banks and wallets, or take the permission back in Android at any time.'**
+  String get faqNoSmsA;
+
+  /// No description provided for @faqWipeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete everything?'**
+  String get faqWipeQ;
+
+  /// No description provided for @faqWipeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > About Kise > Erase all data removes everything Kise keeps on this phone. Backup files you saved in Drive or a folder, and exported files, are yours to delete there. Your SMS messages stay in the phone\'s inbox.'**
+  String get faqWipeA;
+
+  /// No description provided for @exLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock this file?'**
+  String get exLockTitle;
+
+  /// No description provided for @exLockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who gets a file without a lock can read every payment in it. A locked file is encrypted and opens only with the password you choose.'**
+  String get exLockBody;
+
+  /// No description provided for @exLockYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock with a password'**
+  String get exLockYes;
+
+  /// No description provided for @exLockNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save without a lock'**
+  String get exLockNo;
+
+  /// No description provided for @exPw.
+  ///
+  /// In en, this message translates to:
+  /// **'File password'**
+  String get exPw;
+
+  /// No description provided for @exPwBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise doesn\'t keep this password, and without it nobody can open the file. If you send the file, give the password another way, such as a phone call.'**
+  String get exPwBody;
+
+  /// No description provided for @exPwZip.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved as a locked zip. Open it with 7-Zip or WinRAR on a computer, or ZArchiver on a phone.'**
+  String get exPwZip;
+
+  /// No description provided for @exSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get exSaved;
+
+  /// No description provided for @exFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Kise couldn\'t lock the file, so nothing was saved. Try again.'**
+  String get exFailed;
+
+  /// No description provided for @pwMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {n} characters.'**
+  String pwMinLength(int n);
+
+  /// No description provided for @pwTooEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too easy to guess. Use four or five random words, or let Kise make one.'**
+  String get pwTooEasy;
+
+  /// No description provided for @pwEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Use English letters, numbers and signs, so the file opens in every program.'**
+  String get pwEnglishOnly;
+
+  /// No description provided for @bkNewKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new recovery key'**
+  String get bkNewKey;
+
+  /// No description provided for @bkNewKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For when someone may have seen the old one'**
+  String get bkNewKeyBody;
+
+  /// No description provided for @bkNewKeyAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your backup password. Backups made from now on won\'t open with the old key. Copies someone already has still will, so delete old backup files you don\'t need.'**
+  String get bkNewKeyAsk;
+
+  /// No description provided for @faqLostQ.
+  ///
+  /// In en, this message translates to:
+  /// **'My phone was lost or stolen. What should I do?'**
+  String get faqLostQ;
+
+  /// No description provided for @faqLostA.
+  ///
+  /// In en, this message translates to:
+  /// **'1. On any phone or computer, open google.com/android/find and sign in to your Google account. You can lock the phone or erase it.\n2. Ask your mobile operator to block the SIM, and tell your bank and wallet.\n3. Kise\'s data stays encrypted on the lost phone, and with app lock on it asks for your fingerprint or screen lock.\n4. On your new phone, sign in with the same Google account, install Kise and restore your backup.'**
+  String get faqLostA;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

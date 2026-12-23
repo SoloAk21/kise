@@ -86,7 +86,7 @@ class LTi extends L {
 
   @override
   String get smsBody =>
-      'ኪሴ ዝፈልጦም ባንክታትን ዋሌታትን ከም CBE፡ ቴሌብር፡ ኣዋሽ ወይ ዳሸን ዝሰዱዎ መልእኽቲ ጥራይ እዩ ዝርኢ። ካብ ሰባት ዝመጸ መልእኽቲ ፈጺሙ ኣይንበብን።';
+      'ኪሴ ካብ ባንክታትን ዋሌታትን ከም CBE፡ ቴሌብር፡ ኣዋሽ ወይ ዳሸን ዝመጽእ መልእኽቲ ጥራይ እዩ ዝዕቅብ። ናይ ሓደ ግዜ ኮድ (OTP) ይሕለፍ፤ ካብ ሰባት ዝመጽእ መልእኽቲ ድማ ፈጺሙ ኣይዕቀብን።';
 
   @override
   String get allowSms => 'መልእኽቲ ንኸንብብ ፍቐድ';
@@ -1422,7 +1422,7 @@ class LTi extends L {
 
   @override
   String get faq5A =>
-      'ኣብ ምድላዋት > ባክኣፕ፡ ባክኣፕ Google ወሊዕካ ግደፎ። ኣብ ነፍሲ ወከፍ ቁሩብ ሰዓታት ባዕሉ ዝተዓጸወ ቅዳሕ የቐምጥ። ንካልኣይ ቅዳሕ፡ ናብ ፎልደር ዝግበር ብባዕሉ ባክኣፕ ወልዕ።';
+      'ኣብ ምድላዋት > ባክኣፕ፡ ባክኣፕ Google ወሊዕካ ግደፎ። ኣብ ነፍሲ ወከፍ ቁሩብ ሰዓታት ባዕሉ ዝተዓጸወ ቅዳሕ የቐምጥ። ንካልኣይ ቅዳሕ፡ ናብ ፎልደር ዝግበር ብባዕሉ ባክኣፕ ወልዕ። ካልኣይ መኽፈቲ እንተደሊኹም ኣብ ምድላዋት > ባክኣፕ መሕለፊ ቃል ባክኣፕ ኣዳልዉ።';
 
   @override
   String get faq6Q => 'ናብ ሓድሽ ስልኪ ብኸመይ እሰጋገር?';
@@ -2339,4 +2339,307 @@ class LTi extends L {
 
   @override
   String get receiptUnreadable => 'ኪሴ እዚ ቅብሊት ከንብቦ ኣይከኣለን';
+
+  @override
+  String get done => 'ወዲአ';
+
+  @override
+  String get safetyTitle => 'ኪሴ ውሑስ ድዩ?';
+
+  @override
+  String get safetyBody => 'ኪሴ ኣብዚ ስልኪ ዝኽእሎን ዘይክእሎን';
+
+  @override
+  String get safeNet => 'ኪሴ ኢንተርነት ክጥቀም ኣይክእልን';
+
+  @override
+  String get safeNetBody =>
+      'ሕጂ ካብ ኣንድሮይድ ተረጋጊጹ፦ እዚ ኣፕ ፍቓድ ኢንተርነት የብሉን። ስለዚ ሓበሬታኹም ንዝኾነ ሰብ፡ ንሰራሒኡ እውን፡ ክሰድድ ኣይክእልን።';
+
+  @override
+  String get safeNetBad => 'እዚ ቅዳሕ ኢንተርነት ክጥቀም ይኽእል';
+
+  @override
+  String get safeNetBadBody =>
+      'እቲ ናይ ሓቂ ኪሴ ፍቓድ ኢንተርነት ፈጺሙ ኣይሓትትን። ነዚ ቅዳሕ ኣጥፊእኩም ንኪሴ ካብ ገጽ GitHub ኣውርድዎ።';
+
+  @override
+  String get safeCodes => 'ናይ ሓደ ግዜ ኮድ (OTP) ይሕለፍ';
+
+  @override
+  String get safeCodesBody =>
+      'OTP፡ ፒን ወይ መሕለፊ ቃል ዝሓዘ መልእኽቲ ክመጽእ ከሎ ኪሴ ኣይዕቅቦን፡ ኣየርእዮን፡ ባክኣፕ እውን ኣይገብሮን። ኣብ ውሽጢ መልእኽቲ ክፍሊት ዘሎ ኮድ ድማ ይሽፈን።';
+
+  @override
+  String get safePeople => 'ውልቃዊ መልእኽቲ ውልቃዊ ይተርፍ';
+
+  @override
+  String get safePeopleBody =>
+      'ኪሴ መልእኽቲ ባንክን ዋሌትን ጥራይ ይዕቅብ። ካብ ምትላል ንምጥንቃቕ ሓድሽ መልእኽቲ ክኣቱ ከሎ ይርእዮ፤ ድሕሪኡ ዋላ ሓንቲ ኣየትርፍን።';
+
+  @override
+  String get safePin => 'ኪሴ ናይ ባንክ ፒንኩም ፈጺሙ ኣይሓትትን';
+
+  @override
+  String get safePinBody =>
+      'ናብ ሕሳብ ባንክኹም ክኣቱ ወይ ገንዘብ ከንቀሳቕስ ኣይክእልን። ብስም ኪሴ ፒንኩም ዝሓትት ሰብ መታለሊ እዩ።';
+
+  @override
+  String get safeStore => 'መዝገብኩም ኣብዚ ስልኪ ይጸንሕ';
+
+  @override
+  String get safeStoreBody =>
+      'ኣብዚ ተመስጢሩ ይዕቀብ። ቅዳሕ ዝወጽእ ባክኣፕ ክትገብሩ፡ ፋይል ከተውጽኡ ወይ ከተካፍሉ ከለኹም ጥራይ እዩ። ባክኣፕ እውን ይምስጠር፤ እተውጽእዎም ናይ PDF፡ Excel፡ CSVን JSONን ፋይላት ግን ኣይምስጠሩን።';
+
+  @override
+  String get safeNotBank => 'ኪሴ ባንክ ኣይኮነን';
+
+  @override
+  String get safeNotBankBody =>
+      'ርእሱ ዝኸኣለ መዝገብ ሕሳብ እዩ፤ ኣካል ናይ ዝኾነ ባንክ፡ ኢትዮ ቴሌኮም ወይ ብሔራዊ ባንክ ኣይኮነን። ገንዘብ ኣይሕዝን፤ መንነት ወረቐት ወይ ቁጽሪ ፋይዳ ኣይሓትትን።';
+
+  @override
+  String get safeCheck => 'ባዕልኹም ኣረጋግጹ';
+
+  @override
+  String get safePerms => 'ፍቓዳት ኪሴ ኣብ ኣንድሮይድ ርኣዩ';
+
+  @override
+  String get safePermsBody =>
+      'እዚ ገጽ ናይ ኣንድሮይድ እዩ። Permissions ጠውቑ እሞ ንኪሴ ዝተፈቕደ ርኣዩ ወይ ክልክሉ።';
+
+  @override
+  String get safeSigner => 'ፊርማ ናይዚ ቅዳሕ';
+
+  @override
+  String get safeSignerBody =>
+      'ምስቲ ኣብ ገጽ GitHub ናይ ኪሴ ዘሎ ሓደ ክኸውን ኣለዎ። እንተዘይኮይኑ ካልእ ሰብ ነቲ ኣፕ ቀይርዎ ማለት እዩ። ንምቕዳሕ ጠውቑ።';
+
+  @override
+  String get fakePayTitle => 'ናይ ሓሶት መልእኽቲ ክፍሊት ክኸውን ይኽእል';
+
+  @override
+  String get fakePayBody =>
+      'መልእኽቲ ባንክ ይመስል፡ ግን ካብ ውልቃዊ ቁጽሪ እዩ መጺኡ። ቅድሚ ምእማንኩም ኣፕ ባንክኹም ወይ ዋሌትኩም ኣረጋግጹ።';
+
+  @override
+  String get payCheck => 'እዚ ክፍሊት ናይ ሓቂ ድዩ?';
+
+  @override
+  String get payCheckHint => 'መልእኽትታትኩም ዘርእይዎ ርኣዩ';
+
+  @override
+  String get payOk => 'ተረፍ ሕሳብ ይሰማማዕ';
+
+  @override
+  String get payOkBody =>
+      'ምስቲ ቅድሚኡ ዝመጸ መልእኽቲ ይሰማማዕ። ጽቡቕ ምልክት እዩ፡ መረጋገጺ ግን ኣይኮነን።';
+
+  @override
+  String get payOff => 'ተረፍ ሕሳብ ኣይሰማማዕን';
+
+  @override
+  String get payOffBody =>
+      'ምስቲ ቅድሚኡ ዝመጸ መልእኽቲ ኣይሰማማዕን። ዘይበጽሐ መልእኽቲ ክህሉ ይኽእል፡ ወይ እዚ ናይ ሓሶት ክኸውን ይኽእል።';
+
+  @override
+  String get payUnknown => 'ኪሴ ክፈልጥ ኣይከኣለን';
+
+  @override
+  String get payUnknownBody => 'ኣብዚ መልእኽቲ ወይ ኣብቶም ቅድሚኡ ዝነጻጸር ተረፍ ሕሳብ የለን።';
+
+  @override
+  String get payShared => 'እዚ ካብ SMS ባንክ ዝመጸ ኣይኮነን';
+
+  @override
+  String get paySharedBody =>
+      'ካብ ናብ ኪሴ ዝተኻፈለ ጽሑፍ ዝተወሰኸ እዩ። ከምዚ ዝበለ ጽሑፍ ዝኾነ ሰብ ክጽሕፎ ይኽእል።';
+
+  @override
+  String get payAdvice =>
+      'ኣቕሓ ወይ ገንዘብ ቅድሚ ምሃብኩም ናይ ገዛእ ርእስኹም ኣፕ ባንክ ወይ ዋሌት ከፊትኩም ገንዘብ ከምዝኣተወ ኣረጋግጹ። ስክሪንሾት ወይ ዝተመሓላለፈ መልእኽቲ መረጋገጺ ኣይኮነን።';
+
+  @override
+  String get linkUnknown => 'ኪሴ ነዚ መርበብ ሓበሬታ ኣይፈልጦን';
+
+  @override
+  String linkUnknownBody(String site) {
+    return '$site ኣብ ዝርዝር ኪሴ ዝፈልጦም መርበባት ባንክ የለን። ኣብኡ ፒንኩም ወይ መሕለፊ ቃልኩም ፈጺምኩም ኣይትጽሓፉ።';
+  }
+
+  @override
+  String get linkOpen => 'ዝኾነ ኮይኑ ክፈት';
+
+  @override
+  String get recTitle => 'ኪሴ መዝገብኩም ክኸፍት ኣይከኣለን';
+
+  @override
+  String get recBody =>
+      'እቲ ዝኸፍቶ መፍትሕ ኣብዚ ስልኪ የለን። እዚ ድሕሪ ጽገና ወይ ሲስተም ምሕዳስ ከጋጥም ይኽእል። ኪሴ መልእኽትታት ባንክኹም ደጊሙ ከንብብ ይኽእል፤ ዝተረፈ ድማ ካብ ባክኣፕ ክትመልስዎ ትኽእሉ።';
+
+  @override
+  String get recBodyRetry =>
+      'ክኽፈት ከሎ ጸገም ኣጋጢሙ። ዋላ ሓንቲ ኣይተደምሰሰን። ደጊምኩም ፈትኑ፡ ወይ ቅድም ነቲ ስልኪ ኣጥፊእኩም ኣብርህዎ።';
+
+  @override
+  String get recRetry => 'ደጊምካ ፈትን';
+
+  @override
+  String get recFresh => 'ከም ሓድሽ ጀምር';
+
+  @override
+  String get recConfirm =>
+      'ኣብዚ ስልኪ ዘሎ ዘይክፈት መዝገብ ይድምሰስ፡ ድሕሪኡ ኪሴ ከም ሓድሽ ይዳሎ። ባክኣፕ Google እንተሃልዩ ድሕሪ ምድላው ኪሴ የቕርበልኩም።';
+
+  @override
+  String get bkPw => 'መሕለፊ ቃል ባክኣፕ';
+
+  @override
+  String get bkPwOff => 'ብድሌት ዝውሰኽ። ንባክኣፕኩም ኣብ ዝኾነ ስልኪ ንምኽፋት ካልኣይ መንገዲ';
+
+  @override
+  String get bkPwOn => 'በሪሁ ኣሎ። ንምቕያር ጠውቑ';
+
+  @override
+  String get bkPwBody =>
+      'ባክኣፕ Google ዝዝከር ነገር ከየድለየ ባዕሉ ምስራሕ ይቕጽል። ቅዳሕ Google እንተዘይተመሊሱ እዚ መሕለፊ ቃል ፋይል ባክኣፕኩም ይኸፍት። እንተረሲዕኩምዎ ኣብዚ ኣብ ዝኾነ ግዜ ሓድሽ ከተውጽኡ ትኽእሉ።';
+
+  @override
+  String get bkPwAsk => 'መሕለፊ ቃል ባክኣፕ ወይ መምለሲ መፍትሕ ኣእትዉ።';
+
+  @override
+  String get bkPwWrong => 'እዚ መሕለፊ ቃል ወይ መምለሲ መፍትሕ ነዚ ባክኣፕ ኣይኸፍቶን።';
+
+  @override
+  String get bkKeyTitle => 'መምለሲ መፍትሕኩም';
+
+  @override
+  String get bkKeyBody =>
+      'መሕለፊ ቃል እንተረሲዕኩም ንባክኣፕኩም ይኸፍቶ። ጽሒፍኩም ካብ ስልኪ ርሒቕኩም ኣቐምጥዎ። ኪሴ ሓደ ግዜ ጥራይ እዩ ዘርእዮ።';
+
+  @override
+  String get bkKeySaved => 'ጽሒፈዮ ኣለኹ';
+
+  @override
+  String get bkWho => 'ንባክኣፐይ መን ክኸፍቶ ይኽእል?';
+
+  @override
+  String get bkWho1 =>
+      'እቲ ፋይል ካብ ኪሴ ቅድሚ ምውጽኡ ይምስጠር። ዝረኸቦ ሰብ፡ Google እውን ሓዊሱ፡ ዘይንበብ ነገር ጥራይ እዩ ዝርኢ።';
+
+  @override
+  String get bkWho2 =>
+      'ንስኹም ብተመሳሳሊ ሕሳብ Google ን ብመዕጸዊ ስክሪን ናይ ቀደም ስልክኹም ትኸፍትዎ፤ ወይ እንተኣዳሊኹም ብመሕለፊ ቃል ባክኣፕ ወይ ብመምለሲ መፍትሕ።';
+
+  @override
+  String get bkWho3 => 'እዚኣቶም ኩሎም እንተጠፊኦም ዝኾነ ሰብ ክኸፍቶ ኣይክእልን፡ ሰራሒኡ እውን።';
+
+  @override
+  String get faqCodesQ => 'ኪሴ OTP፡ ፒን ወይ ውልቃዊ መልእኽተይ የንብብ ድዩ?';
+
+  @override
+  String get faqCodesA =>
+      'ፍቓድ መልእኽቲ ኣንድሮይድ ንኹሉ መልእኽቲ ይሽፍን፤ ስለዚ ኪሴ ንርእሱ ይድርት። መልእኽቲ ባንክን ዋሌትን ጥራይ ይዕቅብ፡ ናይ ሓደ ግዜ ኮድ ይሓልፍ፡ ፒንኩም ድማ ፈጺሙ ኣይሓትትን። መጠንቀቕታ ምትላል እንተበሪሁ ሓድሽ መልእኽቲ ክኣቱ ከሎ ይርእዮ፡ ዋላ ሓንቲ ግን ኣየትርፍን። ፍቓድ ኢንተርነት ስለዘይብሉ ዝረኣዮ ናብ ደገ ክሰድድ ኣይክእልን።';
+
+  @override
+  String get faqWhoQ => 'ኪሴ ናይ ባንከይ፡ ኢትዮ ቴሌኮም ወይ ብሔራዊ ባንክ ድዩ?';
+
+  @override
+  String get faqWhoA =>
+      'ኣይኮነን። ኪሴ ርእሱ ዝኸኣለ፡ ኮዱ ንኹሉ ክፉት ዝኾነ መዝገብ ሕሳብ ኣፕ እዩ። ገንዘብ ኣይሕዝን፡ ኣየሰጋግርን፤ ካብኣቶም ፍቓድ ወይ ደገፍ የብሉን። ኣርማታቶም እቲ መዝገብ ናይ ኣየናይ ባንክ ምዃኑ ጥራይ እዮም ዘርእዩ።';
+
+  @override
+  String get faqFakeQ => 'ኪሴ ናይ ሓሶት መልእኽቲ ክፍሊት ክፈሊ ይኽእል ድዩ?';
+
+  @override
+  String get faqFakeA =>
+      'ከጠንቅቐኩም ይኽእል፡ ከረጋግጽ ግን ኣይክእልን። ካብ ውልቃዊ ቁጽሪ ባንክ ዝመስል መልእኽቲ ክመጽእ ከሎ ኪሴ የጠንቅቕ፤ \"እዚ ክፍሊት ናይ ሓቂ ድዩ?\" ድማ ተረፍ ሕሳብ ከምዝሰማማዕ ይርኢ። ገንዘብ ከምዝኣተወ ዘረጋግጽ ናይ ገዛእ ርእስኹም ኣፕ ባንክ ወይ ዋሌት ጥራይ እዩ።';
+
+  @override
+  String get faqInstallQ => 'ኪሴ ክጽዕን ከለኹ ኣንድሮይድ ስለምንታይ የጠንቅቐኒ?';
+
+  @override
+  String get faqInstallA =>
+      'ኣንድሮይድ ነዚ መጠንቀቕታ ካብ Play Store ንዘይመጸ ኩሉ ኣፕ እዩ ዘርእዮ። ንኪሴ ካብ ገጽ GitHub ጥራይ ኣውርድዎ፡ ብቴሌግራም ካብ ዝተላእከ ፋይል ኣይትጽዓኑ። ቅዳሕኩም ንምርግጋጽ ኣብ ምድላዋት > ኪሴ ውሑስ ድዩ? ዘሎ ፊርማ ምስቲ ኣብ GitHub ዘሎ ኣነጻጽሩ።';
+
+  @override
+  String get faqCostQ => 'ኪሴ የኽፍል ድዩ? ዳታ ይጥቀም ድዩ?';
+
+  @override
+  String get faqCostA =>
+      'ኣይፋልን። ኪሴ ነጻ እዩ፤ ረክላም፡ ክፍሊት ወይ ምዝገባ የብሉን፡ ምሉእ ብምሉእ ብዘይ ኢንተርነት ይሰርሕ። ባክኣፕ Google ናይ ኣንድሮይድ ውሑድ Wi-Fi ወይ ዳታ ክጥቀም ይኽእል፤ ንዕኡ ኣብ ቅጥዒ ባክኣፕ ስልኪ ትቈጻጸርዎ።';
+
+  @override
+  String get faqNoSmsQ => 'ፍቓድ መልእኽቲ ከይሃብኩ ንኪሴ ክጥቀመሉ እኽእል ድየ?';
+
+  @override
+  String get faqNoSmsA =>
+      'እወ። ጥረ ገንዘብን ክፍሊትን ብኢድ ኣእትዉ፡ ወይ ፋይል ስቴትመንት ባንክ ኣእትዉ። ኣብ ምድላዋት > ባንክታትን ዋሌታትን መልእኽቲ ሓደ ባንክ ከየንብብ ክትገብሩ፡ ወይ ነቲ ፍቓድ ኣብ ዝኾነ ግዜ ካብ ኣንድሮይድ ክትክልክሉ ትኽእሉ።';
+
+  @override
+  String get faqWipeQ => 'ንኹሉ ብኸመይ እድምስሶ?';
+
+  @override
+  String get faqWipeA =>
+      'ምድላዋት > ብዛዕባ ኪሴ > ኩሉ ሓበሬታ ደምስስ ኪሴ ኣብዚ ስልኪ ዝዓቀቦ ኩሉ ይድምስስ። ኣብ Drive ወይ ፎልደር ዘቐመጥኩምዎም ፋይላት ባክኣፕን ዘውጻእኩምዎም ፋይላትን ኣብኡ ባዕልኹም ደምስስዎም። SMS መልእኽትታትኩም ኣብ ስልኪ ይጸንሑ።';
+
+  @override
+  String get exLockTitle => 'ነዚ ፋይል ክዕጾ ድዩ?';
+
+  @override
+  String get exLockBody =>
+      'ንዘይተዓጽወ ፋይል ዝረኸቦ ሰብ ኩሉ ኣብኡ ዘሎ ክፍሊት ከንብብ ይኽእል። ዝተዓጽወ ፋይል ግን ኢንክሪፕት ስለ ዝኾነ ብቲ ዝመረጽኩምዎ መሕለፊ ቃል ጥራይ ይኽፈት።';
+
+  @override
+  String get exLockYes => 'ብመሕለፊ ቃል ዕጾ';
+
+  @override
+  String get exLockNo => 'ከይተዓጽወ ኣቐምጦ';
+
+  @override
+  String get exPw => 'መሕለፊ ቃል ፋይል';
+
+  @override
+  String get exPwBody =>
+      'ኪሴ ነዚ መሕለፊ ቃል ኣይዕቅቦን፤ ብዘይ ንሱ ነቲ ፋይል ዝኸፍቶ የለን። ነቲ ፋይል እንተ ሰዲድኩምዎ፡ መሕለፊ ቃሉ ብኻልእ መንገዲ፡ ንኣብነት ብስልኪ፡ ንገርዎ።';
+
+  @override
+  String get exPwZip =>
+      'ከም ዝተዓጽወ zip ይቕመጥ። ኣብ ኮምፒተር ብ7-Zip ወይ WinRAR፡ ኣብ ስልኪ ድማ ብZArchiver ክፈትዎ።';
+
+  @override
+  String get exSaved => 'ፋይል ተቐሚጡ';
+
+  @override
+  String get exFailed => 'ኪሴ ነቲ ፋይል ክዓጽዎ ስለ ዘይከኣለ ዝተቐመጠ የለን። እንደገና ፈትኑ።';
+
+  @override
+  String pwMinLength(int n) {
+    return 'እንተ ወሓደ $n ፊደላት ተጠቐሙ።';
+  }
+
+  @override
+  String get pwTooEasy =>
+      'ብቐሊሉ ክግመት ይኽእል። ኣርባዕተ ወይ ሓሙሽተ ዘይተኣሳሰሩ ቃላት ተጠቐሙ፡ ወይ ኪሴ ይፍጠረልኩም።';
+
+  @override
+  String get pwEnglishOnly =>
+      'ፋይል ኣብ ኩሉ ፕሮግራም ምእንቲ ክኽፈት፡ ብናይ እንግሊዝ ፊደላት፡ ቁጽርታትን ምልክታትን ጸሓፉ።';
+
+  @override
+  String get bkNewKey => 'ሓድሽ መምለሲ ቁልፊ ፍጠሩ';
+
+  @override
+  String get bkNewKeyBody => 'ነቲ ናይ ቀደም ካልእ ሰብ ርእይዎ ክኸውን ይኽእል ኢልኩም እንተ ሓሲብኩም';
+
+  @override
+  String get bkNewKeyAsk =>
+      'መሕለፊ ቃል ባክኣፕኩም ኣእትዉ። ካብ ሕጂ ንደሓር ዝስራሕ ባክኣፕ ብናይ ቀደም ቁልፊ ኣይክፈትን። ካልእ ሰብ ኣቐዲሙ ዝሓዞ ቅዳሕ ግን ይኽፈት እዩ፤ ስለዚ ዘየድልዩኹም ናይ ቀደም ፋይላት ባክኣፕ ደምስሱ።';
+
+  @override
+  String get faqLostQ => 'ስልከይ ጠፊኡኒ ወይ ተሰሪቑኒ። እንታይ ክገብር?';
+
+  @override
+  String get faqLostA =>
+      '1. ኣብ ዝኾነ ስልኪ ወይ ኮምፒተር google.com/android/find ክፈቱ እሞ ብGoogle ኣካውንትኩም እተዉ። ነቲ ስልኪ ካብ ርሑቕ ክትዓጽውዎ ወይ ክትድምስስዎ ትኽእሉ።\n2. ሲም ካርድ ክዕጾ ንትካል ቴሌኮም ሕተቱ፡ ንባንክኹምን ንዋሌትኩምን እውን ኣፍልጡ።\n3. ኣብቲ ዝጠፍአ ስልኪ ዘሎ ሓበሬታ ኪሴ ከም ዝተዓጽወ ይጸንሕ፤ መዕጸዊ ኣፕ እንተ በሪሁ ኪሴ ኣሰር ኣጻብዕ ወይ መዕጸዊ ስክሪን ይሓትት።\n4. ኣብ ሓድሽ ስልኪ ብናይ ቀደም Google ኣካውንትኩም እተዉ፡ ንኪሴ ጽዓኑ እሞ ባክኣፕኩም ምለሱ።';
 }

@@ -89,7 +89,7 @@ class LSo extends L {
 
   @override
   String get smsBody =>
-      'Kise wuxuu eegaa oo keliya fariimaha bangiyada iyo boorsooyinka uu yaqaan, sida CBE, Telebirr, Awash ama Dashen. Fariimaha dadka laga helo marnaba lama akhriyo.';
+      'Kise wuxuu kaydiyaa oo keliya fariimaha bangiyada iyo boorsooyinka, sida CBE, Telebirr, Awash ama Dashen. Koodhadhka hal mar (OTP) waa laga boodaa, fariimaha dadkana marnaba lama kaydiyo.';
 
   @override
   String get allowSms => 'U ogolow inuu akhriyo fariimaha';
@@ -1449,7 +1449,7 @@ class LSo extends L {
 
   @override
   String get faq5A =>
-      'Dejinta > Kayd, Kaydka Google daar oo daa. Wuxuu is-kiis u kaydiyaa nuqul qufulan dhowr saacadood kasta. Nuqul labaad, daar kaydinta tooska ah ee gal.';
+      'Dejinta > Kayd, Kaydka Google daar oo daa. Wuxuu is-kiis u kaydiyaa nuqul qufulan dhowr saacadood kasta. Nuqul labaad, daar kaydinta tooska ah ee gal. Dariiq labaad, ka deji erayga sirta ah ee kaydka Dejinta > Kayd.';
 
   @override
   String get faq6Q => 'Sideen ugu wareegaa taleefan cusub?';
@@ -2393,4 +2393,318 @@ class LSo extends L {
 
   @override
   String get receiptUnreadable => 'Kise ma akhrin karin rasiidkan';
+
+  @override
+  String get done => 'Dhammaad';
+
+  @override
+  String get safetyTitle => 'Kise ma ammaan baa?';
+
+  @override
+  String get safetyBody =>
+      'Waxa Kise ku samayn karo iyo waxa uusan karin taleefankan';
+
+  @override
+  String get safeNet => 'Kise internet ma geli karo';
+
+  @override
+  String get safeNetBody =>
+      'Hadda ayaa Android laga hubiyay: nuqulkani ma laha ogolaansho internet, markaa xogtaada cidna uma diri karo, xataa horumariyaha.';
+
+  @override
+  String get safeNetBad => 'Nuqulkani internet wuu geli karaa';
+
+  @override
+  String get safeNetBadBody =>
+      'Kise-ga dhabta ahi marnaba ma weydiisto internet. Ka saar nuqulkan oo Kise ka soo degso boggiisa GitHub.';
+
+  @override
+  String get safeCodes => 'Koodhadhka hal mar (OTP) waa laga boodaa';
+
+  @override
+  String get safeCodesBody =>
+      'Marka fariin wadato OTP, PIN ama erey sir ah, Kise ma kaydiyo, ma muujiyo, mana sameeyo kayd. Koodhka ku jira fariin lacag bixineed waa la qariyaa.';
+
+  @override
+  String get safePeople => 'Fariimaha gaarka ah gaar bay ahaanayaan';
+
+  @override
+  String get safePeopleBody =>
+      'Kise wuxuu kaydiyaa oo keliya fariimaha bangiga iyo boorsada. Si uu kaaga digo khiyaanada, wuxuu eegaa fariin kasta oo cusub marka ay timaado, waxbana kama hayo.';
+
+  @override
+  String get safePin => 'Kise marnaba ma weydiiyo PIN-ka bangigaaga';
+
+  @override
+  String get safePinBody =>
+      'Ma geli karo bangigaaga, lacagna ma dhaqaajin karo. Haddii qof magaca Kise PIN kugu weydiiyo, waa khiyaano.';
+
+  @override
+  String get safeStore => 'Diiwaankaagu wuxuu ku harayaa taleefankan';
+
+  @override
+  String get safeStoreBody =>
+      'Halkan waa ku sir yihiin. Nuqul wuxuu baxaa oo keliya marka aad kaydiso, dhoofiso ama wadaagto. Kaydadkuna waa sir; faylasha PDF, Excel, CSV iyo JSON ee aad dhoofiso se maaha.';
+
+  @override
+  String get safeNotBank => 'Kise bangi maaha';
+
+  @override
+  String get safeNotBankBody =>
+      'Waa buug xisaabeed madax bannaan, kama tirsana bangi, Ethio telecom ama Bangiga Qaranka. Lacag ma hayo, mana u baahna aqoonsi ama lambarka Fayda.';
+
+  @override
+  String get safeCheck => 'Adigu hubi';
+
+  @override
+  String get safePerms => 'Ka eeg ogolaanshaha Kise Android';
+
+  @override
+  String get safePermsBody =>
+      'Waa bogga Android. Taabo Permissions si aad u aragto ama ula noqoto waxa Kise isticmaali karo.';
+
+  @override
+  String get safeSigner => 'Saxiixa nuqulkan';
+
+  @override
+  String get safeSignerBody =>
+      'Waa inuu la mid yahay kan bogga GitHub ee Kise. Haddii kale, qof baa app-ka beddelay. Taabo si aad u koobbiyayso.';
+
+  @override
+  String get fakePayTitle =>
+      'Fariin lacag bixineed oo been ah ayay noqon kartaa';
+
+  @override
+  String get fakePayBody =>
+      'Waxay u eg tahay fariin bangi, laakiin waxay ka timid lambar qof. Ka hubi app-ka bangigaaga ama boorsada ka hor intaadan aaminin.';
+
+  @override
+  String get payCheck => 'Lacag bixintani ma dhab baa?';
+
+  @override
+  String get payCheckHint => 'Eeg waxa fariimahaagu muujinayaan';
+
+  @override
+  String get payOk => 'Haraagu waa isku dheelli tiran yahay';
+
+  @override
+  String get payOkBody =>
+      'Waxay la socotaa fariintii ka horreysay. Waa calaamad fiican, laakiin maaha caddayn.';
+
+  @override
+  String get payOff => 'Haraagu isma waafaqsana';
+
+  @override
+  String get payOffBody =>
+      'Lama socoto fariintii ka horreysay. Fariin baa laga yaabaa inay maqan tahay, ama tani waa been.';
+
+  @override
+  String get payUnknown => 'Kise ma sheegi karo';
+
+  @override
+  String get payUnknownBody =>
+      'Fariintan ama kuwii ka horreeyay kuma jiro haraag la isbarbar dhigo.';
+
+  @override
+  String get payShared => 'Tani kama iman SMS bangi';
+
+  @override
+  String get paySharedBody =>
+      'Waxaa lagu daray qoraal lala wadaagay Kise. Qof kasta ayaa qori kara qoraal sidan ah.';
+
+  @override
+  String get payAdvice =>
+      'Kahor intaadan bixin alaab ama lacag, fur app-kaaga bangiga ama boorsada oo hubi in lacagtu ku jirto. Sawir shaashad ama fariin la soo gudbiyay caddayn maaha.';
+
+  @override
+  String get linkUnknown => 'Kise ma yaqaan boggan';
+
+  @override
+  String linkUnknownBody(String site) {
+    return '$site kuma jiro liiska bogagga bangiyada ee Kise. Halkaas marnaba ha ku qorin PIN-kaaga ama ereyga sirta ah.';
+  }
+
+  @override
+  String get linkOpen => 'Si kastaba fur';
+
+  @override
+  String get recTitle => 'Kise wuu furi waayay diiwaankaaga';
+
+  @override
+  String get recBody =>
+      'Furaha fura kuma jiro taleefankan. Tani waxay dhici kartaa dayactir ama dib u dejin kaddib. Kise wuu akhrin karaa fariimaha bangigaaga mar kale, inta kalena kayd baa soo celin kara.';
+
+  @override
+  String get recBodyRetry =>
+      'Wax baa khaldamay markii la furayay. Waxba lama tirtirin. Isku day mar kale, ama marka hore dib u bilow taleefanka.';
+
+  @override
+  String get recRetry => 'Isku day mar kale';
+
+  @override
+  String get recFresh => 'Dib u bilow';
+
+  @override
+  String get recConfirm =>
+      'Tani waxay ka saaraysaa diiwaanka aan la furi karin ee taleefankan, kadib Kise dib baa loo dejinayaa. Haddii kayd Google jiro, Kise ayaa kuu soo bandhigi doona dejinta kaddib.';
+
+  @override
+  String get bkPw => 'Erayga sirta ah ee kaydka';
+
+  @override
+  String get bkPwOff =>
+      'Ikhtiyaari. Dariiq labaad oo aad kaydkaaga ku furto taleefan kasta';
+
+  @override
+  String get bkPwOn => 'Waa shidan yahay. Taabo si aad u beddesho';
+
+  @override
+  String get bkPwBody =>
+      'Kaydka Google wuxuu sii shaqaynayaa keligiis, wax aad xusuusato ma leh. Haddii nuqulka Google soo noqon waayo, eraygan ayaa furaya faylasha kaydkaaga. Ma illowday? Halkan ka samee mid cusub goor kasta.';
+
+  @override
+  String get bkPwAsk =>
+      'Geli erayga sirta ah ee kaydka ama furaha soo celinta.';
+
+  @override
+  String get bkPwWrong => 'Eraygaas ama furahaasi ma furo kaydkan.';
+
+  @override
+  String get bkKeyTitle => 'Furahaaga soo celinta';
+
+  @override
+  String get bkKeyBody =>
+      'Wuxuu furayaa kaydkaaga haddii aad illowdo erayga. Qor oo meel ka fog taleefanka ku hay. Kise hal mar oo keliya ayuu muujiyaa.';
+
+  @override
+  String get bkKeySaved => 'Waan qortay';
+
+  @override
+  String get bkWho => 'Yaa furi kara kaydkayga?';
+
+  @override
+  String get bkWho1 =>
+      'Faylka waa la siraa ka hor inta uusan ka bixin Kise. Qofka hela, xataa Google, wuxuu arkaa oo keliya xog aan la akhrin karin.';
+
+  @override
+  String get bkWho2 =>
+      'Adigu waxaad ku furi kartaa isla akoonka Google iyo qufulkii shaashadda ee hore, ama erayga kaydka ama furaha soo celinta haddii aad dejisay.';
+
+  @override
+  String get bkWho3 =>
+      'Haddii kuwaas oo dhan lumaan, cidna ma furi karto, xataa horumariyaha.';
+
+  @override
+  String get faqCodesQ =>
+      'Kise ma akhriyaa OTP-gayga, PIN-kayga ama fariimahayga gaarka ah?';
+
+  @override
+  String get faqCodesA =>
+      'Ogolaanshaha fariimaha Android wuxuu daboolayaa dhammaan fariimaha, markaa Kise ayaa isxaddida. Wuxuu kaydiyaa oo keliya fariimaha bangiga iyo boorsada, wuu ka boodaa koodhadhka hal mar, marnabana ma weydiiyo PIN-kaaga. Haddii digniinta khiyaanadu shidan tahay, wuxuu eegaa fariimaha cusub waxbana kama hayo. Ma laha ogolaansho internet, markaa waxa uu arko dibadda uma diri karo.';
+
+  @override
+  String get faqWhoQ =>
+      'Kise ma wuxuu ka yimid bangigayga, Ethio telecom ama Bangiga Qaranka?';
+
+  @override
+  String get faqWhoA =>
+      'Maya. Kise waa app madax bannaan oo koodhkiisu furan yahay oo haya diiwaankaaga. Lacag ma hayo, ma diro, mana haysto shati ama taageero ay bixiyeen. Astaamahoodu waxay muujiyaan oo keliya bangiga diiwaanku ka yimid.';
+
+  @override
+  String get faqFakeQ =>
+      'Kise ma garan karaa haddii fariin lacag bixineed been tahay?';
+
+  @override
+  String get faqFakeA =>
+      'Wuu kuu digi karaa, ma caddayn karo. Kise wuu digaa marka lambar qof soo diro wax u eg fariin bangi, \"Lacag bixintani ma dhab baa?\" na wuxuu hubiyaa in haraagu isku dheelli tiran yahay. App-kaaga bangiga ama boorsada oo keliya ayaa xaqiijin kara in lacagtu timid.';
+
+  @override
+  String get faqInstallQ => 'Maxaa Android iigu digayaa markaan rakibayo Kise?';
+
+  @override
+  String get faqInstallA =>
+      'Android wuxuu digniintaas u muujiyaa app kasta oo aan ka iman Play Store. Kise ka soo degso oo keliya boggiisa GitHub, ha ka soo qaadan fayl Telegram lagu soo diray. Si aad u hubiso nuqulkaaga, saxiixa ku jira Dejinta > Kise ma ammaan baa? la barbar dhig kan GitHub.';
+
+  @override
+  String get faqCostQ => 'Kise lacag ma ku fadhiyaa ama ma isticmaalaa data?';
+
+  @override
+  String get faqCostA =>
+      'Maya. Kise waa bilaash, xayaysiis, khidmad iyo rukun midna ma laha, wuxuuna si buuxda ugu shaqeeyaa internet la\'aan. Kaydka Google ee Android ayaa isticmaali kara Wi-Fi ama data yar, taas oo aad ka maamusho dejinta kaydka taleefanka.';
+
+  @override
+  String get faqNoSmsQ => 'Ma isticmaali karaa Kise anigoon siin fariimahayga?';
+
+  @override
+  String get faqNoSmsA =>
+      'Haa. Gacanta ku dar lacagta caddaanka ah iyo bixinta, ama soo geli fayl bayaanka bangiga. Waxaad sidoo kale Kise ka joojin kartaa akhrinta hal bangi Dejinta > Bangiyada iyo boorsooyinka, ama ogolaanshaha kala noqo Android goor kasta.';
+
+  @override
+  String get faqWipeQ => 'Sideen u tirtiraa wax walba?';
+
+  @override
+  String get faqWipeA =>
+      'Dejinta > Ku saabsan Kise > Tirtir xogta oo dhan waxay ka saartaa wax kasta oo Kise ku hayo taleefankan. Faylasha kaydka ee aad ku kaydisay Drive ama gal, iyo kuwa aad dhoofisay, adigaa halkaas ka tirtiraya. Fariimahaaga SMS waxay ku harayaan taleefanka.';
+
+  @override
+  String get exLockTitle => 'Ma xirnaa faylkan?';
+
+  @override
+  String get exLockBody =>
+      'Qof kasta oo hela fayl aan xirnayn wuu akhriyi karaa dhammaan bixinta ku jirta. Faylka xiran waa la sireeyay, waxaana lagu furaa oo keliya erayga sirta ah ee aad doorato.';
+
+  @override
+  String get exLockYes => 'Ku xir eray sir ah';
+
+  @override
+  String get exLockNo => 'Kaydi adigoon xirin';
+
+  @override
+  String get exPw => 'Erayga sirta ah ee faylka';
+
+  @override
+  String get exPwBody =>
+      'Kise ma hayo eraygan sirta ah, la\'aantiisna cidna ma furi karto faylka. Haddii aad faylka dirto, erayga si kale u sheeg, sida wicitaan taleefan.';
+
+  @override
+  String get exPwZip =>
+      'Waxaa loo kaydiyaa zip xiran. Ku fur 7-Zip ama WinRAR kombiyuutarka, ama ZArchiver taleefanka.';
+
+  @override
+  String get exSaved => 'Faylka waa la keydiyay';
+
+  @override
+  String get exFailed =>
+      'Kise ma xiri karin faylka, markaa waxba lama kaydin. Mar kale isku day.';
+
+  @override
+  String pwMinLength(int n) {
+    return 'Isticmaal ugu yaraan $n xaraf.';
+  }
+
+  @override
+  String get pwTooEasy =>
+      'Si fudud ayaa loo qiyaasi karaa. Isticmaal afar ama shan eray oo aan isku xirnayn, ama Kise ha sameeyo.';
+
+  @override
+  String get pwEnglishOnly =>
+      'Isticmaal xarfo Ingiriis, tirooyin iyo calaamado, si faylku ugu furmo barnaamij kasta.';
+
+  @override
+  String get bkNewKey => 'Samee fure soo celin oo cusub';
+
+  @override
+  String get bkNewKeyBody => 'Haddii qof kale uu arkay kii hore';
+
+  @override
+  String get bkNewKeyAsk =>
+      'Geli erayga sirta ah ee kaydka. Kaydka laga bilaabo hadda laguma furi doono furihii hore. Nuqullada qof hore u haysto weli way furmayaan, markaa tirtir faylasha kaydka ee hore ee aadan u baahnayn.';
+
+  @override
+  String get faqLostQ =>
+      'Taleefankaygii waa lumay ama waa la xaday. Maxaan sameeyaa?';
+
+  @override
+  String get faqLostA =>
+      '1. Taleefan ama kombiyuutar kasta ka fur google.com/android/find oo ku gal akoonkaaga Google. Taleefanka meel fog ayaad ka xiri kartaa ama ka masixi kartaa.\n2. Shirkadda taleefanka ka codso inay xirto SIM-ka, una sheeg bangigaaga iyo boorsadaada.\n3. Xogta Kise way sirsan tahay taleefanka lumay, haddii qufulka app-ku shidan yahayna wuxuu weydiiyaa faraha ama qufulka shaashadda.\n4. Taleefankaaga cusub ku gal isla akoonka Google, ku rakib Kise oo soo celi kaydkaaga.';
 }

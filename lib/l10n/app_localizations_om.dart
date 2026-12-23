@@ -88,7 +88,7 @@ class LOm extends L {
 
   @override
   String get smsBody =>
-      'Kiseen ergaa baankiiwwanii fi waalleetota beeku qofa ilaala, kanneen akka CBE, Telebirr, Awaash ykn Daashin. Ergaan namoota irraa dhufe gonkumaa hin dubbifamu.';
+      'Kiseen ergaa baankiiwwanii fi waalleetota qofa olkaa\'a, kan akka CBE, Telebirr, Awaash ykn Daashin. Koodiin yeroo tokkoo (OTP) ni darbama; ergaan namootaas gonkumaa hin olkaa\'amu.';
 
   @override
   String get allowSms => 'Ergaa akka dubbisu hayyami';
@@ -1450,7 +1450,7 @@ class LOm extends L {
 
   @override
   String get faq5A =>
-      'Qindaa\'ina > Kuusaa keessatti Kuusaa Google banaa dhiisi. Sa\'aatii muraasa hundaan garagalcha cufame ofumaan kaa\'a. Garagalcha lammaffaaf, kuusaa ofumaan folder keessatti banadhu.';
+      'Qindaa\'ina > Kuusaa keessatti Kuusaa Google banaa dhiisi. Sa\'aatii muraasa hundaan garagalcha cufame ofumaan kaa\'a. Garagalcha lammaffaaf, kuusaa ofumaan folder keessatti banadhu. Karaa lammaffaa yoo barbaadde, Qindaa\'ina > Kuusaa keessatti jecha icciitii kuusaa qopheessi.';
 
   @override
   String get faq6Q => 'Gara bilbila haaraatti akkamittan jijjiira?';
@@ -2397,4 +2397,319 @@ class LOm extends L {
 
   @override
   String get receiptUnreadable => 'Kiseen nagahee kana dubbisuu hin dandeenye';
+
+  @override
+  String get done => 'Xumure';
+
+  @override
+  String get safetyTitle => 'Kiseen amanamaadhaa?';
+
+  @override
+  String get safetyBody =>
+      'Waan Kiseen bilbila kana irratti danda\'uu fi hin dandeenye';
+
+  @override
+  String get safeNet => 'Kiseen interneetii fayyadamuu hin danda\'u';
+
+  @override
+  String get safeNetBody =>
+      'Amma Android irraa mirkanaa\'e: appiin kun hayyama interneetii hin qabu. Kanaaf odeeffannoo kee eenyuttuu, hojjetaa appichaattis, erguu hin danda\'u.';
+
+  @override
+  String get safeNetBad => 'Koppiin kun interneetii fayyadamuu danda\'a';
+
+  @override
+  String get safeNetBadBody =>
+      'Kiseen dhugaa interneetii gonkumaa hin gaafatu. Koppii kana balleessiitii Kisee fuula GitHub isaa irraa buufadhu.';
+
+  @override
+  String get safeCodes => 'Koodiin yeroo tokkoo (OTP) ni darbama';
+
+  @override
+  String get safeCodesBody =>
+      'Ergaan OTP, PIN ykn jecha icciitii qabu yeroo dhufu, Kiseen hin olkaa\'u, hin agarsiisu, backup hin godhu. Koodiin ergaa kaffaltii keessa jirus ni haguugama.';
+
+  @override
+  String get safePeople => 'Ergaan dhuunfaa dhuunfaadhuma ta\'ee hafa';
+
+  @override
+  String get safePeopleBody =>
+      'Kiseen ergaa baankii fi waalleetii qofa olkaa\'a. Gowwoomsaa irraa si akeekkachiisuuf ergaa haaraa yeroo ga\'u ni ilaala; achii booda waan tokkollee hin qabatu.';
+
+  @override
+  String get safePin => 'Kiseen PIN baankii kee gonkumaa hin gaafatu';
+
+  @override
+  String get safePinBody =>
+      'Herrega baankii kee seenuus ta\'e maallaqa sochoosuu hin danda\'u. Namni maqaa Kiseetiin PIN kee si gaafatu gowwoomsaadha.';
+
+  @override
+  String get safeStore => 'Galmeen kee bilbila kana irra tura';
+
+  @override
+  String get safeStoreBody =>
+      'Asitti iccitiidhaan eegama. Koppiin kan ba\'u yeroo backup gootu, faayila baaftu ykn qooddu qofa. Backup\'nis ni iccitaa\'a; faayiloonni PDF, Excel, CSV fi JSON baaftu garuu hin iccitaa\'an.';
+
+  @override
+  String get safeNotBank => 'Kiseen baankii miti';
+
+  @override
+  String get safeNotBankBody =>
+      'Galmee herregaa of danda\'eedha; qaama baankii kamiiyyuu, Ethio telecom ykn Baankii Biyyoolessaa miti. Maallaqa hin qabatu, waraqaa eenyummaa ykn lakkoofsa Faayidaa hin gaafatu.';
+
+  @override
+  String get safeCheck => 'Ofuma keetiin mirkaneessi';
+
+  @override
+  String get safePerms => 'Hayyama Kisee Android keessatti ilaali';
+
+  @override
+  String get safePermsBody =>
+      'Fuula Android mataa isaati. Permissions tuqiitii waan Kiseef hayyamame ilaali ykn haqi.';
+
+  @override
+  String get safeSigner => 'Mallattoo koppii kanaa';
+
+  @override
+  String get safeSignerBody =>
+      'Kan fuula GitHub Kisee irra jiruun tokko ta\'uu qaba. Yoo ta\'uu baate, namni biraa appicha jijjiireera. Waraabuuf tuqi.';
+
+  @override
+  String get fakePayTitle => 'Ergaa kaffaltii sobaa ta\'uu danda\'a';
+
+  @override
+  String get fakePayBody =>
+      'Ergaa baankii fakkaata, garuu lakkoofsa nama dhuunfaa irraa dhufe. Osoo hin amanin dura appii baankii ykn waalleetii kee ilaali.';
+
+  @override
+  String get payCheck => 'Kaffaltiin kun dhugaadhaa?';
+
+  @override
+  String get payCheckHint => 'Waan ergaawwan kee agarsiisan ilaali';
+
+  @override
+  String get payOk => 'Haftee herregaa wal sima';
+
+  @override
+  String get payOkBody =>
+      'Ergaa isa kana dura dhufe waliin wal sima. Mallattoo gaariidha, garuu ragaa miti.';
+
+  @override
+  String get payOff => 'Hafteen herregaa wal hin simu';
+
+  @override
+  String get payOffBody =>
+      'Ergaa isa kana dura dhufe waliin wal hin simu. Ergaan hin geenye jiraachuu danda\'a, ykn kun soba ta\'uu danda\'a.';
+
+  @override
+  String get payUnknown => 'Kiseen beekuu hin dandeenye';
+
+  @override
+  String get payUnknownBody =>
+      'Ergaa kana ykn kanneen isa dura keessatti hafteen wal bira qabamu hin jiru.';
+
+  @override
+  String get payShared => 'Kun SMS baankii irraa hin dhufne';
+
+  @override
+  String get paySharedBody =>
+      'Barreeffama Kiseetti qoodame irraa dabalame. Barreeffama akkasii namni kamiyyuu barreessuu danda\'a.';
+
+  @override
+  String get payAdvice =>
+      'Meeshaa ykn maallaqa osoo hin kennin dura appii baankii ykn waalleetii kee banuun maallaqni galuu isaa mirkaneeffadhu. Suuraan iskiriinii ykn ergaan dabarfame ragaa miti.';
+
+  @override
+  String get linkUnknown => 'Kiseen marsariitii kana hin beeku';
+
+  @override
+  String linkUnknownBody(String site) {
+    return '$site tarree marsariitii baankii Kiseen beeku keessa hin jiru. Achitti PIN ykn jecha icciitii kee gonkumaa hin galchin.';
+  }
+
+  @override
+  String get linkOpen => 'Haa ta\'u bani';
+
+  @override
+  String get recTitle => 'Kiseen galmee kee banuu hin dandeenye';
+
+  @override
+  String get recBody =>
+      'Furtuun isa banu bilbila kana irra hin jiru. Kun suphaa ykn sirna haaromsuu booda uumamuu danda\'a. Kiseen ergaa baankii kee irra deebi\'ee dubbisuu danda\'a; kan hafe immoo backup irraa deebisuu dandeessa.';
+
+  @override
+  String get recBodyRetry =>
+      'Yeroo banamu rakkoon uumame. Wanti haqame hin jiru. Irra deebi\'ii yaali, ykn dura bilbila kee dhaamsiitii kaasi.';
+
+  @override
+  String get recRetry => 'Irra deebi\'ii yaali';
+
+  @override
+  String get recFresh => 'Haaraa jalqabi';
+
+  @override
+  String get recConfirm =>
+      'Galmeen bilbila kana irra jiru kan banamuu hin dandeenye ni haqama, sana booda Kiseen haaraa qophaa\'a. Backup Google yoo jiraate, qophii booda Kiseen siif dhiyeessa.';
+
+  @override
+  String get bkPw => 'Jecha icciitii backup';
+
+  @override
+  String get bkPwOff =>
+      'Filannoo. Backup kee bilbila kamirrattiyyuu banuuf karaa lammaffaa';
+
+  @override
+  String get bkPwOn => 'Banaadha. Jijjiiruuf tuqi';
+
+  @override
+  String get bkPwBody =>
+      'Backup Google waan yaadattu malee ofumaan hojjechuu itti fufa. Koppiin Google yoo deebi\'uu baate, jechi icciitii kun faayila backup kee bana. Yoo irraanfatte, yeroo barbaaddetti asitti haaraa baasi.';
+
+  @override
+  String get bkPwAsk => 'Jecha icciitii backup ykn furtuu deebisaa galchi.';
+
+  @override
+  String get bkPwWrong =>
+      'Jechi icciitii ykn furtuun deebisaa kun backup kana hin banu.';
+
+  @override
+  String get bkKeyTitle => 'Furtuu deebisaa kee';
+
+  @override
+  String get bkKeyBody =>
+      'Yoo jecha icciitii irraanfatte backup kee bana. Barreessiitii bilbila irraa adda olkaa\'i. Kiseen al tokko qofa agarsiisa.';
+
+  @override
+  String get bkKeySaved => 'Barreesseera';
+
+  @override
+  String get bkWho => 'Backup koo eenyutu banuu danda\'a?';
+
+  @override
+  String get bkWho1 =>
+      'Faayilichi Kisee keessaa osoo hin ba\'in dura ni iccitaa\'a. Namni argate, Google dabalatee, waan hin dubbifamne qofa arga.';
+
+  @override
+  String get bkWho2 =>
+      'Ati herrega Google wal fakkaataa fi cufaa iskiriinii bilbila kee duraaniitiin banta; ykn yoo qopheessite jecha icciitii backup ykn furtuu deebisaatiin.';
+
+  @override
+  String get bkWho3 =>
+      'Yoo isaan kun hundi badan, namni kamiyyuu banuu hin danda\'u, hojjetaan appichaas.';
+
+  @override
+  String get faqCodesQ => 'Kiseen OTP, PIN ykn ergaa dhuunfaa koo ni dubbisaa?';
+
+  @override
+  String get faqCodesA =>
+      'Hayyamni ergaa Android ergaa hunda hammata; kanaaf Kiseen of daangessa. Ergaa baankii fi waalleetii qofa olkaa\'a, koodii yeroo tokkoo ni darba, PIN kee gonkumaa hin gaafatu. Akeekkachiisni gowwoomsaa yoo banaa ta\'e, ergaa haaraa yeroo ga\'u ilaala, waan tokkollee garuu hin qabatu. Hayyama interneetii waan hin qabneef, waan arge alatti erguu hin danda\'u.';
+
+  @override
+  String get faqWhoQ =>
+      'Kiseen kan baankii koo, Ethio telecom ykn Baankii Biyyoolessaatii?';
+
+  @override
+  String get faqWhoA =>
+      'Miti. Kiseen appii of danda\'e, koodiin isaa hundaaf banaa ta\'e kan galmee kee qabuudha. Maallaqa hin qabatu, hin dabarsu; isaan irraa hayyama ykn deeggarsa hin qabu. Asxaan isaanii galmeen baankii kamii akka ta\'e qofa agarsiisa.';
+
+  @override
+  String get faqFakeQ =>
+      'Kiseen ergaan kaffaltii soba ta\'uu adda baasuu danda\'aa?';
+
+  @override
+  String get faqFakeA =>
+      'Si akeekkachiisuu danda\'a, mirkaneessuu garuu hin danda\'u. Lakkoofsi dhuunfaa ergaa baankii fakkaatu yeroo ergu Kiseen ni akeekkachiisa; \"Kaffaltiin kun dhugaadhaa?\" immoo hafteen wal simuu isaa ilaala. Maallaqni galuu isaa kan mirkaneessu appii baankii ykn waalleetii kee qofa.';
+
+  @override
+  String get faqInstallQ =>
+      'Kisee yeroo fe\'u Android maaliif na akeekkachiisa?';
+
+  @override
+  String get faqInstallA =>
+      'Android akeekkachiisa kana appii Play Store irraa hin dhufne hundaaf agarsiisa. Kisee fuula GitHub isaa qofa irraa buufadhu, faayila Telegram\'n ergame irraa miti. Koppii kee mirkaneessuuf mallattoo Qindaa\'ina > Kiseen amanamaadhaa? keessa jiru kan GitHub irra jiruun wal bira qabi.';
+
+  @override
+  String get faqCostQ => 'Kiseen ni kaffalchiisaa? Daataa ni fayyadamaa?';
+
+  @override
+  String get faqCostA =>
+      'Lakki. Kiseen bilisa; beeksisa, kaffaltii ykn galmee hin qabu, guutummaatti interneetii malee hojjeta. Backup Google kan Android Wi-Fi ykn daataa xiqqoo fayyadamuu danda\'a; kana qindaa\'ina backup bilbilaa keessatti to\'atta.';
+
+  @override
+  String get faqNoSmsQ =>
+      'Hayyama ergaa osoo hin kennin Kisee fayyadamuu nan danda\'aa?';
+
+  @override
+  String get faqNoSmsA =>
+      'Eeyyee. Maallaqa callaa fi kaffaltii harkaan galchi, ykn faayila istaatimantii baankii galchi. Qindaa\'ina > Baankii fi waalleetii keessatti ergaa baankii tokkoo akka hin dubbifne gochuu, ykn hayyamicha yeroo barbaaddetti Android irraa haquu dandeessa.';
+
+  @override
+  String get faqWipeQ => 'Waan hunda akkamitti haqa?';
+
+  @override
+  String get faqWipeA =>
+      'Qindaa\'ina > Waa\'ee Kisee > Odeeffannoo hunda haqi waan Kiseen bilbila kana irratti olkaa\'e hunda haqa. Faayila kuusaa Drive ykn galmee keessa olkeesse fi faayila baafte achitti ofii kee haqi. Ergaan SMS kee bilbila keessa tura.';
+
+  @override
+  String get exLockTitle => 'Faayila kana ni cufnaa?';
+
+  @override
+  String get exLockBody =>
+      'Faayila hin cufamne namni argate kaffaltii keessa jiru hunda dubbisuu danda\'a. Faayilli cufame garuu ni iccitaa\'a; jecha icciitii ati filatte qofaan banama.';
+
+  @override
+  String get exLockYes => 'Jecha icciitiin cufi';
+
+  @override
+  String get exLockNo => 'Osoo hin cufin olkaa\'i';
+
+  @override
+  String get exPw => 'Jecha icciitii faayilaa';
+
+  @override
+  String get exPwBody =>
+      'Kiseen jecha icciitii kana hin olkaa\'u; isa malee namni faayila kana banu hin jiru. Faayilicha yoo ergite, jecha icciitii karaa biraa, fakkeenyaaf bilbilaan, himi.';
+
+  @override
+  String get exPwZip =>
+      'Akka zip cufameetti olkaa\'ama. Kompiitara irratti 7-Zip ykn WinRAR, bilbila irratti immoo ZArchiver\'n bani.';
+
+  @override
+  String get exSaved => 'Faayilli olkaa\'ameera';
+
+  @override
+  String get exFailed =>
+      'Kiseen faayilicha cufuu hin dandeenye, kanaaf wanti olkaa\'ame hin jiru. Irra deebi\'ii yaali.';
+
+  @override
+  String pwMinLength(int n) {
+    return 'Yoo xiqqaate qubee $n fayyadami.';
+  }
+
+  @override
+  String get pwTooEasy =>
+      'Salphaatti tilmaamama. Jechoota wal hin qabanne afur ykn shan fayyadami, ykn Kiseen siif haa uumu.';
+
+  @override
+  String get pwEnglishOnly =>
+      'Faayilichi sagantaa hunda keessatti akka banamuuf qubee Ingiliffaa, lakkoofsaa fi mallattoo fayyadami.';
+
+  @override
+  String get bkNewKey => 'Furtuu deebisaa haaraa uumi';
+
+  @override
+  String get bkNewKeyBody =>
+      'Yoo namni biraa isa duraa argeera jettee shakkite';
+
+  @override
+  String get bkNewKeyAsk =>
+      'Jecha icciitii kuusaa kee galchi. Kuusaan kana booda hojjetamu furtuu duraatiin hin banamu. Koppiin namni biraa duraan qabu garuu ammas ni banama; kanaaf faayila kuusaa duraa kan hin barbaanne haqi.';
+
+  @override
+  String get faqLostQ =>
+      'Bilbilli koo bade ykn na jalaa hatame. Maal gochuu qaba?';
+
+  @override
+  String get faqLostA =>
+      '1. Bilbila ykn kompiitara kamiyyuu irratti google.com/android/find banii herrega Google keetiin seeni. Bilbilicha fagootti cufuu ykn haquu dandeessa.\n2. Siim kaardichi akka cufamu dhaabbata bilbilaa kee gaafadhu; baankii fi waalleetii keettis himi.\n3. Odeeffannoon Kisee bilbila bade irratti akka iccitaa\'etti hafa; cufaan appii yoo hojjechaa jiraate, ashaaraa qubaa ykn cufaa iskiriinii gaafata.\n4. Bilbila haaraa irratti herrega Google sanaan seeni, Kisee fe\'iitii kuusaa kee deebisi.';
 }

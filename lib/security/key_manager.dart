@@ -85,6 +85,15 @@ class KeyManager {
 
   KeyFile load() => _cache ??= KeyFile.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
 
+  /// The key file, or null when it is missing or damaged.
+  KeyFile? tryLoad() {
+    try {
+      return load();
+    } catch (_) {
+      return null;
+    }
+  }
+
   void _save(KeyFile k) {
     final tmp = File('${file.path}.tmp');
     tmp.writeAsStringSync(jsonEncode(k.toJson()), flush: true);

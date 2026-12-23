@@ -46,37 +46,14 @@ class SmsReceiver : BroadcastReceiver() {
         for ((sender, msgs) in parts.groupBy { it.originatingAddress ?: "" }) {
             val body = msgs.joinToString("") { it.messageBody ?: "" }
             val alias = BankSenders.match(sender, cfg.names.keys)
-            if (alias == null) {
-                // Not a bank: warn when it pretends to be one (asks for a PIN, sends a link about money).
-                if (Scam.looksLike(body)) Alerts.scam(context, cfg, sender)
-                continue
-            }
+            // Pretends to be a bank, asks for a PIN, or pushes a link: warn. Nothing is kept.
+            val trick = Scam.check(sender, body, bank = alias != null)
+            if (trick != null) Alerts.scam(context, cfg, sender, trick)
+            if (alias == null || trick != null) continue
             if (cfg.ids[alias] == "muted") continue // The person told Kise to stop reading this sender.
             if (MainActivity.inForeground) continue // The open app imports it live instead.
             Alerts.show(context, cfg, cfg.names[alias] ?: sender, body, cfg.ids[alias])
         }
-    }
-}
-
-/** Fraud patterns seen in Ethiopia: fake bank/telebirr messages, prize scams, PIN/OTP requests. */
-object Scam {
-    private val link = Regex("https?://|www\\.|bit\\.ly|t\\.me/|\\.(?:com|net|xyz|top|link|info|online|site)\\b", RegexOption.IGNORE_CASE)
-    private val money = Regex(
-        "bank|telebirr|cbe|birr|etb|account|wallet|ብር|ባንክ|ሂሳብ|ቴሌብር", RegexOption.IGNORE_CASE
-    )
-    private val secret = Regex("\\b(?:pin|otp|password|passcode|verification code|ሚስጥር|ፒን)\\b", RegexOption.IGNORE_CASE)
-    private val prize = Regex(
-        "congratulat|you (?:have )?won|winner|lottery|prize|reward|bonus|free gift|ሽልማት|አሸናፊ|እንኳን ደስ",
-        RegexOption.IGNORE_CASE
-    )
-    private val urgent = Regex("blocked|suspend|verify|update your|locked|ታግዷል|ይታገዳል", RegexOption.IGNORE_CASE)
-
-    fun looksLike(body: String): Boolean {
-        if (body.length > 2000) return false
-        val m = money.containsMatchIn(body)
-        return (m && secret.containsMatchIn(body)) ||
-            (m && link.containsMatchIn(body) && (prize.containsMatchIn(body) || urgent.containsMatchIn(body))) ||
-            (prize.containsMatchIn(body) && link.containsMatchIn(body))
     }
 }
 
@@ -205,6 +182,7 @@ object Alerts {
     const val K_RECEIVED = 13; const val K_SENT = 14; const val K_PAID = 15
     const val K_AIRTIME = 16; const val K_CASH = 17; const val K_REFUND = 18
     const val K_LOAN_IN = 20; const val K_LOAN_PAID = 21; const val K_DEPOSIT = 22
+    private const val L_FAKE_TITLE = 23; private const val L_FAKE_BODY = 24
     private const val L_REASON = 19; private const val L_BUDGETS = 11; private const val L_OPEN = 8
     private val KIND_FALLBACK = mapOf(
         K_RECEIVED to "Received", K_SENT to "Sent", K_PAID to "Payment",
@@ -238,7 +216,7 @@ object Alerts {
 
     fun parse(body: String): Parsed? {
         // "Reversal of a failed transaction" is money back, not a failure.
-        if (body.length > 2000 || (notice.containsMatchIn(body) && !moneyBack.containsMatchIn(body))) return null
+        if (body.length > 2000 || (notice.containsMatchIn(Scam.withoutWarnings(body)) && !moneyBack.containsMatchIn(body))) return null
         val amount = figure.findAll(body).firstOrNull { m ->
             val tail = body.substring(maxOf(0, m.range.first - 30), m.range.first).lowercase()
             !skipBefore.containsMatchIn(tail)
@@ -251,6 +229,7 @@ object Alerts {
         // Adverts, announcements and look-alikes name a sum but move nothing; a real alert carries a
         // transaction number. ("Minimum balance ETB 100" in an advert is not a balance.)
         if (!txNumber.containsMatchIn(body) && offer.containsMatchIn(body)) return null
+        if (balance == null && !txNumber.containsMatchIn(body) && Scam.deliversCode(body)) return null
         val credit = c < d
         val who = party.findAll(body).firstOrNull { m ->
             // Money in names the sender ("from"), money out the receiver ("to").
@@ -287,7 +266,10 @@ object Alerts {
         } catch (_: Exception) { null }
     }
 
-    fun scam(context: Context, cfg: Config, sender: String) {
+    fun scam(context: Context, cfg: Config, sender: String, kind: Scam.Kind) {
+        val fake = kind == Scam.Kind.FAKE_PAYMENT
+        val title = label(cfg, if (fake) L_FAKE_TITLE else 6) ?: "Possible scam"
+        val advice = label(cfg, if (fake) L_FAKE_BODY else 7)
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = context.getSystemService(NotificationManager::class.java)
@@ -298,9 +280,9 @@ object Alerts {
         val n = NotificationCompat.Builder(context, SCAM_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_kise)
             .setColor(0xFFC93C37.toInt())
-            .setContentTitle(label(cfg, 6) ?: "Possible scam")
-            .setContentText(listOfNotNull(sender, label(cfg, 7)).joinToString("  ·  "))
-            .setStyle(NotificationCompat.BigTextStyle().bigText("$sender\n${label(cfg, 7) ?: ""}".trim()))
+            .setContentTitle(title)
+            .setContentText(listOfNotNull(sender, advice).joinToString("  ·  "))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$sender\n${advice ?: ""}".trim()))
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
