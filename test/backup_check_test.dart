@@ -207,15 +207,21 @@ void main() {
     final shape = Shaper([for (final m in inbox) m.body], _known());
 
     // Institutions Kise doesn't know: a named sender whose message reads like money moving.
-    final strangers = <String, int>{};
+    final strangers = <String, int>{}, theirWords = <String, int>{};
     for (final m in inbox) {
       if (providerForSender(m.address) != null || RegExp(r'^[+\d\s-]+$').hasMatch(m.address)) continue;
-      if (parseBody('cbe', m.body) != null) strangers[m.address] = (strangers[m.address] ?? 0) + 1;
+      if (isCodeMessage(m.body)) continue;
+      final p = parseBody('cbe', m.body);
+      if (p == null) continue;
+      strangers[m.address] = (strangers[m.address] ?? 0) + 1;
+      final s = '${m.address} ▸ ${shape(m.body, p)}';
+      theirWords[s] = (theirWords[s] ?? 0) + 1;
     }
     o.writeln('senders Kise does not know that seem to report money: $strangers');
 
     final count = <String, Map<String, int>>{};
-    final read = <String, (int, ParsedSms)>{}, unread = <String, int>{}, set = <String, int>{};
+    final read = <String, (int, ParsedSms)>{}, unread = <String, int>{};
+    final set = <String, int>{}, rest = <String, int>{};
     final wrongDay = <String, int>{};
     var slowest = 0;
     final watch = Stopwatch()..start();
@@ -248,6 +254,8 @@ void main() {
         unread[s] = (unread[s] ?? 0) + 1;
       } else if (looksFinancial(m.body)) {
         set['$kind $s'] = (set['$kind $s'] ?? 0) + 1;
+      } else {
+        rest['$kind $s'] = (rest['$kind $s'] ?? 0) + 1;
       }
     }
     o.writeln('${mine.length} from institutions Kise knows; slowest message ${slowest / 1000} ms');
@@ -271,7 +279,7 @@ void main() {
     o.writeln('\nimported in ${watch.elapsedMilliseconds} ms: ${res.added} added, ${res.duplicates} doubles');
     final txs = r.transactions(), byId = {for (final t in txs) t.id: t};
     final bodies = {for (final m in inbox) m.id: m.body};
-    final around = <String, int>{};
+    final around = <String, int>{}, broken = <String, int>{}, silent = <String, int>{};
     for (final a in r.accounts()) {
       final events = [
         for (final t in txs.reversed)
@@ -282,8 +290,77 @@ void main() {
       final small = h.gaps.where((g) => g.quiet).length;
       o.writeln(
         '  account ${a.id} ${a.providerId}: ${events.length} transactions, $stated state a balance, '
-        '${h.proven.length} proven by it, ${h.gaps.length} gaps ($small small), reliable ${h.reliable}',
+        '${h.proven.length} proven by it, ${h.gaps.length} gaps ($small small), reliable ${h.reliable}'
+        '${h.reliable ? '' : ' (${h.why})'}',
       );
+      // A message without a balance: does the next balance count it?
+      BalanceEvent? base;
+      final since = <BalanceEvent>[];
+      for (final e in h.order) {
+        if (e.stated == null) {
+          since.add(e);
+          continue;
+        }
+        if (base != null && since.length == 1) {
+          final off = e.stated! - base.stated! - e.change, x = since.single;
+          final how = (off - x.change).abs() < 0.06
+              ? 'counted'
+              : off.abs() < 0.06
+              ? 'NOT counted'
+              : 'unclear';
+          final raw = byId[x.id]!.raw!;
+          final s = '${a.providerId} $how: ${shape(raw, parseBody(a.providerId, raw))}';
+          silent[s] = (silent[s] ?? 0) + 1;
+        }
+        base = e;
+        since.clear();
+      }
+      if (!h.reliable) {
+        // Each balance against the one before it: what the difference equals says what was misread.
+        final kinds = <String, int>{};
+        BalanceEvent? last;
+        var moved = 0.0, line = '';
+        for (final e in events) {
+          if (e.stated == null) {
+            moved += e.change;
+            line += '-';
+            continue;
+          }
+          if (last != null) {
+            final off = e.stated! - last.stated! - moved - e.change;
+            bool eq(double a, double b) => (a - b).abs() < 0.06;
+            final kind = off.abs() <= 0.5
+                ? 'ok'
+                : eq(off, -e.change)
+                ? 'did not move'
+                : eq(off, last.change - e.change)
+                ? 'balance before'
+                : eq(off, -2 * e.change)
+                ? 'wrong way'
+                : eq(off.abs(), e.charges)
+                ? 'charges'
+                : eq(off, -moved) && moved != 0
+                ? 'messages between do not count'
+                : off.abs() < 20
+                ? 'under 20'
+                : off > 0
+                ? 'more than expected'
+                : 'less than expected';
+            kinds[kind] = (kinds[kind] ?? 0) + 1;
+            line += kind == 'ok'
+                ? '.'
+                : (kind == 'less than expected' ? '<' : (kind.startsWith('more') ? '>' : kind[0]));
+            if (kind != 'ok') {
+              final raw = byId[e.id]!.raw!;
+              final s = '${a.providerId} $kind: ${shape(raw, parseBody(a.providerId, raw))}';
+              broken[s] = (broken[s] ?? 0) + 1;
+            }
+          }
+          last = e;
+          moved = 0;
+        }
+        o.writeln('     $kinds\n     ${line.length > 700 ? line.substring(line.length - 700) : line}');
+      }
       for (final g in h.gaps) {
         final at = h.order.indexWhere((e) => e.id == g.afterId);
         final before = at > 0 ? byId[h.order[at - 1].id] : null, after = byId[g.afterId];
@@ -315,11 +392,15 @@ void main() {
         around[line] = (around[line] ?? 0) + 1;
       }
     }
+    list('messages of senders Kise does not know', theirWords, 30);
+    list('balances that do not follow, unreliable accounts', broken, 60, 500);
+    list('messages without a balance, against the next balance', silent, 40, 300);
     list('could be money but not read', unread, 60);
     list('gaps', around, 45, 1300);
     list('set aside (notice, advert) though it names a sum', set, 60, 330);
+    list('not about money, says Kise', rest, 150, 260);
     list('transaction number from another day', wrongDay, 15);
-    list('read', {for (final e in read.entries) e.key: e.value.$1}, 130, 480);
+    list('read', {for (final e in read.entries) e.key: e.value.$1}, 400, 480);
     expect(bodies, isNotEmpty);
     // ignore: avoid_print
     print(o);

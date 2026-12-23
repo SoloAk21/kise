@@ -109,6 +109,21 @@ void main() {
     expect((h.reliable, h.gaps.length), (false, 0));
   });
 
+  test('a wallet emptied to nothing again and again is still one account', () {
+    var bal = 0.0;
+    final rnd = Random(9), list = <BalanceEvent>[];
+    for (var i = 0; i < 600; i++) {
+      // Fill with a round sum, spend it all: the same few balances return for years.
+      final c = bal == 0 ? 100.0 * (1 + rnd.nextInt(5)) : -bal;
+      bal = r2(bal + c);
+      if (rnd.nextInt(100) < 8) continue; // No message came.
+      list.add(ev(i, i * 5000, c, bal));
+    }
+    final h = run(list);
+    expect(h.reliable, isTrue, reason: h.why);
+    expect(h.gaps, isNotEmpty);
+  });
+
   test('a bank that prints the balance before the transaction', () {
     var bal = 1000.0;
     final list = <BalanceEvent>[];

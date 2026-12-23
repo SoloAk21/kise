@@ -601,7 +601,7 @@ double? _balance(String body, String providerId) {
 }
 
 final _including = _re(r'(?:debited|deducted) with\s*(?:ETB|Birr)\s*[\d,.]+\s*,?\s*including');
-final _package = _re(r'for package\s+(.{2,60}?)\s+purchase');
+final _package = _re(r'for package\s+(.{2,140}?)\s+purchase');
 
 final _counterpartyRes = <RegExp>[
   _package, // telebirr: "paid ETB 2.00 for package Telegram Two hours Package 480MB purchase made for …"
@@ -609,6 +609,10 @@ final _counterpartyRes = <RegExp>[
   // wallet on the other side of a telebirr transfer.
   _re(r'\b(?:from|to) \+?[\d*xX]{8,}\s*\(([^)]{2,60})\)'), // "from 251911223344 (ABEBE KEBEDE)"
   _re(r'\b(?:from|to) \+?\d[\d*xX]{7,}\s*-\s*([^.]{2,60}?)(?: on |,|\.|$)'), // CBE Birr: "to 1000…-HANA GIRMA on"
+  // Tsedey: "Transfered 500.00 ETB from 1*****1234 to HANA GIRMA account no 1*****5678"
+  _re(r'\bfrom [\d*xX]{4,} to ([^\d.(][^.(]{1,58}?) (?:account|a/c)\b'),
+  // telebirr: "paid ETB 500.00 for 1234 - SHOP NAME PLC service on 01/02/2026"
+  _re(r'paid (?:ETB|Birr)\s*[\d,.]+ for\s+\d+ ?- ?([^.;(]{2,80}?) service on\b'),
   _re(r'from your telebirr account \S+ to ([A-Z][^.\d]{2,50}?) account'),
   _re(r'(?:^|[,;] ?)([A-Z][^,.;]{2,60}?) has (?:transferred|sent|deposited|debited) (?:(?:ETB|Birr)\s*)?\d'), // Dashen
   _re(r'for a transfer made by ([^.]{2,60}?) through'), // BoA, older wording
@@ -676,6 +680,8 @@ const _counterpartyKeys = <String?>[
   'package',
   '(',
   '-',
+  'from ',
+  ' service on',
   'your telebirr account',
   ' has ',
   'transfer made by',

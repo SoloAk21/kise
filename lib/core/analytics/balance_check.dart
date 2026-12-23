@@ -101,6 +101,7 @@ class BalanceHealth {
     this.matchedAt,
     this.statedAt,
     this.reliable = true,
+    this.why = '',
   });
 
   /// Oldest first.
@@ -121,6 +122,9 @@ class BalanceHealth {
   /// False when most balances do not follow each other (two accounts behind one name, a bank that
   /// prints another figure): then no single gap means anything and none is reported.
   final bool reliable;
+
+  /// The counts behind [reliable], for the check of a real backup.
+  final String why;
 }
 
 /// Below this a difference is rounding.
@@ -138,7 +142,7 @@ BalanceHealth checkBalances(int accountId, List<BalanceEvent> events) {
   // Some systems print the balance as it was before the transaction.
   final early = _follow(accountId, events, before: true);
   if (early.reliable) return early;
-  return BalanceHealth(order: normal.order, statedAt: normal.statedAt, reliable: false);
+  return BalanceHealth(order: normal.order, statedAt: normal.statedAt, reliable: false, why: normal.why);
 }
 
 BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool before}) {
@@ -147,13 +151,18 @@ BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool b
   double? base; // The last stated balance, and what moved since.
   BalanceEvent? baseEvent;
   var freeBase = true; // Nothing before the base vouches for it (it starts the chain or follows a gap).
-  var moved = 0.0, steps = 0, good = 0, jumps = 0;
+  var moved = 0.0, steps = 0, good = 0, jumps = 0, breaks = 0;
+  // What the balance is after [e], from the figure it prints.
+  double after(BalanceEvent e) => before ? e.stated! + e.change : e.stated!;
+  final often = <int, int>{};
+  for (final e in events) {
+    if (e.stated == null) continue;
+    final cents = (after(e) * 100).round();
+    often[cents] = (often[cents] ?? 0) + 1;
+  }
   final heads = <double>[]; // Balances left behind at a gap.
   final between = <BalanceEvent>[];
   final rest = [...events];
-  // What the balance is after [e], from the figure it prints.
-  double after(BalanceEvent e) => before ? e.stated! + e.change : e.stated!;
-
   for (var i = 0; i < rest.length; i++) {
     final e = rest[i];
     if (e.stated == null) {
@@ -215,8 +224,10 @@ BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool b
           steps,
         ));
       }
+      breaks++;
       // Carrying on from a balance left behind earlier: a second account behind the same name.
-      if (heads.any((h) => _eq(h + e.change, after(e)))) jumps++;
+      // Not a balance met again and again (a wallet emptied to nothing), which proves nothing.
+      if (heads.any((h) => _eq(h + e.change, after(e)) && (often[(h * 100).round()] ?? 0) <= 2)) jumps++;
       heads.add(base);
       if (heads.length > 30) heads.removeAt(0);
       freeBase = true;
@@ -246,7 +257,10 @@ BalanceHealth _follow(int accountId, List<BalanceEvent> events, {required bool b
     proven: proven,
     matchedAt: matchedAt,
     statedAt: statedAt,
-    reliable: jumps < 3 && (steps < 6 || good >= steps * 0.6),
+    // Over years a wallet meets the same small balance again by chance; a second account behind the
+    // name shows in most of the breaks.
+    reliable: (jumps < 3 || jumps < breaks * 0.4) && (steps < 6 || good >= steps * 0.6),
+    why: '$steps steps, $good good, $breaks breaks, $jumps jumps',
   );
 }
 
