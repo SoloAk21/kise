@@ -40,6 +40,7 @@ class ParsedSms {
     this.reference,
     this.accountHint,
     this.confidence = Confidence.high,
+    this.ownMove = false,
   });
 
   final String providerId;
@@ -58,6 +59,9 @@ class ParsedSms {
   final String? accountHint;
 
   final Confidence confidence;
+
+  /// Moved between the person's own wallet and its savings pot: neither spending nor income.
+  final bool ownMove;
 
   double get totalCharges => fee + vat;
 

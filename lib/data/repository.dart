@@ -658,7 +658,7 @@ class Repository {
         cat,
         body,
         p.confidence == Confidence.medium ? 1 : 0,
-        p.kind == TxKind.loan ? 1 : 0,
+        p.kind == TxKind.loan || p.ownMove ? 1 : 0,
       ],
     );
     _moveBalance(acct, ms, p);
