@@ -9,8 +9,8 @@ them into balances, budgets, saving goals and reports, **entirely on your phone*
 * **Encrypted at rest:** the whole database is encrypted (SQLite3MultipleCiphers, 256-bit key)
   and the key is held by the Android Keystore, optionally also by a passphrase you type.
 * **Your backups, your cloud:** encrypted `.kise` backups (Argon2id + AES-256-GCM) that you
-  save to phone storage, Google Drive, Nextcloud or any storage app. Only ciphertext leaves
-  the app. Automatic backups to a folder you choose are supported.
+  save to phone storage, Google Drive, Nextcloud or any storage app, with an optional password and
+  recovery key. PDF, Excel, CSV and JSON exports can be locked with a password too. Automatic backups to a folder you choose are supported.
 * **See where you stand:** net worth across every bank and wallet, how long your money lasts at your
   current pace, what you can spend today under a monthly cap, recurring payments, and who you send
   money to most.
@@ -24,6 +24,16 @@ Get the newest APK from [Releases](https://github.com/SoloAk21/kise/releases/lat
 want `kise-<version>-arm64-v8a.apk`; older 32-bit phones `armeabi-v7a`; if unsure, `universal`.
 Each one installs over an earlier Kise as an update (same signing key), and `SHA256SUMS.txt`
 lets you check the file you downloaded.
+
+Every official Kise is signed with one certificate. Compare its SHA-256 with the one your copy shows
+in **Settings > Is Kise safe?**:
+
+```
+15D5 8B53 39DD 4632 6F46 133D 96CC E989 2C85 9286 39AC F42C BBF9 A9AD D3C4 4390
+```
+
+Get Kise only from this page. A copy sent on Telegram, or one that shows another signature or asks
+for internet access, is not ours.
 
 ## Documentation
 
@@ -92,8 +102,9 @@ service charge, VAT, the 5 % disaster levy and balances.
 
 ## Privacy, verified
 
-The permissions in the built APK are `READ_SMS`, `USE_BIOMETRIC` and `USE_FINGERPRINT` (added by
-AndroidX Biometric for Android 8/9), nothing else. There is no network permission.
+The permissions in the built APK are `READ_SMS` and `RECEIVE_SMS` (bank messages and alerts),
+`POST_NOTIFICATIONS`, `SYSTEM_ALERT_WINDOW` (the optional pop-up card), `USE_BIOMETRIC` and
+`USE_FINGERPRINT` (added by AndroidX Biometric for Android 8/9). There is no network permission.
 Check any APK yourself:
 
 ```powershell

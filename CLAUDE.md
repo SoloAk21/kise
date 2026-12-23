@@ -46,10 +46,13 @@ Flutter, Android only. GPL-3.0-or-later.
 - Database: `inTransaction(db, () { ... })` for multi-statement writes; settings via `get/set/deleteSetting`.
   UI and AppState never run SQL directly.
 - Screen lock: `Native.autoBackupOk()` (Android 9+ with a secure lock; Google backup needs it, no passphrase), `Native.openLockSettings()`.
-- Exports: `Statement.kt` draws the branded PDF; `xlsxFromRows` adds the logo, title and styles.
+- Exports go through `askExportLock` + `saveExport` (`lib/ui/export_lock.dart`; formats in `lib/core/export/locked_files.dart`), never
+  straight to `Native.saveFile`. `Statement.kt` draws the branded PDF; `xlsxFromRows` adds the logo, title and styles.
 - Widgets: `SwitchTile`/`Toggle` (compact switches; never `SwitchListTile`), `StatusCard`, `StepsTile`,
   `RingLines` (the Kise ring pattern), `FitAmount`/`FitLine` (amounts never overflow), `EmptyState`.
-- Backups: one random key (`files/cloud/kise-key`, `AppState._backupKey`) locks every backup; no passphrase.
+- Backups: one random key (`files/cloud/kise-key`, `AppState._backupKey`) locks every backup; no passphrase. An optional
+  backup password + recovery key seal that same key (`BackupLock` in the header); replacing either replaces the key
+  (`_replaceBackupKey`, old ones kept in `old_backup_secrets`). Kise must never store the password or recovery key.
   `Native.saveFile` must get the real MIME type, or duplicates get names like `x.pdf (1)`.
 - Long lists use `ListView.builder`. Heavy crypto/compression runs in `Isolate.run`.
 
@@ -59,13 +62,16 @@ Flutter, Android only. GPL-3.0-or-later.
   `--obfuscate --split-debug-info=build/symbols`; bank logos are WebP.
 - Pop-up card: `PopupCard.kt` + `res/layout/kise_popup.xml`, a brand-green overlay (SYSTEM_ALERT_WINDOW, opt-in in
   Settings) shown by the SMS receiver; skipped on the lock screen, screen off or hidden amounts.
-  Scam warnings: `Scam` in `SmsAlerts.kt` for non-bank senders.
+  Scam and fake-payment warnings: `Scam.kt` (pure Kotlin, no Android imports).
 - Whose account: `AppState.autoWhose` runs after every scan. `Repository.splitForeign` moves messages greeting
   someone else out of the person's accounts (wallets into a `@name`-keyed account, never merged or matched by
   `accountFor`); `guessWhose` sets business/joint. Only `mine` counts in net worth by default; a person's choice
   (`whose_by_user_<id>`) is never overridden.
 - SMS alerts: `SmsAlerts.kt` (receiver + notification, reads only `kise_alerts` prefs that
   `AppState.syncAlerts` writes); live import via a ContentObserver calling `sms.changed`.
+
+- OTPs: every message passes `isCodeMessage`/`maskCodes` (`core/sms/secret_codes.dart`) before it is stored; keep it that way.
+- Trust pages: `SafetyScreen` ("Is Kise safe?"), `UnreadableScreen` (key lost), `showPaymentCheck`. Official signer SHA-256 is in README.md.
 
 ## Layout
 `lib/core` pure Dart (sms parsers, analytics, calendar, backup crypto, csv) · `lib/data` schema + repository ·
