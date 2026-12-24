@@ -5,9 +5,9 @@
         <!-- Show a splash screen on the activity. Automatically removed when
              the Flutter engine draws its first frame -->
         <item name="android:windowBackground">@drawable/launch_background</item>
-        <!-- Android 12 and later draw their own splash: the same circle on the same page colour. -->
-        <item name="android:windowSplashScreenBackground">@color/kise_page</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_circle</item>
+        <!-- Android 12 and later draw their own splash: the same line on the same green. -->
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_line</item>
         <item name="android:windowSplashScreenBehavior">icon_preferred</item>
     </style>
     <!-- Theme applied to the Android Window as soon as the process has started.

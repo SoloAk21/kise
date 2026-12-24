@@ -126,11 +126,11 @@ class MainActivity : FlutterFragmentActivity() {
         // Tapjacking: ignore touches while another app draws over Kise.
         window.decorView.filterTouchesWhenObscured = true
         pendingAction = actionOf(intent)
-        // Until Flutter's first frame, the window itself shows the splash's circle, so Android's splash
+        // Until Flutter's first frame, the window itself shows the splash's line on green, so Android's splash
         // can leave (or fade) over the same picture instead of a bare page: no blink before the animation.
         window.setBackgroundDrawableResource(R.drawable.launch_background)
         // Android 12+ would cross-fade its splash into the app, dimming both halfway (a visible blink).
-        // The window underneath already shows the same circle, so the splash can simply go.
+        // The window underneath already shows the same picture, so the splash can simply go.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener { it.remove() }
     }
 
@@ -207,7 +207,7 @@ class MainActivity : FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.renderer.addIsDisplayingFlutterUiListener(object : FlutterUiDisplayListener {
             override fun onFlutterUiDisplayed() {
-                // Flutter draws the circle from here on; behind it, only the plain page.
+                // Flutter draws the opening from here on; behind it, only the plain page.
                 window.setBackgroundDrawableResource(R.color.kise_page)
                 flutterEngine.renderer.removeIsDisplayingFlutterUiListener(this)
             }

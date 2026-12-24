@@ -205,7 +205,7 @@ dialogs and date pickers 28px, small buttons inside the pop-up 12px, pills fully
 
 Android predictive-back page transitions, ink sparkle on press. Motion is short and functional;
 nothing loops or bounces. Respect reduced motion. The opening (`LaunchCover`) is the one longer piece:
-950ms to sew the logo's pocket together, 180ms to fade into the app, played once per cold start.
+on Kise green, 880ms for one thread to draw the pocket and for it to fill, 360ms for the app to open out of it, once per cold start.
 
 ## Voice & Content Strategy
 

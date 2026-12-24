@@ -1,10 +1,11 @@
-/// The opening: the Kise logo is put together like a real pocket (ኪስ), then gives way to the app.
+/// The opening: one thread draws the pocket (ኪስ), the pocket fills, and the app opens out of it.
 library;
 
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
 import 'package:flutter/scheduler.dart' show Ticker;
+import 'package:flutter/services.dart' show SystemChrome, SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
@@ -12,8 +13,8 @@ import 'widgets.dart' show kisePocket;
 
 /// Covers [child] while the app starts, once per cold start. The app loads underneath at the same time.
 ///
-/// The first frame is the plain green circle that Android's own splash shows
-/// (`res/drawable/launch_circle.xml`, same size and place), so the two join without a cut.
+/// The first frame is what Android's own splash shows: a green screen with only the logo's short line
+/// on it (`res/drawable/launch_line.xml`, same size and place), so the two join without a cut.
 class LaunchCover extends StatefulWidget {
   const LaunchCover({super.key, required this.ready, this.shift = 0, required this.child});
 
@@ -24,11 +25,14 @@ class LaunchCover extends StatefulWidget {
   final double shift;
   final Widget child;
 
-  static const sewing = Duration(milliseconds: 950);
-  static const leave = Duration(milliseconds: 180);
+  static const sewing = Duration(milliseconds: 880);
+  static const leave = Duration(milliseconds: 360);
 
-  /// Diameter of the circle; keep in step with `launch_circle.xml`.
-  static const size = 160.0;
+  /// Logical pixels per unit of the logo's 108-unit grid; keep in step with `launch_line.xml`.
+  static const scale = 2.4;
+
+  /// The middle of the pocket on that grid, which sits in the middle of the screen.
+  static const middle = Offset(54, 58.5);
 
   @override
   State<LaunchCover> createState() => _LaunchCoverState();
@@ -72,7 +76,24 @@ class _LaunchCoverState extends State<LaunchCover> with SingleTickerProviderStat
     }
   }
 
+  /// The system bars belong to the green screen while it is up (Android 14 and older draw them apart).
+  static const _bars = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    systemNavigationBarColor: Kc.accent,
+    systemNavigationBarIconBrightness: Brightness.light,
+  );
+
+  /// How Android had them before; pages with an app bar then set their own on top.
+  static const _barsAfter = SystemUiOverlayStyle(
+    statusBarColor: Color(0x40000000),
+    statusBarIconBrightness: Brightness.light,
+    systemNavigationBarColor: Colors.black,
+    systemNavigationBarIconBrightness: Brightness.light,
+  );
+
   void _finish() {
+    SystemChrome.setSystemUIOverlayStyle(_barsAfter);
     _ticker.stop();
     _done = true; // Always followed by a build, or inside setState.
   }
@@ -110,13 +131,11 @@ class _LaunchCoverState extends State<LaunchCover> with SingleTickerProviderStat
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => _built.value = 1, // In a hurry: a tap skips to the end.
-            child: RepaintBoundary(
-              child: CustomPaint(
-                painter: _LaunchPainter(
-                  _built,
-                  _left,
-                  page: Theme.of(context).scaffoldBackgroundColor,
-                  up: widget.shift / MediaQuery.devicePixelRatioOf(context),
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: _bars,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: _LaunchPainter(_built, _left, up: widget.shift / MediaQuery.devicePixelRatioOf(context)),
                 ),
               ),
             ),
@@ -127,134 +146,112 @@ class _LaunchCoverState extends State<LaunchCover> with SingleTickerProviderStat
 }
 
 class _LaunchPainter extends CustomPainter {
-  _LaunchPainter(this.built, this.left, {required this.page, required this.up})
-    : super(repaint: Listenable.merge([built, left]));
+  _LaunchPainter(this.built, this.left, {required this.up}) : super(repaint: Listenable.merge([built, left]));
   final ValueNotifier<double> built, left;
-  final Color page;
   final double up;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final gone = Curves.easeIn.transform(left.value);
-    final fade = gone > 0;
-    if (fade) canvas.saveLayer(Offset.zero & size, Paint()..color = Colors.black.withValues(alpha: 1 - gone));
-    canvas.drawRect(Offset.zero & size, Paint()..color = page);
+    final screen = Offset.zero & size, green = Paint()..color = Kc.accent;
+    final centre = Offset(size.width / 2, size.height / 2 - up);
+    const middle = LaunchCover.middle;
+    if (left.value == 0) {
+      canvas.drawRect(screen, green);
+      canvas.translate(centre.dx, centre.dy);
+      canvas.scale(LaunchCover.scale);
+      canvas.translate(-middle.dx, -middle.dy);
+      paintOpening(canvas, built.value);
+      return;
+    }
+    // The pocket grows until the whole screen is inside it, and the app is what it holds.
+    // From its middle, the pocket reaches at least 14 units sideways and 9 down.
+    final full = math.max(size.width / 2 / 14, (size.height / 2 + up.abs()) / 9);
+    final way = Curves.easeInOutSine.transform(left.value);
+    final scale = LaunchCover.scale * math.pow(full / LaunchCover.scale, way);
+    final m = Matrix4.identity()
+      ..translateByDouble(centre.dx, centre.dy, 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1)
+      ..translateByDouble(-middle.dx, -middle.dy, 0, 1);
+    final pocket = kisePocket().transform(m.storage);
+    canvas.drawPath(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(screen)
+        ..addPath(pocket, Offset.zero),
+      green,
+    );
+    final cloth = 1 - Curves.easeOut.transform((left.value / .6).clamp(0.0, 1.0));
+    if (cloth == 0) return;
+    canvas.drawPath(pocket, Paint()..color = Colors.white.withValues(alpha: cloth));
     canvas.save();
-    canvas.translate(size.width / 2, size.height / 2 - up);
-    canvas.scale(LaunchCover.size / 108);
-    canvas.translate(-54, -54);
-    paintPocket(canvas, built.value);
+    canvas.transform(m.storage);
+    canvas.drawPath(_line, _thread(Kc.accent.withValues(alpha: cloth * cloth)));
     canvas.restore();
-    if (fade) canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_LaunchPainter old) => old.page != page || old.up != up;
+  bool shouldRepaint(_LaunchPainter old) => old.up != up;
 }
 
-/// The logo at moment [t] of being made, on its 108-unit grid: 0 is the bare green circle and
-/// 1 is exactly the logo.
-///
-/// Two pieces of cloth meet, the hem comes down on them, a thread sews them together, and the
-/// finished pocket opens to take in a banknote.
-void paintPocket(Canvas canvas, double t) {
-  double part(double from, double to, [Curve c = Curves.easeInOut]) =>
-      c.transform(((t - from) / (to - from)).clamp(0.0, 1.0));
+/// The one thing that never moves: the short line of the logo.
+final _line = Path()
+  ..moveTo(40, 47)
+  ..lineTo(68, 47);
 
-  final white = Paint()..color = Colors.white;
-  final circle = Rect.fromCircle(center: const Offset(54, 54), radius: 54);
-  canvas.drawOval(circle, Paint()..color = Kc.accent);
-  if (t <= 0) return;
-  if (t < 1) {
-    canvas.save();
-    canvas.clipPath(Path()..addOval(circle));
-  }
-
-  const joined = .40;
-  if (t < joined) {
-    final cloth = part(0, .30, Curves.easeOutCubic), hem = part(.12, joined, Curves.easeOutCubic);
-    for (final side in const [-1.0, 1.0]) {
-      canvas.save();
-      canvas.translate(54 + side * 48 * (1 - cloth), 60 + 14 * (1 - cloth));
-      canvas.rotate(side * .5 * (1 - cloth));
-      canvas.translate(-54, -60);
-      canvas.clipRect(side < 0 ? const Rect.fromLTRB(30, 47, 54, 82) : const Rect.fromLTRB(54, 47, 78, 82));
-      canvas.drawPath(kisePocket(), white);
-      canvas.restore();
-    }
-    if (hem > 0) canvas.drawRect(Rect.fromLTWH(36, 38 - 50 * (1 - hem), 36, 9), white);
-  } else {
-    // How far the mouth of the pocket stands open.
-    final open = part(.48, .62) * (1 - part(.80, .96));
-    if (open > 0) {
-      canvas.drawPath(
-        Path()
-          ..moveTo(36, 38)
-          ..quadraticBezierTo(54, 38 - 7 * open, 72, 38)
-          ..quadraticBezierTo(54, 38 + 11 * open, 36, 38),
-        Paint()..color = Kc.brand.last,
-      );
-    }
-    final note = part(.54, .84);
-    if (note > 0 && note < 1) _paintNote(canvas, -18 + 68 * note);
-    canvas.drawPath(kisePocket(dip: 11 * open), white);
-
-    final thread = Paint()
-      ..color = Kc.accent
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    final sewn = part(joined, .66), seam = 1 - part(.80, .96);
-    if (seam > 0) _sew(canvas, sewn, thread..strokeWidth = 1.3, seam);
-    final line = part(.44, .66);
-    if (line > 0) {
-      final dip = 9 * open;
-      canvas.save();
-      canvas.clipRect(Rect.fromLTRB(36, 40, 38.5 + 31.5 * line, 60));
-      canvas.drawPath(
-        Path()
-          ..moveTo(40, 47)
-          ..quadraticBezierTo(54, 47 + dip, 68, 47),
-        thread
-          ..color = Kc.accent
-          ..strokeWidth = 2.5,
-      );
-      canvas.restore();
-    }
-  }
-  if (t < 1) canvas.restore();
-}
-
-/// A plain banknote in the logo's own green, tinted light; [top] is its upper edge.
-void _paintNote(Canvas canvas, double top) {
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(Rect.fromLTWH(43, top, 22, 17), const Radius.circular(1.6)),
-    Paint()..color = const Color(0xFFBFE6D6),
-  );
-  final ink = Paint()
-    ..color = Kc.accent
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = .9;
-  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(45, top + 2, 18, 13), const Radius.circular(.8)), ink);
-  canvas.drawCircle(Offset(54, top + 8.5), 3.1, ink);
-}
-
-/// The stitches just inside the pocket's edge, laid one after another up to [upTo] (0 to 1).
-final PathMetric _seam = (Path()
-      ..moveTo(39, 51)
-      ..lineTo(39, 60)
-      ..cubicTo(39, 67, 46.5, 72, 54, 75.6)
-      ..cubicTo(61.5, 72, 69, 67, 69, 60)
-      ..lineTo(69, 51))
+/// The thread runs on from the line's right end, up to the corner and once around the pocket, lying just
+/// inside its edge.
+const _fine = 1.3;
+final PathMetric _run = (Path()
+      ..moveTo(68, 47)
+      ..cubicTo(70.4, 47, 71.35, 45.4, 71.35, 43)
+      ..lineTo(71.35, 38.65)
+      ..lineTo(36.65, 38.65)
+      ..lineTo(36.65, 60)
+      ..cubicTo(36.65, 68.5, 45.2, 74.3, 54, 78.25)
+      ..cubicTo(62.8, 74.3, 71.35, 68.5, 71.35, 60)
+      ..lineTo(71.35, 43))
     .computeMetrics()
     .first;
 
-void _sew(Canvas canvas, double upTo, Paint thread, double opacity) {
-  thread.color = Kc.accent.withValues(alpha: opacity);
-  const count = 15;
-  final step = _seam.length / (count - .45);
-  for (var i = 0; i < count; i++) {
-    final from = i * step, to = math.min(from + step * .55, upTo * _seam.length);
-    if (to <= from) break;
-    canvas.drawPath(_seam.extractPath(from, to), thread);
+Paint _thread(Color c, [double width = 2.5]) => Paint()
+  ..color = c
+  ..style = PaintingStyle.stroke
+  ..strokeWidth = width
+  ..strokeCap = StrokeCap.round
+  ..strokeJoin = StrokeJoin.round;
+
+/// The mark on its green ground at moment [t], on the logo's 108-unit grid: 0 is the short line alone,
+/// 1 is exactly the logo's pocket.
+///
+/// A single thread leaves the line and draws the pocket, then the pocket fills from the bottom. The line
+/// stays where it is throughout: white on the green, green once the white has risen past it.
+void paintOpening(Canvas canvas, double t) {
+  double part(double from, double to, Curve c) => c.transform(((t - from) / (to - from)).clamp(0.0, 1.0));
+  final filled = part(.50, .90, Curves.easeInOutCubic);
+  final white = Paint()..color = Colors.white;
+  if (filled == 1) {
+    canvas.drawPath(kisePocket(), white);
+    canvas.drawPath(_line, _thread(Kc.accent));
+    return;
+  }
+
+  canvas.drawPath(_line, _thread(Colors.white));
+  final run = part(.04, .60, Curves.easeInOutCubic);
+  if (run == 0) return;
+  canvas.drawPath(_run.extractPath(0, _run.length * run), _thread(Colors.white, _fine));
+  if (filled > 0) {
+    canvas.save();
+    final level = 81 - 45 * filled, tilt = 4 * math.sin(filled * math.pi * 2) * (1 - filled);
+    canvas.clipPath(
+      Path()
+        ..moveTo(36, level + tilt)
+        ..cubicTo(48, level + tilt, 60, level - tilt, 72, level - tilt)
+        ..lineTo(72, 82)
+        ..lineTo(36, 82)
+        ..close(),
+    );
+    canvas.drawPath(kisePocket(), white);
+    canvas.drawPath(_line, _thread(Kc.accent));
+    canvas.restore();
   }
 }

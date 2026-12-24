@@ -41,27 +41,41 @@ void main() {
     }
   }
 
-  testWidgets('ends on exactly the Kise logo and starts as the bare circle', (t) async {
+  testWidgets('ends on exactly the pocket of the logo and starts as its line alone', (t) async {
     await t.runAsync(() async {
       Future<List<int>> at(double moment) => _pixels((c) {
         c.scale(3);
-        paintPocket(c, moment);
+        c.drawCircle(const Offset(54, 54), 54, Paint()..color = Kc.accent);
+        paintOpening(c, moment);
       });
       late CustomPainter logo;
       await t.pumpWidget(const MaterialApp(home: Center(child: KiseLogo(size: 324))));
       logo = t.widget<CustomPaint>(find.descendant(of: find.byType(KiseLogo), matching: find.byType(CustomPaint))).painter!;
       expect(await at(1), await _pixels((c) => logo.paint(c, const Size.square(324))));
-      final bare = await _pixels((c) => c.drawCircle(const Offset(162, 162), 162, Paint()..color = Kc.accent));
-      expect(await at(0), bare);
+      expect(
+        await at(0),
+        await _pixels((c) {
+          c.scale(3);
+          c.drawCircle(const Offset(54, 54), 54, Paint()..color = Kc.accent);
+          c.drawLine(
+            const Offset(40, 47),
+            const Offset(68, 47),
+            Paint()
+              ..color = Colors.white
+              ..strokeWidth = 2.5
+              ..strokeCap = StrokeCap.round,
+          );
+        }),
+      );
     });
   });
 
   testWidgets('gives way to the app in about a second', (t) async {
     var taps = 0;
     await t.pumpWidget(_App(ready: true, onTap: () => taps++));
-    await run(t, const Duration(milliseconds: 600));
+    await run(t, const Duration(milliseconds: 1000));
     expect(_cover, findsOneWidget);
-    await run(t, const Duration(milliseconds: 650));
+    await run(t, const Duration(milliseconds: 300));
     expect(_cover, findsNothing);
     await t.tapAt(const Offset(100, 100));
     expect(taps, 1);
@@ -73,7 +87,7 @@ void main() {
     expect(_cover, findsOneWidget);
     expect(t.binding.hasScheduledFrame, isFalse, reason: 'nothing runs while it waits');
     await t.pumpWidget(const _App(ready: true));
-    await run(t, const Duration(milliseconds: 250));
+    await run(t, const Duration(milliseconds: 420));
     expect(_cover, findsNothing);
   });
 
@@ -89,7 +103,7 @@ void main() {
     await t.pumpWidget(_App(ready: true, onTap: () => taps++));
     await run(t, const Duration(milliseconds: 100));
     await t.tapAt(const Offset(100, 100));
-    await run(t, const Duration(milliseconds: 250));
+    await run(t, const Duration(milliseconds: 420));
     expect(_cover, findsNothing);
     expect(taps, 0);
   });
@@ -102,13 +116,15 @@ void main() {
     expect(_cover, findsNothing);
   });
 
-  test("Android's own splash shows the same circle on the same page colour", () {
+  test("Android's own splash shows the same line in the same place, on Kise green", () {
     const res = 'android/app/src/main/res';
-    String hex(Color c) => '#${c.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}';
-    expect(File('$res/values/colors.xml').readAsStringSync(), contains(hex(Kc.page)));
-    expect(File('$res/values-night/colors.xml').readAsStringSync(), contains(hex(Kc.bgDark)));
-    final circle = File('$res/drawable/launch_circle.xml').readAsStringSync();
-    expect(circle, contains('#0E7A5A'));
-    expect(circle, contains('a${LaunchCover.size ~/ 2},${LaunchCover.size ~/ 2} '));
+    String at(double v) => '${double.parse(v.toStringAsFixed(2))}';
+    const s = LaunchCover.scale, m = LaunchCover.middle;
+    final y = at(144 + (47 - m.dy) * s);
+    final line = File('$res/drawable/launch_line.xml').readAsStringSync();
+    expect(line, contains('M${at(144 + (40 - m.dx) * s)},$y L${at(144 + (68 - m.dx) * s)},$y'));
+    expect(double.parse(RegExp(r'strokeWidth="([\d.]+)"').firstMatch(line)![1]!), closeTo(2.5 * s, .001));
+    final green = '#${Kc.accent.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
+    expect(File('$res/values/ic_launcher_background.xml').readAsStringSync(), contains(green));
   });
 }

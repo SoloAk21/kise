@@ -38,7 +38,7 @@ Flutter, Android only. GPL-3.0-or-later.
   date labels in `ui/theme.dart`. `amountsHidden` masks every `money()`/`compact()` output.
 
 ## Shared helpers (use these, don't re-write them)
-- Pages: `openPage(context, page)` (records open pages in `Resume`, so after an auto-lock within 5 min the Shell reopens the same tab and pages); logo: `KiseLogo`, sewn together at a cold start by `LaunchCover` (its first frame must match `res/drawable/launch_circle.xml`); faint card logos: `assets/marks/`, made from `assets/providers/` by `tool/make_marks.py`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
+- Pages: `openPage(context, page)` (records open pages in `Resume`, so after an auto-lock within 5 min the Shell reopens the same tab and pages); logo: `KiseLogo`; `LaunchCover` is the cold-start opening (its first frame must match `res/drawable/launch_line.xml`); faint card logos: `assets/marks/`, made from `assets/providers/` by `tool/make_marks.py`; Settings areas: `SettingsScreen(page: SettingsPage.x)`; names: `providerName(id, lang)` (everyday short name: CBE, Telebirr, BoA), `providerFullName`, `accountLabel`, `initialsOf`; badges: `ProviderBadge`.
 - Dates: `daysBetween`, `dayStart`, `weekStart`, `monthStartIn`/`monthEndIn`, `addMonths` (`core/calendar`).
 - Money: `money()` / `compact()`; digits are tabular in every theme text style, so don't add `fontFeatures`.
 - Totals and lookups: `AppState.netWorth`, `fundedAccounts`, `category(id)`, `account(id)`,
